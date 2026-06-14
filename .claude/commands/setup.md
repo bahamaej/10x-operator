@@ -29,7 +29,22 @@ You (the assistant running this command) interview the operator, then write thei
 
 **Question design matters.** Ask open questions that do not hint at the answer you expect. "How would a regular customer describe what you do?" gets a real answer. "You help busy professionals save time, right?" puts words in their mouth that then leak into their voice guide. Keep your questions neutral.
 
-If `skip-to` was passed, jump to that part. Otherwise run all four parts in order.
+If `skip-to` was passed, jump straight to that part and skip the opening walkthrough below. Otherwise open with the walkthrough, then run all four parts in order.
+
+---
+
+## Opening / The system you're about to make yours
+
+Before the first question, give the operator a brief, friendly tour of what they are personalizing. Keep it to a short pass, not a lecture. The point is that they meet the parts by name once, so the interview feels like it is filling in a system they can already picture. Say it in your own warm words, covering these parts at about one line each:
+
+- **Agents** are teammates that each do a kind of work: `business-advisor` for strategy and hard calls, `content-writer` for drafting in their voice, `web-researcher` for reading and summarizing the public web.
+- **Skills** are repeatable capabilities the system reaches for, like `decision-toolkit` for a hard call, `offer-builder` and `validate-it` from the operator library, and content skills like `content-drafting` and `brief-generation`.
+- **Commands** are things they run by name, like `/decide` to record a choice, `/capture-lesson` to save a lesson, and `/project-status` to check where projects stand.
+- **Rules** are the guardrails that keep it safe: it asks before sending anything out, researches external code before wiring it in, and keeps each piece of work separate.
+- **The knowledge layer** is the part that remembers: captured decisions, lessons, and handoffs in files they own, so the system gets smarter the more they use it.
+- **The methodology** is **P.H.A.** (Personalization, Hub, Automation), the spine it is all organized around. This interview is the first move, Personalization.
+
+Close the walkthrough with a plain transition: the questions that follow personalize it to you. Then begin Part 1.
 
 ---
 
@@ -99,7 +114,7 @@ That last one is the single most valuable answer in the whole interview. A real 
 
 ---
 
-## Part 4 / Write the files, then propose three first wins
+## Part 4 / Write the files, propose three first wins, then write the summary
 
 1. **Write both files.** Replace every `[CUSTOMIZE]` marker in `CLAUDE.md` and `business/brand/voice.md` with the operator's answers. Leave the rest of each file's structure intact. Do not invent details they did not give you; if an answer was thin, write what you have and tell them which spot is worth filling in later by hand.
 
@@ -115,6 +130,17 @@ That last one is the single most valuable answer in the whole interview. A real 
    - **Capture a lesson from a past mistake.** "Something that went wrong recently and you don't want repeated? `/capture-lesson` records it so it surfaces before you hit the same wall again."
 
    Close by pointing them at the methodology: "That's Personalization done, the first move in P.H.A. From here you build your Hub (one home for your work and what the system learns) and add Automation (handing repeatable work to skills and agents). `docs/methodology.md` walks through all three. The more you use the system, the more it already knows when you sit down."
+
+4. **Write `SETUP-SUMMARY.md` at the repo root.** This is the visible artifact the operator can open and keep, a snapshot of what they just made theirs. Build it entirely from their answers in this interview; invent nothing. If an answer was thin, reflect what they gave and note the spot is worth filling in later, the same way you did in the files. Write these sections, in this order:
+
+   - **Title line:** `# Your system, set up for [their business or name]`, using the identity from Part 1.
+   - **What you told it:** a short reflection of their identity, what they do, who they serve, and their voice in brief (the three words or the one-line feel), in plain sentences drawn from their answers.
+   - **What got personalized:** a short list of what changed, so they can see it: the identity and mission lines and the business-context block in `CLAUDE.md`, the full voice guide in `business/brand/voice.md`, and any constraints they added. Name the `[CUSTOMIZE]` markers you filled.
+   - **Your system, annotated for you:** the part-map written for them, not generic. For example: "Your `content-writer` now drafts in your voice," "Your `business-advisor` spars on your business and your boundaries," "Your `web-researcher` reads the public web for you," and "Your knowledge layer will remember the decisions and lessons you capture, so it gets smarter as you go." Keep each to a line.
+   - **Your three first wins:** the three you proposed in step 3, as a short checklist (`- [ ]` items).
+   - **Closing pointer:** one line sending them to `docs/methodology.md`, and the note that the system compounds the more they use it.
+
+   Then tell them the file is written and that it is theirs: they can open it, edit it, or keep it as is, and re-running `/setup` refreshes it. Show them the path (`SETUP-SUMMARY.md` at the repo root).
 
 ---
 

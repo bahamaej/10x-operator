@@ -4,6 +4,10 @@ This is the zero-to-terminal path. It takes you from "I just heard about this" t
 
 Work through the five steps in order. Each one is short. Together they take most people about 30 to 45 minutes the first time, most of which is waiting for downloads.
 
+## First, what you're building
+
+Before the install steps, read one short page: **[What you're about to build](00-the-system-youre-building.md)**. It gives you the mental model in a few minutes: what this system is, the handful of parts it is made of, and what you will have once it is personalized. Having that picture first makes the rest of the setup make sense as you go.
+
 ## The five steps
 
 1. **[What Claude Code is](01-what-is-claude-code.md)** and what it costs. Read this first so you know what you are setting up and what to expect on the bill.
