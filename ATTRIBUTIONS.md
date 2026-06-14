@@ -7,6 +7,7 @@ A few honest notes up front:
 - None of the third-party frameworks below are original to this project. Where a skill operationalizes one of them, the contribution is the implementation (turning a good idea into a repeatable tool you can run inside your operating system), not the idea itself.
 - Everything here is referenced and described in original wording. This project does not reproduce the text, diagrams, or training material of any source. To go deep on any of these, read the originals; they are worth it.
 - Listing a source here does not imply its author endorses, sponsors, or is affiliated with this project. These are one-directional credits.
+- This file credits ideas and frameworks. The `10x-operator` name itself is covered separately in `TRADEMARK.md`.
 
 ## The methodology
 

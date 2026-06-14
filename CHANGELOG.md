@@ -1,0 +1,18 @@
+# Changelog
+
+All notable changes to 10x-operator are recorded here.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+
+### Added
+
+- **v1.0.0, the first public launch.** The initial open-source release of 10x-operator: a file-based business operating system you run from your terminal.
+
+  At a high level, the launch includes:
+
+  - **The methodology.** P.H.A. (Personalization, Hub, Automation), the lens the whole system is organized around.
+  - **The working parts.** The shipped agents, slash-command workflows, reusable skills, and always-on enforcement rules that make the system work day to day.
+  - **The documentation.** A start-here path from zero to a first session, plus methodology, integration, and contribution guides.
+  - **A worked example.** A fully built fictional workspace so you can see the system in use before you set up your own.
