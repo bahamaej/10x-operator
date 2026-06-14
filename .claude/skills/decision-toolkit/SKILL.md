@@ -232,3 +232,14 @@ Before showing the output, check:
 - These are fast instruments. If an operation is taking more than a handful of questions to set up, simplify it rather than deepen it.
 - For a live, conversational version of decide and premortem, the `business-advisor` agent is the better tool. This skill is for when you want the worksheet.
 - The defaults are deliberately generic. The first time an operation feels slightly wrong for how you think, that is the signal to edit its criteria or lens here.
+
+## Inspired by
+
+These operations operationalize well-established thinking tools into repeatable worksheets. The ideas are not original to this project; the contribution is turning them into instruments you can run in seconds. Credit where it is due:
+
+- **decide** draws on multi-criteria decision analysis (weighted-criteria scoring, a staple of decision science) and the reversible-versus-irreversible distinction Jeff Bezos popularized as "one-way and two-way door" decisions.
+- **prioritize** draws on value-versus-effort prioritization (common in product practice) and the urgent-versus-important grid known as the Eisenhower matrix (attributed to Dwight D. Eisenhower, popularized by Stephen Covey).
+- **premortem** is Gary Klein's technique, introduced in the Harvard Business Review in 2007: imagine the plan has already failed, then work backward to the causes.
+- **focus-audit** rests on the Pareto principle (Vilfredo Pareto, with the "vital few" framing developed by Joseph Juran): a small share of the work produces most of the result.
+
+For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.
