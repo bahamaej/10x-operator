@@ -17,7 +17,7 @@ Welcome. This is the one thing to run first on a fresh copy of your operating sy
 
 Both files ship with `[CUSTOMIZE]` markers. Your job here is to replace those markers with real answers. Nothing you say is locked in. These are your files; you can edit them by hand any time after.
 
-In the Ground, Gather, Grow methodology (`docs/methodology.md`), this is **Ground**: laying the foundation everything else stands on. Take the questions slowly. The wording of your answers ends up in the voice guide, so answer in your own words rather than the words you think sound impressive.
+In the P.H.A. methodology (Personalization, Hub, Automation; `docs/methodology.md`), this is **Personalization**: making the system yours before anything else. It is the foundation everything else stands on. Take the questions slowly. The wording of your answers ends up in the voice guide, so answer in your own words rather than the words you think sound impressive.
 
 ---
 
@@ -114,7 +114,7 @@ That last one is the single most valuable answer in the whole interview. A real 
    - **Spec out something you want to build.** "Thinking about a new offer or tool? `/new-prd` runs a short interview and turns the idea into a real plan before you build it."
    - **Capture a lesson from a past mistake.** "Something that went wrong recently and you don't want repeated? `/capture-lesson` records it so it surfaces before you hit the same wall again."
 
-   Close by pointing them at the methodology: "That's Ground done. From here it's Gather and Grow, which `docs/methodology.md` walks through. The more you use the system, the more it already knows when you sit down."
+   Close by pointing them at the methodology: "That's Personalization done, the first move in P.H.A. From here you build your Hub (one home for your work and what the system learns) and add Automation (handing repeatable work to skills and agents). `docs/methodology.md` walks through all three. The more you use the system, the more it already knows when you sit down."
 
 ---
 

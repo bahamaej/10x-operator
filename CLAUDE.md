@@ -35,7 +35,7 @@ The core operating anchors:
 Clarify → Research → Plan → Execute → Verify
 ```
 
-The main session orchestrates and decides; agents handle focused work in their own context. Methodology that frames longer engagements: **Ground → Gather → Grow** (`docs/methodology.md`). Ground the context, Gather what's needed, Grow the system as you go.
+The main session orchestrates and decides; agents handle focused work in their own context. The methodology this system is built on is **P.H.A.: Personalization, Hub, Automation** (`docs/methodology.md`). Personalize the system to you, make it the one hub for your work and what it learns, then automate the repeatable parts.
 
 ## Agents & Routing
 
