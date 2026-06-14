@@ -7,7 +7,7 @@ user-invocable: true
 
 # Build Skill
 
-Create a new skill for your workspace. Skills are instruction packages that Claude auto-loads when relevant -- NOT agents (though with `context: fork`, skills can run as isolated subagents).
+Create a new skill for your workspace. Skills are instruction packages that Claude auto-loads when relevant, NOT agents (though with `context: fork`, skills can run as isolated subagents).
 
 ---
 
@@ -67,7 +67,7 @@ For a lead-scoring skill:
 
 **Goal:** Decide who can invoke this skill and how it appears.
 
-**Ask one question:** "Who triggers this skill -- the user explicitly, Claude automatically, or both?"
+**Ask one question:** "Who triggers this skill: the user explicitly, Claude automatically, or both?"
 
 Then apply pattern-matching to recommend the right setting:
 
@@ -88,7 +88,7 @@ If `disable-model-invocation: true`, ask: "What arguments does the user pass?" t
 For each use case example, analyze:
 1. How would you execute this from scratch?
 2. What would be helpful when doing this repeatedly?
-3. What edge cases, fragile dependencies, or silent-failure modes commonly trip this up? (Seeds the generated `## Gotchas` section -- ask the user if none are obvious.)
+3. What edge cases, fragile dependencies, or silent-failure modes commonly trip this up? (Seeds the generated `## Gotchas` section; ask the user if none are obvious.)
 
 **Identify needed resources:**
 
@@ -102,7 +102,7 @@ For each use case example, analyze:
 
 **Goal:** Determine whether the skill should run inline or in an isolated subagent.
 
-**Decision tree -- apply the first matching rule:**
+**Decision tree (apply the first matching rule):**
 
 1. Does the skill need the caller's conversation history to work? -> **Inline** (stop here)
 2. Does it do heavy research, web scraping, or multi-file reading? -> **Fork**
@@ -112,10 +112,10 @@ For each use case example, analyze:
 6. Default: **Inline**
 
 If forking, ask two follow-ups:
-- "Which agent type?" -- `Explore` (research/reading), `Plan` (planning), or a custom agent from `.claude/agents/`
-- "Should it use a faster/cheaper model?" -- `haiku` for high-volume tasks, `sonnet` for most, `opus` for complex reasoning
+- "Which agent type?" `Explore` (research/reading), `Plan` (planning), or a custom agent from `.claude/agents/`
+- "Should it use a faster/cheaper model?" `haiku` for high-volume tasks, `sonnet` for most, `opus` for complex reasoning
 
-**Critical note for forked skills:** The subagent starts fresh with no conversation history. The SKILL.md content becomes its entire prompt. Ensure the skill body is self-contained -- include all necessary context, not references to "the above" or "as discussed."
+**Critical note for forked skills:** The subagent starts fresh with no conversation history. The SKILL.md content becomes its entire prompt. Ensure the skill body is self-contained: include all necessary context, not references to "the above" or "as discussed."
 
 ### Phase 3: Create Skill Structure
 
@@ -165,7 +165,7 @@ description: This skill should be used when [trigger description].
 
 **Goal:** Determine if the skill needs scoped hooks or explicit tool grants.
 
-**Hooks -- apply if the skill matches these patterns:**
+**Hooks (apply if the skill matches these patterns):**
 
 | Pattern | Hook Type | Example |
 |---|---|---|
@@ -175,11 +175,11 @@ description: This skill should be used when [trigger description].
 
 Only ask about hooks if Phase 1 revealed validation or setup needs. Most skills do not need hooks.
 
-**On-demand vs always-on -- hooks in skill frontmatter load on-demand.** Hooks declared in a skill's `hooks:` frontmatter are scoped to the skill's lifecycle: they activate only while the skill is loaded and are cleaned up when it finishes. This is the lighter-weight path versus an always-on hook registered in `settings.json` (which fires for every tool call regardless of which skill is active). Prefer skill-frontmatter hooks when the behavior should only apply while the skill is in use. `once: true` (run once per session, then remove) is honored ONLY in skill frontmatter -- ignored in settings files and agent frontmatter.
+**On-demand vs always-on: hooks in skill frontmatter load on-demand.** Hooks declared in a skill's `hooks:` frontmatter are scoped to the skill's lifecycle: they activate only while the skill is loaded and are cleaned up when it finishes. This is the lighter-weight path versus an always-on hook registered in `settings.json` (which fires for every tool call regardless of which skill is active). Prefer skill-frontmatter hooks when the behavior should only apply while the skill is in use. `once: true` (run once per session, then remove) is honored ONLY in skill frontmatter; it is ignored in settings files and agent frontmatter.
 
 When a skill DOES register a hook, command paths must use portable substitution (`${CLAUDE_SKILL_DIR}` for skill-bundled scripts, never a hardcoded absolute path), and any command referencing a script file should use the fail-open wrapper (`test -f <script> && <cmd> || true`) so a missing script never blocks the tool call. Source: [Hooks in skills and agents](https://code.claude.com/docs/en/hooks#hooks-in-skills-and-agents).
 
-**Tool permissions -- pattern matching:**
+**Tool permissions (pattern matching):**
 
 | Pattern | Recommendation |
 |---|---|
@@ -188,9 +188,9 @@ When a skill DOES register a hook, command paths must use portable substitution 
 | Skill uses many tools depending on context | Do NOT set `allowed-tools` (inherit from caller) |
 | Skill is reference knowledge only | Do NOT set `allowed-tools` |
 
-**CAUTION:** `allowed-tools` is an **additive grant** -- it auto-approves listed tools but does NOT restrict access to others. Setting it too narrow creates a false sense of restriction. When in doubt, omit it.
+**CAUTION:** `allowed-tools` is an **additive grant**: it auto-approves listed tools but does NOT restrict access to others. Setting it too narrow creates a false sense of restriction. When in doubt, omit it.
 
-**String substitutions -- apply automatically:**
+**String substitutions (apply automatically):**
 If the skill references its own scripts or assets, use `${CLAUDE_SKILL_DIR}` for portable paths (never hardcode `.claude/skills/name/`):
 ```markdown
 Run: `python3 ${CLAUDE_SKILL_DIR}/scripts/analyze.py $1`
@@ -198,14 +198,14 @@ Run: `python3 ${CLAUDE_SKILL_DIR}/scripts/analyze.py $1`
 
 Available: `$ARGUMENTS`, `$1`/`$2`/etc., `${CLAUDE_SESSION_ID}`, `${CLAUDE_EFFORT}`, `${CLAUDE_SKILL_DIR}`, and dynamic context injection.
 
-**State persistence across invocations -- apply if the skill must remember data between runs** (caches, installed dependencies, generated artifacts, prior-run output):
+**State persistence across invocations (apply if the skill must remember data between runs)** (caches, installed dependencies, generated artifacts, prior-run output):
 
 | Skill distribution | Where to persist state | Resolves to |
 |---|---|---|
-| Repo-local skill (`.claude/skills/`) -- the default | `${CLAUDE_PROJECT_DIR}/...` (e.g. a project-local `/tmp/` or a tracked state dir) | The project root Claude Code launched from |
+| Repo-local skill (`.claude/skills/`), the default | `${CLAUDE_PROJECT_DIR}/...` (e.g. a project-local `/tmp/` or a tracked state dir) | The project root Claude Code launched from |
 | Skill distributed as part of an installed plugin | `${CLAUDE_PLUGIN_DATA}` | A persistent dir that survives plugin updates; created automatically on first reference |
 
-`${CLAUDE_PLUGIN_DATA}` is plugin-scoped: it only resolves when the skill ships inside an installed plugin (it is undefined for a bare repo-local skill). Never persist state in `${CLAUDE_SKILL_DIR}` -- that path is treated as ephemeral and changes on plugin update. Source: [Plugins reference -- Environment variables](https://code.claude.com/docs/en/plugins-reference).
+`${CLAUDE_PLUGIN_DATA}` is plugin-scoped: it only resolves when the skill ships inside an installed plugin (it is undefined for a bare repo-local skill). Never persist state in `${CLAUDE_SKILL_DIR}`; that path is treated as ephemeral and changes on plugin update. Source: [Plugins reference (Environment variables)](https://code.claude.com/docs/en/plugins-reference).
 
 ### Phase 4: Generate Skill Content
 
@@ -223,12 +223,12 @@ Available: `$ARGUMENTS`, `$1`/`$2`/etc., `${CLAUDE_SESSION_ID}`, `${CLAUDE_EFFOR
 
 ## When to Use                          <- REQUIRED: triggers for auto-loading
 This skill should be used when:
-- [Trigger 1 -- specific, keyword-rich]
+- [Trigger 1: specific, keyword-rich]
 - [Trigger 2]
 - [Trigger 3]
 
 ## When NOT to Use                      <- Include if confusion with other skills is likely
-- [Anti-trigger -- what this skill does NOT handle]
+- [Anti-trigger: what this skill does NOT handle]
 
 ## Instructions                         <- REQUIRED: imperative, step-by-step
 [Core workflow. "Do X" not "You should do X".]
@@ -237,19 +237,19 @@ This skill should be used when:
 
 ## Bundled Resources                    <- Include only if skill has scripts/references/assets
 ### scripts/
-- `name` -- purpose, invocation: `${CLAUDE_SKILL_DIR}/scripts/name.py $1`
+- `name`: purpose, invocation: `${CLAUDE_SKILL_DIR}/scripts/name.py $1`
 ### references/
-- `name.md` -- what it contains, when to read it
+- `name.md`: what it contains, when to read it
 ### assets/
-- `name` -- how to use
+- `name`: how to use
 
 ## Examples                             <- At least one concrete example
 **Input:** "[realistic user request]"
 **Expected:** [what Claude does, step by step]
 
 ## Gotchas                              <- RECOMMENDED: edge cases, fragile behaviors, things that commonly break
-- [Edge case or failure mode -- what breaks, and the safe handling]
-- [Fragile dependency -- e.g. "DOM refs invalidate after navigation; re-snapshot"]
+- [Edge case or failure mode: what breaks, and the safe handling]
+- [Fragile dependency, e.g. "DOM refs invalidate after navigation; re-snapshot"]
 - [Idempotency / re-run note, rate limit, or silent-failure mode worth flagging]
 
 ## Security Considerations              <- Include ONLY if skill processes external data
@@ -260,7 +260,7 @@ This skill should be used when:
 
 1. **Description is the most important line.** It determines auto-loading. Include domain keywords. Format: "This skill should be used when [specific trigger with keywords]."
 2. **"When to Use" must be specific.** Bad: "when working with data." Good: "when scoring job listings against the rubric."
-3. **Instructions are imperative and minimal.** Claude is already smart -- tell it WHAT to do, not HOW to think. Omit obvious steps.
+3. **Instructions are imperative and minimal.** Claude is already smart; tell it WHAT to do, not HOW to think. Omit obvious steps.
 4. **Progressive disclosure.** Core instructions in SKILL.md. Detailed schemas, policies, edge cases in `references/`. If SKILL.md approaches 400 lines, extract.
 5. **Scripts over generation.** If the skill would make Claude write the same code each time, put it in `scripts/` and reference via `${CLAUDE_SKILL_DIR}/scripts/`.
 6. **Use `$ARGUMENTS` for input.** If the skill always takes an argument, reference it: "Analyze the target: $ARGUMENTS"
@@ -352,16 +352,16 @@ When generating the `description` field, match the skill's category to a templat
 ## Examples
 
 ### Example 1: Minimal (name + description only)
-`/build-skill lead-scoring` -- Scoring instructions, `scripts/calculate_score.py`
+`/build-skill lead-scoring`: Scoring instructions, `scripts/calculate_score.py`
 
 ### Example 2: Manual-Only (invocation control)
-`/build-skill deploy-production` -- `disable-model-invocation: true`, `argument-hint: "[environment]"`
+`/build-skill deploy-production`: `disable-model-invocation: true`, `argument-hint: "[environment]"`
 
 ### Example 3: Isolated (context: fork)
-`/build-skill codebase-analysis` -- `context: fork`, `agent: Explore`, `model: sonnet`
+`/build-skill codebase-analysis`: `context: fork`, `agent: Explore`, `model: sonnet`
 
 ### Example 4: With Hooks
-`/build-skill secure-deploy` -- `hooks:` with PreToolUse Bash validation
+`/build-skill secure-deploy`: `hooks:` with PreToolUse Bash validation
 
 ---
 
@@ -369,9 +369,9 @@ When generating the `description` field, match the skill's category to a templat
 
 The `security-baseline` skill is a special skill that ALL agents include via `skills: [security-baseline]` in their frontmatter. This pattern exists because:
 
-1. **Rules files do NOT load for subagents** -- only the main session gets `.claude/rules/` content
-2. **Skills listed in frontmatter DO load for subagents** -- this is the officially supported mechanism
-3. **Single source of truth** -- security content lives in one skill, not duplicated across every agent spec
+1. **Rules files do NOT load for subagents.** Only the main session gets `.claude/rules/` content
+2. **Skills listed in frontmatter DO load for subagents.** This is the officially supported mechanism
+3. **Single source of truth.** Security content lives in one skill, not duplicated across every agent spec
 
 When creating new skills that should apply universally to all agents (like security), follow this same pattern:
 - Create the skill in `.claude/skills/[name]/`

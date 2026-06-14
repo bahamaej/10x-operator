@@ -2,7 +2,7 @@
 
 Reference for the `content-authenticity` skill's Step 6 (verify flow + authenticity). The companion to `tier-s-structural-patterns.md`: where tier-s checks what should be ABSENT (AI-tells), this doc checks what should be PRESENT (signature voice markers).
 
-A piece can pass every tier-s check (no AI-tells detected) and still fail authenticity -- it reads as inoffensive but generic, because the signature markers are missing. Affirmative checks catch this failure mode: zero first-person operator instances, zero contractions in a long piece, no specific numbers -- none of those are tier-s violations, but the cumulative absence reads as polished-not-human.
+A piece can pass every tier-s check (no AI-tells detected) and still fail authenticity: it reads as inoffensive but generic, because the signature markers are missing. Affirmative checks catch this failure mode: zero first-person operator instances, zero contractions in a long piece, no specific numbers. None of those are tier-s violations, but the cumulative absence reads as polished-not-human.
 
 ## 1. What "Flow" Means
 
@@ -26,13 +26,13 @@ These apply regardless of brand. The thresholds reference `brand-voice-routing.m
 | Sentence-length variance | Standard deviation of sentence lengths | >= 8 words for long-form; >= 5 for short-form (per tier-s section 2.3) | < 5 long-form / < 3 short-form; OR mean clusters in 14-22 word range with low variance |
 | Specificity discipline | Density of specific named nouns (numbers, named artifacts, dated events, named persons, specific frictions) | At least one specific-named-noun per ~150 words | Generic abstractions dominate; named specifics rare or absent |
 | First-person operator voice (in pieces with operator perspective) | Frequency of `I [verb]` constructions with action verbs | At least one `I built / I tested / I shipped / I tried` per ~250 words in pieces where the author is the protagonist | Zero `I` constructions in a long piece where the author should be present |
-| Calibrated soft-takes (signature voice -- NOT to be flagged as anti-pattern) | Frequency of bounded-uncertainty constructions ("I might be wrong here, but...", "I'm biased because...") | Present at least once in long-form pieces where the writer takes a position | Position taken with zero qualification -- reads as overcertain LLM-default |
+| Calibrated soft-takes (signature voice, NOT to be flagged as anti-pattern) | Frequency of bounded-uncertainty constructions ("I might be wrong here, but...", "I'm biased because...") | Present at least once in long-form pieces where the writer takes a position | Position taken with zero qualification, reading as overcertain LLM-default |
 
 Universal-flow PASS is necessary but not sufficient. A piece can pass universal flow and still fail brand-signature.
 
 ## 3. Brand Affirmative Checks
 
-Pull the affirmative markers from your brand voice doc (`business/brand/voice.md`, or the per-brand doc the routing resolved). The generic set below is the starting point -- replace each row with the markers that make YOUR voice unmistakable.
+Pull the affirmative markers from your brand voice doc (`business/brand/voice.md`, or the per-brand doc the routing resolved). The generic set below is the starting point; replace each row with the markers that make YOUR voice unmistakable.
 
 | Check | PRESENT looks like | ABSENT looks like | Edit when ABSENT |
 |---|---|---|---|
@@ -54,7 +54,7 @@ Per-profile. The client's brand-voice doc is canonical for affirmative-check def
 |---|---|
 | Profile present and articulates affirmative checks | Pull checks from the profile; apply per profile structure |
 | Profile present but does NOT articulate affirmative checks | FLAG. Apply universal flow checks (section 2). Surface the gap for the operator to populate the profile. Do NOT default to your own brand's checks. |
-| Profile absent entirely | ASK the operator. Do not improvise. Folder-isolation applies -- do not look for clues in adjacent client folders. |
+| Profile absent entirely | ASK the operator. Do not improvise. Folder-isolation applies; do not look for clues in adjacent client folders. |
 | Universal floor | Universal flow checks (section 2) apply regardless of profile. Universal Tier-0/1/2 from `docs/reference/shared/authenticity-checklist.md` apply. |
 
 ## 4. Discrimination: PRESENT / ABSENT / PARTIAL
@@ -83,7 +83,7 @@ The skill never auto-promotes a PARTIAL to PRESENT or auto-demotes to ABSENT. Op
 | `.claude/skills/content-authenticity/references/brand-voice-routing.md` | Per-brand override values (this file references for thresholds + bans) |
 | `.claude/skills/content-authenticity/references/content-type-taxonomy.md` | Content-type modifiers (per-type variations on affirmative checks) |
 | `.claude/skills/content-authenticity/references/tier-s-structural-patterns.md` | Negative-check complement (what should be ABSENT) |
-| `business/brand/voice.md` | Your canonical voice doc -- pillars / words-to-use / words-to-avoid defined here |
+| `business/brand/voice.md` | Your canonical voice doc; pillars / words-to-use / words-to-avoid defined here |
 | `docs/reference/shared/authenticity-checklist.md` | Universal Tier-0/1/2/3/R word banks |
 
 ## 6. Reconciliation Discipline

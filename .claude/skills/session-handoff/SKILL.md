@@ -39,7 +39,7 @@ Determine mode from `$ARGUMENTS` or user intent:
 
 #### Step 1 (optional): Note the session ID
 
-If the SessionStart hook output at the top of this conversation includes a `session_id`, you can pass it to the scripts below with `--session-id <id>` so they read activity for THIS session. This is optional -- the scaffold is built from git state when no session id (or no journal substrate) is available.
+If the SessionStart hook output at the top of this conversation includes a `session_id`, you can pass it to the scripts below with `--session-id <id>` so they read activity for THIS session. This is optional. The scaffold is built from git state when no session id (or no journal substrate) is available.
 
 #### Step 2: Generate Scaffold
 
@@ -57,18 +57,18 @@ For continuation handoffs (linking to previous work):
 python3 ${CLAUDE_SKILL_DIR}/scripts/create_handoff.py "<task-slug>" --continues-from <previous-handoff.md>
 ```
 
-The script auto-fills: timestamp, git branch, recent commits, modified files, and -- when a session journal exists -- session activity and memory snapshots. The output JSON reports `journal_available` so you know which sections were auto-populated.
+The script auto-fills: timestamp, git branch, recent commits, modified files, and (when a session journal exists) session activity and memory snapshots. The output JSON reports `journal_available` so you know which sections were auto-populated.
 
 #### Step 3: Complete the Handoff
 
 Read the generated file and fill ALL `[TODO:]` sections. Use conversation context to populate:
 
-1. **Current State Summary** -- 2-3 sentences on where work stands
-2. **Important Context** -- Decisions made with rationale, constraints discovered, domain knowledge learned
-3. **System Layer Changes** -- Rules, skills, agents, commands, settings modified during this session
-4. **Immediate Next Steps** -- Numbered, specific, actionable first steps for the next session
-5. **Blockers & Open Questions** -- Unresolved items, dependencies, decisions needed
-6. **Potential Gotchas** -- Edge cases, fragile code, things that almost broke
+1. **Current State Summary:** 2-3 sentences on where work stands
+2. **Important Context:** Decisions made with rationale, constraints discovered, domain knowledge learned
+3. **System Layer Changes:** Rules, skills, agents, commands, settings modified during this session
+4. **Immediate Next Steps:** Numbered, specific, actionable first steps for the next session
+5. **Blockers & Open Questions:** Unresolved items, dependencies, decisions needed
+6. **Potential Gotchas:** Edge cases, fragile code, things that almost broke
 
 Read `${CLAUDE_SKILL_DIR}/references/handoff-template.md` for detailed guidance on each section.
 
@@ -144,12 +144,12 @@ Do not auto-create. The user decides when to handoff.
 ## Bundled Resources
 
 ### scripts/
-- `create_handoff.py` -- Git-aware scaffold generator. Writes to `knowledge/handoffs/`. Integrates with a session journal when present, degrades to a git-only scaffold when not. Stdlib-only. Run via: `python3 ${CLAUDE_SKILL_DIR}/scripts/create_handoff.py <slug>`
-- `check_staleness.py` -- Staleness scoring against current git state. Stdlib-only. Run via: `python3 ${CLAUDE_SKILL_DIR}/scripts/check_staleness.py <file>`
+- `create_handoff.py`: Git-aware scaffold generator. Writes to `knowledge/handoffs/`. Integrates with a session journal when present, degrades to a git-only scaffold when not. Stdlib-only. Run via: `python3 ${CLAUDE_SKILL_DIR}/scripts/create_handoff.py <slug>`
+- `check_staleness.py`: Staleness scoring against current git state. Stdlib-only. Run via: `python3 ${CLAUDE_SKILL_DIR}/scripts/check_staleness.py <file>`
 
 ### references/
-- `handoff-template.md` -- Detailed section guide for completing handoff documents
-- `resume-checklist.md` -- Step-by-step verification checklist for resuming from handoffs
+- `handoff-template.md`: Detailed section guide for completing handoff documents
+- `resume-checklist.md`: Step-by-step verification checklist for resuming from handoffs
 
 ## Examples
 
@@ -165,7 +165,7 @@ Do not auto-create. The user decides when to handoff.
 **Expected:**
 1. List handoffs in knowledge/handoffs/
 2. User selects one (or most recent)
-3. Run check_staleness.py -- returns SLIGHTLY_STALE (3 commits since)
+3. Run check_staleness.py; it returns SLIGHTLY_STALE (3 commits since)
 4. Read handoff, review 3 new commits, verify assumptions
 5. Begin with Immediate Next Steps #1
 

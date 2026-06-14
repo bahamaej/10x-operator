@@ -1,6 +1,6 @@
 ---
 name: decision-toolkit
-description: This skill should be used when you need to make a hard call, rank competing work, stress-test a plan before committing, or audit where your time is actually going. Four operations -- decide, prioritize, premortem, focus-audit -- each producing a structured, editable output you can act on.
+description: This skill should be used when you need to make a hard call, rank competing work, stress-test a plan before committing, or audit where your time is actually going. Four operations (decide, prioritize, premortem, focus-audit), each producing a structured, editable output you can act on.
 user-invocable: true
 argument-hint: "[decide|prioritize|premortem|focus-audit] [topic]"
 ---
@@ -62,7 +62,7 @@ If no operation is named, ask which of the four fits, using the question-it-answ
 ```markdown
 # Decision: [the question]
 
-**Reversibility:** [easy to reverse / hard to reverse] -- [one line on what that means for how fast to move]
+**Reversibility:** [easy to reverse / hard to reverse]; [one line on what that means for how fast to move]
 **Date:** YYYY-MM-DD
 
 ## Options
@@ -79,14 +79,14 @@ If no operation is named, ask which of the four fits, using the question-it-answ
 | **Weighted total** |  | **[sum]** | **[sum]** | **[sum]** |
 
 ## Recommendation
-**[Option X]** -- driven mainly by [criterion]. 
+**[Option X]**, driven mainly by [criterion]. 
 
 **The honest case against it:** [the strongest reason this could be wrong].
 
 **Gut check:** [does the math match the gut? if not, what is the gut catching?]
 
 ## What would change this
-[The one new fact that would flip the recommendation -- so you know what to watch for.]
+[The one new fact that would flip the recommendation, so you know what to watch for.]
 ```
 
 Offer to save the result to `knowledge/decisions/YYYY-MM-DD_<slug>.md` so future-you does not re-litigate it.
@@ -125,13 +125,13 @@ Offer to save the result to `knowledge/decisions/YYYY-MM-DD_<slug>.md` so future
 | [item] | [1-5] | [1-5] | [Do first / Plan in / Fill-in / Drop] |
 
 ## Do first
-1. [item] -- [why it leads]
+1. [item]: [why it leads]
 
 ## Plan in (needs a real slot)
 - [item]
 
 ## Drop (deliberately not doing)
-- [item] -- [why it is not worth it]
+- [item]: [why it is not worth it]
 
 ## Next action
 **[The single thing to do next.]**
@@ -175,7 +175,7 @@ Offer to save the result to `knowledge/decisions/YYYY-MM-DD_<slug>.md` so future
 [Name it, and what you are doing about it.]
 
 ## Verdict
-[Proceed as-is / Proceed with the safeguards above / Do not proceed] -- [one line why].
+[Proceed as-is / Proceed with the safeguards above / Do not proceed]: [one line why].
 ```
 
 Offer to save to `knowledge/decisions/` if the plan is a real commitment worth a record.
@@ -206,13 +206,13 @@ Offer to save to `knowledge/decisions/` if the plan is a real commitment worth a
 | [bucket] | [~%] | [~%] | [over / under / about right] |
 
 ## Drains (eating more than they return)
-- [bucket] -- [the specific thing]
+- [bucket]: [the specific thing]
 
 ## Starved (high-leverage, got too little)
-- [bucket] -- [why it matters]
+- [bucket]: [why it matters]
 
 ## The one shift for next week
-**[Stop / shrink / delegate / protect a block for X.]** -- [the change, made concrete].
+**[Stop / shrink / delegate / protect a block for X.]**: [the change, made concrete].
 ```
 
 ---

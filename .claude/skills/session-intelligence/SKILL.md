@@ -9,7 +9,7 @@ argument-hint: "[--daily | --weekly | --session <id>] [--stdout]"
 
 Extract insights from session logs to support operational awareness and content generation. Reads the optional in-repo session-journal substrate at `logs/sessions/`; when that substrate is absent, the script reports no sessions and exits cleanly.
 
-Everything here is **deterministic and stdlib-only** -- no API calls, no model dependency, no network. The scripts parse the local event stream and render markdown.
+Everything here is **deterministic and stdlib-only**: no API calls, no model dependency, no network. The scripts parse the local event stream and render markdown.
 
 ## When to Use
 

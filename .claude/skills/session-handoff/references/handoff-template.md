@@ -14,13 +14,13 @@ Write 2-3 sentences answering: "If someone asked what's happening right now, wha
 This section is pre-filled by the script when a session journal is present. Review for accuracy. Add context where the raw data is ambiguous. (On a fresh clone with no journal substrate, this section is omitted and you fill the narrative from conversation context + git state.)
 
 ### Memory Snapshots
-Auto-captured from the session memory log, when one exists. These show what was preserved during the session -- useful for recovering context that may have been lost to compaction.
+Auto-captured from the session memory log, when one exists. These show what was preserved during the session, useful for recovering context that may have been lost to compaction.
 
 ### Git Context
 Auto-filled and **session-scoped**. Shows:
-- **Commits This Session** -- only commits made after this session started (filtered by session start time)
-- **Uncommitted Changes (This Session)** -- files recorded as modified during this session
-- **Pre-Existing Uncommitted Changes** -- files that were already uncommitted before this session (context only, not this session's work)
+- **Commits This Session:** only commits made after this session started (filtered by session start time)
+- **Uncommitted Changes (This Session):** files recorded as modified during this session
+- **Pre-Existing Uncommitted Changes:** files that were already uncommitted before this session (context only, not this session's work)
 
 Review to confirm the session/pre-existing split is accurate.
 

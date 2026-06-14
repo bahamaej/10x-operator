@@ -15,8 +15,8 @@ Create a new command for your workspace using a guided interview process. Enforc
 
 Parse from `$ARGUMENTS` or gather via interview:
 
-1. **Command Name** (required) -- kebab-case identifier
-2. **Purpose** (required) -- What the command produces and why
+1. **Command Name** (required): kebab-case identifier
+2. **Purpose** (required): What the command produces and why
 3. **Complexity Tier** (infer from interview)
 4. **Agents Involved** (discovered during interview)
 
@@ -26,7 +26,7 @@ If name is not provided, begin interview immediately.
 
 ## Workflow
 
-### Phase 1: Interview -- Understand the Command
+### Phase 1: Interview (Understand the Command)
 
 **Goal:** Determine what the command does, who does the work, and how complex it is.
 
@@ -105,8 +105,8 @@ Estimate tokens per phase:
 
 Verify all referenced agents and skills exist:
 ```
-Read .claude/agents/{agent-name}.md  -- confirm exists
-Read .claude/skills/{skill-name}/SKILL.md  -- confirm exists
+Read .claude/agents/{agent-name}.md  (confirm exists)
+Read .claude/skills/{skill-name}/SKILL.md  (confirm exists)
 ```
 
 If a referenced agent or skill doesn't exist, inform the user:
@@ -228,7 +228,7 @@ All Standard sections, plus:
 
 ### Phase 4: Register the Command
 
-Commands placed in `.claude/commands/` are discovered automatically -- no registration file is required for the command to run. For discoverability, keep your `CLAUDE.md` honest:
+Commands placed in `.claude/commands/` are discovered automatically; no registration file is required for the command to run. For discoverability, keep your `CLAUDE.md` honest:
 
 1. **Read current `CLAUDE.md`.**
 2. **If you maintain a commands list there**, add an entry following the existing format:
@@ -253,16 +253,16 @@ Display:
 - Frontmatter: description + [N] arguments
 - Phases: [list with agent assignments]
 - Error handling: [N] failure modes covered
-- Context management: [temp dir / batch limits / checkpoint -- as applicable]
+- Context management: [temp dir / batch limits / checkpoint, as applicable]
 
 ### Enforcement Checks
-- [ ] Size: [N] lines (tier max: [M]) -- [PASS/WARN]
-- [ ] No inline code -- [PASS/extracted to skill]
-- [ ] No duplicate knowledge -- [PASS/references only]
-- [ ] Delegation prompts within limits -- [PASS/WARN]
-- [ ] All agents exist -- [PASS/MISSING: {list}]
-- [ ] All skills exist -- [PASS/MISSING: {list}]
-- [ ] Security: External data handling addressed -- [PASS/N/A]
+- [ ] Size: [N] lines (tier max: [M]): [PASS/WARN]
+- [ ] No inline code: [PASS/extracted to skill]
+- [ ] No duplicate knowledge: [PASS/references only]
+- [ ] Delegation prompts within limits: [PASS/WARN]
+- [ ] All agents exist: [PASS/MISSING: {list}]
+- [ ] All skills exist: [PASS/MISSING: {list}]
+- [ ] Security: External data handling addressed: [PASS/N/A]
 
 ### Test Invocation
 ```
@@ -309,8 +309,8 @@ When a user describes something to build, help them determine the right artifact
 ## Reference Documents
 
 Before generating, consult:
-- `CLAUDE.md` -- available agents, routing table, command list
-- `.claude/skills/security-baseline/SKILL.md` -- security skill loaded by all agents
+- `CLAUDE.md`: available agents, routing table, command list
+- `.claude/skills/security-baseline/SKILL.md`: security skill loaded by all agents
 
 ---
 

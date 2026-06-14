@@ -1,6 +1,6 @@
 # Focus Profiles
 
-Maps focus keywords to context sources. The prime skill reads this reference to determine what to gather based on the user's stated focus. Edit it freely -- add, remove, or rename profiles to match how you actually work. No code changes are needed.
+Maps focus keywords to context sources. The prime skill reads this reference to determine what to gather based on the user's stated focus. Edit it freely: add, remove, or rename profiles to match how you actually work. No code changes are needed.
 
 ## Universal Context (Always Gathered)
 
@@ -34,7 +34,7 @@ Context for content creation, editorial planning, and publishing.
 |--------|-------------|----------|
 | Brand voice | `business/brand/voice.md` (skim, don't full-read) | HIGH |
 | Recent content | `ls -t business/content/ \| head -10` | MEDIUM |
-| Recent summaries | `ls -t logs/summaries/ \| head -3` (if present) -- content fodder from recent activity | LOW |
+| Recent summaries | `ls -t logs/summaries/ \| head -3` (if present); content fodder from recent activity | LOW |
 
 ## Focus: projects
 
@@ -52,4 +52,4 @@ To add a new focus profile:
 1. Add a new `## Focus: <keyword>` section below
 2. List sources with Path/Command and Priority (HIGH/MEDIUM/LOW)
 3. HIGH = always read, MEDIUM = read if context budget allows, LOW = skim or skip
-4. The prime skill will adapt -- no code changes needed
+4. The prime skill will adapt; no code changes needed

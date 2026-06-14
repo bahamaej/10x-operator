@@ -11,4 +11,4 @@ After any compaction (manual `/compact` or auto-compact), immediately provide a 
 - **What may be lost:** [anything uncertain or fuzzy]
 ```
 
-Keep it to 5-8 lines. The goal is transparency -- let the user spot gaps and correct them before work continues.
+Keep it to 5-8 lines. The goal is transparency: let the user spot gaps and correct them before work continues.

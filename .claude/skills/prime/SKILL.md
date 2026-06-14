@@ -32,7 +32,7 @@ Parse the focus area from `$ARGUMENTS`.
 
 | Input | Focus Profile |
 |-------|--------------|
-| *(empty)* | Generic -- universal context only |
+| *(empty)* | Generic (universal context only) |
 | `content` | Content creation, editorial, publishing |
 | `client <name>` | Specific client engagement |
 | `projects` | Internal project / build work |
@@ -43,17 +43,17 @@ If the focus doesn't match a known profile, treat it as a keyword and search for
 
 Always gather these regardless of focus. Read `${CLAUDE_SKILL_DIR}/references/focus-profiles.md` for the full source list.
 
-1. **Recent handoffs** -- Find and read the most recent handoff in `knowledge/handoffs/`. If it exists and is FRESH or SLIGHTLY_STALE, include its key sections (Current State, Important Context, Next Steps).
+1. **Recent handoffs:** Find and read the most recent handoff in `knowledge/handoffs/`. If it exists and is FRESH or SLIGHTLY_STALE, include its key sections (Current State, Important Context, Next Steps).
 
-2. **Session intelligence** -- Run:
+2. **Session intelligence:** Run:
    ```bash
    python3 .claude/skills/session-intelligence/scripts/generate-summary.py --daily --stdout
    ```
    Extract: key accomplishments, active projects, agent activity patterns. (Returns data only if a session journal exists; skip silently otherwise.)
 
-3. **Git state** -- Run `git log --oneline -15` and `git status --short`. Note the work trajectory and any uncommitted changes.
+3. **Git state:** Run `git log --oneline -15` and `git status --short`. Note the work trajectory and any uncommitted changes.
 
-4. **Recent decisions** -- Skim the most recent entries in `knowledge/decisions/` for settled calls worth carrying forward.
+4. **Recent decisions:** Skim the most recent entries in `knowledge/decisions/` for settled calls worth carrying forward.
 
 ### Step 3: Gather Focus-Specific Context
 
@@ -91,14 +91,14 @@ Keep the brief focused. The goal is to orient the main session, not to dump ever
 ## Bundled Resources
 
 ### references/
-- `focus-profiles.md` -- Maps focus keywords to context sources with priority levels. Edit this file to add new focus profiles without changing the skill.
+- `focus-profiles.md`: Maps focus keywords to context sources with priority levels. Edit this file to add new focus profiles without changing the skill.
 
 ## Examples
 
 **Input:** `/prime`
 
 **Expected:**
-1. No focus specified -- gather universal context only
+1. No focus specified, so gather universal context only
 2. Check for recent handoffs, read most recent
 3. Run session-intelligence for today (if journals exist)
 4. Read git log and status

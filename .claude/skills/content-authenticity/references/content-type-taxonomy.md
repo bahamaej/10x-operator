@@ -6,7 +6,7 @@ Like brand-voice-routing, this file is a lookup, not a tutorial.
 
 ## 1. Content Type Detection
 
-Apply rules in order. First match wins. A piece may match multiple types -- section 5 handles composite content.
+Apply rules in order. First match wins. A piece may match multiple types; section 5 handles composite content.
 
 | Priority | Rule | Result |
 |---|---|---|
@@ -15,8 +15,8 @@ Apply rules in order. First match wins. A piece may match multiple types -- sect
 | 3 | `.html` with multi-page / PDF-render structure | Type = `multi-page-dossier` |
 | 4 | `.html` with deck-class structure (slide divs, deck CSS) | Type = `deck` |
 | 5 | Filename / path signals a client communication (`proposal_`, `kickoff_`, `status_`, `scope-`, `sow_`) | Subtype-resolved per prefix: `client-proposal`, `client-kickoff`, `client-status-update`, `client-scope-doc`, `client-sow`. Suffix `_email.md` refines to `client-email`. If indeterminate -> `client-communication` and ASK. |
-| 6 | Filename prefix `x-` OR frontmatter `platform: x` OR numbered-thread body (`T1.`, `T2.`) | Type = `x-content` (subtype `x-post`, `x-thread`, `x-long-form-article` -- disambiguate by length: <280 chars = post; multi-post numbered = thread; >2000 chars single = long-form-article) |
-| 7 | Filename prefix `linkedin-` OR frontmatter `platform: linkedin` | Type = `linkedin-content` (subtype `linkedin-feed`, `linkedin-long-form`, `linkedin-carousel` -- by length + structure) |
+| 6 | Filename prefix `x-` OR frontmatter `platform: x` OR numbered-thread body (`T1.`, `T2.`) | Type = `x-content` (subtype `x-post`, `x-thread`, `x-long-form-article`; disambiguate by length: <280 chars = post; multi-post numbered = thread; >2000 chars single = long-form-article) |
+| 7 | Filename prefix `linkedin-` OR frontmatter `platform: linkedin` | Type = `linkedin-content` (subtype `linkedin-feed`, `linkedin-long-form`, `linkedin-carousel`; by length + structure) |
 | 8 | Filename prefix `newsletter-` / `email-` / `sequence-` OR frontmatter `platform: email` | Type = `email` (subtype `newsletter`, `sequence`, `direct`) |
 | 9 | Frontmatter `platform: blog` OR filename prefix `blog-` | Type = `blog-post` |
 | 10 | Path / filename signals a build artifact (`*-dossier-*`, `excerpt-`, `lab-note-`) | Subtype `build-dossier`, `build-excerpt`, or `lab-note`. If indeterminate -> ASK. |
@@ -38,7 +38,7 @@ Each row lists the rule sources to load at Step 3 and the platform sensitivity. 
 | `client-proposal` | brand voice doc, no-double-dash rule, no-claim-without-signed-agreement rule | VERY HIGH (commercial-decision-influencing) |
 | `client-email` | brand voice doc, no-double-dash rule, per-email contraction floor | VERY HIGH (relational stake; subject-line zero-tolerance for AI-tells) |
 | `client-kickoff` / `client-status-update` / `client-scope-doc` / `client-sow` | brand voice doc, no-double-dash rule, no-claim-without-signed-agreement rule | VERY HIGH |
-| `client-communication` (generic) | brand voice doc, no-double-dash rule | VERY HIGH. Resolve to a specific subtype before final verdict -- ASK if indeterminate. |
+| `client-communication` (generic) | brand voice doc, no-double-dash rule | VERY HIGH. Resolve to a specific subtype before final verdict; ASK if indeterminate. |
 | `x-post` / `x-thread` / `x-long-form-article` | brand voice doc, platform algorithm awareness | VERY HIGH (X ranking actively detects AI patterns) |
 | `linkedin-feed` / `linkedin-long-form` / `linkedin-carousel` | brand voice doc, template-opener awareness | HIGH (LinkedIn ranking flags template content) |
 | `newsletter` / `sequence` / `direct` (email) | brand voice doc, email-specific contraction rule | MEDIUM-HIGH (private inbox = lower AI-detection but high relational stake) |
@@ -69,7 +69,7 @@ Per-type adjustments that refine the brand-voice override values. Apply these AF
 - **Contraction:** per-post for feed; piece-total for long-form; per-slide for carousel.
 - **Template-opener formulas:** the opener formulas flagged in the script (`"I'm humbled to share..."`, `"Excited to announce..."`, `"Grateful to have..."`) are zero-tolerance at the LinkedIn surface.
 
-### 3.3 Client communication -- base rules (all subtypes inherit)
+### 3.3 Client communication: base rules (all subtypes inherit)
 
 - **Platform sensitivity:** VERY HIGH. Relational stake outweighs algorithmic stake.
 - **Double-hyphen floor:** zero. Convert all `--` to em-dash, then apply the brand em-dash policy.
@@ -85,7 +85,7 @@ Per-type adjustments that refine the brand-voice override values. Apply these AF
 ### 3.4 Multi-page dossier / deck
 
 - **Platform sensitivity:** HIGH. Client-facing PDF; first-impression artifact.
-- **Em-dash policy (HARD CAP, not average):** per-page hard cap on multi-page artifacts. A dossier can pass an average and still have one overloaded page -- the per-page cap binds.
+- **Em-dash policy (HARD CAP, not average):** per-page hard cap on multi-page artifacts. A dossier can pass an average and still have one overloaded page; the per-page cap binds.
 - **Page count:** content-driven, not arbitrarily capped.
 - **Per-page composition review:** review each page for prose-flanked-by-dead-space before lock.
 - **Numbers:** authored editorial framing OK; invented quantities / fabricated dates / exaggerated scale NOT OK.
@@ -142,7 +142,7 @@ A piece may be multiple types simultaneously. Examples and resolution:
 | Newsletter issue that includes a build-excerpt callout | `newsletter` (email) | `build-excerpt` | Email rules for surrounding prose; build-excerpt rules for the callout section |
 | Dossier with embedded social-card preview | `multi-page-dossier` | (social-card is an asset, not a content-type) | Dossier rules for the doc; visual rules for the asset |
 
-When composition is ambiguous, ASK the operator -- getting it wrong silently misroutes the QC.
+When composition is ambiguous, ASK the operator; getting it wrong silently misroutes the QC.
 
 ## 6. Cross-References
 

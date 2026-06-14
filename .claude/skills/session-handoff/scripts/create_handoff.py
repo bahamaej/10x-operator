@@ -58,7 +58,7 @@ SESSIONS_DIR = PROJECT_DIR / "logs" / "sessions"
 TEMPLATE_PATH = SKILL_DIR / "references" / "handoff-template.md"
 
 # Optional session-journal substrate. Absent in a fresh clone (no journal hooks
-# are required by this product) -- the script degrades to a git-only scaffold.
+# are required by this product); the script degrades to a git-only scaffold.
 sys.path.insert(0, str(PROJECT_DIR / ".claude" / "scripts"))
 try:
     from journal_utils import get_session_info, get_journal_path, read_journal_entries, truncate
@@ -162,7 +162,7 @@ def get_git_context(session_files: list[str] = None, session_start: str = None) 
             else:
                 preexisting_status_lines.append(line)
     elif full_status:
-        # No session file list available -- treat all as unscoped
+        # No session file list available; treat all as unscoped
         preexisting_status_lines = full_status.splitlines()
 
     return {
@@ -432,7 +432,7 @@ def main():
             "Explicit session ID for this session (e.g., the value from the "
             "SessionStart hook output). When provided and a session journal "
             "exists, the script reads journal/memory/start-time for THIS session "
-            "directly. Optional -- without it (or without a journal substrate) "
+            "directly. Optional; without it (or without a journal substrate) "
             "the scaffold is built from git state."
         ),
     )

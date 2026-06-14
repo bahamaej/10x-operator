@@ -6,9 +6,9 @@ Cross-artifact vocabulary concentration check for the content-authenticity skill
 (Step 7).
 
 Two modes:
-  1. `--files a.md b.md c.md ...` -- measure an explicit list of artifacts. This
+  1. `--files a.md b.md c.md ...` measures an explicit list of artifacts. This
      is the primary, portable mode: pass the artifacts in a content arc directly.
-  2. `--session-id <id>` -- read a session journal at
+  2. `--session-id <id>` reads a session journal at
      `<repo>/logs/sessions/YYYY-MM/{session-id}.jsonl` (if your harness keeps one)
      to auto-discover content artifacts the session produced or modified. This is
      optional; if no journal exists, use `--files`.
@@ -16,7 +16,7 @@ Two modes:
 Flags terms appearing in >=4 of 5 artifacts in the same arc with cumulative
 count >20, per tier-s-structural-patterns.md section 2.7.
 
-Stdlib only -- no third-party imports. Run directly with python3:
+Stdlib only, no third-party imports. Run directly with python3:
 
     python3 .claude/skills/content-authenticity/scripts/cross_artifact_diversity.py \\
         --content-arc {arc-identifier} \\
@@ -47,7 +47,7 @@ from measure_voice_metrics import find_repo_root  # noqa: E402
 REPO_ROOT = find_repo_root(Path(__file__))
 
 
-# Loose stopword list -- matches measure_voice_metrics.py for consistency.
+# Loose stopword list, matching measure_voice_metrics.py for consistency.
 STOPWORDS: set[str] = {
     "the", "a", "an", "and", "or", "but", "if", "in", "on", "at", "to", "for",
     "of", "is", "are", "was", "were", "be", "been", "being", "have", "has",

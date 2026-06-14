@@ -1,6 +1,6 @@
 ---
 name: meeting-capture
-description: This skill should be used when processing meeting notes, synthesizing conversations, or extracting actionable intelligence from calls. Structures insights across three lenses -- Technical, Process, and Organizational.
+description: This skill should be used when processing meeting notes, synthesizing conversations, or extracting actionable intelligence from calls. Structures insights across three lenses: Technical, Process, and Organizational.
 ---
 
 # Meeting Capture

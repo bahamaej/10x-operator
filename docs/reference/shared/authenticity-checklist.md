@@ -7,10 +7,10 @@ The single canonical source for the cliche word banks and structural editing rul
 ## Purpose
 
 Ensure all content is:
-- **Authentic** -- Sounds human, relatable, avoids robotic phrasing
-- **On-Brand** -- Aligns with the loaded brand voice doc
-- **Accurate** -- Factually correct and reliable
-- **Engaging** -- Connects with the intended audience per the brand's persona
+- **Authentic**: Sounds human, relatable, avoids robotic phrasing
+- **On-Brand**: Aligns with the loaded brand voice doc
+- **Accurate**: Factually correct and reliable
+- **Engaging**: Connects with the intended audience per the brand's persona
 
 ---
 
@@ -139,10 +139,10 @@ Why this bank exists: writing about technical systems tends to overuse these wor
 | predicated on | Formal logic discussion of predicates | "Our approach is predicated on..." (decoration) | depends on, needs, rests on |
 | trace to | Debugging / code-tracing literal | "These claims trace to a 2023 paper" (decoration) | come from, rely on |
 | drift (as metaphor) | Boat / wind / numerical-drift in measurement | "Voice drift over time" (decoration) | shift, change over time |
-| conflate | Strict logical-fallacy context | "The team conflated two issues" (decoration -- almost always) | mix up, confuse, treat as the same |
+| conflate | Strict logical-fallacy context | "The team conflated two issues" (decoration, almost always) | mix up, confuse, treat as the same |
 | codify (when not referring to actual code) | Software / legal-code literal | "We codified the rule" (decoration) | write down, set the rule, establish |
 
-**Discrimination test:** if removing the word and substituting plain English keeps the sentence's operational truth, the word was decoration. If removal loses real engineering, medical, or legal precision, the word was load-bearing -- keep it.
+**Discrimination test:** if removing the word and substituting plain English keeps the sentence's operational truth, the word was decoration. If removal loses real engineering, medical, or legal precision, the word was load-bearing; keep it.
 
 ### How Tier-R interacts with Tier-0/1/2
 
@@ -152,7 +152,7 @@ Why this bank exists: writing about technical systems tends to overuse these wor
 - **Tier-3** catches academic transitions in social contexts (Moreover, Furthermore, In conclusion). Content-type-conditional.
 - **Tier-R** catches grade-level violations + universal editorial jargon + (optionally) engineering-metaphor decoration. Per-content-type-calibrated.
 
-There is intentional overlap. `leverage` appears in both Tier-1 and Tier-R Bank 1. `facilitate` appears in both Tier-0 and Tier-R Bank 1. The deduplication happens at QC-report time -- the skill flags each word once with the strictest applicable rule. The overlap exists because the underlying source guidance from GOV.UK / plainlanguage.gov repeats the same words.
+There is intentional overlap. `leverage` appears in both Tier-1 and Tier-R Bank 1. `facilitate` appears in both Tier-0 and Tier-R Bank 1. The deduplication happens at QC-report time: the skill flags each word once with the strictest applicable rule. The overlap exists because the underlying source guidance from GOV.UK / plainlanguage.gov repeats the same words.
 
 ### Operator quick-reference for using Tier-R during content authoring
 
@@ -189,11 +189,11 @@ The "before drafting" step matters more than the "after drafting" check. The LLM
 
 ### 4. Punctuation Micro-Rules
 
-- [ ] No en dashes or em dashes in authored prose -- use commas, periods, or restructure the sentence
+- [ ] No en dashes or em dashes in authored prose: use commas, periods, or restructure the sentence
 - [ ] No semicolons - use periods instead
 - [ ] Minimal parentheses and colons
 
-**Scope & exemptions (em-dash / en-dash ban):** The ban targets em-dashes and en-dashes that you AUTHOR AS PUNCTUATION in audience-facing prose. Three classes are exempt and must never be altered: (1) verbatim quoted external material -- never alter a quote; (2) titles of works, product names, or proper nouns as officially published; (3) code spans / code blocks / CLI flags / file paths / URLs -- `--` inside backticks is not a dash. One safe substitution: numeric or date ranges written with an en-dash (2011-2019) replace with a plain hyphen, never a comma. For full per-instance discrimination criteria and the brand em-dash policy, see `.claude/skills/content-authenticity/SKILL.md` Discrimination 2.
+**Scope & exemptions (em-dash / en-dash ban):** The ban targets em-dashes and en-dashes that you AUTHOR AS PUNCTUATION in audience-facing prose. Three classes are exempt and must never be altered: (1) verbatim quoted external material (never alter a quote); (2) titles of works, product names, or proper nouns as officially published; (3) code spans / code blocks / CLI flags / file paths / URLs, where `--` inside backticks is not a dash. One safe substitution: numeric or date ranges written with an en-dash (2011-2019) replace with a plain hyphen, never a comma. For full per-instance discrimination criteria and the brand em-dash policy, see `.claude/skills/content-authenticity/SKILL.md` Discrimination 2.
 
 ### 5. Clarity & Specificity
 

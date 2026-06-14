@@ -50,7 +50,7 @@ If you adopt this measurement floor after already publishing content, you can gr
 
 | Setting | Value | Source |
 |---|---|---|
-| Em-dash policy | **DEFAULT ZERO** -- each em-dash must individually earn a load-bearing use (acronym definition, sharp contrast where the dash does the work, emphatic parenthetical with genuine rhythm purpose). If a period or comma works without losing meaning, use it. The skill counts em-dashes and surfaces each instance for per-instance discrimination at the REASONED step. Numeric density targets live in `brand-voice-thresholds.json` (script-only); they are NOT briefing-time guidance. | Universal AI-tell discipline |
+| Em-dash policy | **DEFAULT ZERO**: each em-dash must individually earn a load-bearing use (acronym definition, sharp contrast where the dash does the work, emphatic parenthetical with genuine rhythm purpose). If a period or comma works without losing meaning, use it. The skill counts em-dashes and surfaces each instance for per-instance discrimination at the REASONED step. Numeric density targets live in `brand-voice-thresholds.json` (script-only); they are NOT briefing-time guidance. | Universal AI-tell discipline |
 | Double-hyphen (`--`) policy | Zero in published content. Convert to an em-dash equivalent (which then triggers the em-dash discrimination above). | Universal AI-tell |
 | Semicolon policy | Acceptable when load-bearing; flag if more than one per 200 words (rhythm tic). | Universal |
 | Contraction floor | Conversational content (blog / social / email): >= 4%, applied at full-piece aggregate. Formal long-form (proposal / dossier / deck / case study): >= 2%, applied per piece. Instructional content: >= 2%, applied per module. | Inferred from a conversational, human-readable register |

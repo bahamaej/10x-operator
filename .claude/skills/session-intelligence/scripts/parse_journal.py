@@ -3,7 +3,7 @@
 Parse Journal - Deterministic session-journal -> normalized event stream (DEGRADED fidelity).
 
 The journal-fed counterpart to ``parse_transcript.py``. It mirrors that module's
-PUBLIC CONTRACT exactly -- ``parse_journal(filepath) -> (events, meta)`` --
+PUBLIC CONTRACT exactly, ``parse_journal(filepath) -> (events, meta)``,
 emitting the SAME normalized event-dict + meta shape so downstream consumers
 treat both sources uniformly.
 
@@ -11,7 +11,7 @@ Why this module exists: Claude Code prunes native transcripts after ~30 days. If
 the system keeps a lightweight per-session journal at
 ``logs/sessions/YYYY-MM/<date>_<shortid>.jsonl``, this module reconstructs the
 same normalized event stream from that journal so older sessions can still be
-summarized -- at DEGRADED fidelity, which it labels honestly. (The journal
+summarized, at DEGRADED fidelity, which it labels honestly. (The journal
 substrate is optional; if a project never writes journals, this module simply
 finds nothing.)
 
@@ -25,7 +25,7 @@ transcript it LACKS:
   * narrative orchestrator prose (only a short ``data.summary`` survives)
 
 So the FAILURE LAYER from the journal is SPARSE BY DESIGN. The journal logged a
-failure ONLY when a hook explicitly flagged it -- a ``tool_error`` entry, or a
+failure ONLY when a hook explicitly flagged it: a ``tool_error`` entry, or a
 domain event written with ``status: failed`` / ``status: error`` and a populated
 ``data.error``. There is NO full prose to scan for self-reported hangs/dead-ends,
 so this module does NOT run the transcript parser's narrative-failure heuristic.
@@ -66,7 +66,7 @@ Failure signals the journal explicitly logged (-> tool_error events here):
   * any domain event with ``status in {failed, error}`` AND a populated
     ``data.error`` / top-level ``error``
   * ``task_complete`` with ``status=="error"`` or ``data.error_type``
-    (``orphaned`` is NOT a failure -- a session-end timing gap)
+    (``orphaned`` is NOT a failure, a session-end timing gap)
   * ``orchestrator_response`` with ``status=="error"`` or ``data.error_type``
 
 ------------------------------------------------------------------------------
@@ -175,7 +175,7 @@ def _read_frontmatter(filepath: Path) -> Dict[str, str]:
 
 
 def _iter_entries(filepath: Path) -> Tuple[List[Dict[str, Any]], int, int]:
-    """Return (entries, total_lines, parse_errors) -- JSON objects only (skips FM)."""
+    """Return (entries, total_lines, parse_errors): JSON objects only (skips FM)."""
     entries: List[Dict[str, Any]] = []
     total = 0
     errs = 0
@@ -199,7 +199,7 @@ def _iter_entries(filepath: Path) -> Tuple[List[Dict[str, Any]], int, int]:
 
 
 # ---------------------------------------------------------------------------
-# Failure-signal classification (journal-explicit only -- no narrative scan)
+# Failure-signal classification (journal-explicit only, no narrative scan)
 # ---------------------------------------------------------------------------
 
 FAILED_STATUSES = {"failed", "error"}
@@ -550,7 +550,7 @@ def parse_journal(filepath: Path) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]
 
 
 # ---------------------------------------------------------------------------
-# Summary (human-readable, to stderr) -- same shape as the transcript summarize()
+# Summary (human-readable, to stderr): same shape as the transcript summarize()
 # ---------------------------------------------------------------------------
 
 def summarize(events: List[Dict[str, Any]], meta: Dict[str, Any]) -> str:

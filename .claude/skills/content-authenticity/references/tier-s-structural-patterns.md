@@ -1,6 +1,6 @@
 # Tier-S Structural Patterns
 
-Reference for the `content-authenticity` skill's Step 5 (intelligent pattern reasoning). Word-level cliche banks (Tier-0/1/2) catch the obvious tells; in 2026 detection has moved from word-level to **structural fingerprint** level. This doc encodes the seven Tier-S patterns the skill discriminates against -- load-bearing usage (signature voice, KEEP) vs filler usage (AI-tell, EDIT or REMOVE).
+Reference for the `content-authenticity` skill's Step 5 (intelligent pattern reasoning). Word-level cliche banks (Tier-0/1/2) catch the obvious tells; in 2026 detection has moved from word-level to **structural fingerprint** level. This doc encodes the seven Tier-S patterns the skill discriminates against: load-bearing usage (signature voice, KEEP) vs filler usage (AI-tell, EDIT or REMOVE).
 
 The general discrimination model in section 1 is the paradigm. The seven patterns in section 2 are concrete applications. Pattern composition (section 3) and calibration (section 4) handle the edges.
 
@@ -17,13 +17,13 @@ Apply this six-step model to every pattern instance the script measures. The mod
 | 5. Classify | Load-bearing / generic / mixed? | Load-bearing: passes density + specificity + necessity. Generic: fails specificity OR necessity. Mixed: some instances pass, others don't. |
 | 6. Choose | KEEP / EDIT / REMOVE? | Load-bearing -> KEEP. Generic -> REMOVE (rewrite as direct statement). Mixed -> edit per-instance. Density-overflow -> reduce overall count even if individual instances are load-bearing. |
 
-The model is platform-aware, density-aware, and instance-aware. It does NOT flat-ban any pattern (most patterns have a legitimate load-bearing form). It also does NOT trust isolated instance analysis (density matters -- five load-bearing antitheses in a 500-word post is still tic territory).
+The model is platform-aware, density-aware, and instance-aware. It does NOT flat-ban any pattern (most patterns have a legitimate load-bearing form). It also does NOT trust isolated instance analysis (density matters; five load-bearing antitheses in a 500-word post is still tic territory).
 
 ## 2. The Seven Tier-S Patterns
 
 ### 2.1 "Not X, it's Y" antithesis
 
-**Definition:** A negation-affirmation construction. Structural form: `[negation] [false framing], [affirmation] [true framing]`. Variants: "It's not X, it's Y" / "Not just X -- Y" / "Forget X; this is about Y" / "X is not the point; Y is."
+**Definition:** A negation-affirmation construction. Structural form: `[negation] [false framing], [affirmation] [true framing]`. Variants: "It's not X, it's Y" / "Not just X, but Y" / "Forget X; this is about Y" / "X is not the point; Y is."
 
 **AI-tell version (generic antithesis-template):**
 > "It's not just a tool, it's a partner."
@@ -46,7 +46,7 @@ The contrast does argumentative work. It reframes a specific claim, steel-mans t
 | Semantic necessity | Removing the antithesis materially weakens the argument | Removing it produces a cleaner direct statement |
 | Density | Within the brand x content-type density target | Density exceeds target |
 
-**Edit recommendation:** Convert generic instances to direct statement with the missing specificity. Keep load-bearing instances within the density target. On LinkedIn, the discrimination tightens -- even load-bearing instances should be load-bearing-and-rare.
+**Edit recommendation:** Convert generic instances to direct statement with the missing specificity. Keep load-bearing instances within the density target. On LinkedIn, the discrimination tightens: even load-bearing instances should be load-bearing-and-rare.
 
 ### 2.2 Tricolon / list-of-three
 
@@ -59,7 +59,7 @@ The contrast does argumentative work. It reframes a specific claim, steel-mans t
 Three synonyms-of-the-same-thing. The list adds no semantic content beyond what one item carries.
 
 **Load-bearing version (real tricolon):**
-> Three distinct named phases or concepts, each with its own semantic content -- removing any one changes the meaning.
+> Three distinct named phases or concepts, each with its own semantic content. Removing any one changes the meaning.
 
 **Discrimination criteria:**
 
@@ -92,7 +92,7 @@ Each sentence is roughly 5-7 words. Zero variance. Reads as generated.
 | Length range | Mix includes fragments (< 6 words) AND long sentences (> 30 words) | All sentences cluster in 12-22 word range |
 | Average length | 14-22 words average is fine if variance is high; < 12 average AND low variance is fragment-pad; > 22 average AND low variance is run-on | Average + low variance combination is the signature |
 
-**Measurement:** The stdev thresholds are guidance signals, not absolute floors -- some content has naturally lower variance (instructional, technical, tight argument). Flag as a signal when `stdev < threshold` so the operator can evaluate whether the rhythm fits the content type. Flag MORE strongly when mean is 15-22 AND stdev is low AND the content type isn't instructional/technical.
+**Measurement:** The stdev thresholds are guidance signals, not absolute floors. Some content has naturally lower variance (instructional, technical, tight argument). Flag as a signal when `stdev < threshold` so the operator can evaluate whether the rhythm fits the content type. Flag MORE strongly when mean is 15-22 AND stdev is low AND the content type isn't instructional/technical.
 
 **Edit recommendation:** When metronomic detected, insert deliberate fragments (3-5 word punchy sentences) AND combine some neighboring sentences into longer multi-clause structures.
 
@@ -105,7 +105,7 @@ Each sentence is roughly 5-7 words. Zero variance. Reads as generated.
 > "This is just one approach among many..."
 > "It's worth noting that..."
 
-The hedge has no specific uncertainty named -- just a generic softening template.
+The hedge has no specific uncertainty named, just a generic softening template.
 
 **Load-bearing version (calibrated hedging):**
 > "I might be wrong here, but the ranking shift looks like it's targeting template-formula content specifically, not AI content broadly." (bounded uncertainty with specific scope)
@@ -122,7 +122,7 @@ The hedge has no specific uncertainty named -- just a generic softening template
 
 **Template-hedging signal phrases (density-conditional, NOT flat blocklist):** "While there are certainly benefits...", "This is just one approach among many...", "It's important to note that...", "It's worth noting that...", "Of course, [generic caveat]...", "Your mileage may vary...", "In today's rapidly evolving landscape...", "Needless to say..."
 
-A single instance in a long-form piece is not automatically AI-tell -- humans use these too. The signal is **density + lack of named-uncertainty-source**. Flag when: (a) > 3 template-hedging hits per 1,000 words, OR (b) 3+ different template phrases appear in the same piece, OR (c) any single instance has no specific uncertainty backing it.
+A single instance in a long-form piece is not automatically AI-tell; humans use these too. The signal is **density + lack of named-uncertainty-source**. Flag when: (a) > 3 template-hedging hits per 1,000 words, OR (b) 3+ different template phrases appear in the same piece, OR (c) any single instance has no specific uncertainty backing it.
 
 **Edit recommendation:** Remove or rewrite template instances. If the underlying uncertainty is real, replace with calibrated hedging (name the specific bias / scope / boundary). If no real uncertainty exists, remove and state directly.
 
@@ -147,15 +147,13 @@ Restates the body's claims at a higher abstraction level, one notch more generic
 | Opener phrase | No "Ultimately," "In conclusion," "To summarize," "At the end of the day" | One of those phrases opens the final paragraph |
 | Semantic necessity | Removing the closer materially weakens the piece | Removing it produces a stronger, more confident ending |
 
-**Edit recommendation:** A closer opening with "Ultimately," "In conclusion," etc. is a SIGNAL, not a flat ban. If the closer names a specific mechanism / compresses the thesis / commits to a next move -> KEEP (consider dropping the AI-tell opener phrase). If it restates the body at higher abstraction with no new information -> REMOVE. Never close on "What do you think?" / "Let me know in the comments" -- reply-bait closer is a separate AI-tell.
+**Edit recommendation:** A closer opening with "Ultimately," "In conclusion," etc. is a SIGNAL, not a flat ban. If the closer names a specific mechanism / compresses the thesis / commits to a next move -> KEEP (consider dropping the AI-tell opener phrase). If it restates the body at higher abstraction with no new information -> REMOVE. Never close on "What do you think?" / "Let me know in the comments"; reply-bait closer is a separate AI-tell.
 
 ### 2.6 Em-dash usage
 
 **Definition:** Use of em-dashes (`--`/em) is brand-conditional. The default profile treats em-dashes as DEFAULT ZERO (each must individually earn one of three load-bearing uses). Density is a measurement-side fact, not a briefing-time target.
 
-**AI-tell version (filler em-dash):**
-> "The team -- which has been growing rapidly -- is excited about this new direction."
-> "AI changes everything -- every workflow, every role, every business."
+**AI-tell version (filler em-dash):** an em-dash dropped between clauses where a period or comma would work. For example, an em-dash flanking the aside "which has been growing rapidly" in "The team [em-dash] which has been growing rapidly [em-dash] is excited about this new direction," or an em-dash introducing the list "every workflow, every role, every business" in "AI changes everything [em-dash] every workflow, every role, every business."
 
 Em-dash used as filler between clauses where a period or comma would work.
 
@@ -171,7 +169,7 @@ Em-dash used as filler between clauses where a period or comma would work.
 | Emphatic parenthetical | Em-dash flanks a parenthetical that adds load-bearing rhythm | Em-dash flanks an aside that could be parens or commas |
 | Substitution test | Removing the em-dash (period / comma / parens) genuinely changes rhythm or meaning | Period or comma works without loss |
 
-**Verdict semantics:** The script counts em-dashes and surfaces each instance with its line number for per-instance discrimination at the REASONED step. The verdict comes from the discrimination call -- load-bearing instances KEEP, filler instances are edit recommendations. No numeric density target is surfaced to the drafting LLM; numbers live in `brand-voice-thresholds.json` (script-only).
+**Verdict semantics:** The script counts em-dashes and surfaces each instance with its line number for per-instance discrimination at the REASONED step. The verdict comes from the discrimination call: load-bearing instances KEEP, filler instances are edit recommendations. No numeric density target is surfaced to the drafting LLM; numbers live in `brand-voice-thresholds.json` (script-only).
 
 **Exemption schema (applies regardless of brand em-dash policy):** Three classes are EXEMPT and must never be altered: (1) verbatim quoted external material; (2) titles of works / product names / proper nouns as officially published; (3) code spans / code blocks / CLI flags / file paths / URLs (`--dry-run` inside backticks is not authored punctuation). One safe substitution: numeric / date ranges written with an en-dash (2011-2019) become a plain hyphen, never a comma.
 
@@ -215,12 +213,12 @@ Some patterns compose. Watch for these compound forms:
 | Composition | Description | Discrimination |
 |---|---|---|
 | Antithesis + tricolon | "Not X, not Y, but Z" | Real if X and Y are distinct named positions and Z is the specific reframe. Tic if all three are vague or synonymic. |
-| Hedging + resolution closer | "Of course, your mileage may vary. Ultimately, the future belongs to those who adapt." | Always tic -- two AI-tell patterns reinforcing each other. Remove both. |
-| Em-dash + hedging | "While there are certainly benefits -- and this is critical -- it's worth noting..." | Always tic. Remove both. |
+| Hedging + resolution closer | "Of course, your mileage may vary. Ultimately, the future belongs to those who adapt." | Always tic. Two AI-tell patterns reinforcing each other. Remove both. |
+| Em-dash + hedging | "While there are certainly benefits [em-dash] and this is critical [em-dash] it's worth noting..." | Always tic. Remove both. |
 | Resolution closer + tricolon | "Ultimately, AI is transformative, innovative, and powerful." | Always tic. Remove the closer entirely. |
 | Antithesis + sentence-length variance | "It's not just a tool. It's a partner. Powerful. Flexible. Scalable." | Always tic. Restructure entirely. |
 
-Compound tics are stronger signals than individual patterns. When two patterns compose into a recognized tic shape, **FLAG for operator review** even if individual densities are within their per-pattern targets. The skill does NOT auto-block on compound tics -- the operator decides per-instance.
+Compound tics are stronger signals than individual patterns. When two patterns compose into a recognized tic shape, **FLAG for operator review** even if individual densities are within their per-pattern targets. The skill does NOT auto-block on compound tics; the operator decides per-instance.
 
 ## 4. Calibration Notes
 
@@ -233,7 +231,7 @@ The thresholds and discrimination criteria in section 2 are calibrated for curre
 
 ### 4.2 The longitudinal contamination risk
 
-As AI-generated content saturates a register (e.g., the false-modesty register, the generic-antithesis register), structures that read as authentic today may read as AI-template later -- because the structure has been pattern-matched into AI-default output by then.
+As AI-generated content saturates a register (e.g., the false-modesty register, the generic-antithesis register), structures that read as authentic today may read as AI-template later, because the structure has been pattern-matched into AI-default output by then.
 
 The defense is NOT to widen the anti-pattern coverage to flag every humility-adjacent structure (that flattens authentic voice). The defense is to keep voice-doc specificity tight enough that authentic patterns remain distinguishable: specific bias source named, specific friction named, specific dated event referenced. The discrimination criteria in section 2.4 (named uncertainty source, specificity anchor, steel-manning substance) ARE the longitudinal defense.
 

@@ -5,7 +5,7 @@ description: This skill should be used when encountering errors, failed approach
 
 # Learnings Researcher
 
-Search the `knowledge/lessons/` lesson archive for relevant past solutions. Companion to the `/capture-lesson` command -- that command writes lessons, this skill reads them. Lessons live in the in-repo accrual layer, so they travel with the repo and surface in every session.
+Search the `knowledge/lessons/` lesson archive for relevant past solutions. Companion to the `/capture-lesson` command: that command writes lessons, this skill reads them. Lessons live in the in-repo accrual layer, so they travel with the repo and surface in every session.
 
 ## When to Use
 
@@ -58,7 +58,7 @@ All filters are AND-combined. The `--query` flag searches title (+3 weight), tag
 **When auto-surfacing (proactive search after failures):** Be concise. Show only the lesson title and a one-line summary. Do not read the full lesson file unless it is directly actionable.
 
 Example:
-> Found a relevant past lesson: **[critical] partial config update silently wiped fields** -- A partial update dropped fields not present in the payload. (See `knowledge/lessons/2026-02-28_partial-update-field-wipe.md`)
+> Found a relevant past lesson: **[critical] partial config update silently wiped fields**. A partial update dropped fields not present in the payload. (See `knowledge/lessons/2026-02-28_partial-update-field-wipe.md`)
 
 **When user explicitly asks:** Show the full markdown output from the script.
 
@@ -76,7 +76,7 @@ Do NOT search proactively for every minor issue. Reserve auto-surfacing for prob
 ## Bundled Resources
 
 ### scripts/
-- `search_lessons.py` -- Search and rank lesson files by query, category, tags, severity, problem type, root cause, or files involved. Outputs markdown or JSON. Stdlib-only, no external dependencies. Reads from `knowledge/lessons/` (resolved via `$CLAUDE_PROJECT_DIR` or by walking up to the repo root).
+- `search_lessons.py`: Search and rank lesson files by query, category, tags, severity, problem type, root cause, or files involved. Outputs markdown or JSON. Stdlib-only, no external dependencies. Reads from `knowledge/lessons/` (resolved via `$CLAUDE_PROJECT_DIR` or by walking up to the repo root).
 
 ## Taxonomy Reference
 
@@ -102,7 +102,7 @@ Situation: A config update silently dropped fields.
 python3 .claude/skills/learnings-researcher/scripts/search_lessons.py --query "config update field wipe" --category data-ops
 ```
 
-Response (concise): "Found a past lesson on this exact issue -- partial updates drop unspecified fields. Reading the fix..."
+Response (concise): "Found a past lesson on this exact issue: partial updates drop unspecified fields. Reading the fix..."
 
 **Example 2: User asks for past browser lessons**
 
