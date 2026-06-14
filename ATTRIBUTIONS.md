@@ -22,13 +22,88 @@ A few honest notes up front:
 
 ## Library skills (`.claude/skills/`)
 
-Each library skill credits the frameworks it draws on in its own "Inspired by" section. Major sources this set builds on include:
+Each library skill credits the frameworks it draws on in its own "Inspired by" section; this is the consolidated list. None of these frameworks are original to this project. Each skill describes them in original wording and never claims authorship of an idea it did not originate.
 
-- **Offer design**: Alex Hormozi (the value-equation way of thinking about offers, and the "grand slam offer" idea), in "$100M Offers."
-- **Consultative selling**: Matthew Dixon and Brent Adamson (the Challenger approach to teaching, tailoring, and taking control of a sale), in "The Challenger Sale" (CEB, now Gartner).
-- **Skill acquisition**: Tim Ferriss (the deconstruct-select-sequence-stakes way of breaking down learning a new skill).
+### problem-solver
 
-> This section is completed as each library skill is authored. The skills name what they were inspired by, in their own words, and never claim authorship of a framework they did not originate.
+- The "five whys" technique (Sakichi Toyoda, developed within the Toyota Production System).
+- The fishbone, or Ishikawa, cause-and-effect diagram (Kaoru Ishikawa).
+- Occam's razor, the preference for the simplest sufficient explanation (attributed to William of Ockham).
+- First-principles reasoning (a long-standing mode of analysis traceable to Aristotle).
+- Inversion in decision-making (popularized by Charlie Munger, from Carl Jacobi's "invert, always invert").
+- Divide and conquer, the general principle of breaking a problem into independently solvable parts.
+- The Phoenix Checklist, a published problem-interrogation question list.
+
+### offer-builder
+
+- Customer personas (a long-standing marketing and UX practice).
+- The Empathy Map (Dave Gray / XPLANE).
+- Jobs To Be Done (associated with Clayton Christensen and with Tony Ulwick's outcome-driven work).
+- The Value Proposition Canvas (Alexander Osterwalder / Strategyzer).
+- The features-versus-benefits distinction in selling (long-standing).
+- The value-equation way of thinking about offers, and the "grand slam offer" idea (Alex Hormozi, "$100M Offers").
+- The 4Ps of the marketing mix (E. Jerome McCarthy).
+
+### validate-it
+
+- The riskiest-assumption-test framing (associated with David Bland and the lean experimentation community).
+- The scientific method (long-standing).
+- The minimum viable product and prototype idea (the MVP term associated with Frank Robinson, popularized by Eric Ries and Steve Blank).
+- The Lean Startup and its build-measure-learn loop (Eric Ries), with customer-development thinking (Steve Blank).
+- A/B, or split, testing (a standard experimentation practice).
+
+### systems-thinker
+
+- Systems thinking and the stocks, flows, and feedback-loop model (Donella Meadows, "Thinking in Systems").
+- Leverage points, the places to intervene in a system (Donella Meadows).
+- The systems-over-goals framing (popularized by Scott Adams).
+- Compounding, as a general principle.
+- Second-order thinking (popularized in investing and decision-making by Howard Marks and Ray Dalio).
+- Goodhart's Law (Charles Goodhart, sharpened into its common form by Marilyn Strathern).
+
+### focus-system
+
+- Deep work (Cal Newport).
+- The Pomodoro Technique, working in fixed timed intervals (Francesco Cirillo).
+- Parkinson's Law, that work expands to fill the time available (Cyril Northcote Parkinson).
+- The habit loop of cue, routine, and reward (Charles Duhigg, "The Power of Habit," with related work by James Clear and BJ Fogg).
+- Lowering the activation energy needed to start a behavior (popularized by Shawn Achor).
+- Temptation bundling (Katherine Milkman).
+- The pre-commitment device, also called a Ulysses pact (a long-standing idea named for Ulysses, that is Odysseus).
+
+### persuade-it
+
+- The Minto Pyramid Principle and the SCQA pattern (Barbara Minto).
+- The rule of three (a long-standing rhetorical pattern).
+- Classical rhetoric and its three appeals, ethos, pathos, and logos (Aristotle).
+- The Golden Circle, the start-with-why framing (Simon Sinek).
+- Framing effects in judgment and decision-making (Amos Tversky and Daniel Kahneman).
+- The six principles of influence (Robert Cialdini, "Influence").
+- The challenger selling approach to teaching, tailoring, and taking control of a sale (Matthew Dixon and Brent Adamson, "The Challenger Sale," CEB, now Gartner).
+
+### negotiate-it
+
+- The best alternative to a negotiated agreement (BATNA) and the zone of possible agreement (ZOPA), from Roger Fisher and William Ury's "Getting to Yes" and the Harvard Negotiation Project.
+- Cost-benefit analysis (a standard method from economics).
+- Anchoring (studied by Amos Tversky and Daniel Kahneman).
+- Loss aversion, central to prospect theory (Daniel Kahneman and Amos Tversky).
+
+### bias-check
+
+- Confirmation bias, the availability heuristic, and anchoring (the judgment-under-uncertainty work of Amos Tversky and Daniel Kahneman).
+- The sunk-cost fallacy (a well-established finding in behavioral economics).
+- The halo effect (first described by the psychologist Edward Thorndike).
+- The two-system, fast-and-slow account of judgment (Daniel Kahneman, "Thinking, Fast and Slow").
+- "The map is not the territory" (Alfred Korzybski).
+- Black-box thinking (Matthew Syed).
+
+### learn-it
+
+- The deconstruct, select, sequence, and stake approach to fast skill acquisition (Tim Ferriss, "The 4-Hour Chef").
+- Deliberate practice (researched and named by Anders Ericsson).
+- The focused-versus-diffuse modes of thinking (popularized by Barbara Oakley, building on earlier work by Guy Claxton and others).
+- The spacing effect (rooted in Hermann Ebbinghaus's work on forgetting) and the box-based review method named for Sebastian Leitner.
+- The explain-it-simply technique named for the physicist Richard Feynman.
 
 ## How to read this
 
