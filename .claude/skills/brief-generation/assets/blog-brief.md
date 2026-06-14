@@ -9,7 +9,7 @@
 
 ## Content Overview
 
-**Working Title:** [Descriptive title — will be refined]
+**Working Title:** [Descriptive title; will be refined]
 
 **Topic:** [Core subject matter]
 
@@ -19,7 +19,7 @@
 
 ## Target Audience
 
-**Primary Segment:** [Your audience segment — define these in business/brand/voice.md]
+**Primary Segment:** [Your audience segment; define these in business/brand/voice.md]
 
 **Journey Stage:** [ ] Awareness [ ] Consideration [ ] Decision [ ] Retention
 
@@ -83,7 +83,7 @@
 
 **In-Post Visuals:** [Diagrams, screenshots, illustrations needed]
 
-**Visual Style:** [Your visual standards — keep them in business/brand/]
+**Visual Style:** [Your visual standards; keep them in business/brand/]
 
 **Mood:** [Approachable, professional, energizing, etc.]
 

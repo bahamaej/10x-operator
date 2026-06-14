@@ -14,7 +14,7 @@
 - [ ] Instagram
 - [ ] Other: _____________
 
-**Cross-Platform:** [ ] Yes — adapt for each [ ] No — single platform
+**Cross-Platform:** [ ] Yes (adapt for each) [ ] No (single platform)
 
 ---
 
@@ -36,7 +36,7 @@
 
 ## Target Audience
 
-**Primary Segment:** [Your audience segment — define these in business/brand/voice.md]
+**Primary Segment:** [Your audience segment; define these in business/brand/voice.md]
 
 **What They're Feeling:** [Current emotional state around this topic]
 
@@ -63,7 +63,7 @@
 
 ## Key Messages
 
-**Main Point:** [One sentence — what's the takeaway?]
+**Main Point:** [One sentence: what's the takeaway?]
 
 **Supporting Points:** (if applicable)
 1. [Point 1]
@@ -83,9 +83,9 @@
 
 **Visual Concept:** [Describe the ideal visual]
 
-**Text on Image:** [ ] Yes [ ] No — if yes, text says: [headline or key text]
+**Text on Image:** [ ] Yes [ ] No. If yes, text says: [headline or key text]
 
-**Visual Style:** [Your visual standards — keep them in business/brand/]
+**Visual Style:** [Your visual standards; keep them in business/brand/]
 
 **Mood:** [Approachable, bold, professional, etc.]
 
@@ -101,7 +101,7 @@
 **Rules:** max 3 hashtags · links in comments only · PDF carousels tend to out-engage images.
 
 ### Twitter/X
-**Format:** [ ] Single tweet [ ] Thread (value escalation — best insight at END)
+**Format:** [ ] Single tweet [ ] Thread (value escalation: best insight at END)
 **Rules:** no hashtags (clutter) · links in replies only (penalty in the main post) · a Premium account meaningfully boosts reach.
 
 ### Instagram
@@ -145,7 +145,7 @@
 
 ## SEO Parking Lot
 
-> **Reminder: Authenticity > SEO** — these are opportunities, not requirements. Decide what fits naturally during drafting.
+> **Reminder: Authenticity > SEO.** These are opportunities, not requirements. Decide what fits naturally during drafting.
 
 **Keywords:** primary [keyword] · secondary [keywords]
 **Platform-specific opportunities:** [platform]: [opportunity]

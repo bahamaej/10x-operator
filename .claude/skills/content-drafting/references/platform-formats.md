@@ -12,9 +12,9 @@ Reference for the content-drafting skill. Defines structure, length, and formatt
 
 **Structure:**
 ```
-# [Title — search-optimized]
+# [Title: search-optimized]
 
-[Hook paragraph — address the reader's situation, 2-3 sentences]
+[Hook paragraph: address the reader's situation, 2-3 sentences]
 
 ## [Section 1 heading]
 [Content with practical examples]
@@ -52,11 +52,11 @@ Reference for the content-drafting skill. Defines structure, length, and formatt
 
 **Structure:**
 ```
-[Hook line — must capture before "see more"]
+[Hook line: must capture before "see more"]
 
 [Line break]
 
-[Story or insight — 2-3 short paragraphs with generous whitespace]
+[Story or insight: 2-3 short paragraphs with generous whitespace]
 
 [Line break]
 
@@ -108,7 +108,7 @@ Final slide: [summary + CTA + "follow for more"]
 
 [Supporting point or context]
 
-[NO hashtags — NO links in the main post]
+[NO hashtags, NO links in the main post]
 ```
 
 **Note:** put links in a REPLY (the main post is penalized).
@@ -118,7 +118,7 @@ Final slide: [summary + CTA + "follow for more"]
 
 **Structure (strongest insight at the END):**
 ```
-Tweet 1: [hook + "🧵" — grab attention]
+Tweet 1: [hook + "🧵" to grab attention]
 Tweet 2-N: [value points building momentum]
 Final tweet: [STRONGEST INSIGHT + CTA]
 ```
@@ -142,13 +142,13 @@ Final tweet: [STRONGEST INSIGHT + CTA]
 ```
 0-3 sec: [hook with text overlay]
 4-85 sec: [value content]
-Final 5 sec: [CTA — "comment KEYWORD for a DM"]
+Final 5 sec: [CTA: "comment KEYWORD for a DM"]
 ```
 
 ### Carousels (retention / engagement)
 **Length:** 5-10 slides
 ```
-Slide 1: [hook — enticing enough to swipe]
+Slide 1: [hook: enticing enough to swipe]
 Slides 2-8: [one point per slide, scannable]
 Final slide: [summary + CTA]
 ```
@@ -163,7 +163,7 @@ Final slide: [summary + CTA]
 
 ---
 
-## Email — Newsletter
+## Email: Newsletter
 
 **Length:** 400-800 words
 ```
@@ -174,9 +174,9 @@ Preview: [complement the subject, 40-90 chars]
 
 Hey [First Name],
 
-[Personal opener — 1-2 sentences connecting to the reader]
+[Personal opener: 1-2 sentences connecting to the reader]
 
-[Main content — 2-4 paragraphs with value]
+[Main content: 2-4 paragraphs with value]
 
 [Transition to the CTA]
 
@@ -192,7 +192,7 @@ P.S. [optional reinforcement]
 
 ---
 
-## Email — Sequence
+## Email: Sequence
 
 **Length:** 200-400 words
 ```
@@ -205,7 +205,7 @@ Hey [First Name],
 
 [Context link to the previous email or journey stage]
 
-[Core value of this email — 1-2 paragraphs]
+[Core value of this email: 1-2 paragraphs]
 
 [Single, clear CTA]
 
@@ -216,7 +216,7 @@ Hey [First Name],
 
 ---
 
-## Email — Promotional
+## Email: Promotional
 
 **Length:** 150-300 words
 ```
@@ -227,15 +227,15 @@ Preview: [reinforce the subject]
 
 Hey [First Name],
 
-[Problem or situation — 1 sentence]
+[Problem or situation: 1 sentence]
 
-[Solution introduction — 1-2 sentences]
+[Solution introduction: 1-2 sentences]
 
-[Offer details — bullets work well]
+[Offer details: bullets work well]
 
 [Urgency if applicable]
 
-[Primary CTA — button or bold link]
+[Primary CTA: button or bold link]
 
 [Sign-off]
 

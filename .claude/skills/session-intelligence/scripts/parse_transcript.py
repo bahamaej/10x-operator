@@ -42,23 +42,23 @@ gitBranch, isSidechain, attributionSkill.
 EMITTED EVENT SCHEMA
 ------------------------------------------------------------------------------
 Each event is a flat dict. Common fields:
-    type        (str)  -- one of the normalized types below
-    ts          (str)  -- ISO timestamp from the source entry (may be "" if absent)
-    session     (str)  -- session id
-    tool        (str, optional)         -- tool name for tool-derived events
-    detail      (str/obj, optional)     -- redacted, classified payload
-    text        (str, optional)         -- redacted text (user/orchestrator/narrative)
-    duration_s  (float, optional)       -- for session_start/session_end + task_complete
-    is_error    (bool, optional)        -- True on error/failure events
-    error_text  (str, optional)         -- redacted error message on error events
-    error_class (str, optional)         -- coarse failure taxonomy (deterministic)
-    error_source(str, optional)         -- "tool_result" | "narrative" (provenance of an error)
-    subagent_type / agent (str, opt.)   -- agent name on task_launch/task_complete
-    command     (str, optional)         -- slash-command token on user_request
-    skill       (str, optional)         -- skill name on skill_invocation
-    tool_use_id (str, optional)         -- links task_complete/error back to its dispatch
-    has_thinking(bool, optional)        -- orchestrator_response carried a thinking block
-    operation   (str, optional)         -- write/edit on file_write
+    type        (str)  : one of the normalized types below
+    ts          (str)  : ISO timestamp from the source entry (may be "" if absent)
+    session     (str)  : session id
+    tool        (str, optional)         : tool name for tool-derived events
+    detail      (str/obj, optional)     : redacted, classified payload
+    text        (str, optional)         : redacted text (user/orchestrator/narrative)
+    duration_s  (float, optional)       : for session_start/session_end + task_complete
+    is_error    (bool, optional)        : True on error/failure events
+    error_text  (str, optional)         : redacted error message on error events
+    error_class (str, optional)         : coarse failure taxonomy (deterministic)
+    error_source(str, optional)         : "tool_result" | "narrative" (provenance of an error)
+    subagent_type / agent (str, opt.)   : agent name on task_launch/task_complete
+    command     (str, optional)         : slash-command token on user_request
+    skill       (str, optional)         : skill name on skill_invocation
+    tool_use_id (str, optional)         : links task_complete/error back to its dispatch
+    has_thinking(bool, optional)        : orchestrator_response carried a thinking block
+    operation   (str, optional)         : write/edit on file_write
 
 Normalized event types:
     session_start, session_end, session_resumed,   (1 file -> 1 start, 1 end; resume if applicable)
@@ -67,7 +67,7 @@ Normalized event types:
     file_write, git_commit,
     browser_action, mcp_call,                        (mcp_call = any other installed MCP tool)
     skill_invocation,
-    tool_error                                       (the failure layer -- THE POINT)
+    tool_error                                       (the failure layer: THE POINT)
 
 Anything an entry can't be classified into goes to the `unknown` bucket in the
 summary (with a small sample), so completeness is auditable.
@@ -78,11 +78,11 @@ THE FAILURE LAYER (why this module exists)
 Native transcripts expose failures in TWO distinct ways, and a parser must
 capture BOTH:
 
-  1. STRUCTURED tool errors -- `tool_result` blocks with `is_error:true`
+  1. STRUCTURED tool errors: `tool_result` blocks with `is_error:true`
      (and `toolUseResult` error fields). Reliable, deterministic.
      -> error_source="tool_result"
 
-  2. NARRATIVE failures -- the tool returned 200/no-error, but the agent
+  2. NARRATIVE failures: the tool returned 200/no-error, but the agent
      self-reported a hang or dead-end in its own text. These appear ONLY in
      assistant text, so they're caught here by a conservative keyword scan and
      flagged `error_source="narrative"`.
@@ -207,7 +207,7 @@ FILE_WRITE_TOOLS = {"Write", "Edit", "NotebookEdit"}
 
 # Top-level entry types that are session bookkeeping, not domain events. New
 # bookkeeping types that surface in future CC versions land in the `unknown`
-# bucket as `untyped/<name>` -- add them here once confirmed non-event.
+# bucket as `untyped/<name>`; add them here once confirmed non-event.
 BOOKKEEPING_TYPES = {
     "attachment", "last-prompt", "permission-mode", "ai-title",
     "queue-operation", "file-history-snapshot", "system",
@@ -220,7 +220,7 @@ def classify_tool(name: str, tool_input: Dict[str, Any]) -> Tuple[str, Dict[str,
 
     Returns (event_type, extra_fields). event_type is one of the domain types
     or "" if this tool_use should NOT emit a standalone domain event (e.g.
-    Read, AskUserQuestion -- those are captured elsewhere or are bookkeeping).
+    Read, AskUserQuestion, which are captured elsewhere or are bookkeeping).
     """
     extra: Dict[str, Any] = {}
 
@@ -270,7 +270,7 @@ def classify_tool(name: str, tool_input: Dict[str, Any]) -> Tuple[str, Dict[str,
 
 
 # ---------------------------------------------------------------------------
-# Redaction -- redact secrets from any text/payload before emit.
+# Redaction: redact secrets from any text/payload before emit.
 # Conservative regex set. The stream may be persisted, so redact at emit.
 # ---------------------------------------------------------------------------
 
@@ -323,10 +323,10 @@ def redact(value: Any) -> Any:
 
 
 # ---------------------------------------------------------------------------
-# Narrative failure detection (heuristic -- for failures with NO tool error)
+# Narrative failure detection (heuristic, for failures with NO tool error)
 # ---------------------------------------------------------------------------
 
-# Each tuple: (regex, error_class). Conservative -- phrased so the agent's
+# Each tuple: (regex, error_class). Conservative, phrased so the agent's
 # own self-report of a hang/dead-end/abandonment is caught, while ordinary
 # mentions of the words "error" or "timeout" in passing are not.
 NARRATIVE_FAILURE_PATTERNS: List[Tuple[re.Pattern, str]] = [
@@ -342,7 +342,7 @@ NARRATIVE_FAILURE_PATTERNS: List[Tuple[re.Pattern, str]] = [
 ]
 
 # A negation immediately before "hung" / "hang" flips the meaning ("no render
-# hang", "didn't hang") -- a deterministic guard against the most common false
+# hang", "didn't hang"), a deterministic guard against the most common false
 # positive.
 _NEGATED_HANG_RE = re.compile(
     r"\b(?:no|not|never|without|n'?t|clean[,\s])\s+(?:\w+\s+){0,3}?(?:render[\s\-]?)?(?:hung|hang)\b",
@@ -388,7 +388,7 @@ def _has_unnegated_hang(text: str) -> bool:
 # ---------------------------------------------------------------------------
 #
 # Scans the USER's prompt text (a user_request event) for EXPLICIT correction /
-# rework / undo markers -- the operator visibly flagging the agent's output as
+# rework / undo markers: the operator visibly flagging the agent's output as
 # wrong, or asking to redo/revert/undo. Conservative-by-design: when in doubt,
 # do NOT match. Normal forward iteration ("can you also...", "next let's...",
 # "now add...") does NOT fire. error_class for ALL of these is "user_rework".
@@ -412,7 +412,7 @@ USER_FRICTION_PATTERNS: List[Tuple[re.Pattern, str]] = [
 ]
 
 # System-injected prompt wrappers. When a user_request's text is a machine-injected
-# wrapper it is NOT an operator correction -- it is tooling noise.
+# wrapper it is NOT an operator correction; it is tooling noise.
 _FRICTION_SKIP_WRAPPERS = (
     "<task-notification>",
     "<local-command-caveat>",

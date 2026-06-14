@@ -5,13 +5,13 @@ description: This skill should be used when creating a content brief for any con
 
 # Brief Generation
 
-Creates content briefs that serve as the foundation for content creation. A good brief gives clear direction — so the draft comes out aligned to your voice and goal regardless of who (or what) writes it.
+Creates content briefs that serve as the foundation for content creation. A good brief gives clear direction, so the draft comes out aligned to your voice and goal regardless of who (or what) writes it.
 
 ## Core Principle
 
 > **Authenticity > SEO**
 >
-> Briefs capture keywords in an "SEO Parking Lot" for you to decide on during drafting — never auto-embedded. Authenticity is baked in from the start via the "Authenticity Anchors" section.
+> Briefs capture keywords in an "SEO Parking Lot" for you to decide on during drafting, never auto-embedded. Authenticity is baked in from the start via the "Authenticity Anchors" section.
 
 ## When to Use
 
@@ -59,12 +59,12 @@ If unclear, ask: "What type of content are we creating?"
 
 ### 2b. Source Content Ingestion (MANDATORY when referencing external content)
 
-**When the brief references an external article, report, study, or news signal, ingest the full source before writing the brief.** Headlines and summaries are insufficient — an angle built on a headline risks misrepresenting the source.
+**When the brief references an external article, report, study, or news signal, ingest the full source before writing the brief.** Headlines and summaries are insufficient; an angle built on a headline risks misrepresenting the source.
 
 **Protocol:**
 
 1. **Identify all source URLs** from the inputs.
-2. **Fetch the full content** for each: try `WebFetch` first; if it returns incomplete content (paywall, JS-rendered), fall back to a render-aware fetch. If all methods fail, **STOP and flag to the user** — do not write a headline-only brief.
+2. **Fetch the full content** for each: try `WebFetch` first; if it returns incomplete content (paywall, JS-rendered), fall back to a render-aware fetch. If all methods fail, **STOP and flag to the user**; do not write a headline-only brief.
 3. **Extract the key claims:** what the source actually says (not what the headline implies), the specific data or quotes it contains, and its actual thesis versus your angle on it.
 4. **Save a source digest** in the brief:
    ```markdown
@@ -79,7 +79,7 @@ If unclear, ask: "What type of content are we creating?"
    ```
 5. **If ingestion is partial**, flag it clearly in the digest and note the limitation under Risk Notes.
 
-**Exceptions:** pure thought-leadership content that references no external source — skip this step.
+**Exceptions:** pure thought-leadership content that references no external source can skip this step.
 
 ### 3. Load the Appropriate Template
 
@@ -90,7 +90,7 @@ If unclear, ask: "What type of content are we creating?"
 ### 4. Generate the Brief
 
 **Phase A: Core Content**
-- Start with the purpose: one line — what this content is for and who reads it. That purpose selects which brief elements matter for this piece.
+- Start with the purpose: one line stating what this content is for and who reads it. That purpose selects which brief elements matter for this piece.
 - Populate the elements the purpose calls for. A brief is a menu of useful direction, not a form where every field must be filled.
 - Infer reasonable defaults; mark genuine gaps with `[NEEDS INPUT]`. Don't manufacture content for a field just because the template lists it.
 
@@ -151,7 +151,7 @@ Before presenting the brief:
 
 ### 6. Present the Brief
 
-Output the brief in markdown. Use the template structure as a menu — include the sections the purpose calls for, omit the ones it doesn't.
+Output the brief in markdown. Use the template structure as a menu: include the sections the purpose calls for, omit the ones it doesn't.
 
 ---
 
@@ -170,9 +170,9 @@ When handing to the drafting skill, the brief becomes the primary input.
 
 A brief should carry everything the piece's purpose needs, never a vague summary. "Complete" means purpose-complete (enough direction to create the content), not slot-complete (every section filled). The brief should be:
 
-1. **Self-contained** — all context needed to create the content
-2. **Actionable** — clear direction, not vague guidance
-3. **Visual** — visual direction when the piece has a visual
+1. **Self-contained**: all context needed to create the content
+2. **Actionable**: clear direction, not vague guidance
+3. **Visual**: visual direction when the piece has a visual
 
 ---
 
@@ -206,7 +206,7 @@ If the request could fit multiple types, ask: "Did you want this as a [type A] o
 
 ## Related
 
-- `references/content-types.md` — detailed specs per type
-- `assets/` — brief templates
-- `business/brand/voice.md` — your voice guide (load before defining tone)
-- `.claude/skills/content-drafting/SKILL.md` — the primary consumer of briefs
+- `references/content-types.md`: detailed specs per type
+- `assets/`: brief templates
+- `business/brand/voice.md`: your voice guide (load before defining tone)
+- `.claude/skills/content-drafting/SKILL.md`: the primary consumer of briefs

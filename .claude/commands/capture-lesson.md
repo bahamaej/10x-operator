@@ -15,16 +15,16 @@ Capture a non-trivial problem and its solution as a structured lesson in your ow
 
 ## Categories
 
-Lessons file into a small, general set of operator categories. Pick the closest; if none fits, name a new one -- this list is `[CUSTOMIZE]`-friendly.
+Lessons file into a small, general set of operator categories. Pick the closest; if none fits, name a new one; this list is `[CUSTOMIZE]`-friendly.
 
 | Category | Covers |
 |---|---|
 | `tooling` | A tool, integration, or command behaving unexpectedly; setup and config gotchas |
-| `process` | A workflow or way-of-working lesson -- what order to do things in, what step was missing |
+| `process` | A workflow or way-of-working lesson: what order to do things in, what step was missing |
 | `client-work` | Delivery, scope, and communication lessons from real engagements |
 | `content` | What landed or flopped, voice and channel lessons |
 | `decisions` | A call that went wrong and what the early warning sign was |
-| `system` | The workspace itself -- an agent, skill, rule, or setting that misbehaved |
+| `system` | The workspace itself: an agent, skill, rule, or setting that misbehaved |
 
 ---
 
@@ -40,11 +40,11 @@ Lessons file into a small, general set of operator categories. Pick the closest;
 
 Pull the lesson from the current conversation. You can do this directly, or spawn parallel sub-agents for a richer extraction on a complex incident. Either way, capture three things:
 
-**Context** -- what was the problem (exact errors, symptoms, what broke); what was attempted that did not work; what files or systems were involved; how it was discovered.
+**Context:** what was the problem (exact errors, symptoms, what broke); what was attempted that did not work; what files or systems were involved; how it was discovered.
 
-**Solution** -- the root cause; the fix (exact changes or steps); why the fix works; any caveats or edge cases.
+**Solution:** the root cause; the fix (exact changes or steps); why the fix works; any caveats or edge cases.
 
-**Prevention** -- how this could have been caught earlier (a check, a test, a gate); the rule or pattern that avoids this whole class of problem; related areas that might share the same weakness; whether any rule, skill, or agent should be updated.
+**Prevention:** how this could have been caught earlier (a check, a test, a gate); the rule or pattern that avoids this whole class of problem; related areas that might share the same weakness; whether any rule, skill, or agent should be updated.
 
 ### Phase 2: Assemble and write
 

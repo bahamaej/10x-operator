@@ -149,7 +149,7 @@ The cost of inaction (hours, dollars, risk).
 ## Best Practices
 
 ### During Capture
-- Use shorthand — full sentences not needed
+- Use shorthand; full sentences not needed
 - Capture exact words in quotes for pain points
 - Note non-verbal cues (hesitation, enthusiasm)
 - Mark items to clarify with `[?]`

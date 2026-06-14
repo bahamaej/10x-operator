@@ -1,6 +1,6 @@
 # Quality Gates
 
-Enforce graduated execution for all automation, scripts, and AI-powered pipelines. Gate cost is proportional to blast radius — not everything needs the same ceremony.
+Enforce graduated execution for all automation, scripts, and AI-powered pipelines. Gate cost is proportional to blast radius. Not everything needs the same ceremony.
 
 **Core principle:** Define what "correct" looks like BEFORE running anything at scale.
 
@@ -31,7 +31,7 @@ Not everything needs heavy gates. Match ceremony to risk.
 
 ## AI Output Calibration
 
-AI outputs are non-deterministic. The 5/20/full pattern is not enough — you must calibrate the prompt first.
+AI outputs are non-deterministic. The 5/20/full pattern is not enough; you must calibrate the prompt first.
 
 1. **Define "correct"** in the task spec BEFORE running anything.
 2. **Run on 3 items** and save all outputs.
@@ -85,7 +85,7 @@ When verifying any batch output, follow this structure:
 3. **Assert:** Does actual match expected?
    - Schema: Right shape? Required fields populated?
    - Quality: Values in valid ranges? No empty/null where content was expected?
-   - Accuracy: Spot-check 3-5 items — are the values correct?
+   - Accuracy: Spot-check 3-5 items. Are the values correct?
    - Count: Items processed == items expected?
 
 ## Go/No-Go Criteria

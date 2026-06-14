@@ -19,8 +19,8 @@ This skill should be used when:
 
 ## Required Inputs
 
-1. **Content brief** — from the `brief-generation` skill or user-provided
-2. **Platform** — blog, LinkedIn, Twitter/X, Instagram, or email (newsletter / sequence / promotional)
+1. **Content brief** (from the `brief-generation` skill or user-provided)
+2. **Platform**: blog, LinkedIn, Twitter/X, Instagram, or email (newsletter / sequence / promotional)
 
 If no brief exists, recommend running `brief-generation` first or gather the minimum inputs: topic, audience, goal, platform.
 
@@ -30,13 +30,13 @@ If no brief exists, recommend running `brief-generation` first or gather the min
 
 > **Authenticity > SEO**
 >
-> Write authentic content first. SEO considerations go in the SEO Review Box for you to decide on — never auto-embedded. Over-polish reads as synthetic; a little imperfection reads as human.
+> Write authentic content first. SEO considerations go in the SEO Review Box for you to decide on, never auto-embedded. Over-polish reads as synthetic; a little imperfection reads as human.
 
 ---
 
 ## Output Convention: Content File Holds Content Only
 
-The published content file contains ONLY the paste-ready content. The QC record, the "why this works" rationale, voice notes, and any process notes live in a SIBLING file named `<content-file-basename>.qc.md` — never inside the content file itself.
+The published content file contains ONLY the paste-ready content. The QC record, the "why this works" rationale, voice notes, and any process notes live in a SIBLING file named `<content-file-basename>.qc.md`, never inside the content file itself.
 
 - The content file is what gets pasted into LinkedIn / X / your email tool. A reader with no context should not be able to tell a tool was involved.
 - The sibling `.qc.md` holds the authenticity report, the headline-option reasoning, the SEO Review Box, and any process notes.
@@ -53,12 +53,12 @@ This is a convention, not an enforced gate.
 1. Read the content brief thoroughly.
 2. **Verify source ingestion:** if the brief references external articles or studies, look for a `Source Material Digest` section. If it's missing or flagged partial, fetch and read the full source before proceeding. Never draft an angle from only a headline. If ingestion fails after all fallbacks, flag it and do not proceed.
 3. Load platform format from `references/platform-formats.md`.
-4. **Load your brand voice** from `business/brand/voice.md`. If you maintain more than one brand, the brief names which brand this piece is for — load that brand's voice doc instead. If the brand is unset and you have more than one, STOP and ASK; do not guess.
-5. Run the authenticity check via the `content-authenticity` skill (Section 6 below) — it carries the canonical word banks and pattern detection.
+4. **Load your brand voice** from `business/brand/voice.md`. If you maintain more than one brand, the brief names which brand this piece is for; load that brand's voice doc instead. If the brand is unset and you have more than one, STOP and ASK; do not guess.
+5. Run the authenticity check via the `content-authenticity` skill (Section 6 below). It carries the canonical word banks and pattern detection.
 
 ### 2. Structure the Draft
 
-Start with the purpose: one line — what this piece is for and who reads it. That purpose selects the shape. The per-platform elements below are a **menu of what's available**, not slots you must all fill — borrow the ones the purpose calls for. See `references/platform-formats.md` for full details.
+Start with the purpose: one line stating what this piece is for and who reads it. That purpose selects the shape. The per-platform elements below are a **menu of what's available**, not slots you must all fill. Borrow the ones the purpose calls for. See `references/platform-formats.md` for full details.
 
 **Blog:**
 - Hook paragraph addressing the reader's situation
@@ -95,17 +95,17 @@ Start with the purpose: one line — what this piece is for and who reads it. Th
 
 ### 3. Apply Brand Voice
 
-Embody the register defined in the loaded voice doc (`business/brand/voice.md`). The voice doc is canonical for tone, signature patterns, words to use and avoid, and any punctuation rules. Do not improvise a voice — if the doc is empty or missing, ask the user to fill it in (or run `/setup`).
+Embody the register defined in the loaded voice doc (`business/brand/voice.md`). The voice doc is canonical for tone, signature patterns, words to use and avoid, and any punctuation rules. Do not improvise a voice. If the doc is empty or missing, ask the user to fill it in (or run `/setup`).
 
 If you maintain multiple brands: no brand inherits another's voice. Load the right doc for the piece and stay in that register.
 
 ### 4. Write the Draft
 
-1. **Open with the reader's situation** — not your announcement.
-2. **Front-load value** — best content early.
-3. **Use transitions** — guide the reader through.
-4. **Include specifics** — numbers, examples, scenarios.
-5. **End with a clear action** — what should they do next?
+1. **Open with the reader's situation**, not your announcement.
+2. **Front-load value**: best content early.
+3. **Use transitions** to guide the reader through.
+4. **Include specifics**: numbers, examples, scenarios.
+5. **End with a clear action**. What should they do next?
 
 ### 5. Generate Headlines / Hooks
 
@@ -113,7 +113,7 @@ Provide 3-5 options with variety (curiosity, benefit-driven, problem-solution, q
 
 ### 6. QC via the `content-authenticity` skill (critical)
 
-After drafting, run the `content-authenticity` skill against the draft. It is the canonical QC engine — it measures the draft programmatically and reasons about AI-tell patterns rather than eyeballing for clichés.
+After drafting, run the `content-authenticity` skill against the draft. It is the canonical QC engine: it measures the draft programmatically and reasons about AI-tell patterns rather than eyeballing for clichés.
 
 The check:
 1. Identifies the content target + metadata (brand, content type, platform)
@@ -168,7 +168,7 @@ Before presenting the draft:
 - [ ] Brand context identified (when you maintain more than one)
 - [ ] Opens with the reader's situation, not a topic announcement
 - [ ] Platform format correctly applied
-- [ ] `content-authenticity` skill run — clichés removed and voice-doc bans applied
+- [ ] `content-authenticity` skill run; clichés removed and voice-doc bans applied
 - [ ] Punctuation rules applied per the loaded voice doc
 - [ ] Zero double-hyphens (`--`) in published content
 - [ ] CTA is specific and clear (or a platform-appropriate no-CTA design)
@@ -183,7 +183,7 @@ Before presenting the draft:
 
 ## Output Format
 
-The structure below is a **menu**, not a required form. Include the sections the piece's purpose calls for; omit the rest. Most short pieces need only Title + Draft Content + Headline Options. Per the output convention above, the QC record is NOT part of the content file — it lives in the sibling `<name>.qc.md`.
+The structure below is a **menu**, not a required form. Include the sections the piece's purpose calls for; omit the rest. Most short pieces need only Title + Draft Content + Headline Options. Per the output convention above, the QC record is NOT part of the content file; it lives in the sibling `<name>.qc.md`.
 
 ```markdown
 ## Draft: [Working Title]
@@ -191,13 +191,13 @@ The structure below is a **menu**, not a required form. Include the sections the
 **Platform:** [Platform]
 **Brief:** [Reference to the brief or a summary]
 **Date:** [YYYY-MM-DD]
-**Status:** Draft — Ready for Review
+**Status:** Draft, Ready for Review
 
 ---
 
 ### Headline / Hook Options
 
-1. **[Option 1]** (Recommended — [reason])
+1. **[Option 1]** (Recommended: [reason])
 2. [Option 2]
 3. [Option 3]
 
@@ -209,7 +209,7 @@ The structure below is a **menu**, not a required form. Include the sections the
 
 ---
 
-### Discoverability Strategy (optional — when discoverability matters)
+### Discoverability Strategy (optional, when discoverability matters)
 
 **LinkedIn:** keywords naturally in caption; max 3 hashtags
 **Twitter/X:** keywords in natural text; no hashtags; link in a reply
@@ -217,9 +217,9 @@ The structure below is a **menu**, not a required form. Include the sections the
 
 ---
 
-### SEO Review Box (optional — parked for your decision)
+### SEO Review Box (optional, parked for your decision)
 
-> **Reminder: Authenticity > SEO** — review these and decide what fits naturally.
+> **Reminder: Authenticity > SEO.** Review these and decide what fits naturally.
 
 **Keywords from the brief:** [keyword 1] · [keyword 2]
 **Suggested incorporations:**
@@ -247,7 +247,7 @@ The structure below is a **menu**, not a required form. Include the sections the
 
 ### Example 2: LinkedIn from a Topic
 **Input:** "Write a LinkedIn post about why automation isn't about replacing people."
-**Process:** no brief — gather quick inputs or make a mini-brief; apply the LinkedIn format (hook line + insight + takeaway); write a personal, insightful angle; generate 3 hook options; run the authenticity check (watch "leverage," "harness"); output with an engagement prompt.
+**Process:** no brief, so gather quick inputs or make a mini-brief; apply the LinkedIn format (hook line + insight + takeaway); write a personal, insightful angle; generate 3 hook options; run the authenticity check (watch "leverage," "harness"); output with an engagement prompt.
 
 ---
 
@@ -262,32 +262,32 @@ The structure below is a **menu**, not a required form. Include the sections the
 | Generic CTAs | Be specific: "Download your template," not "click here" |
 | Missing platform format | Always check `references/platform-formats.md` |
 | Overly long paragraphs | Max 3-4 sentences per paragraph |
-| Hashtags on Twitter/X | No hashtags — clutter, banned in ads |
+| Hashtags on Twitter/X | No hashtags; clutter, banned in ads |
 | Links in the main post | LinkedIn / Twitter: links in comments / replies only |
-| Too polished | Add rough edges — perfect reads synthetic |
+| Too polished | Add rough edges; perfect reads synthetic |
 | Academic transitions | Replace "Moreover / Furthermore" with "Also / And / So" |
 
 ---
 
 ## Consolidated Output Rule (Posts with Images)
 
-When drafting a social post that includes an image, keep the post copy AND the image-generation prompt in a single file — never split posts and image prompts apart. For a post series (e.g. a launch sequence), all posts and all image prompts go in ONE file with a posting-schedule table at the top.
+When drafting a social post that includes an image, keep the post copy AND the image-generation prompt in a single file. Never split posts and image prompts apart. For a post series (e.g. a launch sequence), all posts and all image prompts go in ONE file with a posting-schedule table at the top.
 
 ---
 
 ## Downstream Handoffs
 
 After drafting:
-- **content-authenticity skill** — run the authenticity check before approval.
-- (Optional) your own image-generation step — if visuals are needed, keep prompts inline.
+- **content-authenticity skill**: run the authenticity check before approval.
+- (Optional) your own image-generation step: if visuals are needed, keep prompts inline.
 
 ---
 
 ## Bundled Resources
 
 ### references/
-- `platform-formats.md` — structure and formatting rules per platform
+- `platform-formats.md`: structure and formatting rules per platform
 
 ### Loaded as needed
-- `business/brand/voice.md` — your voice guide
-- `.claude/skills/content-authenticity/SKILL.md` — the canonical QC engine
+- `business/brand/voice.md`: your voice guide
+- `.claude/skills/content-authenticity/SKILL.md`: the canonical QC engine

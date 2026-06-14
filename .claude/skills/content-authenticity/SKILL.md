@@ -1,6 +1,6 @@
 ---
 name: content-authenticity
-description: This skill should be used when reviewing, editing, or quality-checking content drafts for any brand or content type (social post, dossier, deck, client communication, email, blog) — detects AI-tells via pattern reasoning plus maintained word-bank references, verifies content flows authentically against the brand voice doc, and applies content-type-aware structural rules.
+description: This skill should be used when reviewing, editing, or quality-checking content drafts for any brand or content type (social post, dossier, deck, client communication, email, blog). Detects AI-tells via pattern reasoning plus maintained word-bank references, verifies content flows authentically against the brand voice doc, and applies content-type-aware structural rules.
 argument-hint: "[target-file-or-content]"
 ---
 
@@ -57,21 +57,21 @@ Record these four facts at the top of the QC report. They drive the rest of the 
 
 ### Step 2: Load the brand voice doc
 
-Use `references/brand-voice-routing.md` to route. With one brand configured, load `business/brand/voice.md`. Also load the canonical universal cliche bank: `docs/reference/shared/authenticity-checklist.md` -- the single source of truth for Tier-0/1/2/3 word lists. Do not duplicate that content here or in the voice doc.
+Use `references/brand-voice-routing.md` to route. With one brand configured, load `business/brand/voice.md`. Also load the canonical universal cliche bank: `docs/reference/shared/authenticity-checklist.md`, the single source of truth for Tier-0/1/2/3 word lists. Do not duplicate that content here or in the voice doc.
 
 ### Step 3: Load content-type structural rules
 
-Different content types have different structural norms. Use `references/content-type-taxonomy.md` to route to the right rule source(s) and platform-sensitivity rating. Content types compose -- an "X long-form thread amplifying a build" loads the voice doc + X rules + build context. The taxonomy file is the source of truth for what loads when.
+Different content types have different structural norms. Use `references/content-type-taxonomy.md` to route to the right rule source(s) and platform-sensitivity rating. Content types compose. An "X long-form thread amplifying a build" loads the voice doc + X rules + build context. The taxonomy file is the source of truth for what loads when.
 
-**Reading-level calibration (Tier-R):** alongside the brand-voice and content-type rules, the Tier-R verdict comes from `measure_readability.py` (Step 4b). The script reads the matrix from `references/readability-targets.md` and the word banks from `docs/reference/shared/authenticity-checklist.md` section "Tier-R: Readability Layer" at runtime. Source-strength varies per row -- STRONG rows get hard verdicts; MODERATE rows get hard verdicts plus a source-strength reason-note; WEAK rows set `verdict_advisory: true` and surface as ADVISORY only.
+**Reading-level calibration (Tier-R):** alongside the brand-voice and content-type rules, the Tier-R verdict comes from `measure_readability.py` (Step 4b). The script reads the matrix from `references/readability-targets.md` and the word banks from `docs/reference/shared/authenticity-checklist.md` section "Tier-R: Readability Layer" at runtime. Source-strength varies per row: STRONG rows get hard verdicts; MODERATE rows get hard verdicts plus a source-strength reason-note; WEAK rows set `verdict_advisory: true` and surface as ADVISORY only.
 
 ### Step 4: Run programmatic measurement
 
 This step is non-negotiable. Self-attestation is what undermines QC. Two scripts run side by side. `measure_voice_metrics.py` is the voice-tics floor (Tier-0/1/2/3, em-dash density, sentence variance, antithesis patterns, etc.). `measure_readability.py` is the Tier-R readability floor (FK Grade Level, FK Reading Ease, Gunning Fog, Tier-R word banks, per-content-type verdict). Both produce JSON; consumers merge the two outputs into one MEASURED section in the report.
 
-Both scripts are stdlib-only -- run them directly with `python3`, no virtualenv required.
+Both scripts are stdlib-only: run them directly with `python3`, no virtualenv required.
 
-**Step 4a -- Voice tics:**
+**Step 4a, Voice tics:**
 
 ```bash
 python3 .claude/skills/content-authenticity/scripts/measure_voice_metrics.py \
@@ -84,7 +84,7 @@ python3 .claude/skills/content-authenticity/scripts/measure_voice_metrics.py \
 
 `--brand` is free-form and defaults to `default`. Add your own brands by editing `brand-voice-thresholds.json` and the threshold tables in the script.
 
-**Step 4b -- Tier-R readability:**
+**Step 4b, Tier-R readability:**
 
 ```bash
 python3 .claude/skills/content-authenticity/scripts/measure_readability.py \
@@ -170,15 +170,15 @@ Canonical JSON output schema for Step 4a (`measure_voice_metrics.py` runtime con
 }
 ```
 
-**Operative threshold note:** After per-content-type composition, the `effective_*` fields under `brand_overrides_applied` are the OPERATIVE thresholds -- verdicts are computed against these. The `diagnostic_*` fields are brand-level values BEFORE composition (reference-only). Compose verdicts using `effective_*`; show `diagnostic_*` only in the report's traceability section.
+**Operative threshold note:** After per-content-type composition, the `effective_*` fields under `brand_overrides_applied` are the OPERATIVE thresholds, and verdicts are computed against these. The `diagnostic_*` fields are brand-level values BEFORE composition (reference-only). Compose verdicts using `effective_*`; show `diagnostic_*` only in the report's traceability section.
 
-**`runtime_warnings` semantics:** Populated when an upstream dependency couldn't be parsed cleanly (missing voice doc, brand section not found, composition fallback to brand-default, etc.). Surface every warning in the QC report's "Scaffold-Stage Caveats" section. A non-empty `runtime_warnings` does NOT invalidate the run -- but it indicates the verdict has lower-than-normal confidence on the affected dimensions.
+**`runtime_warnings` semantics:** Populated when an upstream dependency couldn't be parsed cleanly (missing voice doc, brand section not found, composition fallback to brand-default, etc.). Surface every warning in the QC report's "Scaffold-Stage Caveats" section. A non-empty `runtime_warnings` does NOT invalidate the run, but it indicates the verdict has lower-than-normal confidence on the affected dimensions.
 
 **Named-entity allowlist:** the specificity-anchor heuristic ships with an EMPTY default allowlist. Supply your own brand / tool / person names via `--heuristic-allowlist <path>` (one term per line) so the QC report can audit what the script considered a "named" anchor.
 
 Take this JSON as the MEASURED baseline. Do not edit, infer, or self-correct measured numbers; they are ground truth. If a script does not exist or fails to run, fall back to manual grep checks with explicit grep commands in the report, and flag the script as a follow-up.
 
-**Tier-R Readability output (Step 4b -- `measure_readability.py`):**
+**Tier-R Readability output (Step 4b, `measure_readability.py`):**
 
 ```json
 {
@@ -225,7 +225,7 @@ Take this JSON as the MEASURED baseline. Do not edit, infer, or self-correct mea
   ],
   "verdict": "FLAG-with-context",
   "verdict_advisory": true,
-  "verdict_reasons": ["1 Tier-R word(s) with surrounding context -- operator should discriminate load-bearing vs decoration per Metaphoric Isolation Rule"],
+  "verdict_reasons": ["1 Tier-R word(s) with surrounding context; operator should discriminate load-bearing vs decoration per Metaphoric Isolation Rule"],
   "verdict_components": {
     "sample_size_ok": true,
     "minimum_sample_size": 150,
@@ -265,14 +265,14 @@ Take this JSON as the MEASURED baseline. Do not edit, infer, or self-correct mea
 | Verdict | Trigger |
 |---|---|
 | `PASS` | All metrics within band; zero Tier-R Bank 1 hits; no contextually-suspicious metaphors |
-| `FLAG-with-context` | Within band AND within jargon limit, but >= 1 metaphoric context suspect -- operator discriminates per-instance |
+| `FLAG-with-context` | Within band AND within jargon limit, but >= 1 metaphoric context suspect (operator discriminates per-instance) |
 | `REVISION-RECOMMENDED` | Grade out of band OR jargon density over limit |
-| `ACCESSIBILITY-RISK` | General-audience surface AND FK grade > 9 AND no plain-English summary marker (WCAG SC 3.1.5 AAA breach) -- short-circuits other verdicts |
+| `ACCESSIBILITY-RISK` | General-audience surface AND FK grade > 9 AND no plain-English summary marker (WCAG SC 3.1.5 AAA breach); short-circuits other verdicts |
 | `UNSCORABLE` | Sample < 150 words (stable scoring threshold) OR content-type slug not found in matrix |
 
 `verdict_advisory: true` for WEAK source-strength rows per readability-targets.md section 3.
 
-**Metaphoric Isolation Rule:** The script does NOT classify load-bearing vs decoration -- it surfaces `metaphoric_context_suspects` with a load-bearing HINT and the surrounding +/-20-word context. Step 5 makes the per-instance call. The script excludes the focal word and other Tier-R bank tokens from the load-bearing signal set so cross-jargon false positives don't fire.
+**Metaphoric Isolation Rule:** The script does NOT classify load-bearing vs decoration. It surfaces `metaphoric_context_suspects` with a load-bearing HINT and the surrounding +/-20-word context. Step 5 makes the per-instance call. The script excludes the focal word and other Tier-R bank tokens from the load-bearing signal set so cross-jargon false positives don't fire.
 
 ### Step 5: Apply intelligent pattern reasoning
 
@@ -288,7 +288,7 @@ Programmatic measurement catches the words and patterns; this step distinguishes
 
 Reason per instance. Each finding gets: (a) the measured count, (b) the discrimination call (load-bearing vs generic), (c) the recommendation (KEEP, EDIT, REMOVE).
 
-**Tier-R additions:** Step 5 ALSO reasons over the two Tier-R dimensions, but the heavy lifting happens in `measure_readability.py` (Step 4b) -- Step 5's role is per-instance discrimination on what the script surfaced.
+**Tier-R additions:** Step 5 ALSO reasons over the two Tier-R dimensions, but the heavy lifting happens in `measure_readability.py` (Step 4b). Step 5's role is per-instance discrimination on what the script surfaced.
 
 8. **Reading-level calibration.** Read `fk_grade_level`, `fk_reading_ease`, `gunning_fog`, `target_row`, and `verdict_components` from the Step 4b JSON. The script already returns the verdict. Step 5's job: read the verdict and reasons; surface them alongside the voice-tic findings; for MODERATE source-strength rows, note that the target band is sample-derived.
 9. **Tier-R word banks + Metaphoric Isolation Rule.** Read `tier_r_bank_1_hits`, `tier_r_bank_2_hits`, and `metaphoric_context_suspects`. For each suspect: the script provides a load-bearing HINT; this step makes the per-instance call. `deploy to production` keeps; `deploy our consultants` cuts.
@@ -297,7 +297,7 @@ The QC report distinguishes script-measured findings (Step 4a and 4b JSON) from 
 
 ### Step 6: Verify flow + authenticity
 
-This is the positive check. Affirmative patterns from the loaded brand voice doc must be PRESENT, not just absent of bad things. Load `references/flow-and-authenticity-checks.md` for the affirmative checklist. The universal flow checks (contraction rate, sentence-length variance, specificity discipline, first-person operator voice, calibrated soft-takes) apply regardless of brand. The brand affirmative checks come from `business/brand/voice.md` -- replace the generic starter set with the markers that make your voice unmistakable.
+This is the positive check. Affirmative patterns from the loaded brand voice doc must be PRESENT, not just absent of bad things. Load `references/flow-and-authenticity-checks.md` for the affirmative checklist. The universal flow checks (contraction rate, sentence-length variance, specificity discipline, first-person operator voice, calibrated soft-takes) apply regardless of brand. The brand affirmative checks come from `business/brand/voice.md`. Replace the generic starter set with the markers that make your voice unmistakable.
 
 Apply the contraction-rate floor regardless of brand (over-polish warning: zero contractions in a 1,740-word piece is a flag). Adjust the threshold per content type.
 
@@ -339,54 +339,54 @@ For multi-brand content, tag each MEASURED metric and REASONED finding with the 
 
 ---
 
-### MEASURED — Voice (from scripts/measure_voice_metrics.py)
+### MEASURED: Voice (from scripts/measure_voice_metrics.py)
 - **Tier-0 hits:** [list with counts and line numbers, or "None"] [both]
 - **Tier-1 hits:** [list with counts and line numbers, or "None"] [both]
 - **Tier-2 overuse:** [terms exceeding 2-per-500-words threshold, or "None"] [primary: <brand>]
-- **Em-dash count:** [N detected at lines L1, L2, ...] — per-instance discrimination required at REASONED step. [primary: <brand>]
-- **Double-hyphens:** [count] — [target: 0] [both]
+- **Em-dash count:** [N detected at lines L1, L2, ...] (per-instance discrimination required at REASONED step) [primary: <brand>]
+- **Double-hyphens:** [count] (target: 0) [both]
 - **Semicolons:** [count] [primary: <brand>]
-- **Contraction rate:** [%] — [vs threshold: PASS/FAIL] [primary: <brand>]
-- **Sentence-length stdev:** [value] — [low-variance flag: yes/no] [both]
+- **Contraction rate:** [%] (vs threshold: PASS/FAIL) [primary: <brand>]
+- **Sentence-length stdev:** [value] (low-variance flag: yes/no) [both]
 - **Antithesis pattern density:** [N instances of "not X, it's Y" family] [primary: <brand>]
 - **Tricolon count:** [N] [both]
 - **Hedging template hits:** [N] [both]
 - **Invented-vocab concentrations:** [top 5 by count] [both]
 
-### MEASURED — Tier-R Readability (from scripts/measure_readability.py)
-- **FK Grade Level:** [N] — [vs target band {min}-{max}: PASS/OUT OF BAND] [both]
-- **FK Reading Ease:** [N] — [target {min}-{max}] [both]
+### MEASURED: Tier-R Readability (from scripts/measure_readability.py)
+- **FK Grade Level:** [N] (vs target band {min}-{max}: PASS/OUT OF BAND) [both]
+- **FK Reading Ease:** [N] (target {min}-{max}) [both]
 - **Gunning Fog:** [N] (companion sanity check) [both]
-- **Tier-R Bank 1 hits:** [list with counts and lines, or "None"] — [density per 1k vs limit] [both]
+- **Tier-R Bank 1 hits:** [list with counts and lines, or "None"] (density per 1k vs limit) [both]
 - **Tier-R Bank 2 hits:** [list, or "Bank 2 disabled (default)"] [both]
-- **Source-strength:** [STRONG / MODERATE / WEAK] — [advisory tag applies for WEAK]
+- **Source-strength:** [STRONG / MODERATE / WEAK] (advisory tag applies for WEAK)
 - **Tier-R verdict:** [PASS / FLAG-with-context / REVISION-RECOMMENDED / ACCESSIBILITY-RISK / UNSCORABLE] + [`(ADVISORY)` for WEAK rows]
 - **Tier-R verdict reasons:** [bullet list from `verdict_reasons`]
 
 ### REASONED (intelligent pattern reasoning, Step 5)
-- **Antithesis density verdict:** [LOAD-BEARING / GENERIC AI-TELL / MIXED — instance-level breakdown] [primary: <brand>]
+- **Antithesis density verdict:** [LOAD-BEARING / GENERIC AI-TELL / MIXED (instance-level breakdown)] [primary: <brand>]
 - **Tricolon verdict:** [REAL / FILLER / MIXED] [both]
-- **Sentence rhythm:** [VARIED / METRONOMIC — quote 2-3 representative sentences] [both]
+- **Sentence rhythm:** [VARIED / METRONOMIC (quote 2-3 representative sentences)] [both]
 - **Hedging verdict:** [CALIBRATED / TEMPLATE / MIXED] [primary: <brand>]
 - **Em-dash per-instance:** [load-bearing instances vs filler instances, by line] [primary: <brand>]
-- **Invented-vocab verdict:** [LOAD-BEARING / TIC — for each concentration] [both]
+- **Invented-vocab verdict:** [LOAD-BEARING / TIC (for each concentration)] [both]
 - **Resolution closer detected:** [yes/no with line reference] [both]
-- **Tier-R metaphoric-context discrimination:** [per-suspect call: LOAD-BEARING / DECORATION — apply Metaphoric Isolation Rule against each `metaphoric_context_suspects` entry; the script's `is_load_bearing_hint` is a hint, not a verdict] [both]
+- **Tier-R metaphoric-context discrimination:** [per-suspect call: LOAD-BEARING / DECORATION (apply Metaphoric Isolation Rule against each `metaphoric_context_suspects` entry; the script's `is_load_bearing_hint` is a hint, not a verdict)] [both]
 
-### AUTHENTICITY (Step 6 — affirmative checks vs brand voice)
-- [Brand-specific check 1]: PRESENT / ABSENT / PARTIAL — [evidence]
+### AUTHENTICITY (Step 6: affirmative checks vs brand voice)
+- [Brand-specific check 1]: PRESENT / ABSENT / PARTIAL ([evidence])
 - (Continue for all brand-affirmative checks loaded in Step 6)
 
-**Over-polish warning signs:** [N of 6 present — list]
+**Over-polish warning signs:** [N of 6 present (list)]
 **Brand anti-patterns triggered:** [list, or "None"]
 
-### CROSS-ARTIFACT (Step 7 — only if 3+ artifacts in arc)
+### CROSS-ARTIFACT (Step 7: only if 3+ artifacts in arc)
 - **Arc identifier:** [name]
 - **Vocabulary concentrations across arc:** [terms with cross-piece count, flagged ones marked]
-- **Diversity verdict:** [PASS / FLAG — recommended substitutions if FLAG]
+- **Diversity verdict:** [PASS / FLAG (recommended substitutions if FLAG)]
 
 ### CONTENT-TYPE STRUCTURAL CHECKS (Step 3 rules applied)
-- [Rule 1 from loaded rule source]: PASS / FAIL — [evidence]
+- [Rule 1 from loaded rule source]: PASS / FAIL ([evidence])
 
 ---
 
@@ -439,7 +439,7 @@ Decision: keep load-bearing instances. Convert generic ones to direct statement.
 
 ### Discrimination 2: Acceptable em-dash use vs filler em-dash
 
-The default brand policy is DEFAULT ZERO -- each em-dash must individually earn a load-bearing use. (Configure a stricter HARD BAN or a more lenient RARE-USE per brand in `references/brand-voice-routing.md` section 3.)
+The default brand policy is DEFAULT ZERO: each em-dash must individually earn a load-bearing use. (Configure a stricter HARD BAN or a more lenient RARE-USE per brand in `references/brand-voice-routing.md` section 3.)
 
 **LOAD-BEARING (keep):**
 - Acronym definition on first use
@@ -449,7 +449,7 @@ The default brand policy is DEFAULT ZERO -- each em-dash must individually earn 
 **FILLER (remove):**
 - Filler between independent clauses where a period works: replace with period
 - Listing items with surrounding em-dashes: replace with parentheses or colon
-- "X -- nothing more" generic emphasis: replace with a period for punch
+- A dangling "nothing more" emphasis tag tacked on after a dash: replace with a period for punch
 
 **Em-dash exemption schema (applies regardless of brand policy):** Three classes are EXEMPT and must never be altered:
 
@@ -469,11 +469,11 @@ Everything else (authored em-dash punctuation in prose) falls under the brand's 
 grep -nE '—|–|[a-zA-Z]--[a-zA-Z]' {draft-file}
 ```
 
-For each hit, classify against the exemption schema: EXEMPT (quote / title / code) -> leave it, log the reason; SAFE-SUBSTITUTION (en-dash range) -> replace with hyphen, log; NON-EXEMPT authored punctuation -> rewrite the sentence, log. List every hit and disposition in the QC report under MEASURED -- Voice.
+For each hit, classify against the exemption schema: EXEMPT (quote / title / code) -> leave it, log the reason; SAFE-SUBSTITUTION (en-dash range) -> replace with hyphen, log; NON-EXEMPT authored punctuation -> rewrite the sentence, log. List every hit and disposition in the QC report under MEASURED: Voice.
 
 ### Discrimination 3: Calibrated hedging vs template hedging
 
-Calibrated hedging (steel-manning, bounded uncertainty with a named source) is signature voice. The anti-hedging discourse over-pivots to "all hedging is bad" -- do not let that flatten the voice.
+Calibrated hedging (steel-manning, bounded uncertainty with a named source) is signature voice. The anti-hedging discourse over-pivots to "all hedging is bad"; do not let that flatten the voice.
 
 **CALIBRATED (keep):**
 - Steel-mans the opposing view explicitly
@@ -499,32 +499,32 @@ This skill is a finalize-time check. It does not gate ideation. If the operator 
 
 ### scripts/
 
-All three scripts are stdlib-only (no third-party imports) and run directly via `python3` -- no virtualenv required.
+All three scripts are stdlib-only (no third-party imports) and run directly via `python3`, no virtualenv required.
 
-- `scripts/measure_voice_metrics.py` — Programmatic Tier-0/1/2/3 grep, em-dash and double-hyphen counts, contraction-rate calculation, sentence-length variance, antithesis pattern density (7 patterns incl. 3 cross-sentence forms), tricolon count, hedging template detection, LinkedIn template-opener detection, first-person-operator density, specificity-anchor density, calibrated soft-take detection, invented-vocab concentration, word-swap hits, brand-specific-ban hits. Outputs JSON per the Step 4a schema. Reads `authenticity-checklist.md` and `references/brand-voice-routing.md` at runtime. Composes EFFECTIVE per-content-type thresholds via the `compose_effective_thresholds()` function. Named-entity allowlist surfaceable via `--heuristic-allowlist <path>` (the `DEFAULT_NAMED_ALLOWLIST` constant ships EMPTY -- supply your own).
-- `scripts/measure_readability.py` — Tier-R Readability layer. Pure-stdlib FK Grade Level, Flesch Reading Ease, Gunning Fog, sentence/syllable/polysyllabic counts. Reads the matrix from `references/readability-targets.md` and Tier-R Bank 1 (ON by default) + Bank 2 (OFF by default per `--enable-bank-2`) from `authenticity-checklist.md` at runtime. Returns verdict with WEAK-row `verdict_advisory` tag. Implements the Metaphoric Isolation Rule as a HINT. Bank scans use a line-preserving scannable body so jargon in URLs / code blocks doesn't false-fire.
-- `scripts/cross_artifact_diversity.py` — Reads an explicit `--files` list (primary mode) or a session journal (`--session-id`, optional) for artifacts in a content arc, runs vocabulary concentration across them, returns JSON with flagged concentrations. Default threshold: term appears in >= 4 of 5 artifacts with cumulative count > 20.
+- `scripts/measure_voice_metrics.py`: Programmatic Tier-0/1/2/3 grep, em-dash and double-hyphen counts, contraction-rate calculation, sentence-length variance, antithesis pattern density (7 patterns incl. 3 cross-sentence forms), tricolon count, hedging template detection, LinkedIn template-opener detection, first-person-operator density, specificity-anchor density, calibrated soft-take detection, invented-vocab concentration, word-swap hits, brand-specific-ban hits. Outputs JSON per the Step 4a schema. Reads `authenticity-checklist.md` and `references/brand-voice-routing.md` at runtime. Composes EFFECTIVE per-content-type thresholds via the `compose_effective_thresholds()` function. Named-entity allowlist surfaceable via `--heuristic-allowlist <path>` (the `DEFAULT_NAMED_ALLOWLIST` constant ships EMPTY, so supply your own).
+- `scripts/measure_readability.py`: Tier-R Readability layer. Pure-stdlib FK Grade Level, Flesch Reading Ease, Gunning Fog, sentence/syllable/polysyllabic counts. Reads the matrix from `references/readability-targets.md` and Tier-R Bank 1 (ON by default) + Bank 2 (OFF by default per `--enable-bank-2`) from `authenticity-checklist.md` at runtime. Returns verdict with WEAK-row `verdict_advisory` tag. Implements the Metaphoric Isolation Rule as a HINT. Bank scans use a line-preserving scannable body so jargon in URLs / code blocks doesn't false-fire.
+- `scripts/cross_artifact_diversity.py`: Reads an explicit `--files` list (primary mode) or a session journal (`--session-id`, optional) for artifacts in a content arc, runs vocabulary concentration across them, returns JSON with flagged concentrations. Default threshold: term appears in >= 4 of 5 artifacts with cumulative count > 20.
 
 ### references/
 
-- `references/tier-s-structural-patterns.md` — Discrimination framework for the seven Tier-S structural patterns. Per-pattern: definition, AI-tell version, load-bearing version, discrimination criteria, edit recommendations. (Step 5)
-- `references/content-type-taxonomy.md` — Maps content types to their rule sources + platform sensitivity. (Step 3)
-- `references/brand-voice-routing.md` — Maps brand context to the voice doc path + per-brand override rules (em-dash policy, contraction floor, word swaps, bans). (Step 2)
-- `references/brand-voice-thresholds.json` — Script-only numeric sidecar for em-dash density / contraction floors. NOT agent-facing (numbers leak into drafts as targets).
-- `references/flow-and-authenticity-checks.md` — Per-brand affirmative checklist. The positive-check equivalent of the cliche bank. (Step 6)
-- `references/readability-targets.md` — Tier-R per-content-type FK grade range, jargon density limit, source-strength rating. (Step 3 + Step 5)
+- `references/tier-s-structural-patterns.md`: Discrimination framework for the seven Tier-S structural patterns. Per-pattern: definition, AI-tell version, load-bearing version, discrimination criteria, edit recommendations. (Step 5)
+- `references/content-type-taxonomy.md`: Maps content types to their rule sources + platform sensitivity. (Step 3)
+- `references/brand-voice-routing.md`: Maps brand context to the voice doc path + per-brand override rules (em-dash policy, contraction floor, word swaps, bans). (Step 2)
+- `references/brand-voice-thresholds.json`: Script-only numeric sidecar for em-dash density / contraction floors. NOT agent-facing (numbers leak into drafts as targets).
+- `references/flow-and-authenticity-checks.md`: Per-brand affirmative checklist. The positive-check equivalent of the cliche bank. (Step 6)
+- `references/readability-targets.md`: Tier-R per-content-type FK grade range, jargon density limit, source-strength rating. (Step 3 + Step 5)
 
 ### External canonical reference (do NOT duplicate; reference only)
 
-- `docs/reference/shared/authenticity-checklist.md` — universal Tier-0/1/2 cliche banks PLUS Tier-R word banks. Single canonical source; the scripts read it at runtime.
+- `docs/reference/shared/authenticity-checklist.md`: universal Tier-0/1/2 cliche banks PLUS Tier-R word banks. Single canonical source; the scripts read it at runtime.
 
 ## Integration
 
 ### Callers (skills/agents that invoke this skill)
 
-- `content-writer` agent — auto-runs this skill at finalize-time on every draft before declaring done
-- `content-drafting` skill — runs as the post-draft QC step
-- Main session — operator-invokable via `/content-authenticity {file-or-content}` for spot-checks
+- `content-writer` agent: auto-runs this skill at finalize-time on every draft before declaring done
+- `content-drafting` skill: runs as the post-draft QC step
+- Main session: operator-invokable via `/content-authenticity {file-or-content}` for spot-checks
 
 ### Cross-references
 

@@ -7,7 +7,7 @@ user-invocable: true
 
 # New PRD
 
-Create a Product Requirements Document (PRD) that specifies requirements before you build. A PRD bridges the gap between "an idea" and "design/build" — it captures WHAT you're making and WHY, so the design and the build don't drift.
+Create a Product Requirements Document (PRD) that specifies requirements before you build. A PRD bridges the gap between "an idea" and "design/build": it captures WHAT you're making and WHY, so the design and the build don't drift.
 
 **Key feature:** an interview-based approach. The skill asks a focused set of probing questions before writing anything. That produces a more complete, battle-tested spec than writing a PRD from a one-line idea.
 
@@ -26,8 +26,8 @@ Use this skill before:
 
 Parse from `$ARGUMENTS` or gather via questions:
 
-1. **Concept** (required) — name or short description of what you're building
-2. **Type** (optional) — one of: feature, tool, offer, project. If not provided, ask.
+1. **Concept** (required): name or short description of what you're building
+2. **Type** (optional): one of feature, tool, offer, project. If not provided, ask.
 
 ---
 
@@ -39,7 +39,7 @@ Parse from `$ARGUMENTS` or gather via questions:
 
 1. **Parse the input** for the concept name and type.
 2. **If the type is unclear, ask:**
-   - "What kind of thing is this — a feature, a tool, an offer, or a project?"
+   - "What kind of thing is this: a feature, a tool, an offer, or a project?"
    - "Who is it for?"
    - "What problem does it solve?"
 3. **Load any existing context** the user points you at.
@@ -49,15 +49,15 @@ Parse from `$ARGUMENTS` or gather via questions:
 **Goal:** Surface hidden requirements, edge cases, and assumptions through focused questioning.
 
 **Method:** Use the `AskUserQuestion` tool. Ask 2-4 questions at a time, batching related ones. Questions should be:
-- **Non-obvious** — not "what color is the button?" but "what happens if this fails overnight?"
-- **Probing** — surface second-order consequences and assumptions.
+- **Non-obvious:** not "what color is the button?" but "what happens if this fails overnight?"
+- **Probing:** surface second-order consequences and assumptions.
 
-This skill runs a **quick interview** — roughly 5-10 essential questions. Cover Problem, Success, and Testing always, plus 1-2 of the other dimensions where the concept warrants it. Don't over-interrogate a simple idea.
+This skill runs a **quick interview** of roughly 5-10 essential questions. Cover Problem, Success, and Testing always, plus 1-2 of the other dimensions where the concept warrants it. Don't over-interrogate a simple idea.
 
 **Interview dimensions (pull the questions that fit):**
 
 #### 1. Problem & Context
-- "What's the real problem here — not the symptom, the root cause?"
+- "What's the real problem here: not the symptom, the root cause?"
 - "Who feels this pain most? When does it hurt most?"
 - "What's the cost of NOT solving it?"
 - "Why now?"
@@ -104,25 +104,25 @@ Conclude when you're confident you can write a complete PRD.
 
 **Goal:** Organize the interview into PRD structure.
 
-**Boundary check:** If you find yourself writing step-by-step build instructions (file paths, code snippets), stop — that belongs in a plan, not the PRD. PRDs define WHAT and WHY; plans define HOW. See `.claude/rules/planning-lifecycle.md`.
+**Boundary check:** If you find yourself writing step-by-step build instructions (file paths, code snippets), stop. That belongs in a plan, not the PRD. PRDs define WHAT and WHY; plans define HOW. See `.claude/rules/planning-lifecycle.md`.
 
 Populate each section from the interview:
 
-1. **Problem Statement** — synthesize from Problem & Context; include the cost of inaction.
-2. **Objectives** — from Success & Measurement; make them specific and measurable.
-3. **Requirements** — from User, Edge Case, and Testing answers; cover the happy path AND error handling. Use `- [ ] FR-N: description` format (checked off as features ship).
-4. **Scope** — In: core functionality. Out: explicit exclusions plus deferred nice-to-haves.
-5. **Success Criteria** — from Success & Measurement; include leading and lagging indicators.
-6. **Risks** — from Devil's Advocate and Edge Cases; include mitigations where discussed.
-7. **Open Questions** — unresolved items and assumptions to validate.
-8. **Test Cases & Quality Gates** — define test cases with input, expected output, and pass/fail criteria; specify the graduated-execution pattern from `.claude/rules/quality-gates.md`. For AI outputs, define what "correct" looks like and the calibration criteria.
+1. **Problem Statement:** synthesize from Problem & Context; include the cost of inaction.
+2. **Objectives:** from Success & Measurement; make them specific and measurable.
+3. **Requirements:** from User, Edge Case, and Testing answers; cover the happy path AND error handling. Use `- [ ] FR-N: description` format (checked off as features ship).
+4. **Scope:** In: core functionality. Out: explicit exclusions plus deferred nice-to-haves.
+5. **Success Criteria:** from Success & Measurement; include leading and lagging indicators.
+6. **Risks:** from Devil's Advocate and Edge Cases; include mitigations where discussed.
+7. **Open Questions:** unresolved items and assumptions to validate.
+8. **Test Cases & Quality Gates:** define test cases with input, expected output, and pass/fail criteria; specify the graduated-execution pattern from `.claude/rules/quality-gates.md`. For AI outputs, define what "correct" looks like and the calibration criteria.
 
 ### Phase 4: Generate PRD
 
 1. **Load the template** from `templates/prd.md`.
 2. **Populate it** with the gathered information.
-3. **Include interview highlights** — a few key quotes or insights.
-4. **Review for completeness** — every section should have real content.
+3. **Include interview highlights:** a few key quotes or insights.
+4. **Review for completeness:** every section should have real content.
 5. **Add the date and owner.**
 
 ### Phase 5: Save and Handoff
@@ -165,7 +165,7 @@ After generating the PRD, display:
 - **Key Requirements:** [3-5 top requirements]
 
 ### Recommended Next Step
-[Move to a Plan, or hand off to an agent — name which.]
+[Move to a Plan, or hand off to an agent; name which.]
 
 ### Open Questions
 [Any unresolved questions that need attention]
@@ -193,7 +193,7 @@ Asks: who it's for, what's in scope, what "wildly successful" looks like, what t
 
 | Document | When to Load |
 |----------|--------------|
-| `templates/prd.md` | Always — the base template |
+| `templates/prd.md` | Always (the base template) |
 | `.claude/rules/planning-lifecycle.md` | When deciding ceremony / next-step routing |
 | `.claude/rules/quality-gates.md` | When writing the Test Cases & Quality Gates section |
 

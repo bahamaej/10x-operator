@@ -86,9 +86,9 @@ If any required information is missing, ask the user before proceeding.
 
    > **Note:** `memory: project` gives the agent persistent memory at `.claude/agent-memory/<name>/`. The agent can read/write files there to accumulate knowledge across sessions.
 
-   > **Note:** `skills: [security-baseline]` is MANDATORY for all agents. This skill provides prompt injection defense, data handling rules, and trust boundaries. Rules files do NOT load for subagents -- only skills listed in frontmatter are available. Never omit this field.
+   > **Note:** `skills: [security-baseline]` is MANDATORY for all agents. This skill provides prompt injection defense, data handling rules, and trust boundaries. Rules files do NOT load for subagents; only skills listed in frontmatter are available. Never omit this field.
 
-   > **Hooks are optional and omitted by default.** If you later want lifecycle hooks (e.g. a `Stop` hook), add them only with a portable, fail-open command — `command: "test -f \"$CLAUDE_PROJECT_DIR/.claude/scripts/your-hook.sh\" && bash \"$CLAUDE_PROJECT_DIR/.claude/scripts/your-hook.sh\" || true"` — so a missing script never blocks the agent. Never hardcode a bare repo-relative script path into generated agents; on a fresh clone that path may not exist.
+   > **Hooks are optional and omitted by default.** If you later want lifecycle hooks (e.g. a `Stop` hook), add them only with a portable, fail-open command (`command: "test -f \"$CLAUDE_PROJECT_DIR/.claude/scripts/your-hook.sh\" && bash \"$CLAUDE_PROJECT_DIR/.claude/scripts/your-hook.sh\" || true"`) so a missing script never blocks the agent. Never hardcode a bare repo-relative script path into generated agents; on a fresh clone that path may not exist.
 
 3. **Include IWO sections:**
    - Purpose with Mission Statement
@@ -108,7 +108,7 @@ If any required information is missing, ask the user before proceeding.
    ```markdown
    | [Task pattern this agent handles] | `[agent-name]` | [trigger keywords] |
    ```
-3. **Keep the routing table the single source of truth** for which agent handles which work — the main session reads it to decide delegation.
+3. **Keep the routing table the single source of truth** for which agent handles which work; the main session reads it to decide delegation.
 
 ### Phase 5: Confirm & Report
 
@@ -153,8 +153,8 @@ Use subagent [agent-name] to [example task]
 ## Reference Documents
 
 Before generating, consult:
-- `CLAUDE.md` -- the routing table, existing agents, and operating conventions
-- An existing agent in `.claude/agents/` -- format reference for IWO structure
+- `CLAUDE.md`: the routing table, existing agents, and operating conventions
+- An existing agent in `.claude/agents/`: format reference for IWO structure
 
 ---
 

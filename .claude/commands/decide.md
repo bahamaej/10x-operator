@@ -1,5 +1,5 @@
 ---
-description: Make a hard call, rank competing work, stress-test a plan, or audit where your time is going -- via the decision-toolkit skill.
+description: Make a hard call, rank competing work, stress-test a plan, or audit where your time is going, via the decision-toolkit skill.
 argument-hint: "[decide|prioritize|premortem|focus-audit] [topic]"
 ---
 

@@ -21,17 +21,17 @@
 
 ## Content Overview
 
-**Subject Line Direction:** [Theme or angle — final subject refined in the draft]
+**Subject Line Direction:** [Theme or angle; final subject refined in the draft]
 
-**Preheader Text:** [Preview text after the subject — 40-100 chars]
+**Preheader Text:** [Preview text after the subject, 40-100 chars]
 
-**Core Message:** [One sentence — what's this email about?]
+**Core Message:** [One sentence: what's this email about?]
 
 ---
 
 ## Target Audience
 
-**Primary Segment:** [Your audience segment — define these in business/brand/voice.md]
+**Primary Segment:** [Your audience segment; define these in business/brand/voice.md]
 
 **Subscriber Segment:** [Which list or segment?]
 
@@ -69,7 +69,7 @@
 **Supporting Points:**
 1. [Point 1]
 2. [Point 2]
-3. [Point 3 — optional]
+3. [Point 3 (optional)]
 
 **Closing:** [How do you end? Personal sign-off, urgency, etc.]
 
@@ -131,11 +131,11 @@
 
 Provide 3-5 subject line directions:
 
-1. [Option 1 — primary angle]
-2. [Option 2 — curiosity angle]
-3. [Option 3 — benefit angle]
-4. [Option 4 — optional]
-5. [Option 5 — optional]
+1. [Option 1: primary angle]
+2. [Option 2: curiosity angle]
+3. [Option 3: benefit angle]
+4. [Option 4 (optional)]
+5. [Option 5 (optional)]
 
 ---
 

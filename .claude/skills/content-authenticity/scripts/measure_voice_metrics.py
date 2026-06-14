@@ -6,7 +6,7 @@ Programmatic voice-metrics measurement for the content-authenticity skill (Step 
 
 Replaces self-attesting QC. Counts what is countable; the skill's reasoning layer
 (Steps 5-6) applies discrimination on top. This script does NOT classify
-load-bearing-vs-filler -- it MEASURES.
+load-bearing-vs-filler. It MEASURES.
 
 Word banks (Tier-0/1/2/3) are parsed at runtime from
 `docs/reference/shared/authenticity-checklist.md`.
@@ -20,7 +20,7 @@ Per-content-type modifiers (subject-line stricter rules, em-dash hard cap,
 aggregation window for contraction floor) compose on top per the skill's
 `references/content-type-taxonomy.md`.
 
-Stdlib only -- no third-party imports. Run directly with python3:
+Stdlib only, no third-party imports. Run directly with python3:
 
     python3 .claude/skills/content-authenticity/scripts/measure_voice_metrics.py \
         --content {file-path-or-stdin} \
@@ -67,7 +67,7 @@ def find_repo_root(start: Path) -> Path:
          `CLAUDE.md` marker is found.
       3. Walk upward from this script's own location for the same markers.
 
-    No hardcoded path-depth assumption -- the script lives at
+    No hardcoded path-depth assumption. The script lives at
     `.claude/skills/content-authenticity/scripts/X.py`, but discovery does not
     depend on that exact depth.
     """
@@ -119,7 +119,7 @@ def _split_tier_cell(cell: str) -> list[str]:
         return []
     # Strip parenthetical clarifications: "landscape (metaphor)" -> "landscape"
     cell = re.sub(r"\s*\([^)]*\)\s*", " ", cell).strip()
-    # Split on / and , -- but only at the top level. Quote-blocks like
+    # Split on / and , but only at the top level. Quote-blocks like
     # "enthusiastic greetings ("Hey there, savvy entrepreneurs!")" are
     # already collapsed by the paren-strip above.
     parts: list[str] = []
@@ -164,7 +164,7 @@ def load_word_banks(checklist_path: Path) -> tuple[list[str], list[str], list[st
                     continue
                 # Tier-0 table format is "word | safer alternative | why"
                 # Tier-1/2 tables are "word | word | word" all-payload
-                # Tier-3 is "avoid | use instead" -- first column only
+                # Tier-3 is "avoid | use instead"; first column only
                 if tier_num == "0":
                     sections[tier_num].extend(_split_tier_cell(cells[0]))
                     break
@@ -218,19 +218,19 @@ def load_brand_overrides(routing_path: Path, brand: str) -> dict:
     values that drive QC verdicts.
 
     Numeric thresholds (em-dash density target, hard cap, contraction floor)
-    are read from the JSON sidecar -- these are SCRIPT-ONLY and NOT surfaced
+    are read from the JSON sidecar. These are SCRIPT-ONLY and NOT surfaced
     in agent-facing files because exposing numbers to draft-time LLM context
     creates a "budget to fill" rather than a "ceiling to stay under" bias.
 
     Qualitative rules (em_dash_policy keyword, word_swaps, brand_specific_bans)
-    are read from brand-voice-routing.md section 3 -- those are intentionally
+    are read from brand-voice-routing.md section 3; those are intentionally
     agent-readable as briefing-time guidance.
 
     Returns a dict with keys:
         em_dash_density_target_per_1k_words: float | None  (FROM JSON SIDECAR)
         em_dash_hard_cap_per_page: int | None              (FROM JSON SIDECAR)
         contraction_floor_pct_default: float | None        (FROM JSON SIDECAR)
-        contraction_floor_pct_all_values: list[float] | None (DIAGNOSTIC -- FROM JSON)
+        contraction_floor_pct_all_values: list[float] | None (DIAGNOSTIC, FROM JSON)
         em_dash_policy: str | None                         (FROM brand-voice-routing.md, qualitative)
         word_swaps: list[(from, to)]                       (FROM brand-voice-routing.md)
         brand_specific_bans: list[str]                     (FROM brand-voice-routing.md)
@@ -303,10 +303,10 @@ def load_brand_overrides(routing_path: Path, brand: str) -> dict:
         sec_end = sec_start + (end_match.start() if end_match else len(text) - sec_start)
         section = text[sec_start:sec_end]
 
-    # Em-dash policy keyword (qualitative -- read from brand-voice-routing.md
+    # Em-dash policy keyword (qualitative; read from brand-voice-routing.md
     # for the QC report's REASONED section header). The numeric thresholds
     # come from the JSON sidecar (loaded above). The keyword-derived defaults
-    # below are FALLBACK only -- they fire when the JSON sidecar didn't
+    # below are FALLBACK only; they fire when the JSON sidecar didn't
     # populate the values.
     em_dash_row = re.search(r"Em-dash\s+policy.*?\|\s*\*\*([^*]+)\*\*", section, re.IGNORECASE | re.DOTALL)
     if em_dash_row and not overrides["em_dash_policy"]:
@@ -331,7 +331,7 @@ def load_brand_overrides(routing_path: Path, brand: str) -> dict:
         if cap_row:
             overrides["em_dash_hard_cap_per_page"] = int(cap_row.group(1))
 
-    # Contraction floor -- JSON sidecar wins; regex fires ONLY as fallback when
+    # Contraction floor: JSON sidecar wins; regex fires ONLY as fallback when
     # JSON didn't populate the values. The contraction-floor row remains in
     # brand-voice-routing.md as qualitative briefing-time guidance.
     if overrides["contraction_floor_pct_default"] is None or overrides["contraction_floor_pct_all_values"] is None:
@@ -345,7 +345,7 @@ def load_brand_overrides(routing_path: Path, brand: str) -> dict:
                 if overrides["contraction_floor_pct_all_values"] is None:
                     overrides["contraction_floor_pct_all_values"] = sorted(set(pcts))
 
-    # Word swaps (Tier-2 enforcement) -- extract `from` -> `to` pairs from prose
+    # Word swaps (Tier-2 enforcement): extract `from` -> `to` pairs from prose
     swaps_row = re.search(r"Word\s+swaps[^|]*\|([^|]+)\|", section, re.IGNORECASE | re.DOTALL)
     if swaps_row:
         swap_text = swaps_row.group(1)
@@ -380,7 +380,7 @@ def load_brand_overrides(routing_path: Path, brand: str) -> dict:
 # extending these tables (keep the script and brand-voice-thresholds.json in
 # sync when you do).
 #
-# Key: (brand_lower, content_type_lower) -- falls back to (brand_lower, "*") if
+# Key: (brand_lower, content_type_lower); falls back to (brand_lower, "*") if
 # specific content_type not listed, then to ("default", "*"), then to the
 # brand-level default parsed from the sidecar.
 #
@@ -452,7 +452,7 @@ def compose_effective_thresholds(
         effective_em_dash_target_per_1k_words: float
             The OPERATIVE density target. Tighter of brand x content-type wins.
         effective_em_dash_hard_cap_per_page: int | None
-            Per-page hard cap (multi-page artifacts) -- content-type-specific.
+            Per-page hard cap (multi-page artifacts); content-type-specific.
         effective_contraction_floor_pct: float
             The OPERATIVE floor for this brand x content-type pair.
         contraction_aggregation_window: str
@@ -560,7 +560,7 @@ def compose_effective_thresholds(
 def split_frontmatter(text: str) -> tuple[dict, str, int]:
     """
     If text starts with `---\n...\n---\n`, parse YAML-ish frontmatter (key: value lines
-    only -- we don't need full YAML) and return (frontmatter_dict, body, body_start_line).
+    only, we don't need full YAML) and return (frontmatter_dict, body, body_start_line).
 
     body_start_line is the 1-indexed line where the body begins (after closing ---).
     """
@@ -761,7 +761,7 @@ def measure_word_hits(body: str, body_start_line: int, banks: dict[str, list[str
                 continue
             # Use word-boundary regex for single-word terms
             if " " in term_l or "-" in term_l:
-                # phrase match -- escape regex specials
+                # phrase match; escape regex specials
                 pattern = re.compile(r"(?<![A-Za-z])" + re.escape(term_l) + r"(?![A-Za-z])")
             else:
                 pattern = re.compile(r"\b" + re.escape(term_l) + r"\b")
@@ -920,7 +920,7 @@ ANTITHESIS_PATTERNS: list[tuple[str, re.Pattern, str]] = [
         r"\b(?:[Tt]hat|[Tt]his|[Ww]hat)\s*(?:'s|\s+is|\s+was)\s+not\s+[^.!?]{1,200}?[.!?][\"'”’]?\s+(?:[Ii]t|[Tt]hat|[Tt]his)\s*(?:'s|\s+is|\s+was)\s+",
     ), "body"),
     # NOTE: an "instead of X, Y (inversion)" pattern was considered and REJECTED
-    # for precision -- it counted ordinary substitution clauses as antithesis.
+    # for precision; it counted ordinary substitution clauses as antithesis.
     # The strict X-not-Y form plus the cross-sentence patterns above carry recall.
 ]
 
@@ -1079,8 +1079,8 @@ def measure_linkedin_template_openers(body: str, body_start_line: int) -> list[d
 
 
 # First-person operator verbs per flow-and-authenticity section 2.
-# First-person evidentiary verbs -- they cite what the author DID, not what the
-# author THINKS -- part of the builder-identity signal. Generic first-person
+# First-person evidentiary verbs. They cite what the author DID, not what the
+# author THINKS, and form part of the builder-identity signal. Generic first-person
 # narrative verbs (sat, watched, studied) are EXCLUDED for precision: they fire
 # on non-builder prose and aren't inherently builder-evidence.
 OPERATOR_VERBS: set[str] = {
@@ -1114,7 +1114,7 @@ def measure_first_person_operator(body: str) -> int:
 SPECIFIC_NUMBER_RE = re.compile(r"\b(?<!\.)\d+(?:[.,]\d+)*(?:%|k|K|m|M|B|bn|x|×)?\b")
 DATED_EVENT_RE = re.compile(r"\b20\d{2}-\d{2}-\d{2}\b|\b20\d{2}(?:\s+[A-Z][a-z]+)?\b")
 
-# Capitalized multi-word spans -- conservative heuristic for named entities.
+# Capitalized multi-word spans: conservative heuristic for named entities.
 NAMED_ENTITY_MULTI_RE = re.compile(
     r"\b[A-Z][A-Za-z]+(?:[\s\-]+(?:of|and|&|the|for)?\s*[A-Z][A-Za-z]+)+\b"
 )
@@ -1127,7 +1127,7 @@ CODE_ARTIFACT_RE = re.compile(
     re.IGNORECASE,
 )
 
-# Heuristic allowlist of known tool/org/person names. Ships EMPTY -- supply your
+# Heuristic allowlist of known tool/org/person names. Ships EMPTY; supply your
 # own via --heuristic-allowlist <path> (one term per line). This keeps the
 # named-entity specificity heuristic auditable and avoids baking any private
 # named individuals or organizations into the public default.
@@ -1160,7 +1160,7 @@ def measure_specificity_anchor_density(
 
     The named_allowlist parameter accepts a list of known tool/org/person names
     (loaded via --heuristic-allowlist or the empty DEFAULT_NAMED_ALLOWLIST). It is
-    an explicit heuristic surface -- not a silent inference -- so the QC report
+    an explicit heuristic surface (not a silent inference), so the QC report
     can audit what the script considered "named."
     """
     if allowlist is None:
@@ -1200,7 +1200,7 @@ def measure_specificity_anchor_density(
     }
 
 
-# Calibrated soft-take signature -- bounded uncertainty constructions
+# Calibrated soft-take signature: bounded uncertainty constructions
 CALIBRATED_SOFT_TAKE_PATTERNS: list[re.Pattern] = [
     re.compile(r"\b(?:i\s+am|i'm)\s+biased\s+(?:because|by|toward)\b", re.IGNORECASE),
     re.compile(r"\bi\s+might\s+be\s+wrong\s+(?:here|about|on)\b", re.IGNORECASE),
@@ -1229,7 +1229,7 @@ def measure_invented_vocab(body: str, top_n: int = 10) -> list[dict]:
     Identify high-frequency non-stopword terms (>5 occurrences) that are not
     standard English high-frequency words. Returns top-N by count.
 
-    NOT a hand-curated list -- derived per-piece by frequency.
+    NOT a hand-curated list; derived per-piece by frequency.
     """
     tokens = [t.lower() for t in re.findall(r"\b[a-zA-Z]{4,}\b", body)]
     counts: Counter[str] = Counter()
@@ -1291,7 +1291,7 @@ def measure_brand_specific_ban_hits(
 ) -> list[dict]:
     """
     Count hits for each brand-specific ban term loaded from brand-voice-routing
-    section 3 Brand-specific bans row. Flat ban list -- no replacement suggestion.
+    section 3 Brand-specific bans row. Flat ban list, no replacement suggestion.
     """
     lines = body.split("\n")
     body_lower_lines = [ln.lower() for ln in lines]
@@ -1503,7 +1503,7 @@ Examples:
         "word_swap_hits": word_swap_hits,
         "brand_specific_ban_hits": brand_specific_ban_hits,
         "brand_overrides_applied": {
-            # EFFECTIVE (operative) thresholds -- composed from brand-level
+            # EFFECTIVE (operative) thresholds, composed from brand-level
             # values + per-content-type modifiers. These are what verdicts
             # are computed against.
             "effective_em_dash_target_per_1k_words":
@@ -1514,7 +1514,7 @@ Examples:
                 effective["effective_contraction_floor_pct"],
             "contraction_aggregation_window":
                 effective["contraction_aggregation_window"],
-            # DIAGNOSTIC -- brand-level values BEFORE per-content-type composition.
+            # DIAGNOSTIC: brand-level values BEFORE per-content-type composition.
             "diagnostic_brand_em_dash_target_per_1k_words":
                 overrides["em_dash_density_target_per_1k_words"],
             "diagnostic_brand_em_dash_hard_cap_per_page":

@@ -33,9 +33,9 @@ Identify what is already written for this domain before you write any synthesis:
 
 List every term, concept, and structural choice in the synthesis in one of three buckets:
 
-- **Adopted verbatim** — canonical terms kept as-is (no action needed).
-- **Inherited-source divergences** — terms from older drafts or upstream docs that conflict with canonical. Flag each as a decision, never silently absorb it.
-- **Research-surfaced proposals** — new terms or patterns that emerged from this work and are not yet canonical. Flag each as a proposal, never silently drop it.
+- **Adopted verbatim:** canonical terms kept as-is (no action needed).
+- **Inherited-source divergences:** terms from older drafts or upstream docs that conflict with canonical. Flag each as a decision, never silently absorb it.
+- **Research-surfaced proposals:** new terms or patterns that emerged from this work and are not yet canonical. Flag each as a proposal, never silently drop it.
 
 ### 3. For each divergence: recommendation + reasoning, then you decide
 
@@ -43,7 +43,7 @@ For every divergence or proposal, include a recommended disposition plus 1-3 sen
 
 | Disposition | Meaning | When to recommend |
 |---|---|---|
-| **ADOPT** | Update canonical docs; propagate the new term everywhere | The new wording is measurably better — clearer, resolves a known ambiguity |
+| **ADOPT** | Update canonical docs; propagate the new term everywhere | The new wording is measurably better: clearer, resolves a known ambiguity |
 | **PARK** | Valid but out of current scope; capture as future work | Real insight, doesn't affect the current deliverable |
 | **REJECT** | Conflicts with a deliberate choice; note why and move on | Contradicts an intentional architectural decision; canonical wins |
 | **DEFER** | Need more data to decide; track as an open question | Plausible but underdetermined |
@@ -103,17 +103,17 @@ Any **pricing, product spec, feature limit, plan name, tier name, credit allowan
 ### What counts as a client-facing quote
 
 - Direct text in a proposal, deck, email, or report
-- Pricing or feature claims in a recommendation ("you should use X — it costs $Y and gives Z")
+- Pricing or feature claims in a recommendation ("you should use X; it costs $Y and gives Z")
 - Side-by-side comparisons of vendors, tools, or tiers
 
 ### Forbidden sources
 
 These are NEVER sufficient on their own for a client-facing quote:
 
-1. **Training data** — outdated, no exceptions. Vendors reprice constantly.
-2. **Flat-text fetch alone** — collapses tabbed UIs, hides accordion content, and misses "Compare plans" sections. A flat fetch can return one plan while the page actually has three product tabs each with a different plan at the same price.
-3. **Search result snippets** — synthesized previews that may compress multiple SKUs into one line.
-4. **Cached research from a prior session** — pricing decay starts the day it's captured.
+1. **Training data:** outdated, no exceptions. Vendors reprice constantly.
+2. **Flat-text fetch alone:** collapses tabbed UIs, hides accordion content, and misses "Compare plans" sections. A flat fetch can return one plan while the page actually has three product tabs each with a different plan at the same price.
+3. **Search result snippets:** synthesized previews that may compress multiple SKUs into one line.
+4. **Cached research from a prior session:** pricing decay starts the day it's captured.
 
 ### Required verification path
 
@@ -131,7 +131,7 @@ If you find product-naming overlap, multiple SKUs at the same price, or tab-stru
 
 ### Recovery when wrong information has already been stated
 
-1. **Lead the correction with the wrongness clearly named** — not buried, not minimized. "I gave you the wrong number; here's the corrected one from live source X."
+1. **Lead the correction with the wrongness clearly named**, not buried, not minimized. "I gave you the wrong number; here's the corrected one from live source X."
 2. **State the live-verified value with source URL and date.**
 3. **Capture the incident as a lesson** (`knowledge/lessons/`) if it's a recurring pattern.
 

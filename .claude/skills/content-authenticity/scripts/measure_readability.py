@@ -3,7 +3,7 @@
 measure_readability.py
 ----------------------
 Programmatic Tier-R Readability measurement for the content-authenticity
-skill (Step 4). Sibling to `measure_voice_metrics.py` -- the latter measures
+skill (Step 4). Sibling to `measure_voice_metrics.py`; the latter measures
 voice tics (Tier-0/1/2/3 word banks, em-dash density, sentence variance,
 antithesis patterns, etc.); this script measures READING LEVEL and Tier-R
 word bank density.
@@ -17,7 +17,7 @@ What it computes:
   - Tier-R Bank 1 hits (universal editorial jargon, ON by default)
   - Tier-R Bank 2 hits (engineering-metaphor decoration, OFF by default)
   - Metaphoric context suspects (per word: surrounding +/-20-word context for
-    Step 5 reasoning -- the script does NOT classify load-bearing vs
+    Step 5 reasoning; the script does NOT classify load-bearing vs
     decoration; it surfaces candidates)
   - Verdict per readability-targets.md section 4: PASS / FLAG-with-context /
     REVISION-RECOMMENDED / ACCESSIBILITY-RISK / UNSCORABLE
@@ -28,7 +28,7 @@ The matrix is read at runtime from
 The Tier-R word banks are read from
 `docs/reference/shared/authenticity-checklist.md` section "Tier-R: Readability Layer".
 
-Stdlib only -- no third-party imports. Run directly with python3:
+Stdlib only, no third-party imports. Run directly with python3:
 
     python3 .claude/skills/content-authenticity/scripts/measure_readability.py \\
         --content {file-path-or-stdin} \\
@@ -94,7 +94,7 @@ def normalize_body_for_readability(body: str) -> str:
 
     Drops code blocks, tables, headers, bullet markers, URLs, footnotes,
     and converts markdown links to their visible text. Keeps prose. Used
-    for FK / FRE / Gunning Fog computation only -- DOES NOT preserve line
+    for FK / FRE / Gunning Fog computation only; DOES NOT preserve line
     numbers. See `build_scannable_body()` for the line-preserving variant
     used by Bank scans and summary detection.
     """
@@ -133,7 +133,7 @@ def build_scannable_body(body: str) -> str:
     text = _URL_RE.sub(_to_spaces_preserving_newlines, text)
     text = _TABLE_ROW_RE.sub(_to_spaces_preserving_newlines, text)
     text = _FOOTNOTE_RE.sub(_to_spaces_preserving_newlines, text)
-    # Note: headers are NOT stripped -- they're scannable prose, may legitimately
+    # Note: headers are NOT stripped; they're scannable prose, may legitimately
     # contain Tier-R words AND may legitimately be a simplified-summary header.
     return text
 
@@ -281,54 +281,54 @@ def gunning_fog(total_words: int, total_sentences: int, complex_words: int) -> f
 # slug, and maps common CLI aliases (the same content_type values used by
 # measure_voice_metrics.py and content-type-taxonomy.md) to those slugs.
 CONTENT_TYPE_NORMALIZATION: dict[str, str] = {
-    # Email family -- STRONG
+    # Email family: STRONG
     "email": "email",
     "email-newsletter": "email",
     "email-sequence": "email",
     "email-transactional": "email",
     "client-email": "email",
     "newsletter": "email",
-    # Educational blog -- STRONG
+    # Educational blog: STRONG
     "blog-educational": "blog-educational",
     "educational-blog": "blog-educational",
     "pathway-lesson": "blog-educational",
-    # LinkedIn feed -- WEAK
+    # LinkedIn feed: WEAK
     "linkedin-feed": "linkedin-feed",
     "linkedin-post": "linkedin-feed",
     "linkedin-carousel": "linkedin-feed",
     "li-feed": "linkedin-feed",
-    # LinkedIn long-form / Newsletter -- WEAK
+    # LinkedIn long-form / Newsletter: WEAK
     "linkedin-long-form": "linkedin-long-form",
     "linkedin-newsletter": "linkedin-long-form",
     "li-long-form": "linkedin-long-form",
-    # X single post -- WEAK
+    # X single post: WEAK
     "x-single": "x-single",
     "x-post": "x-single",
     "twitter-single": "x-single",
-    # X thread -- WEAK
+    # X thread: WEAK
     "x-thread": "x-thread",
     "twitter-thread": "x-thread",
-    # X long-form article -- WEAK
+    # X long-form article: WEAK
     "x-long-form": "x-long-form-article",
     "x-long-form-article": "x-long-form-article",
     "twitter-article": "x-long-form-article",
-    # Consulting / B2B blog -- WEAK
+    # Consulting / B2B blog: WEAK
     "blog-consulting": "blog-consulting",
     "consulting-blog": "blog-consulting",
-    # Build study -- MODERATE
+    # Build study: MODERATE
     "build-study": "build-study",
     "build-excerpt": "build-study",
     "lab-note": "build-study",
-    # Case study -- MODERATE
+    # Case study: MODERATE
     "case-study": "case-study",
     "lead-magnet": "case-study",
-    # Dossier -- MODERATE
+    # Dossier: MODERATE
     "dossier": "dossier",
     "multi-page-dossier": "dossier",
     "build-dossier": "dossier",
     "capabilities-document": "dossier",
     "capabilities-dossier": "dossier",
-    # Client communication -- WEAK
+    # Client communication: WEAK
     "client-communication": "client-communication",
     "proposal": "client-communication",
     "scope-doc": "client-communication",
@@ -367,7 +367,7 @@ def normalize_content_type(raw_slug: str, brand: str) -> tuple[str, list[str]]:
         )
         return canonical, warnings
 
-    # Unknown slug -- pass through; the caller will surface UNSCORABLE
+    # Unknown slug: pass through; the caller will surface UNSCORABLE
     return lower, warnings
 
 
@@ -485,7 +485,7 @@ def load_readability_targets(targets_path: Path) -> dict[str, dict]:
     Returns a dict keyed by canonical slug. Each value:
       {
         "slug": "email",
-        "content_type_label": "Email -- newsletter, sequence, transactional",
+        "content_type_label": "Email (newsletter, sequence, transactional)",
         "fk_grade_min": 3.0,
         "fk_grade_max": 6.0,
         "flesch_ease_min": 80,
@@ -587,7 +587,7 @@ def _normalize_bank_term(raw: str) -> list[str]:
 
 # UK -> US spelling variants for Tier-R Bank 1 terms. The canonical bank uses
 # British spelling (GOV.UK Service Manual source). Real-world content frequently
-# uses American spelling -- expanding at load time catches both.
+# uses American spelling, so expanding at load time catches both.
 _UK_US_VARIANTS: dict[str, str] = {
     "incentivise": "incentivize",
     "disincentivise": "disincentivize",
@@ -827,7 +827,7 @@ def build_metaphoric_context_suspects(
 ) -> list[dict]:
     """For each Tier-R hit, surface its surrounding context + a load-bearing hint.
 
-    Does NOT classify -- captures per-instance context for Step 5 to discriminate.
+    Does NOT classify; captures per-instance context for Step 5 to discriminate.
     """
     suspects: list[dict] = []
     for hit in bank_hits:
@@ -895,10 +895,10 @@ def compute_verdict(
         components["jargon_limit_comparison"] = target_row.get("jargon_limit_comparison", "<=")
         advisory = target_row["source_strength"] == "WEAK"
 
-    # 1. UNSCORABLE -- sample too small
+    # 1. UNSCORABLE: sample too small
     if word_count < MIN_SAMPLE_WORDS:
         reasons.append(
-            f"sample size {word_count} words < {MIN_SAMPLE_WORDS} minimum -- "
+            f"sample size {word_count} words < {MIN_SAMPLE_WORDS} minimum; "
             f"mean-grade scoring suppressed; vocabulary findings only"
         )
         if target_row:
@@ -948,7 +948,7 @@ def compute_verdict(
         components["accessibility_risk"] = True
         components["accessibility_risk_reason"] = (
             f"general-audience surface ({target_row['slug']}) at FK grade {fk_grade:.2f} "
-            f"with no plain-English summary marker -- WCAG SC 3.1.5 AAA breach"
+            f"with no plain-English summary marker; WCAG SC 3.1.5 AAA breach"
         )
         reasons.append(components["accessibility_risk_reason"])
         return {
@@ -975,7 +975,7 @@ def compute_verdict(
 
     if target_row["source_strength"] == "MODERATE" and (not grade_in_band or not jargon_within_limit):
         reasons.append(
-            "source strength MODERATE -- target is sample-derived per readability-targets section 3; "
+            "source strength MODERATE; target is sample-derived per readability-targets section 3; "
             "verify against operator judgment"
         )
 
@@ -989,7 +989,7 @@ def compute_verdict(
 
     if has_suspects:
         reasons.append(
-            f"{len(metaphoric_suspects)} Tier-R word(s) with surrounding context -- "
+            f"{len(metaphoric_suspects)} Tier-R word(s) with surrounding context; "
             f"operator should discriminate load-bearing vs decoration per Metaphoric Isolation Rule"
         )
         return {

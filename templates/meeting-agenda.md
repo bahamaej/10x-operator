@@ -20,7 +20,7 @@ A flexible agenda for client and stakeholder meetings. Use the five-part flow be
 
 ## 1. Open & Acknowledge (~5 min)
 
-> "Thanks for taking the time today. I've prepared a brief agenda so we use the time well — is it okay if I walk you through it?"
+> "Thanks for taking the time today. I've prepared a brief agenda so we use the time well. Is it okay if I walk you through it?"
 
 Walk through the agenda, then get an explicit "yes" before proceeding.
 
@@ -41,7 +41,7 @@ Ask open questions and listen for the real problem underneath the stated one.
 **Goals:**
 - "What does 'wildly successful' look like in 6 months?"
 
-**Notes (capture across three lenses — technical, process, organizational):**
+**Notes (capture across three lenses: technical, process, organizational):**
 - Technical & Systems:
 - Process & Workflow:
 - Organizational & Human:

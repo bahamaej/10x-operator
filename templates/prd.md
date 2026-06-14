@@ -1,4 +1,4 @@
-# [Concept Name] — Product Requirements Document
+# [Concept Name]: Product Requirements Document
 
 ## Overview
 
@@ -44,7 +44,7 @@ What are we trying to achieve?
 
 What must this do?
 
-- [ ] [Requirement 1 — specific, measurable behavior]
+- [ ] [Requirement 1: specific, measurable behavior]
 - [ ] [Requirement 2]
 - [ ] [Requirement 3]
 
@@ -94,19 +94,19 @@ How do we know this is complete and successful?
 
 What does this rely on?
 
-- [Dependency 1 — existing system, API, tool]
+- [Dependency 1: existing system, API, tool]
 - [Dependency 2]
 
 ### Constraints
 
 What limitations exist?
 
-- [Constraint 1 — technical, business, or resource limitation]
+- [Constraint 1: technical, business, or resource limitation]
 - [Constraint 2]
 
 ### Architecture Notes
 
-[High-level notes on how this might be built. Not detailed design — just enough to validate feasibility.]
+[High-level notes on how this might be built. Not detailed design, just enough to validate feasibility.]
 
 ---
 
@@ -116,7 +116,7 @@ What could go wrong and how do we mitigate it?
 
 | Risk | Likelihood | Impact | Mitigation Strategy |
 |------|------------|--------|---------------------|
-| [Risk 1 — from pre-mortem analysis] | H/M/L | H/M/L | [How to prevent or handle] |
+| [Risk 1 (from pre-mortem analysis)] | H/M/L | H/M/L | [How to prevent or handle] |
 | [Risk 2] | H/M/L | H/M/L | [How to prevent or handle] |
 
 ---
@@ -147,9 +147,9 @@ Define the graduated execution pattern and acceptance criteria before scaling.
 
 Define failure modes so they can be caught early:
 
-- [Failure mode 1 — e.g., "All items get the same score/recommendation"]
-- [Failure mode 2 — e.g., "Required fields are empty or null"]
-- [Failure mode 3 — e.g., "Generic observations instead of actionable insights"]
+- [Failure mode 1, e.g., "All items get the same score/recommendation"]
+- [Failure mode 2, e.g., "Required fields are empty or null"]
+- [Failure mode 3, e.g., "Generic observations instead of actionable insights"]
 
 ---
 
@@ -157,7 +157,7 @@ Define failure modes so they can be caught early:
 
 What are we taking for granted that needs validation?
 
-- [ ] [Assumption 1 — stated as fact but unverified]
+- [ ] [Assumption 1: stated as fact but unverified]
 - [ ] [Assumption 2]
 
 ---
@@ -173,11 +173,11 @@ What needs to be resolved before or during implementation?
 
 ## Implementation Routing
 
-**Primary agent:** [Recommended agent — cross-reference the routing table in `CLAUDE.md`]
+**Primary agent:** [Recommended agent; cross-reference the routing table in `CLAUDE.md`]
 
 | # | Deliverable | Agent | Skills/Commands | Depends On | Notes |
 |---|-------------|-------|-----------------|------------|-------|
-| 1 | [Deliverable from requirements] | [agent-name] | [skill or /command] | -- | |
+| 1 | [Deliverable from requirements] | [agent-name] | [skill or /command] | none | |
 | 2 | [Deliverable from requirements] | [agent-name] | [skill or /command] | Step 1 | [handoff details] |
 
 ---
