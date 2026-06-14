@@ -1,0 +1,34 @@
+name: Bug report
+description: Report a genuine defect in the system (something is broken, not a request or a question).
+title: "[bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this only for a genuine defect. Ideas, feature requests, and questions
+        go to [Discussions](https://github.com/bahamaej/10x-operator/discussions),
+        which is the front door for everyone. See `CONTRIBUTING.md`.
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What did you do, what did you expect, and what actually happened.
+      placeholder: Steps to reproduce, expected result, actual result.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: OS, shell, and how you are running the workspace.
+      placeholder: e.g. macOS 15, zsh, Claude Code CLI vX.Y
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Anything else
+      description: Logs, screenshots, or context that helps pin down the defect.
+    validations:
+      required: false

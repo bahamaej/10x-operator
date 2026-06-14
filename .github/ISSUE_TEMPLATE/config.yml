@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Ideas and feature requests
+    url: https://github.com/bahamaej/10x-operator/discussions/categories/ideas
+    about: Propose a feature or a change here. Describe the problem before the solution.
+  - name: Questions and help (Q&A)
+    url: https://github.com/bahamaej/10x-operator/discussions/categories/q-a
+    about: Ask how something works or get help setting up your workspace.
+  - name: Show and tell
+    url: https://github.com/bahamaej/10x-operator/discussions/categories/show-and-tell
+    about: Share what you built on top of 10x-operator.

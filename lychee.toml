@@ -1,0 +1,25 @@
+# Link-check config for CI. Tolerant of intentional placeholders and the
+# project's own not-yet-live URLs; still checks real third-party links.
+
+# Resilience against transient failures and bot-blocking hosts.
+max_retries = 3
+retry_wait_time = 2
+timeout = 20
+accept = ["200..=299", "403", "429"]
+
+# Don't try to resolve mail links or check fragment-only anchors.
+include_mail = false
+
+exclude = [
+  # Intentional template placeholders, e.g. [CUSTOMIZE: your handle].
+  "CUSTOMIZE",
+  # Example / placeholder domains used to illustrate rules, never real targets.
+  "vendor\\.com",
+  "attacker\\.",
+  "evil\\.",
+  "example\\.(com|org|net)",
+  # The project's own GitHub URLs and Discussions are not live until launch.
+  # Covers the repo, the owner profile, the clone URL, and ../../discussions.
+  "github\\.com/bahamaej",
+  "/discussions",
+]
