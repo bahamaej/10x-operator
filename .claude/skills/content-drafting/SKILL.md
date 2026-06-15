@@ -185,6 +185,8 @@ Before presenting the draft:
 
 The structure below is a **menu**, not a required form. Include the sections the piece's purpose calls for; omit the rest. Most short pieces need only Title + Draft Content + Headline Options. Per the output convention above, the QC record is NOT part of the content file; it lives in the sibling `<name>.qc.md`.
 
+Offer to save the draft to `business/content/YYYY-MM-DD_<slug>.md`, with the `.qc.md` sibling in the same folder named `YYYY-MM-DD_<slug>.qc.md`.
+
 ```markdown
 ## Draft: [Working Title]
 

@@ -13,7 +13,7 @@ Usage:
 
 Reads session journals from logs/sessions/ (in-repo, optional). When that
 substrate is absent, the script reports that no sessions were found and exits
-cleanly. Output goes to logs/summaries/daily/ or logs/summaries/weekly/.
+cleanly. Output goes to knowledge/summaries/daily/ or knowledge/summaries/weekly/.
 
 Design Philosophy: "Surface the raw material. Don't over-process."
 - Show what actually happened (narrative excerpts, not counts)
@@ -55,7 +55,7 @@ def find_project_root() -> Path:
 # Paths
 PROJECT_DIR = find_project_root()
 SESSIONS_DIR = PROJECT_DIR / "logs" / "sessions"
-SUMMARIES_DIR = PROJECT_DIR / "logs" / "summaries"
+SUMMARIES_DIR = PROJECT_DIR / "knowledge" / "summaries"
 GOALS_FILE = PROJECT_DIR / "docs" / "goals.md"
 
 # Configuration

@@ -189,7 +189,7 @@ If no operation is named, ask which of the four fits, using the question-it-answ
 **Weakest lever still to fix:** [the gap and what would close it].
 ```
 
-Offer to save a strong result to `business/projects/` or the relevant offer folder so you can build copy from it.
+Offer to save a strong result to `business/content/YYYY-MM-DD_offer_<slug>.md` (or, if the offer is tied to a specific project, to `business/projects/<project>/offer.md`) so you can build copy from it.
 
 ---
 

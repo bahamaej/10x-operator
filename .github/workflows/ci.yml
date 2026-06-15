@@ -33,7 +33,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   lint:
-    name: Custom lint (brand leak, injection, hooks)
+    name: Custom lint (brand leak, injection, hooks, save paths)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -46,3 +46,5 @@ jobs:
         run: python3 scripts/ci/injection_scan.py
       - name: Hook-reference audit
         run: python3 scripts/ci/audit_hook_references.py
+      - name: Save-path audit
+        run: python3 scripts/ci/audit_save_paths.py

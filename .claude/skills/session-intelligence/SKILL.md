@@ -50,7 +50,7 @@ python3 .claude/skills/session-intelligence/scripts/generate-summary.py --weekly
 
 # Save to file (default)
 python3 .claude/skills/session-intelligence/scripts/generate-summary.py --daily
-# → logs/summaries/daily/YYYY-MM-DD.md
+# → knowledge/summaries/daily/YYYY-MM-DD.md
 ```
 
 ## Interpreting Summaries

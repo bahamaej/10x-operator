@@ -95,6 +95,8 @@ Produce:
 - Proposal input (if appropriate)
 - Follow-up action items
 
+Offer to save the synthesis to `business/clients/<client>/YYYY-MM-DD_meeting-capture.md`, then update the project record (see After Capture below).
+
 ---
 
 ## Output Format

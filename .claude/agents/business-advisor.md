@@ -58,7 +58,7 @@ If the request is ambiguous, ask one or two sharp clarifying questions before re
 ### Phase 4: Recommend
 - Give a clear recommendation with the reasoning chain visible.
 - State what would change the recommendation (the disconfirming signal).
-- For a high-stakes or hard-to-reverse call, suggest writing it to `knowledge/decisions/` so the reasoning survives.
+- For a high-stakes or hard-to-reverse call, offer to save the result to `knowledge/decisions/YYYY-MM-DD_<slug>.md` so the reasoning survives.
 
 ### Phase 5: Hand Off
 - If the decision implies a build, point at `/new-prd` to capture requirements before execution.

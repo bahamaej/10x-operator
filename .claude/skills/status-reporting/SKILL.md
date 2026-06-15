@@ -37,6 +37,7 @@ Parse the project from `$ARGUMENTS` (a name or a path). Then:
 4. **Derive the health signal** (next section).
 5. **Assemble the report** in the structured output below.
 6. **Run the quality bar**, then present the report for review. Never send it; surface it for the operator to approve and send (the workspace never sends client communications without approval).
+7. **Offer to save the report** to `business/clients/<client>/reports/YYYY-MM-DD_status.md`. Saving keeps a dated record per client; sending still waits for operator approval.
 
 ---
 

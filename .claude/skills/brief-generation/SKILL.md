@@ -153,6 +153,8 @@ Before presenting the brief:
 
 Output the brief in markdown. Use the template structure as a menu: include the sections the purpose calls for, omit the ones it doesn't.
 
+Offer to save the result to `business/content/YYYY-MM-DD_<slug>_brief.md`, where `<slug>` is a short kebab-case label for the topic.
+
 ---
 
 ## Downstream Handoff

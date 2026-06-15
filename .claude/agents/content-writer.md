@@ -47,6 +47,7 @@ Read before you write.
 
 ### Phase 4: Hand Off
 - Present the draft with headline options and a note on which voice was applied.
+- Offer to save the draft to `business/content/YYYY-MM-DD_<slug>.md`, with the QC report as a `.qc.md` sibling in the same folder (`YYYY-MM-DD_<slug>.qc.md`), per the `content-drafting` output convention.
 - Flag anything you were unsure about (a claim that needs a source, an angle that needs the operator's take).
 - Never publish or send. Drafts go to the operator for approval.
 

@@ -100,7 +100,7 @@ Offer to save the score to `knowledge/decisions/YYYY-MM-DD_lead-<slug>.md` if it
    - **False green:** the matrix said Chase, the outcome was bad. Something the matrix overweighted, or a gate it is missing.
    - **False red:** the matrix said Decline or Nurture, the outcome was great. Something the matrix underweighted.
 5. **Diagnose the cause.** For each disagreement, ask which criterion or weight was responsible. A recurring false green on low-budget-but-high-fit work, for example, says budget is overweighted for you, or fit is underweighted.
-6. **Propose one adjustment.** Change a weight, add a criterion, or add a hard gate. One real change per calibration round beats five speculative ones. Re-score the five with the adjusted matrix to confirm it now fits the outcomes better; then write the new weights back into the matrix table above.
+6. **Propose one adjustment.** Change a weight, add a criterion, or add a hard gate. One real change per calibration round beats five speculative ones. Re-score the five with the adjusted matrix to confirm it now fits the outcomes better.
 
 ### Structured output
 
@@ -125,7 +125,7 @@ Offer to save the score to `knowledge/decisions/YYYY-MM-DD_lead-<slug>.md` if it
 [The updated criteria + weights, ready to paste back into the skill.]
 ```
 
-End by reminding the operator to update the matrix table in this skill so the new weights are the default next time. Re-run calibration whenever a run of inquiries starts feeling mis-scored, or every quarter, whichever comes first.
+Offer to save the calibrated matrix to `knowledge/decisions/YYYY-MM-DD_lead-calibration.md` first, so the new weights and the reasoning behind them are a durable record. Only once a few calibration rounds agree on the same weights should you update the matrix table in this skill so they become the default. Re-run calibration whenever a run of inquiries starts feeling mis-scored, or every quarter, whichever comes first.
 
 ---
 
