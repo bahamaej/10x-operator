@@ -21,6 +21,13 @@ A few honest notes up front:
 - **The premortem**: Gary Klein, "Performing a Project Premortem," Harvard Business Review, 2007.
 - **The Pareto principle** (the "vital few," often phrased as 80/20): Vilfredo Pareto, developed into a management tool by Joseph M. Juran.
 
+## Business canvas (`.claude/skills/business-canvas/`)
+
+- **The lean canvas**, the one-page, nine-box business model format this skill interviews toward, is Ash Maurya's adaptation, introduced in his book "Running Lean."
+- That format is itself an adaptation of **the Business Model Canvas**, created by Alexander Osterwalder and Yves Pigneur (Strategyzer) and introduced in "Business Model Generation."
+
+The skill is named generically and describes both formats in its own words; it reproduces neither their text nor their diagrams, and claims authorship of neither idea.
+
 ## Library skills (`.claude/skills/`)
 
 Each library skill credits the frameworks it draws on in its own "Inspired by" section; this is the consolidated list. None of these frameworks are original to this project. Each skill describes them in original wording and never claims authorship of an idea it did not originate.
