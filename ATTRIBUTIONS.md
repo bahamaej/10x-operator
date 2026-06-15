@@ -119,6 +119,20 @@ Each library skill credits the frameworks it draws on in its own "Inspired by" s
 - The spacing effect (rooted in Hermann Ebbinghaus's work on forgetting) and the box-based review method named for Sebastian Leitner.
 - The explain-it-simply technique named for the physicist Richard Feynman.
 
+### call-feedback
+
+- Consultative-selling discovery practice (Mack Hanan, "Consultative Selling").
+- Question-led discovery (Neil Rackham, "SPIN Selling"). Listing a source does not imply endorsement.
+
+### proposal-builder
+
+- Diagnosis-before-prescription, from consultative and solution-selling practice.
+- The features-versus-benefits distinction in selling (long-standing sales practice).
+
+### contract-drafter
+
+- The standard professional-services engagement-letter and statement-of-work structure (parties, scope, timeline, fees, payment, intellectual property, confidentiality, termination). No legal authority is claimed and the skill is not a substitute for an attorney.
+
 ## How to read this
 
 If you see an idea here you like, the strongest move is to read the original source and then look at how the skill turns it into something you can run. The skill is not a replacement for the source. It is a way to put the source to work without rebuilding the thinking from scratch every time.

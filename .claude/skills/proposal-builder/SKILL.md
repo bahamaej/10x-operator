@@ -1,0 +1,126 @@
+---
+name: proposal-builder
+description: "This skill should be used when you need to turn a deal's context into a first-draft proposal, write a proposal for a prospect you have been talking to, or get a blank-page proposal started from your notes. Reads the deal record and your business context, then drafts a proposal you edit instead of starting from nothing. Produces a DRAFT for your review and never sends anything. In the SELL pillar."
+user-invocable: true
+argument-hint: "[deal slug or a short description of the prospect]"
+---
+
+# Proposal Builder
+
+Turns what you already know about a deal into a first-draft proposal, so you spend your time editing and sharpening instead of staring at a blank page. The draft leads with the prospect's situation and the problem you have diagnosed, because a proposal that proves you understand the problem earns the right to propose a solution. Money stays a placeholder you fill in; the skill never invents a price.
+
+This is the partner skill to the `content-writer` agent and the `business-advisor` agent, and it sits downstream of `offer-builder`. Those shape the offer and spar with you live; this skill assembles the proposal document from the deal context. Reach for it once a deal is real enough to put something in writing.
+
+**Customize freely.** The section order below is a sensible default, not law. The `[CUSTOMIZE]` markers show where the words and numbers are yours. The output is a draft to edit.
+
+---
+
+## How to invoke
+
+Parse the deal from `$ARGUMENTS`. It is either a deal slug under `business/crm/deals/` or a short description of the prospect.
+
+- `proposal-builder 2026-06-11_mara-quist`
+- `proposal-builder the bakery that wants a booking system` (then point me at notes when asked)
+
+If no deal is named, ask which deal or prospect this is for, and whether a deal record or call notes exist. If neither exists, gather the minimum by hand: who they are, the problem in their words, and what they asked for. Do not over-interview; a first draft from thin context is still a head start.
+
+---
+
+## Inputs (read what exists, do not block on what does not)
+
+Pull context from these, in order. Read the ones present; note the ones missing rather than inventing their content.
+
+1. **The deal record** at `business/crm/deals/<slug>.md` (situation, touch log, value estimate, next step), and any call or meeting notes the operator points at.
+2. **`business/customer-profile.md`** if present, for who the work is for and the job they are hiring you to do. (Built by `/customer-profile`.)
+3. **`business/positioning.md`** if present, for how you describe what you do, so the proposal speaks in one consistent line. (Built by `/positioning`.)
+4. **`business/brand/voice.md`** for tone, signature patterns, and any punctuation rules. The proposal sounds like the operator, not like generic AI. If it is empty or missing, ask the operator to fill it in or run `/setup`; do not improvise a voice.
+5. **A shaped offer from `offer-builder`**, if one exists at `business/content/YYYY-MM-DD_offer_<slug>.md` or `business/projects/<project>/offer.md`. Use its features-to-benefits and value framing rather than re-deriving them.
+6. **The closest past win**, if `business/clients/` holds a comparable engagement. Pull one specific, true result to reference. If none exists, omit the reference rather than fabricating one.
+
+---
+
+## Method
+
+1. **Restate the situation and the diagnosed problem first.** Open in the prospect's world: what they are dealing with and the underlying problem you have identified, in their language pulled from the deal notes. This section proves understanding before anything is proposed. If the notes are thin, say what you know and mark what still needs confirming; never invent a pain they did not name.
+2. **Scope the work and name the deliverables.** What you will do and what they receive, concrete and bounded. State what is out of scope as clearly as what is in, so the proposal sets expectations instead of leaving them open.
+3. **Lay out the approach and timeline.** The path from here to done, in phases or milestones a non-expert can follow. Keep dates and durations as `[CUSTOMIZE]` unless the operator has given real ones; do not guess a timeline.
+4. **Mark the investment as a placeholder.** The price section is `[CUSTOMIZE]` the operator fills in. NEVER invent a number, a range, or a payment schedule. If a shaped offer or the deal record carries a value estimate, surface it as a starting point the operator confirms, clearly labeled as their figure to set, not a quote.
+5. **Pull the operator's voice through.** Apply `business/brand/voice.md` to every line: tone, sentence length, words to use and avoid, punctuation policy. A proposal that reads like a template loses the trust the diagnosis just earned.
+6. **Reference a comparable past win, if one is real.** One specific result from a similar past engagement, true and verifiable, placed where it backs the approach. If there is no comparable win, leave it out.
+7. **End with one clear next step.** A single, concrete action that moves the deal forward (a call to confirm scope, a date to start, a sign-off). One next step beats a menu of options.
+
+---
+
+## Structured output
+
+```markdown
+# Proposal: [prospect / project name]
+
+**Prepared for:** [prospect]
+**Date:** YYYY-MM-DD
+**Status:** Draft, for your review
+
+## The situation
+[The prospect's world and the problem you have diagnosed, in their language. Proves understanding first.]
+
+## What we will do
+[Scope and deliverables, bounded. What is included.]
+
+**Out of scope:** [What this does not cover, stated plainly.]
+
+## How it works
+[Approach and timeline, in phases a non-expert can follow. Dates/durations as [CUSTOMIZE] unless real.]
+
+| Phase / milestone | What happens | Timing |
+|---|---|---|
+| [phase] | [the work] | [CUSTOMIZE] |
+
+## Investment
+**[CUSTOMIZE: your price and terms go here.]** [If a value estimate exists, surface it as the operator's figure to confirm, never as a fixed quote.]
+
+## Why us for this
+[One specific, true result from a comparable past engagement, if one exists. Otherwise omit.]
+
+## Next step
+**[The single concrete action that moves this forward.]**
+```
+
+Offer to save the draft to `business/content/YYYY-MM-DD_<slug>_proposal.md`. Then offer to link it from the deal record at `business/crm/deals/<slug>.md` by adding a line under its "Linked meetings & notes" section, so the proposal is findable from the pipeline.
+
+---
+
+## Quality bar
+
+Before showing the draft, check:
+
+- [ ] The proposal opens with the prospect's situation and the diagnosed problem, not with you.
+- [ ] Every price, range, payment schedule, and date is a `[CUSTOMIZE]` placeholder or a clearly-labeled operator figure; nothing is invented.
+- [ ] Scope names what is out as clearly as what is in.
+- [ ] Any past-win reference is specific and true, not a generic claim; omitted if none exists.
+- [ ] The draft reads in the operator's voice per `business/brand/voice.md`, with its punctuation policy applied.
+- [ ] It ends in one clear next step.
+- [ ] No AI clichés in the prose (delve, tapestry, realm, unleash, seamless, robust).
+- [ ] This is a draft for review. Nothing is sent.
+
+## Notes
+
+- This is a fast first draft, not a finished proposal. If assembling it takes more than a handful of questions, draft from what you have and mark the gaps.
+- A value estimate in a deal record is the operator's working number, not a quote. Surface it for them to confirm; do not harden it into a price.
+
+## Honest edge
+
+This skill gets a proposal off the blank page using the context you already have. What it cannot settle for you: the actual price, the terms, and the negotiation. Those depend on your read of the prospect, your costs, and your appetite for the deal, and no single pass from notes can decide them well. Shape the underlying offer with `offer-builder` before you draft, and work the price and pushback with `negotiate-it`. For the judgment calls in between, the operator community is the better room than one more pass here.
+
+## Inspired by
+
+The "prove you understand the problem before you propose a solution" structure draws on consultative and solution-selling practice, where diagnosis precedes prescription. The features-to-benefits framing it borrows from a shaped offer rests on the long-standing features-versus-benefits distinction in selling. For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.
+
+## Bundled resources
+
+### Loaded as needed
+- `business/crm/deals/<slug>.md`: the deal record and touch log
+- `business/customer-profile.md`: who the work is for (optional)
+- `business/positioning.md`: how you describe what you do (optional)
+- `business/brand/voice.md`: your voice guide
+- `templates/proposal.md`: the proposal skeleton this skill fills in
+```

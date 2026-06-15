@@ -16,3 +16,5 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - **The working parts.** The shipped agents, reusable skills (some run by name like `/setup`), and always-on enforcement rules that make the system work day to day.
   - **The documentation.** A start-here path from zero to a first session, plus methodology, integration, and contribution guides.
   - **A worked example.** A fully built fictional workspace so you can see the system in use before you set up your own.
+  - **The revenue layer.** A file-based CRM (`business/crm/` with contacts, deals, and a pipeline board) and the Revenue Pack skills that run on it: `call-feedback`, `lead-qualification`, `pipeline-review`, `proposal-builder`, `contract-drafter` (draft-only), `follow-up-writer`, and `meeting-actions`. Every skill writes to a persistent home, and every outbound message is a draft for you to review and send.
+  - **Output homes.** Each skill that produces durable work lands it in an organized place (`business/`, `knowledge/`) instead of leaving it in the chat. A continuous-integration check keeps it that way.
