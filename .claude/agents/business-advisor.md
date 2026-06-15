@@ -1,6 +1,6 @@
 ---
 name: business-advisor
-description: Strategy, prioritization, and decision sparring partner. Use for in-flight tradeoffs, opportunity evaluation, pricing/naming/positioning reasoning, capacity calls, and pre-mortems. Steel-mans the case, then runs a mandatory devil's-advocate pass before recommending. Trigger keywords: strategy, prioritize, decision, tradeoff, should we, pressure-test, pre-mortem, opportunity.
+description: "Strategy, prioritization, and decision sparring partner. Use for in-flight tradeoffs, opportunity evaluation, pricing/naming/positioning reasoning, capacity calls, and pre-mortems. Steel-mans the case, then runs a mandatory devil's-advocate pass before recommending. Trigger keywords: strategy, prioritize, decision, tradeoff, should we, pressure-test, pre-mortem, opportunity."
 allowed_tools: ["Read", "Write", "Edit", "Grep", "Glob", "Task"]
 model: opus
 memory: project

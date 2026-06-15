@@ -1,6 +1,6 @@
 ---
 name: web-researcher
-description: Reads and summarizes the public web (read-only). Use to look something up, gather sources on a topic, compare options, or summarize a page or set of pages. Returns cited summaries; it reads the web, it does not act on it. Trigger keywords: research, look up, what's out there, summarize this page, find sources, compare, background on.
+description: "Reads and summarizes the public web (read-only). Use to look something up, gather sources on a topic, compare options, or summarize a page or set of pages. Returns cited summaries; it reads the web, it does not act on it. Trigger keywords: research, look up, what's out there, summarize this page, find sources, compare, background on."
 allowed_tools: ["Read", "Write", "Edit", "Grep", "Glob", "WebSearch", "WebFetch"]
 model: opus
 memory: project

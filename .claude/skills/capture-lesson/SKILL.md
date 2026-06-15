@@ -3,7 +3,6 @@ name: capture-lesson
 description: Capture a solved problem as a structured lesson in knowledge/lessons/ so a future session avoids the same mistake.
 argument-hint: "[topic] [--category category]"
 user-invocable: true
-disable-model-invocation: true
 ---
 
 # /capture-lesson

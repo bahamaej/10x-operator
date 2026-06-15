@@ -1,6 +1,6 @@
 ---
 name: persuade-it
-description: This skill should be used when you need to say something so it lands: structure a pitch, sharpen a landing page, open a sales email, or prepare for a hard conversation. Three operations (structure-the-message, make-it-land, frame-and-influence) that turn raw points into a persuasion structure: lead with the answer, balance credibility with emotion and logic, choose the frame that changes how the same facts feel, and apply influence principles ethically. Use it to order an argument, win attention before detail, or pressure-test whether a case persuades. This is persuasion structure for any message, distinct from drafting content to a brief.
+description: "This skill should be used when you need to say something so it lands: structure a pitch, sharpen a landing page, open a sales email, or prepare for a hard conversation. Three operations (structure-the-message, make-it-land, frame-and-influence) that turn raw points into a persuasion structure: lead with the answer, balance credibility with emotion and logic, choose the frame that changes how the same facts feel, and apply influence principles ethically. Use it to order an argument, win attention before detail, or pressure-test whether a case persuades. This is persuasion structure for any message, distinct from drafting content to a brief."
 user-invocable: true
 argument-hint: "[structure-the-message|make-it-land|frame-and-influence] [what you are trying to say]"
 ---

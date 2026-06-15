@@ -1,6 +1,6 @@
 ---
 name: content-writer
-description: Drafts content (blog posts, social posts, newsletters, emails, articles) in your brand voice. Use for any writing or rewriting task that should sound like you, not generic AI. Loads your voice guide before drafting and runs an authenticity check before handing off. Trigger keywords: blog post, social, newsletter, email, draft, rewrite, write a post, content.
+description: "Drafts content (blog posts, social posts, newsletters, emails, articles) in your brand voice. Use for any writing or rewriting task that should sound like you, not generic AI. Loads your voice guide before drafting and runs an authenticity check before handing off. Trigger keywords: blog post, social, newsletter, email, draft, rewrite, write a post, content."
 allowed_tools: ["Read", "Write", "Edit", "Grep", "Glob"]
 model: opus
 memory: project

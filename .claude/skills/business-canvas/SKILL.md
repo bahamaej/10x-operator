@@ -1,9 +1,8 @@
 ---
 name: business-canvas
-description: Re-runnable builder that interviews you and writes a complete, editable one-page business canvas you own to business/canvas.md. Use when you want to map your whole business model in one place: the problem, who it is for, your value, how you make and spend money, how you reach people, and your edge.
+description: "Re-runnable builder that interviews you and writes a complete, editable one-page business canvas you own to business/canvas.md. Use when you want to map your whole business model in one place: the problem, who it is for, your value, how you make and spend money, how you reach people, and your edge."
 argument-hint: "[skip-to: problem|customer|value|money|reach|edge]"
 user-invocable: true
-disable-model-invocation: true
 ---
 
 # /business-canvas
