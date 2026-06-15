@@ -1,29 +1,31 @@
 ---
-name: bio
-description: "Re-runnable builder that interviews you briefly and writes a real bio in your own voice at three lengths (a one-liner, a short ~50-word bio, and a longer ~150-word bio) to business/bio.md. Use when you need a bio, an about blurb, a speaker or author bio, a byline, or a profile intro for a website, social profile, proposal, or directory, in both a short and a long version."
+name: founder-bio
+description: "Re-runnable builder that interviews you, the founder, briefly and writes a real bio of YOU, the person behind the business, in your own voice at three lengths (a one-liner, a short ~50-word bio, and a longer ~150-word bio) to business/founder-bio.md. Use when you need your own founder, about, speaker, or author bio, a byline, or a personal profile intro for a website, social profile, proposal, or directory, in both a short and a long version."
 argument-hint: "[skip-to: basics|what|credibility|human]"
 user-invocable: true
 ---
 
-# /bio
+# /founder-bio
 
-A short, friendly interview that turns "who are you and what do you do" into a real bio you can use anywhere, written in your own voice at three lengths:
+A short, friendly interview that turns "who are you and what do you do" into a real bio of you, the founder, that you can use anywhere, written in your own voice at three lengths:
 
 - a **one-liner** for a profile headline, an email signature, or a byline,
 - a **short bio** of about fifty words for an About blurb, a social profile, or a speaker intro,
 - a **longer bio** of about a hundred and fifty words for a website page, a proposal, or a directory listing.
 
+This is your bio as the person behind the business, not a description of the business itself. It introduces you: your story, what you do, your background and credibility, and the human detail that makes it sound like a real person.
+
 It reads your `business/canvas.md` and `business/brand/voice.md` if they exist, so the bio reflects what you actually do and sounds like you rather than like generic AI. If those files are not there yet, the interview still works on its own; it just asks you the few things it would otherwise have pulled from them.
 
-The output is a first-pass bio written to `business/bio.md`, populated from your answers, yours to edit by hand any time after. Re-running `/bio` refreshes it.
+The output is a first-pass founder bio written to `business/founder-bio.md`, populated from your answers, yours to edit by hand any time after. Re-running `/founder-bio` refreshes it.
 
-In the P.H.A. methodology (Personalization, Hub, Automation; `docs/methodology.md`), this is **Personalization**: getting a clean, reusable way to introduce yourself, in your words, that the rest of the system can draw on.
+In the P.H.A. methodology (Personalization, Hub, Automation; `docs/methodology.md`), this is **Personalization**: getting a clean, reusable way to introduce yourself, the founder, in your words, that the rest of the system can draw on.
 
 ---
 
 ## How to run this
 
-You (the assistant running this command) interview the operator, then write their answers into `business/bio.md`. Follow the flow below.
+You (the assistant running this command) interview the operator about themselves, the founder, then write their answers into `business/founder-bio.md`. Follow the flow below.
 
 **Tone for the whole interview:** warm, plain, unhurried. One small batch of questions at a time, never a wall of them. After each batch, reflect back what you heard in a sentence or two, in your own words, so they can correct you before anything is written. No jargon. If a question could be read two ways, ask the simpler version.
 
@@ -32,7 +34,7 @@ You (the assistant running this command) interview the operator, then write thei
 **The honesty rule that governs this whole skill:** never invent a credential, a number, a result, a title, or a client. A bio that overstates is worse than a plain one, because the first time a reader checks, trust is gone. If an answer is thin, write the honest short version and mark what would strengthen it; do not manufacture proof to fill the space.
 
 **First, read what already exists.** Before the opening, check three files:
-1. If `business/bio.md` already exists, read it. This is a refresh, not a blank start. Acknowledge what is there, carry forward any hand-written line the interview does not touch, and confirm before you overwrite.
+1. If `business/founder-bio.md` already exists, read it. This is a refresh, not a blank start. Acknowledge what is there, carry forward any hand-written line the interview does not touch, and confirm before you overwrite.
 2. If `business/canvas.md` exists, read it. Pull what you do, who you serve, and your value from it as a starting draft, so you confirm rather than ask cold.
 3. If `business/brand/voice.md` exists, read it before writing a single word of the bio. It carries how the operator sounds; the bio must match it. If it does not exist, lean on the voice you hear in their interview answers.
 
@@ -44,11 +46,12 @@ You (the assistant running this command) interview the operator, then write thei
 
 Before the first question, give the operator a brief, plain picture of what this produces. Keep it to a few lines, not a lecture. Say it in your own warm words, covering about this much:
 
+- This is a bio of you, the person behind the business, not a write-up of the business itself. By the end you will have three lengths of it.
 - You will end up with three bios, not one: a single line, a short paragraph, and a longer paragraph. Different places need different lengths, and writing all three at once keeps them consistent.
 - It will sound like you, because it reads your voice guide and your own answers, not a generic template.
 - It will be honest. It uses only what you actually tell it; it never inflates a background or invents a result. Wherever something is thin, it marks the spot to strengthen rather than papering over it.
 
-Close the framing with a plain transition: a few questions, in small batches, and at the end they get three bios they own. Then begin Part 1.
+Close the framing with a plain transition: a few questions, in small batches, and at the end they get three bios of themselves they own. Then begin Part 1.
 
 ---
 
@@ -58,7 +61,7 @@ The goal is the spine of every version: your name, and what you call yourself.
 
 Ask, in one batch:
 
-1. "What name do you want on this? Your own name, or a business or brand name, whatever a reader should see."
+1. "What is your name as you want it to read here? This is your own bio, so it is usually your personal name; add the business name only if a reader needs it for context."
 2. "What do you call yourself, your role or title, in the words you actually use? If you have a few hats, name the one that matters most here."
 
 Reflect back the name and role in a line and let them adjust. People often have a more honest title than the one they think they should use; take the honest one.
@@ -117,13 +120,13 @@ This is the line readers actually remember. Keep it real and keep it theirs; a s
 
 ## Part 5 / Write the three bios, then the honest edge, then confirm
 
-1. **Write `business/bio.md`.** Create the `business/` folder if it is missing. Produce all three lengths from their answers, in their voice (matched to `business/brand/voice.md` if it exists), using only what they told you. Run each version against the standards below before you save it. Where an answer was thin, write the honest version and add a short `> Worth strengthening:` note saying what would sharpen it; never invent a credential or a number to fill a gap. If this was a refresh, carry forward any hand-written line the interview did not touch. Use this structure:
+1. **Write `business/founder-bio.md`.** Create the `business/` folder if it is missing. Produce all three lengths from their answers, in their voice (matched to `business/brand/voice.md` if it exists), using only what they told you. Run each version against the standards below before you save it. Where an answer was thin, write the honest version and add a short `> Worth strengthening:` note saying what would sharpen it; never invent a credential or a number to fill a gap. If this was a refresh, carry forward any hand-written line the interview did not touch. Use this structure:
 
 ```markdown
-# Bio: [their name or brand name]
+# Founder bio: [their name]
 
 **Last built:** YYYY-MM-DD
-*A first-pass bio in three lengths, built from a short interview. Yours to edit by hand any time.*
+*A first-pass founder bio in three lengths, built from a short interview. Yours to edit by hand any time.*
 
 ## One-liner
 [a single clean line: who they are and what they do]
@@ -138,7 +141,7 @@ This is the line readers actually remember. Keep it real and keep it theirs; a s
 [written per step 3 below]
 ```
 
-2. **Confirm.** Show them the three versions and where the file is. Invite edits. Remind them it is theirs and that re-running `/bio` refreshes it. If any `> Worth strengthening:` notes are in there, point them out plainly so they know which spots are thin and why.
+2. **Confirm.** Show them the three versions and where the file is. Invite edits. Remind them it is theirs and that re-running `/founder-bio` refreshes it. If any `> Worth strengthening:` notes are in there, point them out plainly so they know which spots are thin and why.
 
 3. **Write the honest edge into the file and say it plainly.** End the bio file with a short **"What makes this sharper"** section, and say the same thing out loud to them. Name, without false completeness, what a single pass cannot settle:
    - **Strategic positioning.** This bio describes what you do; it does not work out how you stand apart in a crowded field, or which angle to lead with for which audience. That is a sharper, separate question.
@@ -168,7 +171,7 @@ Before saving, check each of the three bios against these. They are the same qua
 
 ## Notes
 
-- This is safe to run as many times as they like. Re-running refreshes the bio; always read the existing `business/bio.md` first and confirm before overwriting, so hand edits are not lost.
-- The bio sits downstream of the canvas and the voice guide. If both exist, this skill should feel like it already half-knows the answers; lean on them so the interview is short. If neither exists, the bio still gets built, just with a couple more questions.
+- This is safe to run as many times as they like. Re-running refreshes the founder bio; always read the existing `business/founder-bio.md` first and confirm before overwriting, so hand edits are not lost.
+- The founder bio sits downstream of the canvas and the voice guide. If both exist, this skill should feel like it already half-knows the answers; lean on them so the interview is short. If neither exists, the bio still gets built, just with a couple more questions.
 - Only ever point at tools that actually ship in this workspace: `offer-builder`, `business-canvas`, the content skills, and the agents under `.claude/agents/`. Do not invent tools or external services. This is Claude Code-native, with no API keys and nothing to sign up for.
 - Keep all three versions consistent with each other. They are the same person at three lengths, not three different introductions; a fact in the long one should not contradict the short one.

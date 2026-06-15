@@ -1,7 +1,7 @@
 ---
 name: personalize
-description: "Guided pipeline that runs the personalization builders in dependency order (business-canvas, customer-profile, positioning, brand-voice, bio), carries context between them, and consolidates the result into CLAUDE.md so a fresh session already knows your business. Use to personalize your whole system in one guided pass, to pick up where you left off, or to fill in only the pieces that are still missing or thin."
-argument-hint: "[skip-to: canvas|customer|positioning|voice|bio|consolidate]"
+description: "Guided pipeline that runs the personalization builders in dependency order (business-canvas, customer-profile, positioning, brand-voice, founder-bio), carries context between them, and consolidates the result into CLAUDE.md so a fresh session already knows your business. Use to personalize your whole system in one guided pass, to pick up where you left off, or to fill in only the pieces that are still missing or thin."
+argument-hint: "[skip-to: canvas|customer|positioning|voice|founder-bio|consolidate]"
 user-invocable: true
 ---
 
@@ -23,7 +23,7 @@ You (the assistant running this command) guide the operator through the builders
 
 **The golden rule of this skill: never re-ask what is already answered.** Each builder you run produces a file. Before running the next one, read what the earlier ones wrote and hand the relevant pieces forward, so a later builder confirms and sharpens rather than asking cold. The whole value of running these together rather than one at a time is that context flows between them.
 
-**If `skip-to` was passed**, jump straight to that step (`canvas`, `customer`, `positioning`, `voice`, `bio`, or `consolidate`) and run from there. Otherwise start with Orient, then run the steps in order.
+**If `skip-to` was passed**, jump straight to that step (`canvas`, `customer`, `positioning`, `voice`, `founder-bio`, or `consolidate`) and run from there. Otherwise start with Orient, then run the steps in order.
 
 ---
 
@@ -54,7 +54,7 @@ This pass is additive, not a reset. Before running any builder, check whether it
 | `customer-profile` | `business/customer-profile.md` |
 | `positioning` | `business/positioning.md` |
 | `brand-voice` | `business/brand/voice.md` |
-| `bio` | `business/bio.md` |
+| `founder-bio` | `business/founder-bio.md` |
 
 For each step, apply this rule:
 
@@ -86,9 +86,9 @@ Now the system has both the shape and the customer, which is exactly what a shar
 
 `/setup` started the voice; this is where it gets deep and owned. Invoke the `brand-voice` skill. If `/setup` already wrote `business/brand/voice.md`, this is a refresh that deepens it, not a fresh start, so tell the builder to carry the existing voice forward. When it finishes, read the voice file and note in a line how their voice is now captured.
 
-### Step 5 / bio (the introduction)
+### Step 5 / founder-bio (the introduction)
 
-The bio comes last because it draws on everything: the shape of the business, the value, and the voice it should be written in. Invoke the `bio` skill. Hand it the canvas, the positioning line, and the voice guide so the bio reads in their actual voice and reflects what the business actually is. When it finishes, read `business/bio.md` and note that they now have a one-liner, a short bio, and a longer bio.
+The founder bio comes last because it draws on everything: the shape of the business, the value, and the voice it should be written in. Invoke the `founder-bio` skill. Hand it the canvas, the positioning line, and the voice guide so the bio reads in their actual voice and reflects what the business actually is. When it finishes, read `business/founder-bio.md` and note that they now have a one-liner, a short bio, and a longer bio.
 
 ---
 
@@ -110,7 +110,7 @@ If `CLAUDE.md` already carries strong business context that matches the builders
 
 End with a short, specific recap built from what now exists, not a generic sign-off:
 
-1. **What the system now knows**, in plain lines: the model (`business/canvas.md`), the best-fit customer (`business/customer-profile.md`), how they describe it (`business/positioning.md`), how they sound (`business/brand/voice.md`), and their bio (`business/bio.md`). Name any step that was skipped or left thin, and where to pick it up.
+1. **What the system now knows**, in plain lines: the model (`business/canvas.md`), the best-fit customer (`business/customer-profile.md`), how they describe it (`business/positioning.md`), how they sound (`business/brand/voice.md`), and their founder bio (`business/founder-bio.md`). Name any step that was skipped or left thin, and where to pick it up.
 2. **The natural next moves**, two or three, each pointing at something that ships in this workspace and fits what they just built. Choose from:
    - Draft something in their own voice now that the voice guide is deep: the `content-writer` agent, or the `content-drafting` skill from a brief.
    - Turn what they do into an offer people buy: the `offer-builder` skill, which reads straight from the canvas and customer profile.
@@ -143,7 +143,7 @@ Frame it honestly: "Your system now knows your business, and here is how it gets
 ## Notes
 
 - Safe to run as many times as they like. Re-running resumes the pass and refreshes what exists; always read each existing `business/` file first and let the builder confirm before overwriting, so hand edits are never lost.
-- The value of this skill over running the five builders by hand is the **order** and the **carry-forward**: the dependency chain (shape, then customer, then positioning, then voice, then bio) and handing each builder what the earlier ones produced. Keep both. A later builder should never re-ask what an earlier one already settled.
+- The value of this skill over running the five builders by hand is the **order** and the **carry-forward**: the dependency chain (shape, then customer, then positioning, then voice, then founder bio) and handing each builder what the earlier ones produced. Keep both. A later builder should never re-ask what an earlier one already settled.
 - Match ceremony to what is already there. If three of five pieces are solid, this pass is mostly a quick confirm plus two builders plus the consolidate offer, not five full interviews.
-- Only ever point at tools that actually ship in this workspace: the builders (`business-canvas`, `customer-profile`, `positioning`, `brand-voice`, `bio`), and the next-move skills and agents (`offer-builder`, `validate-it`, `decision-toolkit`, `content-drafting`, the `content-writer` and `business-advisor` agents). Do not invent tools or external services. This is Claude Code-native, with no API keys and nothing to sign up for.
+- Only ever point at tools that actually ship in this workspace: the builders (`business-canvas`, `customer-profile`, `positioning`, `brand-voice`, `founder-bio`), and the next-move skills and agents (`offer-builder`, `validate-it`, `decision-toolkit`, `content-drafting`, the `content-writer` and `business-advisor` agents). Do not invent tools or external services. This is Claude Code-native, with no API keys and nothing to sign up for.
 - This skill orchestrates; it does not interview directly (beyond the optional light identity check when `/setup` has not run). Let each builder own its own questions, its own file, and its own honest-edge note. Your job is the thread between them and the consolidation at the end.
