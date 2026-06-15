@@ -28,6 +28,12 @@ A few honest notes up front:
 
 The skill is named generically and describes both formats in its own words; it reproduces neither their text nor their diagrams, and claims authorship of neither idea.
 
+## Positioning (`.claude/skills/positioning/`)
+
+- **The discipline of positioning**, the idea that you win by owning a clear place in the customer's mind rather than by being better at everything, was popularized by Al Ries and Jack Trout in "Positioning: The Battle for Your Mind."
+
+The skill is named generically and describes the idea in its own words; it claims authorship of neither the concept nor their text.
+
 ## Library skills (`.claude/skills/`)
 
 Each library skill credits the frameworks it draws on in its own "Inspired by" section; this is the consolidated list. None of these frameworks are original to this project. Each skill describes them in original wording and never claims authorship of an idea it did not originate.
