@@ -1,7 +1,7 @@
 ## Content Authenticity Report
 
 ### Metadata
-- **File / target:** `business/content/2026-06-11_draft_label-redesign-carousel.md`
+- **File / target:** `business/content/2026-06-11_label-redesign-carousel.md`
 - **Brand:** [primary: default] (Foundry & Fern, single configured brand)
 - **Content type:** Social carousel (post + 6 slides)
 - **Platform:** LinkedIn feed (sensitivity HIGH)

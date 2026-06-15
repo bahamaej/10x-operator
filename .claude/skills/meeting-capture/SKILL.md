@@ -95,7 +95,12 @@ Produce:
 - Proposal input (if appropriate)
 - Follow-up action items
 
-Offer to save the synthesis to `business/clients/<client>/YYYY-MM-DD_meeting-capture.md`, then update the project record (see After Capture below).
+Choose the destination by who the meeting was with:
+
+- **Existing client:** offer to save the synthesis to `business/clients/<client>/YYYY-MM-DD_meeting-capture.md`, then update the project record (see After Capture below).
+- **Prospect who is not yet a client:** offer instead to append the key points and the next step to the matching deal's touch log at `business/crm/deals/<slug>.md`, and to update that deal's `next_step` and `next_step_date`. This keeps prospect conversations in the pipeline (the company brain) until the deal closes-won and graduates to a client folder.
+
+Keep both as offers; do not write without confirmation.
 
 ---
 

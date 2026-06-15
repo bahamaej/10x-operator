@@ -83,7 +83,7 @@ Weights run 1 (minor) to 5 (decisive). The defaults above say fit and budget dec
 **Override check:** [does the number match your gut? if not, what is the gut catching that the matrix missed?]
 ```
 
-Offer to save the score to `knowledge/decisions/YYYY-MM-DD_lead-<slug>.md` if it is a call worth a record (a notable yes, or a no you might second-guess later).
+Offer to record the scored lead in the CRM (the company brain): create or update a deal at `business/crm/deals/YYYY-MM-DD_<slug>.md` from `templates/crm-deal.md`, populating `fit_score` with the total and `stage` from the verdict (chase to `qualified`, nurture to `new`, decline to `lost`), and add a row to `business/crm/pipeline.md`. Keep it as an offer; do not write without confirmation.
 
 ---
 
