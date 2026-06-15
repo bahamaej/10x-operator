@@ -38,7 +38,6 @@ Document modifications to the system itself:
 - Rules added or modified (`.claude/rules/`)
 - Skills created or updated (`.claude/skills/`)
 - Agent specs changed (`.claude/agents/`)
-- Commands added (`.claude/commands/`)
 - Settings changed (`.claude/settings.json`)
 - Knowledge files created or updated (`knowledge/`)
 

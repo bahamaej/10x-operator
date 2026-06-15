@@ -256,6 +256,8 @@ This skill should be used when:
 - [Trust boundaries for this skill's data sources]
 ```
 
+**Approved alternate: operation-based skills.** A skill that exposes several named operations may use `## How to invoke` + `## Operation N` (each with `### Method` and `### Structured output`) + `## Quality bar` + `## Inspired by` in place of the standard `## Instructions` / `## Examples` headers, as long as the `description` carries the trigger keywords. The operator-library skills (`decision-toolkit`, `problem-solver`, `offer-builder`, and the rest) follow this shape; match it when a skill is a toolkit of discrete operations rather than one linear workflow.
+
 **Generation Quality Rules:**
 
 1. **Description is the most important line.** It determines auto-loading. Include domain keywords. Format: "This skill should be used when [specific trigger with keywords]."

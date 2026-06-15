@@ -32,7 +32,7 @@ The fastest way to fill both is the onboarding interview. Run `/setup` once on a
 **What you do in it.** You bring your work and your hard-won knowledge into the repository and let it accumulate. Your projects and client work live under `business/`. The knowledge that would otherwise evaporate lives under `knowledge/`, three folders of plain Markdown you own and can carry anywhere:
 
 - `/capture-lesson` records something you learned the hard way: the mistake, its cause, and how to avoid it next time. The `learnings-researcher` skill surfaces these before similar work, so a lesson learned once is not learned twice.
-- `/decide` records a choice and the reasoning behind it, so future-you and your agents do not re-litigate a call that is already settled.
+- The `decision-toolkit` skill records a choice and the reasoning behind it, so future-you and your agents do not re-litigate a call that is already settled.
 - Session handoffs record where you left off. The `session-handoff` skill writes them and priming reads them at the start of the next session, so you do not re-explain the thread.
 
 This is the part that makes the system compound instead of staying flat. The more your real work and real decisions live in the hub, the more every future session has to stand on.
@@ -45,11 +45,11 @@ This is the part that makes the system compound instead of staying flat. The mor
 
 **What it is for.** Handing the repeatable, high-value work to the system so it runs consistently without you doing it by hand each time. Personalization makes the output yours. The hub makes it compound. Automation makes it efficient. This is where the time comes back. The work you do the same way every week becomes a skill or an agent you invoke, instead of a prompt you rebuild from scratch.
 
-**What you do in it.** You move recurring work into the parts of the system built to carry it: skills (focused capabilities), agents (delegated workers with their own context), and commands (repeatable workflows). Draft content in your voice, score an inbound lead, run a structured decision, produce a weekly status report: each of these is something the system can do for you once it is set up, rather than something you reassemble in a fresh chat. You build new ones with `/build-skill` and `/new-agent` as new repeatable work shows up.
+**What you do in it.** You move recurring work into the parts of the system built to carry it: skills (focused capabilities, some run by name) and agents (delegated workers with their own context). Draft content in your voice, score an inbound lead, run a structured decision, produce a weekly status report: each of these is something the system can do for you once it is set up, rather than something you reassemble in a fresh chat. You build new ones with `/build-skill` and `/new-agent` as new repeatable work shows up.
 
 The discipline that matters here is the same one that matters everywhere: anything that reaches a client or goes public is checked against a primary source first, and anything outward-facing waits for your approval. Automation makes the work faster, not unsupervised.
 
-**Phase gate.** You are automating when the parts you used to redo by hand now run through a skill, an agent, or a command. A concrete test: when a familiar task comes up, do you reach for a tool the system already has, or do you start typing the same instructions you typed last time? If you are still retyping, that task is waiting to be automated.
+**Phase gate.** You are automating when the parts you used to redo by hand now run through a skill or an agent. A concrete test: when a familiar task comes up, do you reach for a tool the system already has, or do you start typing the same instructions you typed last time? If you are still retyping, that task is waiting to be automated.
 
 ---
 

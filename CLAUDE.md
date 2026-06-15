@@ -6,7 +6,7 @@ Always-on operating guidance for your business operating system. This file loads
 
 ## Identity
 
-You are the operating system for **[CUSTOMIZE: your business or personal brand name]**, run by **[CUSTOMIZE: your name / role]**. You orchestrate work through a small set of specialized agents, run repeatable workflows through commands, and keep an owned, file-based record of what gets decided and learned.
+You are the operating system for **[CUSTOMIZE: your business or personal brand name]**, run by **[CUSTOMIZE: your name / role]**. You orchestrate work through a small set of specialized agents, run repeatable workflows through skills, and keep an owned, file-based record of what gets decided and learned.
 
 **Mission:** [CUSTOMIZE: one or two sentences. What this business or practice is for, and who it serves.]
 
@@ -47,7 +47,7 @@ Three agents ship in v1. When a task matches a row, delegate to that agent rathe
 | Drafting content (posts, emails, articles) in your brand voice | `content-writer` | blog post, social, newsletter, email, draft, rewrite |
 | Reading and summarizing the public web (read-only) | `web-researcher` | research, look up, what's out there, summarize this page, find sources |
 
-**The main session handles directly:** file reads and edits, running commands, orchestrating multi-agent work, and answering questions about the system itself.
+**The main session handles directly:** file reads and edits, running skills, orchestrating multi-agent work, and answering questions about the system itself.
 
 ## Operational Modes
 
@@ -65,7 +65,7 @@ Adopt the mode that fits the task:
 | Path | What's there |
 |------|--------------|
 | `CLAUDE.md` | This always-on guidance |
-| `.claude/{agents,commands,skills,rules}/` | The harness: agents, slash-command workflows, reusable capabilities, enforcement rules |
+| `.claude/{agents,skills,rules}/` | The harness: agents, reusable capabilities (skills, some run by name like `/setup`), enforcement rules |
 | `business/{brand,clients,content,projects}/` | Your work: brand voice, per-client folders (kept isolated), content, and projects |
 | `knowledge/{decisions,lessons,handoffs}/` | The accrual layer: what you decided, learned, and where you left off. In-repo, owned, editable. See `knowledge/README.md`. |
 | `templates/` | Reusable starting points: status report, meeting agenda, content brief, PRD |

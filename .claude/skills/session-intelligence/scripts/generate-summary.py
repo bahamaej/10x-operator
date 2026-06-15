@@ -189,8 +189,6 @@ def extract_project_from_path(filepath: str) -> Tuple[str, str]:
             return ("system", "scripts")
         elif "/agents/" in filepath or filepath.startswith(".claude/agents/"):
             return ("system", "agents")
-        elif "/commands/" in filepath or filepath.startswith(".claude/commands/"):
-            return ("system", "commands")
         return ("system", "harness")
 
     elif filepath.startswith("docs/") or "/docs/" in filepath:

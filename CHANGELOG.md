@@ -13,6 +13,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   At a high level, the launch includes:
 
   - **The methodology.** P.H.A. (Personalization, Hub, Automation), the lens the whole system is organized around.
-  - **The working parts.** The shipped agents, slash-command workflows, reusable skills, and always-on enforcement rules that make the system work day to day.
+  - **The working parts.** The shipped agents, reusable skills (some run by name like `/setup`), and always-on enforcement rules that make the system work day to day.
   - **The documentation.** A start-here path from zero to a first session, plus methodology, integration, and contribution guides.
   - **A worked example.** A fully built fictional workspace so you can see the system in use before you set up your own.

@@ -65,7 +65,7 @@ Read the generated file and fill ALL `[TODO:]` sections. Use conversation contex
 
 1. **Current State Summary:** 2-3 sentences on where work stands
 2. **Important Context:** Decisions made with rationale, constraints discovered, domain knowledge learned
-3. **System Layer Changes:** Rules, skills, agents, commands, settings modified during this session
+3. **System Layer Changes:** Rules, skills, agents, settings modified during this session
 4. **Immediate Next Steps:** Numbered, specific, actionable first steps for the next session
 5. **Blockers & Open Questions:** Unresolved items, dependencies, decisions needed
 6. **Potential Gotchas:** Edge cases, fragile code, things that almost broke

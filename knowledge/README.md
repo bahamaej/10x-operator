@@ -8,7 +8,7 @@ This is the part that makes the difference between "a chat that forgets you" and
 
 | Folder | What goes here | Written by |
 |---|---|---|
-| `decisions/` | Choices you made and *why*: the reasoning, the options you weighed, what you'd revisit. So future-you (and your agents) don't re-litigate settled calls. | `/decide`, or by hand |
+| `decisions/` | Choices you made and *why*: the reasoning, the options you weighed, what you'd revisit. So future-you (and your agents) don't re-litigate settled calls. | `decision-toolkit` skill, or by hand |
 | `lessons/` | Things you learned the hard way: a mistake, its cause, and how to avoid it next time. Searched automatically before similar work. | `/capture-lesson`, or by hand |
 | `handoffs/` | Where you left off: what was in progress, key context, what's next. So a new session (or a break) doesn't lose the thread. | `session-handoff`, or by hand |
 

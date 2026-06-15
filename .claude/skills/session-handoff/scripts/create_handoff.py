@@ -399,7 +399,7 @@ def build_handoff(slug: str, git: dict, session: dict, memory: list,
 
     lines.append("## System Layer Changes")
     lines.append("")
-    lines.append("[TODO: Rules, skills, agents, or commands modified during this session. What changed in the system itself, not just features.]")
+    lines.append("[TODO: Rules, skills, agents, or settings modified during this session. What changed in the system itself, not just features.]")
     lines.append("")
 
     lines.append("## Immediate Next Steps")

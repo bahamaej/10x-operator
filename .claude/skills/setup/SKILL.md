@@ -1,9 +1,9 @@
 ---
+name: setup
 description: One-time friendly onboarding interview that fills in your CLAUDE.md and brand voice from a short conversation
-arguments:
-  - name: skip-to
-    description: "Optional. Jump to a part: identity, business, voice, or wins. Default runs the whole flow."
-    required: false
+argument-hint: "[skip-to: identity|business|voice|wins]"
+user-invocable: true
+disable-model-invocation: true
 ---
 
 # /setup
@@ -38,8 +38,7 @@ If `skip-to` was passed, jump straight to that part and skip the opening walkthr
 Before the first question, give the operator a brief, friendly tour of what they are personalizing. Keep it to a short pass, not a lecture. The point is that they meet the parts by name once, so the interview feels like it is filling in a system they can already picture. Say it in your own warm words, covering these parts at about one line each:
 
 - **Agents** are teammates that each do a kind of work: `business-advisor` for strategy and hard calls, `content-writer` for drafting in their voice, `web-researcher` for reading and summarizing the public web.
-- **Skills** are repeatable capabilities the system reaches for, like `decision-toolkit` for a hard call, `offer-builder` and `validate-it` from the operator library, and content skills like `content-drafting` and `brief-generation`.
-- **Commands** are things they run by name, like `/decide` to record a choice, `/capture-lesson` to save a lesson, and `/project-status` to check where projects stand.
+- **Skills** are repeatable capabilities the system reaches for, like `decision-toolkit` for a hard call, `offer-builder` and `validate-it` from the operator library, and content skills like `content-drafting` and `brief-generation`. Some you run by name when you want them: `/setup` to personalize, `/interview` to be asked good questions, `/capture-lesson` to save a lesson.
 - **Rules** are the guardrails that keep it safe: it asks before sending anything out, researches external code before wiring it in, and keeps each piece of work separate.
 - **The knowledge layer** is the part that remembers: captured decisions, lessons, and handoffs in files they own, so the system gets smarter the more they use it.
 - **The methodology** is **P.H.A.** (Personalization, Hub, Automation), the spine it is all organized around. This interview is the first move, Personalization.
@@ -123,7 +122,7 @@ That last one is the single most valuable answer in the whole interview. A real 
 3. **Propose three first wins.** End by suggesting three small, concrete first tasks they can do right now with the system, each using something that ships in this workspace. Frame them as an invitation, not an assignment. Pick three that fit what they told you about their business. Good options to choose from:
 
    - **Draft your first piece in your own voice.** "Want to try the `content-writer` agent on a short post or email? It reads the voice guide we just built, so it should already sound like you."
-   - **Capture your first decision.** "Made a real call about the business lately? Run `/decide` to record it and the reasoning. It is the first entry in the part of the system that remembers things for you."
+   - **Capture your first decision.** "Made a real call about the business lately? Run the `decision-toolkit` skill to record it and the reasoning. It is the first entry in the part of the system that remembers things for you."
    - **Research something you've been meaning to look into.** "Point the `web-researcher` agent at a question about your market or a competitor. It reads the public web and summarizes what it finds."
    - **Turn an idea into a brief.** "Have a piece of content in mind? `brief-generation` turns a topic into a clear brief, then `content-writer` can draft from it."
    - **Spec out something you want to build.** "Thinking about a new offer or tool? `/new-prd` runs a short interview and turns the idea into a real plan before you build it."
@@ -147,4 +146,4 @@ That last one is the single most valuable answer in the whole interview. A real 
 ## Notes
 
 - This is meant to be run once on a fresh clone, but it is safe to run again any time the operator wants to redo a part. Use `skip-to` to jump straight to identity, business, voice, or wins.
-- Only ever propose first wins that point at components actually present in this workspace. The agents (`business-advisor`, `content-writer`, `web-researcher`), the skills (`content-drafting`, `brief-generation`, `new-prd`, and the rest under `.claude/skills/`), and the commands (`/decide`, `/capture-lesson`, `/interview`) are the real shipping surface. Do not invent tools.
+- Only ever propose first wins that point at components actually present in this workspace. The agents (`business-advisor`, `content-writer`, `web-researcher`) and the skills (`content-drafting`, `brief-generation`, `new-prd`, `decision-toolkit`, and the rest under `.claude/skills/`, some run by name like `/interview` and `/capture-lesson`) are the real shipping surface. Do not invent tools.

@@ -1,6 +1,9 @@
 ---
+name: interview
 description: Conduct a deep Socratic interview to enhance a document, explore a decision, or mine your authentic voice for content.
 argument-hint: "[target] [--mode quick|standard|deep] [--focus technical|strategic|user|risk|content|comprehensive]"
+user-invocable: true
+disable-model-invocation: true
 ---
 
 # /interview

@@ -175,10 +175,10 @@ What needs to be resolved before or during implementation?
 
 **Primary agent:** [Recommended agent; cross-reference the routing table in `CLAUDE.md`]
 
-| # | Deliverable | Agent | Skills/Commands | Depends On | Notes |
-|---|-------------|-------|-----------------|------------|-------|
-| 1 | [Deliverable from requirements] | [agent-name] | [skill or /command] | none | |
-| 2 | [Deliverable from requirements] | [agent-name] | [skill or /command] | Step 1 | [handoff details] |
+| # | Deliverable | Agent | Skills | Depends On | Notes |
+|---|-------------|-------|--------|------------|-------|
+| 1 | [Deliverable from requirements] | [agent-name] | [skill] | none | |
+| 2 | [Deliverable from requirements] | [agent-name] | [skill] | Step 1 | [handoff details] |
 
 ---
 

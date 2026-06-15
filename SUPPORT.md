@@ -20,7 +20,7 @@ Do not report security problems in public issues or Discussions. Follow the priv
 
 ## What is supported
 
-- The repo as shipped: the agents, commands, skills, rules, and templates in this repository.
+- The repo as shipped: the agents, skills, rules, and templates in this repository.
 - The documentation in `docs/`.
 
 ## What is not supported

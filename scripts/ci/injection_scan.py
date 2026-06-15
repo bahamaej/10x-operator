@@ -4,7 +4,6 @@
 Scans the files an agent will treat as instructions:
   - .claude/agents/**
   - .claude/skills/**/SKILL.md
-  - .claude/commands/**
 
 for injection / exfiltration patterns: instruction-override phrasing, credential
 exfiltration framing, and "fetch this external URL and execute it" patterns.
@@ -82,8 +81,6 @@ def in_scope(rel):
     if rel.startswith(EXCLUDED_PREFIXES):
         return False
     if rel.startswith(".claude/agents/") and rel.endswith(".md"):
-        return True
-    if rel.startswith(".claude/commands/") and rel.endswith(".md"):
         return True
     if rel.startswith(".claude/skills/") and rel.endswith("/SKILL.md"):
         return True
