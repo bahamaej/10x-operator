@@ -11,14 +11,17 @@ This is the part that makes the difference between "a chat that forgets you" and
 | `decisions/` | Choices you made and *why*: the reasoning, the options you weighed, what you'd revisit. So future-you (and your agents) don't re-litigate settled calls. | `decision-toolkit` skill, or by hand |
 | `lessons/` | Things you learned the hard way: a mistake, its cause, and how to avoid it next time. Searched automatically before similar work. | `/capture-lesson`, or by hand |
 | `handoffs/` | Where you left off: what was in progress, key context, what's next. So a new session (or a break) doesn't lose the thread. | `session-handoff`, or by hand |
-| `summaries/` | Daily and weekly rollups of what actually happened: accomplishments, decisions, content fodder. So a review never starts from a blank page. | `session-intelligence` skill, or by hand |
+| `summaries/` | Daily and weekly rollups of what actually happened: accomplishments, decisions, content fodder. So a review never starts from a blank page. | the SessionEnd hook (writes a digest to `summaries/daily/` from the transcript), the `session-intelligence` skill, or by hand |
 | `research/` | Cited research summaries on a topic: what you found, where it came from, what it means for the work. So a question researched once stays answered. | `web-researcher` agent, or by hand |
 
 ## How it gets used
 
-- When you start a session, priming pulls recent handoffs and context so you don't re-explain yourself.
+- At the start of every session, a hook auto-loads a lean baseline: the `MEMORY.md` index, the most recent handoff, and current git state. For a deeper, focus-scoped load, run `/prime <focus>`.
+- At the end of a session, a hook writes a short digest into `summaries/daily/` from the transcript, so work compounds on its own.
 - Before similar work, past lessons surface automatically so you don't repeat a mistake.
 - Decisions are linked context an agent can read when a related question comes up again.
+
+Built-in Claude Code memory lives outside this repo and is keyed to its path, so it does not travel when the repo moves or is cloned. That is why these files, which do travel with the repo, are the canonical record.
 
 ## Conventions
 
