@@ -1,3 +1,29 @@
 {
-  "hooks": {}
+  "permissions": {
+    "defaultMode": "acceptEdits"
+  },
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-prime.py\" && python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-prime.py\" || true",
+            "timeout": 15
+          }
+        ]
+      }
+    ],
+    "SessionEnd": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-compile.py\" && python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-compile.py\" || true",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
 }

@@ -65,12 +65,27 @@ Adopt the mode that fits the task:
 | Path | What's there |
 |------|--------------|
 | `CLAUDE.md` | This always-on guidance |
-| `.claude/{agents,skills,rules}/` | The harness: agents, reusable capabilities (skills, some run by name like `/setup`), enforcement rules |
+| `.claude/{agents,skills,rules,hooks}/` | The harness: agents, reusable capabilities (skills, some run by name like `/setup`), enforcement rules, and two fail-open session hooks (a lean SessionStart primer, a SessionEnd digest writer) |
 | `business/{brand,clients,content,projects}/` | Your work: brand voice, per-client folders (kept isolated), content, and projects |
-| `knowledge/{decisions,lessons,handoffs}/` | The accrual layer: what you decided, learned, and where you left off. In-repo, owned, editable. See `knowledge/README.md`. |
+| `knowledge/{MEMORY.md,decisions,lessons,handoffs,summaries,research}/` | The accrual layer: a lean `MEMORY.md` index plus what you decided, learned, where you left off, and session digests. In-repo, owned, editable. See `knowledge/README.md` and the **Memory** section below. |
 | `templates/` | Reusable starting points: status report, meeting agenda, content brief, PRD |
 | `docs/` | `start-here/` (zero-to-terminal), `methodology.md`, `integrations/`, and more |
 | `examples/` | A fully worked fictional example so you can see the system in use before setup |
+
+## Memory
+
+Your system remembers in files you own, in this repo, not in a vendor's hidden store. Two mechanisms work together:
+
+- **At session start,** a hook injects a lean baseline: the `knowledge/MEMORY.md` index (pointers to what matters), the most recent handoff, and current git state. For deeper, focus-scoped context, run `/prime <focus>`.
+- **At session end,** a hook writes a short digest of the session into `knowledge/summaries/daily/` from the transcript, so work compounds on its own.
+
+**When you (the assistant) are asked to "remember" something** (a standing preference, a fact about the business, a decision), write it into this repo, never only into Claude Code's built-in memory:
+
+- A durable choice and its reasoning → `knowledge/decisions/`.
+- A standing preference or fact about the business → the file it belongs in (often `CLAUDE.md` or `business/brand/voice.md`), plus a one-line pointer in `knowledge/MEMORY.md` if it is cross-cutting.
+- Something specific to one client or project → that folder's `CLAUDE.md`, not the global index.
+
+Keep `knowledge/MEMORY.md` lean: it loads in full every session, so it holds pointers and safety facts, not paragraphs. Built-in memory, if used at all, is only a convenience cache; the files in this repo are the record, and they win when the two disagree.
 
 ## Enforcement Rules
 
@@ -79,6 +94,10 @@ Rules in `.claude/rules/` load automatically and supplement this file. They cove
 ## Standard Operating Procedures
 
 **Before any task:** clarify scope if it's ambiguous → check `templates/` and `docs/` for something that already exists → match the planning ceremony to the complexity → read before you modify.
+
+**Talking with the person you work for:** lead with the plain outcome, not the system's internal words. Name a system term only after the plain one, and briefly (for example: "I'll file this with the client's record, the part we call the CRM"). Assume they don't think in folders.
+
+**Saving work:** keep one consistent rhythm for anything you produce: draft it, say what it is and offer to save it, then save it to its home and tell them where in plain terms ("saved to your content folder; want me to show you?"). Don't leave one thing in the chat and file the next silently.
 
 **Quality control (before finalizing anything):** Is the brand voice right? Are claims backed by a source? No AI clichés (delve, tapestry, realm, unleash, seamless, robust)? Saved in the correct folder?
 

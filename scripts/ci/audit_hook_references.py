@@ -60,6 +60,23 @@ def referenced_scripts(command):
     return found
 
 
+def expand_project_dir(command, root):
+    """Expand $CLAUDE_PROJECT_DIR to the repo root.
+
+    A hook command's working directory is NOT guaranteed to be the repo root
+    (Claude Code docs), so the supported, portable way to reference a hook
+    script is "$CLAUDE_PROJECT_DIR/.claude/hooks/foo.py". Expanding it here lets
+    those (correct) commands resolve against the repo like a relative path
+    would. Scripts under CLAUDE_PLUGIN_ROOT live outside this repo and are
+    skipped by the caller.
+    """
+    return (
+        command
+        .replace("${CLAUDE_PROJECT_DIR}", root)
+        .replace("$CLAUDE_PROJECT_DIR", root)
+    )
+
+
 def resolve(root, token):
     if os.path.isabs(token):
         return token
@@ -89,7 +106,12 @@ def main():
     missing = []
     checked = 0
     for command in commands:
-        for token in referenced_scripts(command):
+        # Plugin-shipped scripts resolve against CLAUDE_PLUGIN_ROOT, which lives
+        # outside this repo; verifying them is out of scope for a repo audit.
+        if "CLAUDE_PLUGIN_ROOT" in command:
+            continue
+        expanded = expand_project_dir(command, root)
+        for token in referenced_scripts(expanded):
             checked += 1
             path = resolve(root, token)
             if not os.path.exists(path):

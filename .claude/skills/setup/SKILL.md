@@ -115,7 +115,7 @@ That last one is the single most valuable answer in the whole interview. A real 
 
 ## Part 4 / Write the files, propose three first wins, then write the summary
 
-1. **Write both files.** Replace every `[CUSTOMIZE]` marker in `CLAUDE.md` and `business/brand/voice.md` with the operator's answers. Leave the rest of each file's structure intact. Do not invent details they did not give you; if an answer was thin, write what you have and tell them which spot is worth filling in later by hand.
+1. **Write both files.** Replace every `[CUSTOMIZE]` marker in `CLAUDE.md` and `business/brand/voice.md` with the operator's answers. Leave the rest of each file's structure intact. Do not invent details they did not give you; if an answer was thin, write what you have and tell them which spot is worth filling in later by hand. Once the markers are filled, remove the `> **First run?** Run /setup ...` banner line near the top of `CLAUDE.md` (or rewrite it to a one-line note that setup is done) so a personalized system no longer greets them as a fresh one.
 
 2. **Confirm.** Show them, briefly, what you wrote into each file and where. Invite edits.
 
