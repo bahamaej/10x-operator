@@ -74,18 +74,25 @@ Adopt the mode that fits the task:
 
 ## Memory
 
-Your system remembers in files you own, in this repo, not in a vendor's hidden store. Two mechanisms work together:
+Your system remembers in two complementary places, and both are good to use:
 
-- **At session start,** a hook injects a lean baseline: the `knowledge/MEMORY.md` index (pointers to what matters), the most recent handoff, and current git state. For deeper, focus-scoped context, run `/prime <focus>`.
+- **Claude Code's built-in memory** auto-loads a few standing facts every session. It is the right home for lightweight, evolving preferences ("keep replies short"). It lives in Claude Code's own store, keyed to this folder.
+- **The `knowledge/` layer in this repo** is the durable record you own and carry: decisions and their reasoning, lessons, handoffs, and session digests. Plain files, version-controlled, that travel when you move or clone the repo.
+
+Two hooks keep this working without effort:
+
+- **At session start,** a hook injects a lean baseline: the `knowledge/MEMORY.md` index, the most recent handoff, and current git state. For a deeper, focus-scoped load, run `/prime <focus>`.
 - **At session end,** a hook writes a short digest of the session into `knowledge/summaries/daily/` from the transcript, so work compounds on its own.
 
-**When you (the assistant) are asked to "remember" something** (a standing preference, a fact about the business, a decision), write it into this repo, never only into Claude Code's built-in memory:
+**When you (the assistant) capture something worth keeping,** match it to the right home rather than defaulting everything to one place:
 
-- A durable choice and its reasoning → `knowledge/decisions/`.
-- A standing preference or fact about the business → the file it belongs in (often `CLAUDE.md` or `business/brand/voice.md`), plus a one-line pointer in `knowledge/MEMORY.md` if it is cross-cutting.
-- Something specific to one client or project → that folder's `CLAUDE.md`, not the global index.
+- A durable choice and its reasoning → `knowledge/decisions/` (the `decision-toolkit` skill).
+- A lesson learned → `knowledge/lessons/` (`/capture-lesson`).
+- A lasting fact about the business → `CLAUDE.md` or `business/brand/voice.md` (where `/setup` already put the core ones).
+- Something specific to one client or project → that folder's `CLAUDE.md`.
+- A lightweight, evolving preference → built-in memory is fine; no need to file it.
 
-Keep `knowledge/MEMORY.md` lean: it loads in full every session, so it holds pointers and safety facts, not paragraphs. Built-in memory, if used at all, is only a convenience cache; the files in this repo are the record, and they win when the two disagree.
+Keep `knowledge/MEMORY.md` lean: it loads in full every session, so it holds pointers and the few safety facts, not paragraphs.
 
 ## Enforcement Rules
 

@@ -87,9 +87,10 @@ def main() -> int:
     # First-run: point to /setup, do not dump empty memory.
     if is_first_run(root):
         print(
-            "Heads up for this session: this operating system has not been "
-            "personalized yet (CLAUDE.md still has [CUSTOMIZE] markers). New "
-            "here? Running `/setup` is the friendly way to fill it in. You can "
+            "This operating system has not been personalized yet (CLAUDE.md "
+            "still has [CUSTOMIZE] markers). A natural way to open this session: "
+            "warmly welcome the user, say in a sentence what this system is, and "
+            "offer to walk through `/setup` together to make it theirs. They can "
             "also just start working and edit the files by hand any time."
         )
         return 0
@@ -134,15 +135,34 @@ def main() -> int:
         else:
             lines.append("Working tree clean.")
 
-    # Nothing useful to add (e.g. brand-new but already personalized): stay quiet.
-    if len(lines) == 1:
-        return 0
+    has_context = len(lines) > 1  # more than just the header
 
-    lines.append(
-        "\n_This is a lean baseline. For deeper, focus-scoped context run "
-        "`/prime <focus>`._"
-    )
-    print("\n".join(lines))
+    # Greeting cue: how to open the session conversationally (informational
+    # guidance, not a command; the assistant decides). Handoff-gated.
+    if h is not None:
+        greeting = (
+            "Opening this session: a recent handoff is shown above. A natural "
+            "way to start is to briefly note where they left off and ask whether "
+            "they want to continue there or pick up something new."
+        )
+    else:
+        greeting = (
+            "Opening this session: there is no recent handoff, so where they left "
+            "off is not obvious. A natural way to start is to greet the user, note "
+            "anything useful from the state above, and ask what they would like to "
+            "focus on today before diving in."
+        )
+
+    if has_context:
+        lines.append("\n" + greeting)
+        lines.append(
+            "\n_This is a lean baseline. For deeper, focus-scoped context run "
+            "`/prime <focus>`._"
+        )
+        print("\n".join(lines))
+    else:
+        # No prior context yet; just the conversational opener.
+        print(greeting)
     return 0
 
 
