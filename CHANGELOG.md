@@ -14,6 +14,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Access-release & handover terms.** `contract-drafter` gains an access-release variant for one-sided handovers (releasing admin access, transferring files to a new host), backed by a new `templates/terms-and-release.md`. Draft-only, with jurisdiction-specific clauses (governing law, liability cap, data-protection statute) left for an attorney to set.
 
+- **Cold outreach.** A `cold-outreach` skill for prospects with no prior relationship: a first cold email or a Facebook/WhatsApp message, anchored on something real about the prospect, with a soft reply-based call to action. Drafts in your voice, fabricates no claim, and never sends.
+
+- **Backend-request boundary.** A `request-from-backend` skill for capabilities that need a standing data backend (a database, crawlers, scoring, external APIs) this file-based OS does not run. Instead of faking the result, it names the boundary and produces a structured request to hand to your backend team. The capability list is configurable per instance.
+
 - **v1.0.0, the first public launch.** The initial open-source release of 10x-operator: a file-based business operating system you run from your terminal.
 
   At a high level, the launch includes:
