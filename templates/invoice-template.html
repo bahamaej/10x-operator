@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- ============================================================================
+     Sales / VAT Invoice — REUSABLE TEMPLATE (10x-operator)
+     One page. The generate-invoice skill fills the placeholders from your
+     business/brand/billing.md (seller block + brand colors) and from the
+     engagement you describe, then renders to PDF. Amounts MUST reconcile with
+     the matching agreement (subtotal / VAT / total / installment split).
+     Seller identity, bank details, and brand colors are placeholders so the
+     same template works for any business; fill them once in billing.md.
+     ============================================================================ -->
+<title>Sales / VAT Invoice · {{CLIENT_NAME}}</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap');
+
+:root {
+  --charcoal: #1a2332;
+  --dark: #2b3442;
+  --slate: #3f4a5a;
+  --steel: #64748b;
+  --white: #ffffff;
+  --cloud: #f5f5f5;
+  --mist: #fafafa;
+  --line: #d9dee5;
+  /* Brand colors, filled from billing.md. Defaults are a neutral professional blue/slate. */
+  --brand-primary: {{BRAND_PRIMARY}};
+  --brand-primary-deep: {{BRAND_PRIMARY_DEEP}};
+  --brand-primary-light: {{BRAND_PRIMARY_LIGHT}};
+  --brand-secondary: {{BRAND_SECONDARY}};
+  --brand-secondary-deep: {{BRAND_SECONDARY_DEEP}};
+  --brand-secondary-light: {{BRAND_SECONDARY_LIGHT}};
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  color: var(--charcoal);
+  line-height: 1.55;
+  background: #d9dde3;
+}
+
+.page {
+  width: 850px;
+  height: 1100px;
+  margin: 0 auto;
+  background: var(--white);
+  position: relative;
+  overflow: hidden;
+  padding: 50px 64px 56px;
+  display: flex;
+  flex-direction: column;
+}
+
+.letterhead {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 24px;
+  background: linear-gradient(150deg, var(--charcoal) 0%, #131b28 60%, var(--dark) 100%);
+  position: relative; left: -64px; width: 850px;
+  margin-top: -50px; padding: 18px 64px 16px;
+}
+.letterhead img { width: 188px; height: auto; display: block; }
+.company-block { text-align: right; }
+.company-name {
+  font-family: 'Poppins'; font-weight: 700; font-size: 14px;
+  color: var(--white); letter-spacing: -0.2px; margin-bottom: 4px;
+}
+.company-block .meta { font-size: 11.5px; color: rgba(255,255,255,0.72); line-height: 1.5; }
+.company-block .meta a { color: var(--brand-primary); text-decoration: none; }
+.brand-rule {
+  height: 4px;
+  background: linear-gradient(90deg, var(--brand-primary) 0%, var(--brand-primary) 50%, var(--brand-secondary) 50%, var(--brand-secondary) 100%);
+  position: relative; left: -64px; width: 850px;
+  margin: 0 0 18px;
+}
+
+/* invoice header row */
+.inv-head { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 18px; }
+.inv-head .ih-title {
+  font-family: 'Poppins'; font-weight: 700; font-size: 30px; color: var(--charcoal);
+  letter-spacing: -0.5px; line-height: 1;
+}
+.inv-head .ih-title .ih-sub { display:block; font-family:'Poppins'; font-weight:600; font-size:12px; letter-spacing:2.4px; text-transform:uppercase; color:var(--brand-primary-deep); margin-bottom:7px; }
+.inv-meta { text-align: right; font-size: 12px; color: var(--slate); }
+.inv-meta .im-row { margin-bottom: 3px; }
+.inv-meta .im-row b { font-family:'Poppins'; font-weight:600; color: var(--charcoal); }
+.inv-meta .im-num { font-family:'Poppins'; font-weight:700; color: var(--brand-secondary-deep); font-size: 14px; }
+
+/* bill-to */
+.billto { display: flex; gap: 40px; margin-bottom: 20px; }
+.billto .bt-col { flex: 1; }
+.billto .bt-label { font-family:'Poppins'; font-weight:600; font-size:10px; letter-spacing:1.8px; text-transform:uppercase; color:var(--steel); margin-bottom:5px; }
+.billto .bt-name { font-family:'Poppins'; font-weight:700; font-size:14px; color:var(--charcoal); margin-bottom:2px; }
+.billto .bt-line { font-size:12px; color:var(--slate); line-height:1.5; }
+
+/* line-item table */
+.li-table { width: 100%; border-collapse: collapse; margin-bottom: 4px; font-size: 12.5px; }
+.li-table th {
+  background: var(--charcoal); color: var(--white); font-family: 'Poppins';
+  font-weight: 600; font-size: 11px; padding: 11px 14px; text-align: left; letter-spacing: 0.4px;
+}
+.li-table th.num, .li-table td.num { text-align: right; width: 150px; }
+.li-table td { border: 1px solid var(--line); padding: 14px 14px; color: var(--slate); vertical-align: top; }
+.li-table td.item { color: var(--charcoal); font-weight: 500; }
+.li-table td.item .sub { display:block; font-size: 11.5px; color: var(--steel); font-weight: 400; margin-top: 3px; line-height: 1.45; }
+
+/* totals as rows within the line-item table (single shared Amount column = no misalignment) */
+.li-table td.tlbl { text-align: right; font-family:'Poppins'; font-weight:600; color: var(--charcoal); padding: 9px 14px; }
+.li-table tr.sub td { padding: 9px 14px; }
+.li-table tr.grand td { background: var(--charcoal); color: var(--white); font-family:'Poppins'; font-weight:700; font-size: 13.5px; padding: 11px 14px; }
+.li-table tr.grand td.num { color: var(--brand-primary); font-size: 15px; }
+
+/* schedule */
+.sched { margin-top: 18px; }
+.sched-title { font-family:'Poppins'; font-weight:700; font-size:13px; color:var(--charcoal); text-transform:uppercase; letter-spacing:0.6px; margin-bottom:8px; }
+.sched-table { width: 100%; border-collapse: collapse; font-size: 12px; }
+.sched-table th { background: var(--mist); color: var(--charcoal); font-family:'Poppins'; font-weight:600; font-size:10.5px; padding: 8px 12px; text-align:left; border: 1px solid var(--line); letter-spacing:0.3px; }
+.sched-table th.num, .sched-table td.num { text-align: right; width: 120px; }
+.sched-table td { border: 1px solid var(--line); padding: 9px 12px; color: var(--slate); }
+.sched-table td.item { color: var(--charcoal); font-weight: 500; }
+.sched-table tr.now td { background: var(--brand-primary-light); }
+.sched-table tr.now td.item { color: var(--brand-primary-deep); font-weight: 600; }
+.sched-table tr.total td { background: var(--mist); font-family:'Poppins'; font-weight:700; color:var(--charcoal); }
+
+/* payment method */
+.payinfo {
+  border: 1px solid var(--line); border-radius: 7px; padding: 13px 18px; background: var(--brand-secondary-light);
+  margin-top: 18px;
+}
+.payinfo .pi-title {
+  font-family: 'Poppins'; font-weight: 700; font-size: 12px; color: var(--charcoal);
+  margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;
+}
+.payinfo .pi-grid { display: flex; gap: 40px; }
+.payinfo p { font-size: 11.8px; color: var(--slate); margin-bottom: 2px; }
+.payinfo b { color: var(--charcoal); font-weight: 600; }
+
+.thanks { margin-top: 14px; font-family:'Poppins'; font-weight:600; font-size:14px; color:var(--brand-primary-deep); }
+.inv-note { margin-top: 8px; font-size: 11px; color: var(--steel); font-style: italic; }
+
+.pg-foot {
+  position: absolute; bottom: 18px; left: 64px; right: 64px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 9.5px; color: var(--steel); border-top: 1px solid var(--line);
+  padding-top: 7px;
+}
+.pg-foot .fl-brand { font-family: 'Poppins'; font-weight: 600; color: var(--brand-primary-deep); }
+</style>
+</head>
+<body>
+
+<div class="page">
+  <div class="letterhead">
+    <img src="{{SELLER_LOGO_PATH}}" alt="{{SELLER_TRADING_AS}}">
+    <div class="company-block">
+      <div class="company-name">{{SELLER_ENTITY}}</div>
+      <div class="meta">
+        {{SELLER_TRADING_LINE}}<br>
+        {{SELLER_ADDRESS}}<br>
+        {{SELLER_PHONE_LINE}}<br>
+        Email: <a href="mailto:{{SELLER_EMAIL}}">{{SELLER_EMAIL}}</a>
+      </div>
+    </div>
+  </div>
+  <div class="brand-rule"></div>
+
+  <div class="inv-head">
+    <div class="ih-title"><span class="ih-sub">Sales / VAT Invoice</span>Invoice</div>
+    <div class="inv-meta">
+      <div class="im-row"><b>Invoice No.</b> &nbsp; <span class="im-num">{{INVOICE_NO}}</span></div>
+      <div class="im-row"><b>Invoice Date</b> &nbsp; {{INVOICE_DATE}}</div>
+      <div class="im-row"><b>Agreement</b> &nbsp; {{PACKAGE_TIER}}, dated {{AGREEMENT_DATE}}</div>
+      <div class="im-row"><b>Payable</b> &nbsp; {{PAYABLE_TERMS}}</div>
+    </div>
+  </div>
+
+  <div class="billto">
+    <div class="bt-col">
+      <div class="bt-label">Billed To</div>
+      <div class="bt-name">{{CLIENT_NAME}}</div>
+      <div class="bt-line">Attn: {{CLIENT_CONTACT}}</div>
+      <div class="bt-line">{{CLIENT_ADDRESS}}</div>
+      <div class="bt-line">{{CONTACT_PHONE}} &nbsp;&middot;&nbsp; {{CONTACT_EMAIL}}</div>
+    </div>
+    <div class="bt-col">
+      <div class="bt-label">For</div>
+      <div class="bt-name">{{PACKAGE_NAME}}</div>
+      <div class="bt-line">{{DOMAIN}}</div>
+      <div class="bt-line">{{LINE_REFERENCE}}</div>
+    </div>
+  </div>
+
+  <!-- The line item billed on THIS invoice (e.g. the deposit installment).
+       The single "Amount" column avoids misalignment; keep totals as rows. -->
+  <table class="li-table">
+    <tr><th>Description</th><th class="num">Amount</th></tr>
+    <tr>
+      <td class="item">{{LINE_ITEM_LABEL}}<span class="sub">{{LINE_ITEM_DESC}}</span></td>
+      <td class="num">${{LINE_ITEM_AMOUNT}}</td>
+    </tr>
+    <tr class="sub"><td class="tlbl">Subtotal</td><td class="num">${{LINE_ITEM_AMOUNT}}</td></tr>
+    <tr class="sub"><td class="tlbl">VAT ({{VAT_RATE}}%)</td><td class="num">${{LINE_ITEM_VAT}}</td></tr>
+    <tr class="grand"><td class="tlbl">Total Due Now</td><td class="num">${{TOTAL_DUE_NOW}}</td></tr>
+  </table>
+
+  <div class="sched">
+    <div class="sched-title">Full Payment Schedule (for reference)</div>
+    <!-- The full installment schedule. Must reconcile with the agreement. -->
+    <!-- SCHEDULE_ROWS: the skill emits one <tr> per installment (mark the current
+         one class="now"), then a class="total" row for the engagement total.
+         Two installments or twelve: the schedule is as long as the agreement. -->
+    <table class="sched-table">
+      <tr><th>Installment</th><th class="num">Amount</th><th class="num">VAT ({{VAT_RATE}}%)</th><th class="num">Total</th></tr>
+      {{SCHEDULE_ROWS}}
+    </table>
+    <div class="inv-note">{{CARE_NOTE}}</div>
+  </div>
+
+  <div class="payinfo">
+    <div class="pi-title">Payment Method</div>
+    <div class="pi-grid">
+      <div>
+        <p><b>Direct Deposit / Wire Transfer</b></p>
+        <p>Bank: {{BANK_NAME}}</p>
+        <p>Account name: {{BANK_ACCOUNT_NAME}}</p>
+        <p>{{BANK_ACCOUNT_LINE}}</p>
+      </div>
+      <div>
+        <p><b>By Cheque</b></p>
+        <p>Payable to: {{CHEQUE_PAYEE}}</p>
+        <p>Reference: {{CLIENT_SHORT}}, Service Payment</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="thanks">Thank you for your business.</div>
+
+  <div class="pg-foot">
+    <span>Sales / VAT Invoice {{INVOICE_NO}} &nbsp;&middot;&nbsp; {{CLIENT_NAME}}</span>
+    <span class="fl-brand">{{BRAND_NAME}} &nbsp;&middot;&nbsp; {{FOOT_NOTE}}</span>
+  </div>
+</div>
+
+</body>
+</html>
