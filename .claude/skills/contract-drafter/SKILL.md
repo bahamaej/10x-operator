@@ -1,6 +1,6 @@
 ---
 name: contract-drafter
-description: "This skill should be used when you need to turn agreed terms into a draft engagement letter or simple statement of work, get a first draft of a client agreement off the blank page, or check a set of terms for what is missing before a lawyer sees it. Produces a clearly-labeled DRAFT only, never legal advice, and never sends or signs anything. Every draft must be reviewed by a qualified attorney before use."
+description: "This skill should be used when you need to turn agreed terms into a draft engagement letter or simple statement of work, draft a one-sided access-release or handover-terms document (releasing admin access, transferring files to a new provider), get a first draft of a client agreement off the blank page, or check a set of terms for what is missing before a lawyer sees it. Produces a clearly-labeled DRAFT only, never legal advice, and never sends or signs anything. Every draft must be reviewed by a qualified attorney before use."
 user-invocable: true
 argument-hint: "[client name or a short description of the engagement]"
 ---
@@ -102,6 +102,12 @@ Offer to save the draft to `business/clients/<client>/YYYY-MM-DD_agreement-draft
 
 ---
 
+## Variant: access release & handover terms
+
+Some handovers are not a bilateral engagement but a one-sided release: handing a client admin access to a site you built, sharing license information, or transferring files to a new provider. For these, fill `templates/terms-and-release.md` instead of the engagement letter. The same rules apply: the DRAFT disclaimer header sits at the top, no fee or term is invented, and the output ends with the attorney-review reminder. The jurisdiction-specific clauses (governing law, the liability cap, the data-protection statute) stay `[CUSTOMIZE]` for the attorney to set. Save to `business/clients/<client>/YYYY-MM-DD_access-release.md`. This is the most jurisdiction-sensitive document the skill touches; never present it as ready to sign.
+
+---
+
 ## Quality bar
 
 Before showing the draft, check:
@@ -131,5 +137,6 @@ The structure follows the common shape of a professional-services engagement let
 
 ### Loaded as needed
 - `business/crm/deals/<slug>.md`: the related deal, to pre-fill known terms (optional)
-- `templates/agreement-draft.md`: the agreement skeleton this skill fills in
+- `templates/agreement-draft.md`: the engagement-letter / SOW skeleton this skill fills in
+- `templates/terms-and-release.md`: the access-release / handover-terms skeleton (the variant above)
 ```

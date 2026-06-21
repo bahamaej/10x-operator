@@ -12,6 +12,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Tiered proposals.** `offer-builder` gains a `package-tiers` operation that authors a `business/offers/tiers.md` value ladder (entry / middle / top), and `proposal-builder` reads it to present a proposal as a choice of engagement depth, anchored on the middle tier. Prices stay yours to set; the skill never invents one.
 
+- **Access-release & handover terms.** `contract-drafter` gains an access-release variant for one-sided handovers (releasing admin access, transferring files to a new host), backed by a new `templates/terms-and-release.md`. Draft-only, with jurisdiction-specific clauses (governing law, liability cap, data-protection statute) left for an attorney to set.
+
 - **v1.0.0, the first public launch.** The initial open-source release of 10x-operator: a file-based business operating system you run from your terminal.
 
   At a high level, the launch includes:
