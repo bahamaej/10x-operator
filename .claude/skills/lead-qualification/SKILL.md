@@ -124,7 +124,7 @@ The reply is always a DRAFT. This skill never sends a message; sending is the op
 Offer to create or update a deal record at `business/crm/deals/YYYY-MM-DD_<slug>.md`, built from `templates/crm-deal.md`:
 
 - `fit_score`: the total from `lead-scoring` (e.g. `26/35`).
-- `stage`: from the verdict, mapping chase to `qualified`, nurture to `new`, not-a-fit to `lost`.
+- `stage`: from the verdict, mapping chase to `qualified`, nurture to `new`, not-a-fit to `lost`. Never `won` — a new or qualified lead is not a closed deal. `won` is only set later, and only when the operator confirms the client actually agreed (see the stage note in `templates/crm-deal.md`).
 - `next_step` / `next_step_date`: the concrete next action (send the drafted reply, await their answer, etc.).
 - **Touch log:** a dated bullet recording the inbound and the route taken.
 - A row added to `business/crm/pipeline.md` for any deal that is open.

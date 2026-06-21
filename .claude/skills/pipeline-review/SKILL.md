@@ -123,7 +123,7 @@ Pick the one or two that the current pipeline actually shows; do not force all o
 Offer to write the review's conclusions back into the CRM:
 
 - **Update `business/crm/pipeline.md`:** correct any stage or next-step rows that drifted from the deal files, and refresh the `Next step` / `Due` columns for flagged deals to the proposed actions.
-- **Update the affected deal records** at `business/crm/deals/YYYY-MM-DD_<slug>.md`: set `next_step` and `next_step_date` to the proposed action, and add a dated **Touch log** bullet noting the review and what changed. For a deal being retired, set `stage: lost`.
+- **Update the affected deal records** at `business/crm/deals/YYYY-MM-DD_<slug>.md`: set `next_step` and `next_step_date` to the proposed action, and add a dated **Touch log** bullet noting the review and what changed. For a deal being retired, set `stage: lost`. **Never advance a deal to `won`** during a review — `won` is a closed-won and only the operator confirms a client actually agreed; a sent proposal or an awaited reply is still an open deal.
 
 Keep it as an offer; do not write without confirmation, and update only the fields the review actually changed rather than rewriting whole records. Any re-touch message the review suggests is produced as a DRAFT for the operator to review and is never sent; this skill updates records and proposes actions, it does not contact anyone.
 
