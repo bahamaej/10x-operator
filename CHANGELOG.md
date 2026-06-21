@@ -10,6 +10,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Invoice generation.** A `generate-invoice` skill plus a reusable one-page `templates/invoice-template.html`, driven by a `business/brand/billing.md` seller block (entity, bank details, brand colors, default VAT rate). It computes VAT and a flexible installment schedule from the figures you supply, never invents a number, and renders to PDF (browser-print, with an optional Playwright/WeasyPrint helper). Draft-only: it never sends or charges.
 
+- **Tiered proposals.** `offer-builder` gains a `package-tiers` operation that authors a `business/offers/tiers.md` value ladder (entry / middle / top), and `proposal-builder` reads it to present a proposal as a choice of engagement depth, anchored on the middle tier. Prices stay yours to set; the skill never invents one.
+
 - **v1.0.0, the first public launch.** The initial open-source release of 10x-operator: a file-based business operating system you run from your terminal.
 
   At a high level, the launch includes:

@@ -36,9 +36,22 @@ The path from here to done, in phases a non-expert can follow.
 
 ---
 
+## Tier options
+
+*(Optional. Use when you offer a choice of engagement depth, built from `business/offers/tiers.md`. Leave prices as placeholders until you set them; present to anchor on the middle tier. Omit this section for a single-scope proposal.)*
+
+| | [Entry] | [Middle, recommended] | [Top] |
+|---|---|---|---|
+| **For** | [who it fits] | [most clients] | [the full partnership] |
+| **Includes** | [the minimum worth doing] | [core + a wow element] | [everything, bespoke] |
+| **Recurring** | none | some (maintenance + analysis) | full |
+| **Investment** | [CUSTOMIZE] | [CUSTOMIZE] | [CUSTOMIZE] |
+
+---
+
 ## Investment
 
-**[CUSTOMIZE: your price and terms go here.]**
+**[CUSTOMIZE: your price and terms go here. If using tiers above, name the recommended tier and its terms here.]**
 
 Leave every number, range, and payment schedule as a placeholder until you set it yourself. If a deal record carries a value estimate, treat it as your working figure to confirm, never as a fixed quote.
 

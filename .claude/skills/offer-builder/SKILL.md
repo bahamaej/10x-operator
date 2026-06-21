@@ -1,6 +1,6 @@
 ---
 name: offer-builder
-description: This skill should be used when you need to turn what you do into an offer people actually want to buy, sharpen who an offer is for, uncover the real job a customer is hiring you for, translate features into benefits, or pressure-test the value and packaging of an offer. Four operations (define-customer, find-the-job, shape-offer, package-and-position), each producing a structured, editable output you can act on. Focuses on value over features, in the SELL pillar.
+description: This skill should be used when you need to turn what you do into an offer people actually want to buy, sharpen who an offer is for, uncover the real job a customer is hiring you for, translate features into benefits, pressure-test the value and packaging of an offer, or package one offer as a three-tier Good / Better / Best ladder. Five operations (define-customer, find-the-job, shape-offer, package-and-position, package-tiers), each producing a structured, editable output you can act on. Focuses on value over features, in the SELL pillar.
 user-invocable: true
 argument-hint: "[define-customer|find-the-job|shape-offer|package-and-position] [topic]"
 ---
@@ -19,6 +19,7 @@ The four operations answer four different questions:
 | **find-the-job** | "What are they really hiring me to do?" | You know what you sell but not the progress the buyer wants. |
 | **shape-offer** | "Why would they choose this?" | You have a capability and need to turn it into a compelling offer. |
 | **package-and-position** | "Does the whole thing hang together?" | You have an offer and need a fast coherence check before launch. |
+| **package-tiers** | "How do I offer it as a choice of levels?" | You want one offer as a Good / Better / Best ladder the buyer picks from. |
 
 This is the partner skill to the `content-writer` agent and the `business-advisor` agent. Those spar with you live; this skill gives you the structured, repeatable instruments. Reach for the agents for a back-and-forth; reach for this skill when you want a worksheet.
 
@@ -34,6 +35,7 @@ Parse the operation and topic from `$ARGUMENTS`. The first word selects the oper
 - `find-the-job` (then describe what you sell when asked)
 - `shape-offer a done-with-you positioning sprint`
 - `package-and-position the paid community before launch`
+- `package-tiers a three-tier ladder for the website offer`
 
 If no operation is named, ask which of the four fits, using the question-it-answers column above. The operations also chain: a sharp `define-customer` feeds `find-the-job`, which feeds `shape-offer`, which `package-and-position` stress-tests. Run them in that order for a cold offer, or jump straight to the one you are stuck on. If the topic is missing, ask one or two questions to get it, then proceed. Do not over-interview; these are fast instruments.
 
@@ -234,6 +236,43 @@ Offer to save a strong result to `business/content/YYYY-MM-DD_offer_<slug>.md` (
 ## The one fix
 **[The single change that most improves coherence.]**
 ```
+
+---
+
+## Operation 5: package-tiers
+
+**Goal:** turn a shaped offer into a three-tier value ladder (a Good / Better / Best the buyer picks one level of), so a proposal offers a clear choice of engagement depth instead of an à-la-carte menu.
+
+### Method
+
+1. **Name the three tiers.** Default to Good / Better / Best, or use your own ladder (Silver / Gold / Platinum, Starter / Growth / Partner). The names should signal a value progression the buyer reads instantly.
+2. **Set each tier's job and shape:**
+   - **Entry (lowest):** the minimum genuinely worth doing, delivered well. One fixed bundle, static (no within-tier choices), usually one-time. For the cost-sensitive buyer who needs to start somewhere real.
+   - **Middle (where you steer most buyers):** the core of what they need plus one element that makes the value obvious, with a light recurring layer so the work stays maintained. A defined core plus two or three optional dials. The default recommendation.
+   - **Top:** the full engagement, scoped bespoke (often gated on extra discovery), with full recurring. The "we run and grow this with you" tier.
+3. **Scale flexibility with the tier.** None at entry (simplicity is the product), a few curated dials in the middle, fully bespoke at the top. This gives real choice where it helps without a nine-option menu.
+4. **Decide recurring per tier.** None at entry, some in the middle (maintenance plus a monthly or quarterly analysis-and-recommendations cadence, so it earns its fee), full at the top. Recurring should carry an analysis component, never bare upkeep.
+5. **Hold prices as the operator's to set.** Anchor the entry tier if the operator has a number; leave the middle and top as figures the operator confirms. NEVER invent a price or a band.
+6. **Set the guarantee posture and the anchor.** A "we deliver the work and the clarity; you execute" posture fits a consultative offer. Present to anchor on the middle tier: the entry is the approachable floor, the top is the premium anchor that makes the middle feel right.
+
+### Structured output
+
+```markdown
+# Tier ladder: [offer / program name]
+
+**Date:** YYYY-MM-DD
+**Anchor on:** [the middle tier]   **Guarantee:** [posture]
+
+| | [Entry tier] | [Middle tier] | [Top tier] |
+|---|---|---|---|
+| **For** | [the cost-sensitive start] | [most buyers] | [the full partnership] |
+| **Shape** | one fixed bundle, static | core + 2-3 dials | bespoke (discovery-gated) |
+| **Includes** | [the minimum worth doing] | [entry + core builds + a wow element] | [everything + marquee builds] |
+| **Recurring** | none | some (maintenance + analysis) | full (reporting + optimization) |
+| **Price** | [CUSTOMIZE: anchor, if set] | [CUSTOMIZE: operator confirms] | [CUSTOMIZE: operator confirms] |
+```
+
+Offer to save to `business/offers/tiers.md`, which `proposal-builder` reads to build the proposal's Tier options. Keep one standing ladder per offer line, refined over time.
 
 ---
 

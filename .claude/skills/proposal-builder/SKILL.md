@@ -37,6 +37,7 @@ Pull context from these, in order. Read the ones present; note the ones missing 
 5. **A shaped offer from `offer-builder`**, if one exists at `business/content/YYYY-MM-DD_offer_<slug>.md` or `business/projects/<project>/offer.md`. Use its features-to-benefits and value framing rather than re-deriving them.
 6. **The closest past win**, if `business/clients/` holds a comparable engagement. Pull one specific, true result to reference. If none exists, omit the reference rather than fabricating one.
 7. **`business/brand/contact.md`** for any contact detail the proposal needs (email, phone, booking link, sign-off name). Use only what is filled in there. If a detail is still a `[CUSTOMIZE]` placeholder or the file is missing, leave a clearly-marked blank (`[your email]`, `[your name]`) and tell the operator to fill it. Never invent a contact detail or borrow one from the environment (login, machine user, a name in a file path).
+8. **A tier ladder at `business/offers/tiers.md`**, if present (from `offer-builder package-tiers`). Use it to offer the proposal as a choice of engagement depth (a Good / Better / Best the client picks one of).
 
 ---
 
@@ -45,7 +46,7 @@ Pull context from these, in order. Read the ones present; note the ones missing 
 1. **Restate the situation and the diagnosed problem first.** Open in the prospect's world: what they are dealing with and the underlying problem you have identified, in their language pulled from the deal notes. This section proves understanding before anything is proposed. If the notes are thin, say what you know and mark what still needs confirming; never invent a pain they did not name.
 2. **Scope the work and name the deliverables.** What you will do and what they receive, concrete and bounded. State what is out of scope as clearly as what is in, so the proposal sets expectations instead of leaving them open.
 3. **Lay out the approach and timeline.** The path from here to done, in phases or milestones a non-expert can follow. Keep dates and durations as `[CUSTOMIZE]` unless the operator has given real ones; do not guess a timeline.
-4. **Mark the investment as a placeholder.** The price section is `[CUSTOMIZE]` the operator fills in. NEVER invent a number, a range, or a payment schedule. If a shaped offer or the deal record carries a value estimate, surface it as a starting point the operator confirms, clearly labeled as their figure to set, not a quote.
+4. **Mark the investment as a placeholder, and offer tiers if a ladder exists.** The price section is `[CUSTOMIZE]` the operator fills in. NEVER invent a number, a range, or a payment schedule. If a shaped offer or the deal record carries a value estimate, surface it as a starting point the operator confirms, clearly labeled as their figure to set, not a quote. If a tier ladder exists at `business/offers/tiers.md`, build the proposal's Tier options from it, adapting each tier's contents to this deal's diagnosed needs and presenting to anchor on the middle tier; tier prices stay `[CUSTOMIZE]` or operator figures. If no ladder exists, omit the Tier options section.
 5. **Pull the operator's voice through.** Apply `business/brand/voice.md` to every line: tone, sentence length, words to use and avoid, punctuation policy. A proposal that reads like a template loses the trust the diagnosis just earned.
 6. **Reference a comparable past win, if one is real.** One specific result from a similar past engagement, true and verifiable, placed where it backs the approach. If there is no comparable win, leave it out.
 7. **End with one clear next step.** A single, concrete action that moves the deal forward (a call to confirm scope, a date to start, a sign-off). One next step beats a menu of options.
@@ -76,8 +77,17 @@ Pull context from these, in order. Read the ones present; note the ones missing 
 |---|---|---|
 | [phase] | [the work] | [CUSTOMIZE] |
 
+## Tier options
+[Optional, from business/offers/tiers.md, adapted to this deal. Anchor on the middle tier. Prices [CUSTOMIZE]. Omit if no ladder exists.]
+
+| | [Entry] | [Middle, recommended] | [Top] |
+|---|---|---|---|
+| **Includes** | [...] | [...] | [...] |
+| **Recurring** | none | some | full |
+| **Investment** | [CUSTOMIZE] | [CUSTOMIZE] | [CUSTOMIZE] |
+
 ## Investment
-**[CUSTOMIZE: your price and terms go here.]** [If a value estimate exists, surface it as the operator's figure to confirm, never as a fixed quote.]
+**[CUSTOMIZE: your price and terms go here.]** [If a value estimate exists, surface it as the operator's figure to confirm, never as a fixed quote. If using tiers, name the recommended tier here.]
 
 ## Why us for this
 [One specific, true result from a comparable past engagement, if one exists. Otherwise omit.]
@@ -97,6 +107,7 @@ Before showing the draft, check:
 - [ ] The proposal opens with the prospect's situation and the diagnosed problem, not with you.
 - [ ] Every price, range, payment schedule, and date is a `[CUSTOMIZE]` placeholder or a clearly-labeled operator figure; nothing is invented.
 - [ ] Scope names what is out as clearly as what is in.
+- [ ] If tiers are used, they come from `business/offers/tiers.md`, prices are `[CUSTOMIZE]` or operator figures (never invented), and the proposal anchors on the middle tier.
 - [ ] Any past-win reference is specific and true, not a generic claim; omitted if none exists.
 - [ ] The draft reads in the operator's voice per `business/brand/voice.md`, with its punctuation policy applied.
 - [ ] It ends in one clear next step.
@@ -124,4 +135,5 @@ The "prove you understand the problem before you propose a solution" structure d
 - `business/positioning.md`: how you describe what you do (optional)
 - `business/brand/voice.md`: your voice guide
 - `templates/proposal.md`: the proposal skeleton this skill fills in
+- `business/offers/tiers.md`: a tier ladder to offer the proposal as a choice of levels (optional)
 ```
