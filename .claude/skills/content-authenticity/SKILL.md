@@ -303,6 +303,23 @@ Apply the contraction-rate floor regardless of brand (over-polish warning: zero 
 
 For a client / partner brand: pull affirmative checks from the client profile's brand voice doc. If the profile does not articulate them, FLAG and ask the operator before scoring.
 
+### Step 6.5: Grounding check (unsourced client-facing claims)
+
+A draft can be perfectly on-voice and still quietly invent facts. This check catches the claims a reader would take as true. Scan the draft for **client-facing specifics that are not grounded** in what the operator actually provided (the brief, the deal record, `business/` files, or the conversation):
+
+- **Pricing** — a price, range, floor, or discount the operator did not state.
+- **Guarantees / policies** — promises with specifics (dates, refund terms, turnaround) the operator did not set.
+- **Outcome numbers** — percentages, dollar results, counts, ratings, testimonials presented as real.
+- **Invented contact details** — an email, phone, or link not from `business/brand/contact.md` (see the contact rule in the content skills).
+
+For each such claim, decide:
+
+- **Grounded** (traces to a real provided fact) → keep.
+- **Illustrative example**, clearly framed as a hypothetical ("say you sold $100…") → keep; it is teaching, not a claim.
+- **Ungrounded specific presented as real** → FLAG. Recommend replacing it with a `[TBD]` placeholder the operator fills, or cutting it. The default is `[TBD]`, never a plausible invention. The operator would rather see `our rate is [TBD]` than a confident wrong number that reaches a customer.
+
+This mirrors the Hard Accuracy instinct: a believable invented number is worse than an obvious blank. List every flagged claim in the QC report under a `GROUNDING` line with its disposition.
+
 ### Step 7: Cross-artifact diversity check (conditional)
 
 If the current session has produced 3+ artifacts in the same content arc (e.g., brief + post + thread + carousel for one thesis), run the cross-artifact diversity script:
@@ -379,6 +396,10 @@ For multi-brand content, tag each MEASURED metric and REASONED finding with the 
 
 **Over-polish warning signs:** [N of 6 present (list)]
 **Brand anti-patterns triggered:** [list, or "None"]
+
+### GROUNDING (Step 6.5: unsourced client-facing claims)
+- [Each flagged claim]: [the claim] -> GROUNDED / ILLUSTRATIVE / **UNGROUNDED -> [TBD]** ([what it should be])
+- (If none: "No ungrounded client-facing claims.")
 
 ### CROSS-ARTIFACT (Step 7: only if 3+ artifacts in arc)
 - **Arc identifier:** [name]

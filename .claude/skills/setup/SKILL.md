@@ -43,7 +43,24 @@ Before the first question, give the operator a brief, friendly tour of what they
 - **The knowledge layer** is the part that remembers: captured decisions, lessons, and handoffs in files they own, so the system gets smarter the more they use it.
 - **The methodology** is **P.H.A.** (Personalization, Hub, Automation), the spine it is all organized around. This interview is the first move, Personalization.
 
-Close the walkthrough with a plain transition: the questions that follow personalize it to you. Then begin Part 1.
+Close the walkthrough with a plain transition: the questions that follow personalize it to you.
+
+---
+
+## Optional head start: read what already exists
+
+Before Part 1, offer the operator a shortcut — most people would rather confirm than type from scratch:
+
+> "Quick shortcut before we start: do you have a website, an About page, or another public page that describes your business? Paste the link and I'll read it first, then I'll just confirm what I picked up instead of asking you everything cold. Totally optional — if you'd rather just talk it through, that's fine too."
+
+If they paste a URL:
+
+1. **Read it** with `WebFetch` (a public page; if it needs a login or won't load, say so plainly and fall back to the normal questions). Read only the page they gave (and an obvious About/Services link from it) — do not crawl the wider web.
+2. **Pull only what the page actually supports:** business name, what they do, who they serve, how they sound, contact details. Do not infer beyond the page or pad it with generic filler.
+3. **Present it back as a draft to confirm, never as settled fact.** Show the handful of things you picked up, each as "here's what I got — right, or fix it?". The operator edits or confirms each. Anything the page did not cover stays a normal question. **Nothing is written from the page until they confirm it.**
+4. Then run the Parts below in *confirm mode*: for anything the ingest already filled and they confirmed, reflect it back for a final ok rather than asking cold; only ask in full for what is still missing or thin.
+
+**This same "confirm, do not assume" rule holds for any pre-filled repo.** If the workspace was handed over already partly personalized (a pre-configured copy, an earlier run, a teammate's setup), treat what is there as a draft the operator owns: show it, invite corrections, and never silently overwrite or silently accept it. The operator is always the source of truth about their own business.
 
 ---
 
@@ -56,12 +73,16 @@ Ask, in one batch:
 1. "What is your business or brand called? If it is just you, your own name is fine."
 2. "What is your name, and what is your role in it?"
 3. "In a sentence or two, what is this business for, and who is it for?"
+4. "What email should customers use to reach you? (And, if you want them in your drafts, a phone number or a booking link — otherwise just the email is fine.)"
 
 Reflect back the mission in your own words and let them adjust it. People often sharpen it on the second pass.
 
 **Writes to `CLAUDE.md`:**
 - Identity line: business/brand name and the operator's name + role.
 - Mission line: the one-or-two-sentence purpose.
+
+**Writes to `business/brand/contact.md`:**
+- Fill the name, business name, and email from their answers; add phone / booking link / website only if they gave them. Leave anything they did not give as its `[CUSTOMIZE]` placeholder — do not guess, and never fill the email from the logged-in account or machine user. This is the file every content and proposal skill reads so a draft never ships the wrong contact detail; if it stays blank, drafts just leave a clear `[your email]` blank for them.
 
 ---
 

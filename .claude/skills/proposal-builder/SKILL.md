@@ -36,6 +36,7 @@ Pull context from these, in order. Read the ones present; note the ones missing 
 4. **`business/brand/voice.md`** for tone, signature patterns, and any punctuation rules. The proposal sounds like the operator, not like generic AI. If it is empty or missing, ask the operator to fill it in or run `/setup`; do not improvise a voice.
 5. **A shaped offer from `offer-builder`**, if one exists at `business/content/YYYY-MM-DD_offer_<slug>.md` or `business/projects/<project>/offer.md`. Use its features-to-benefits and value framing rather than re-deriving them.
 6. **The closest past win**, if `business/clients/` holds a comparable engagement. Pull one specific, true result to reference. If none exists, omit the reference rather than fabricating one.
+7. **`business/brand/contact.md`** for any contact detail the proposal needs (email, phone, booking link, sign-off name). Use only what is filled in there. If a detail is still a `[CUSTOMIZE]` placeholder or the file is missing, leave a clearly-marked blank (`[your email]`, `[your name]`) and tell the operator to fill it. Never invent a contact detail or borrow one from the environment (login, machine user, a name in a file path).
 
 ---
 

@@ -23,8 +23,11 @@ This skill should be used when:
 
 1. **The deal record** at `business/crm/deals/<slug>.md`, including its touch log, stage, value, and last contact date. If you do not know the slug, list `business/crm/deals/` and confirm which deal this is for.
 2. **Your brand voice** from `business/brand/voice.md`, so the drafts sound like you.
+3. **Your contact details** from `business/brand/contact.md` for the sign-off name and any email/phone/booking link the follow-up needs.
 
 If the deal record is missing or empty, ask for it (or the key facts: what was discussed, the open question, the value on the table). Do not invent context.
+
+**Contact details: never guess, never borrow.** Take the sign-off name, email, phone, and booking link only from `business/brand/contact.md`. If a detail there is a `[CUSTOMIZE]` placeholder or the file is missing, leave a clearly-marked blank (`[your email]`, `[your name]`) and tell the operator to fill it — never invent an address or borrow an identity from the environment (the logged-in account, machine user, or a name in a file path). A follow-up that ships the wrong person's email is worse than one with an obvious blank.
 
 ---
 

@@ -24,6 +24,8 @@ This skill should be used when:
 
 If no brief exists, recommend running `brief-generation` first or gather the minimum inputs: topic, audience, goal, platform.
 
+**Contact details in a draft (CTAs, sign-offs, email addresses):** take them only from `business/brand/contact.md`. If a needed detail is still a `[CUSTOMIZE]` placeholder or the file is missing, leave a clearly-marked blank (`[your email]`, `[your booking link]`, `[your name]`) for the operator to fill — never invent one and never borrow an identity from the environment (the logged-in account, the machine's user, or a name in a file path).
+
 ---
 
 ## Core Principle

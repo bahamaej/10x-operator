@@ -24,3 +24,10 @@ Before the install steps, read one short page: **[What you're about to build](00
 - If a step does not work, scroll to the bottom of that step. Each one ends with a short "If something went wrong" list.
 
 When you finish step 5, you are set up. The main project README points you to what comes next.
+
+## Two short companion pages
+
+Not steps, just helpful when you want them:
+
+- **[Ways to run this](how-to-run.md)** — terminal, VS Code, or the friendlier cmux app. Same engine, different window. Read this if the plain terminal feels like too much.
+- **[Choosing your model](choosing-your-model.md)** — Claude Code can run on different Claude "brains" that trade capability, speed, and cost. This teaches you enough to pick for yourself and change your mind anytime.

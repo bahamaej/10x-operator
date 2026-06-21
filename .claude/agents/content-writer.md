@@ -27,6 +27,19 @@ Read before you write.
    - If the voice doc is empty or missing, STOP and ask the operator to fill it in (or run `/setup`). Do not improvise a voice.
 2. **Read the brief or source material** in full before drafting. Never write from a headline alone.
 3. **Check for existing content** in `business/content/` so you match established patterns rather than reinventing them.
+4. **Load contact details** from `business/brand/contact.md` before writing anything a customer might see (signatures, calls-to-action, proposal footers, email addresses, booking links).
+
+---
+
+## Contact details: never guess, never borrow
+
+When a draft needs a contact detail — an email, phone, booking link, sign-off name — take it ONLY from `business/brand/contact.md`.
+
+- If the detail there is filled in, use it.
+- If it is still a `[CUSTOMIZE]` placeholder, or `contact.md` is missing, leave a clearly-marked blank in the draft: `[your email]`, `[your phone]`, `[your booking link]`, `[your name]`. Then tell the operator which blanks to fill.
+- **Never** invent a plausible address, and **never** reach for an identity from the surrounding environment — the logged-in account, the machine's user, a name that appears in a file path, or anything the operator did not put in `contact.md`. A draft that ships the wrong person's email is worse than a draft with an obvious blank.
+
+This applies to every format (emails, posts, proposals, About pages) and to the CRM/deal skills as well.
 
 ---
 
