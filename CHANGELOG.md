@@ -8,6 +8,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
+- **Operator's guide.** A self-contained `docs/operator-guide.html`: a branded, plain-language reference covering what the system is (P.H.A.), how to run a session, every capability with copy-paste command blocks, worked examples, the guardrails, and where the business lives. Generic and rebrandable out of the box (swap the wordmark, edit the `:root` colors, replace the placeholder names), with a "Make this guide yours" callout and rebrand instructions in a header comment. Complements `docs/start-here/` (install path) rather than duplicating it.
+
 - **Invoice generation.** A `generate-invoice` skill plus a reusable one-page `templates/invoice-template.html`, driven by a `business/brand/billing.md` seller block (entity, bank details, brand colors, default VAT rate). It computes VAT and a flexible installment schedule from the figures you supply, never invents a number, and renders to PDF (browser-print, with an optional Playwright/WeasyPrint helper). Draft-only: it never sends or charges.
 
 - **Tiered proposals.** `offer-builder` gains a `package-tiers` operation that authors a `business/offers/tiers.md` value ladder (entry / middle / top), and `proposal-builder` reads it to present a proposal as a choice of engagement depth, anchored on the middle tier. Prices stay yours to set; the skill never invents one.
