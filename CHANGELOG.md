@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Backend-request boundary.** A `request-from-backend` skill for capabilities that need a standing data backend (a database, crawlers, scoring, external APIs) this file-based OS does not run. Instead of faking the result, it names the boundary and produces a structured request to hand to your backend team. The capability list is configurable per instance.
 
+- **Done-for-you handover greeting.** The SessionStart primer detects a `business/DFY-HANDOVER.md` sentinel (a pre-configured, handed-over instance) and, on the first sessions, points the new owner to `SETUP-SUMMARY.md` and `/personalize` instead of the generic greeting. Absent the sentinel, behavior is unchanged. This makes a done-for-you handover a first-class flow.
+
 - **v1.0.0, the first public launch.** The initial open-source release of 10x-operator: a file-based business operating system you run from your terminal.
 
   At a high level, the launch includes:

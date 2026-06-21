@@ -69,6 +69,13 @@ def is_first_run(root: Path) -> bool:
     return False
 
 
+def is_dfy_handover(root: Path) -> bool:
+    """A done-for-you instance ships a sentinel marking that it was set up in
+    advance and handed over, so the first sessions point to /personalize instead
+    of the generic 'continue where you left off' greeting."""
+    return (root / "business" / "DFY-HANDOVER.md").is_file()
+
+
 def latest_handoff(root: Path):
     d = root / "knowledge" / "handoffs"
     if not d.is_dir():
@@ -92,6 +99,21 @@ def main() -> int:
             "warmly welcome the user, say in a sentence what this system is, and "
             "offer to walk through `/setup` together to make it theirs. They can "
             "also just start working and edit the files by hand any time."
+        )
+        return 0
+
+    # Done-for-you handover: set up in advance from the user's own materials,
+    # not yet used (no session history). Point to the orientation + /personalize
+    # before falling through to the generic greeting.
+    if is_dfy_handover(root) and latest_handoff(root) is None:
+        print(
+            "This operating system was prepared for the user in advance "
+            "(done-for-you) and has not been used yet. A natural way to open: "
+            "warmly welcome them, say this system was set up for them from their "
+            "own materials, point them to `SETUP-SUMMARY.md` for a short tour, and "
+            "offer to walk through `/personalize` to review what is there and make "
+            "it theirs. They can also just start working; the marker file "
+            "`business/DFY-HANDOVER.md` can be deleted once the system feels theirs."
         )
         return 0
 
