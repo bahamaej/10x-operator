@@ -18,7 +18,7 @@ The boundary is the point: a confident, invented profile or score is worse than 
 Parse the requested capability or result from `$ARGUMENTS`.
 
 - `request-from-backend a digital business profile for the dive shop`
-- `request-from-backend the four-door scorecard for Harbor Bakery`
+- `request-from-backend a site audit score for the bakery`
 
 First, read `references/backend-capabilities.md` to see which capabilities are backend-dependent and where requests go. If the request is NOT on that list, it may be something this OS can do locally; say so and point to the right skill instead of making a request.
 

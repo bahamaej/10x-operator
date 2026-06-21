@@ -19,7 +19,7 @@ This sits downstream of `proposal-builder` and `contract-drafter`: once the deal
 
 Parse the engagement from `$ARGUMENTS`. It is either a client name or a short description of what is being billed.
 
-- `generate-invoice harbor-bakery`
+- `generate-invoice mara-quist`
 - `generate-invoice the deposit on the bakery website build`
 
 If no client is named, ask who this invoice is for and whether a related deal exists at `business/crm/deals/<slug>.md`. Read the deal and any proposal to pre-fill what is already written, but treat the figures the operator confirms as authoritative.
