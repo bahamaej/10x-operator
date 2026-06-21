@@ -54,7 +54,7 @@ If no client is named, ask who this invoice is for and whether a related deal ex
 3. **Fill the template** `templates/invoice-template.html` with the resolved seller block and the confirmed per-invoice figures. Every per-invoice value not supplied stays a clearly-marked blank.
 4. **Reconcile.** Before rendering, check the arithmetic: the installment bases sum to the engagement subtotal; each base plus its VAT equals its total; the schedule totals match the engagement total. Flag any mismatch; do not silently round it away.
 5. **Ground-check the client-facing figures** with `content-authenticity` (its grounding pass): no amount, rate, or term on the invoice should be anything other than what the operator supplied or what was computed from it.
-6. **Render** the filled HTML to PDF (see Rendering). Save both the HTML and the PDF.
+6. **Embed the logo, then render.** Fill `{{SELLER_LOGO_PATH}}` with the logo path from `billing.md`. Then, if that logo file exists, run `python3 scripts/embed_logo.py <filled.html> <logo>` to inline it as a data URI, so the document is self-contained and the logo renders the same in a browser or a PDF, from any folder. If there is no logo, the letterhead falls back to the brand name. Then render to PDF (see Rendering). Save both the HTML and the PDF to the client's folder.
 
 ---
 
@@ -99,3 +99,4 @@ Before showing the invoice, check:
 - `templates/invoice-template.html`: the one-page invoice this skill fills.
 - `business/brand/billing.md`: the seller block (entity, bank, brand colors, default VAT rate).
 - `scripts/render_invoice.py`: optional HTML-to-PDF helper (Playwright or WeasyPrint, with a browser-print fallback).
+- `scripts/embed_logo.py`: inlines the logo as a data URI so the document is self-contained (the logo renders from any folder).
