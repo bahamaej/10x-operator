@@ -3,7 +3,7 @@
 This project lives on a website called GitHub, which is where open-source projects are stored. You need to get a copy of the files onto your own computer. There are two ways. Pick one.
 
 - **The download way** is the simplest. You download a zip file and unzip it, the same as any other download. No new tools, nothing to learn. **If you are unsure, use this one.**
-- **The `git` way** uses a tool called `git` to copy the project. It is one command, and it makes updating to a newer version easier later. It is optional. You can run this whole project perfectly well without it.
+- **The `git` way** uses a tool called `git` to copy the project. It is one command, and `git` can keep a history of every change to your files. It is optional, and updates to the kit work the same either way. You can run this whole project perfectly well without it.
 
 Both leave you with the same folder of files. The rest of the guide works either way.
 
@@ -18,9 +18,7 @@ Both leave you with the same folder of files. The rest of the guide works either
 1. Open the project page in your web browser:
    [https://github.com/bahamaej/10x-operator](https://github.com/bahamaej/10x-operator)
 
-2. Find the green button labeled **`< > Code`** near the top of the file list. Click it. A small menu drops down.
-
-   ![Screenshot: the green Code button and its dropdown menu on GitHub](img/04-code-button.png)
+2. Find the green button labeled **`Code`** (it has a `< >` symbol on it) near the top of the list of files. Click it. A small menu drops down.
 
 3. In that menu, click **Download ZIP**. Your browser downloads a file, usually into your `Downloads` folder. It is named something like `10x-operator-main.zip`.
 
@@ -66,7 +64,7 @@ If you would rather use `git`, here is the one command. Skip this whole section 
    cd 10x-operator
    ```
 
-   You are now inside the project folder in your terminal. If you used git, you can skip step 5's "open the terminal in the folder" part, because you are already there. Go straight to **[step 5](05-first-session.md)** and run `claude`.
+   You are now inside the project folder in your terminal. Go to **[step 5](05-first-session.md)**; you can skip its part on opening the terminal in the folder, because you are already there.
 
 ---
 
@@ -81,9 +79,9 @@ You do not have to memorize the path. Step 5 shows you a trick that fills it in 
 
 ## If something went wrong
 
-- **The green Code button is not where the screenshot shows.** GitHub changes its layout sometimes. Look for any button labeled **Code** near the top of the file listing. The **Download ZIP** option is inside it.
+- **You cannot find the green Code button.** GitHub changes its layout sometimes. Look for any button labeled **Code** near the top of the list of files. The **Download ZIP** option is inside it.
 - **You cannot find the downloaded zip.** Check your browser's downloads list (usually `Ctrl`+`J` on Windows, or the download icon in the browser toolbar). It is almost always in the `Downloads` folder.
 - **`git clone` says "command not found."** `git` is not installed. Use Option A instead, or install `git` from [https://git-scm.com/downloads](https://git-scm.com/downloads).
-- **You unzipped it and see a folder inside a folder with the same name.** That is normal. The real project files (`CLAUDE.md`, `README.md`, and the rest) are in the inner folder. Use that inner folder in step 5.
+- **You unzipped it and see a folder inside a folder with the same name.** That is normal. The real project files (`AGENTS.md`, `CLAUDE.md`, `README.md` and the rest) are in the inner folder. Use that inner folder in step 5.
 
 Once you have the project folder on your computer, go to **[step 5: Your first session](05-first-session.md)**.

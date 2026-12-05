@@ -11,7 +11,7 @@ A few honest notes up front:
 
 ## The methodology
 
-**P.H.A. (Personalization, Hub, Automation)** is this project's own methodology (`docs/methodology.md`). It is the lens the whole system is organized around.
+**The four levels** (chatbot, assistant, workspace, operating system) are this project's own framing (`docs/methodology.md`). They are the spine the first hour is organized around.
 
 ## Decision toolkit (`packs/thinking/decision-toolkit/`)
 

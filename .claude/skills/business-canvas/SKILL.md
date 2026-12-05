@@ -13,7 +13,7 @@ This is the first personalization accelerator. Once your canvas exists, the rest
 
 You run this yourself when you want it, with `/business-canvas`. It does not fire on its own. The output is a first-pass canvas written to `business/canvas.md`, populated from your answers, yours to edit by hand any time after.
 
-In the P.H.A. methodology (Personalization, Hub, Automation; `docs/methodology.md`), this is **Personalization**: getting the shape of your business down on one page so the system works from your reality, not a generic one.
+On the four levels (`docs/methodology.md`), this is part of the **workspace** level: getting the shape of your business down on one page so the system works from your reality, not a generic one.
 
 ---
 
@@ -202,7 +202,7 @@ Unfair advantage is the box people most often cannot fill honestly, and a blank-
 
 4. **Offer to sharpen `CLAUDE.md`, only on a yes.** If `CLAUDE.md` still carries the thin shipped `[CUSTOMIZE]` lines for "what we do" and "who we serve," tell them the canvas now has sharper versions and ask whether they want those two lines updated from it. Only edit `CLAUDE.md` if they say yes. If `CLAUDE.md` already has real business context, do not duplicate it into the canvas or the other way around; just note that the two are aligned and cross-reference. Never silently rewrite `CLAUDE.md`.
 
-5. **Close.** One plain line: the canvas is the foundation the rest of the system works from, and the more of it they fill in honestly, the more every other tool already knows when they reach for it. Point them at `docs/methodology.md` for the rest of P.H.A.
+5. **Close.** One plain line: the canvas is the foundation the rest of the system works from, and the more of it they fill in honestly, the more every other tool already knows when they reach for it. Point them at `docs/methodology.md` for the four levels.
 
 ---
 

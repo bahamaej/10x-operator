@@ -10,7 +10,7 @@ The system you cloned is a snapshot. The living version is built in the open, wi
 
 What you get by joining:
 
-- **Learn the patterns.** The methodology is in the repo, but watching how other people apply P.H.A. to their own work is where it clicks. You see real personalization, real hubs, real automations, not just the documented shape of them.
+- **Learn the patterns.** The methodology is in the repo, but watching how other people move up the four levels with their own work is where it clicks. You see real profiles, real workspaces and real skills at work, not just the documented shape of them.
 - **Get help.** When something does not behave, when you are not sure how to wire a tool in safely, or when you want a second read on a decision, there are people who have hit the same thing.
 - **Shape what gets built.** The roadmap below is not a fixed plan handed down from above. It is a backlog the community votes with, argues over, and pulls forward. The skills people want most are the ones that get built next.
 

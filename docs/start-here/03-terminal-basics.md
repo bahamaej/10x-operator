@@ -1,115 +1,108 @@
 # 3. Terminal basics
 
-You used the terminal in step 2 by copying and pasting. This step explains what it actually is and teaches you the five commands you need. That is all you need to run this project. You are not learning to code. You are learning to find your way around.
+You opened a terminal in step 2. This step explains what it is, what a folder path is, and the few commands you need. You are not learning to code. You are learning to find your way around.
 
 ## What a terminal is
 
-A terminal is a window where you type commands instead of clicking buttons. You type a line, press the key to run it (`Return` on Mac, `Enter` on Windows), and the computer does the thing and prints a result.
+A terminal is a window where you type commands instead of clicking buttons. You type a line, press the key to run it (`Return` on Mac, `Enter` on Windows), and the computer does it and prints a result.
 
-That is the whole idea. A button hides the command behind a picture. The terminal just shows you the command. Anything you can do by clicking, you can do by typing, and some things are faster to type.
+A button hides the command behind a picture. The terminal shows you the command. Anything you can do by clicking, you can do by typing.
 
-You will hear three names for roughly the same thing: **terminal**, **command line**, and **shell**. Treat them as the same for now.
+You will hear three names for roughly the same thing: **terminal**, **command line** and **shell**. Treat them as the same.
 
-## How to open it
+## The prompt
 
-- **macOS:** Press `Cmd` and the spacebar together, type `Terminal`, press `Return`.
-- **Windows:** Click Start, type `PowerShell`, click "Windows PowerShell."
-- **Linux:** Look for an app called **Terminal** in your applications, or press `Ctrl` `Alt` `T`.
+When the terminal opens, the last line ends in a symbol such as `%`, `$` or `>`, with the cursor blinking after it. That line is the **prompt**. It means the terminal is waiting for you. You type after the symbol, never before it. The text before the symbol often shows which folder you are in.
 
-When it opens, you see a line ending in a symbol like `$` or `%` or `>`, with the cursor blinking after it. That symbol is the **prompt.** It means the terminal is waiting for you to type. You type after the prompt, never before it.
+## What a folder path is
 
-![Screenshot: a terminal window with the prompt labeled](img/03-prompt-labeled.png)
+Every file and folder on your computer has an address, called its **path**. A path lists the folders you go through to reach it, from the top down, with a separator between each folder.
 
-## The idea of "where you are"
+- **On a Mac**, folders are separated by `/`. Your project might be at `~/Documents/10x-operator`. The `~` is short for your home folder, the one with your user name that holds Documents, Downloads and Desktop.
+- **On Windows**, folders are separated by `\` and the path starts with a drive letter. Your project might be at `C:\Users\yourname\Documents\10x-operator`.
 
-This is the one concept worth slowing down for. At every moment, the terminal is "inside" one folder on your computer. Commands you type act on that folder. So before you do anything, it helps to know which folder you are in and what is inside it.
+You rarely type a full path by hand. Step 5 shows a way to have the computer fill it in for you.
 
-Think of it like a file window (Finder on Mac, File Explorer on Windows), except instead of seeing the folder, you ask about it by typing.
+## Where you are
 
-## The five commands you need
+At every moment, the terminal is "inside" one folder. Commands you type act on that folder. So it helps to know which folder you are in and what is in it. Think of it like a Finder or File Explorer window, except you ask about the folder by typing instead of looking.
 
-You only need these five to get through this guide. Type each one and press the run key.
+## The commands you need
 
-### 1. `pwd`: "where am I?"
+These work the same way on Mac, Windows PowerShell and Linux.
 
-Type:
+### `pwd`: where am I?
 
 ```
 pwd
 ```
 
-It prints the full path of the folder you are currently in, like `/Users/yourname`. "pwd" stands for "print working directory." Use it any time you are unsure where you are.
+Prints the path of the folder you are in. Use it whenever you are unsure.
 
-### 2. `ls`: "what is in here?"
-
-Type:
+### `ls`: what is in here?
 
 ```
 ls
 ```
 
-It lists the files and folders inside your current folder. "ls" is short for "list." Use it to check that the thing you expect is actually there.
+Lists the files and folders inside the folder you are in. Use it to check that what you expect is there.
 
-### 3. `cd`: "go into a folder"
+### `cd`: go into a folder
 
-Type `cd` followed by a space and the name of a folder you want to enter:
+Type `cd`, a space, and the name of a folder inside the one you are in:
 
 ```
-cd Downloads
+cd Documents
 ```
 
-That moves you into the `Downloads` folder. Now `pwd` would show you are inside it, and `ls` would show what is in `Downloads`. "cd" stands for "change directory" (directory is another word for folder).
-
-To go back up to the folder above the one you are in, type two dots:
+Now `pwd` shows you are inside `Documents`. To go back up one level, type two dots:
 
 ```
 cd ..
 ```
 
-The two dots mean "the folder one level up." This is how you back out.
+If a folder name has a space in it, put the name in quotes: `cd "My Projects"`.
 
-### 4. Running a command
+### Running a tool
 
-Some things you type are not navigation, they are a tool you run. You already did this in step 2 with `claude --version`. The pattern is always the same: type the name of the tool, sometimes followed by extra words that adjust what it does, then press the run key. The extra words that start with two dashes, like `--version` or `--help`, are called **flags.** They are normal and safe.
+Some commands run a tool instead of moving you around. You did this in step 2 with `claude --version`: the tool's name, then extra words that adjust what it does. Extra words that start with two dashes, like `--version`, are called **flags**. They are normal and safe.
 
-### 5. `claude`: "start Claude Code"
-
-Typing this one word starts Claude Code in whatever folder you are currently in:
+### `claude`: start Claude Code
 
 ```
 claude
 ```
 
-You will use this in step 5, after you have moved into the project folder. Do not run it yet.
+Starts Claude Code in the folder you are in. You will use this in step 5, inside the project folder. Do not run it yet.
 
-## A few habits that save you
+## Habits that help
 
-- **Type names exactly.** Computers are picky. `Downloads` and `downloads` can be treated as different. Copy and paste when you can.
-- **Use Tab to autocomplete.** Start typing a folder name and press the `Tab` key. The terminal often finishes the name for you. This prevents typos.
-- **Up arrow repeats the last command.** Press the up arrow key to bring back the last thing you typed, so you can run it again or fix a small mistake.
-- **A command with no output usually worked.** Many commands say nothing when they succeed. Silence is not an error. An error prints a message, often with the word "error" or "not found" in it.
-- **You cannot break your computer by typing the commands in this guide.** `pwd`, `ls`, and `cd` only look around and move you. They change nothing.
+- **Type names exactly.** `Documents` and `documents` can be different. Copy and paste when you can.
+- **Press Tab to finish a name.** Type the first few letters of a folder and press `Tab`. The terminal often fills in the rest.
+- **The up arrow brings back the last command**, so you can run it again or fix a typo.
+- **No output usually means it worked.** Many commands say nothing when they succeed. An error prints a message, often with "error" or "not found" in it.
+- **These commands cannot harm your computer.** `pwd`, `ls` and `cd` only look around and move you. They change nothing.
 
 ## Practice for two minutes
 
-Try this sequence to get the feel. Type each line, press the run key, and notice what changes:
+Type each line, press the run key, and watch what changes:
 
 ```
 pwd
 ls
-cd Downloads
+cd Documents
 pwd
 ls
 cd ..
 pwd
 ```
 
-Watch how `pwd` changes when you `cd` into a folder and back out. Once that makes sense, you know enough.
+Once you see `pwd` change as you go into a folder and back out, you know enough.
 
 ## If something went wrong
 
-- **"No such file or directory" after `cd`.** The folder name was typed wrong, or it is not in your current folder. Run `ls` to see the exact names available, then `cd` into one of those.
-- **Nothing happens when you type.** Make sure you clicked inside the terminal window first so it has focus, then type.
-- **You feel lost about where you are.** Run `pwd`. It always tells you. There is no way to get truly lost.
+- **"No such file or directory" or "cannot find path" after `cd`.** The name was typed differently, or the folder is not inside the one you are in. Run `ls` to see the exact names, then `cd` into one of them.
+- **Nothing happens when you type.** Click inside the terminal window first so it has focus.
+- **You feel lost.** Run `pwd`. It always tells you where you are.
 
-When `pwd`, `ls`, and `cd` make sense, go to **[step 4: Get the project files](04-get-the-repo.md)**.
+When `pwd`, `ls` and `cd` make sense, go to **[step 4: Get the project files](04-get-the-repo.md)**.

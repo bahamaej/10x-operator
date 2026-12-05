@@ -4,7 +4,7 @@ Before you install anything, here is what you are setting up and what it will co
 
 ## What it is
 
-Claude Code is a version of Claude, the AI assistant, that runs in a **terminal** on your own computer. (The terminal is just a text window where you type commands. Step 3 covers it from scratch. You do not need to understand it yet.)
+Claude Code is a version of Claude, the AI assistant, that runs in a **terminal** on your own computer. (The terminal is a text window where you type commands. Step 2 shows you how to open one and step 3 explains it. You do not need to understand it yet.)
 
 The difference between Claude Code and a normal chat window matters for what we are doing here:
 
@@ -12,6 +12,8 @@ The difference between Claude Code and a normal chat window matters for what we 
 - **Claude Code** can read and change the actual files in a folder on your computer. It can run tasks, keep a record of what it did, and pick up where it left off next time.
 
 That is the whole point of this project. It is a set of files that turn Claude Code into an operating system for your work, not just a place to ask questions. To use it, you run Claude Code inside this project's folder. The rest of this guide gets you there.
+
+This guide uses Claude Code. The files are also written for other AI coding tools that read a file called `AGENTS.md`; if you already use one of those, the [short path](short-path.md) is enough.
 
 ## What you need
 

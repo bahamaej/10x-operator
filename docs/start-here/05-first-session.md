@@ -1,98 +1,100 @@
 # 5. Your first session
 
-This is the last step. You will open the terminal inside the project folder, start Claude Code, and type your first thing. After this, you are set up.
+The last step. You open the terminal inside the project folder, start Claude Code, and run setup. Setup takes about an hour and ends with one real piece of your own work done.
 
-## Step one: open the terminal inside the project folder
+## Open the terminal inside the project folder
 
-Claude Code works on whatever folder your terminal is currently "inside" (the idea from step 3). So the trick is to get your terminal inside the project folder before you start it.
+Claude Code works on the folder your terminal is in (the idea from step 3). So first, get the terminal inside the project folder.
 
-Pick whichever matches what you did in step 4:
+### If you used git
 
-### If you used git (Option B)
+You are probably there already. Type `pwd`. If the path ends in `10x-operator`, go to "Start Claude Code" below. If not, `cd` into it.
 
-You are likely already inside the folder. Confirm it by typing:
+### If you downloaded the zip, on a Mac
+
+1. Open Terminal.
+2. Type `cd` and one space. Do not press `Return` yet.
+3. In Finder, drag the project folder onto the Terminal window and let go. Terminal types the folder's full path for you.
+4. Press `Return`.
+
+### If you downloaded the zip, on Windows
+
+1. Open the project folder in File Explorer.
+2. Click once in the address bar at the top (where the folder's path shows), type `powershell`, and press `Enter`. A PowerShell window opens already inside that folder.
+
+On newer Windows you can also right-click inside the folder and choose **Open in Terminal**.
+
+### Check you are in the right place
+
+Type:
 
 ```
-pwd
+ls
 ```
 
-If the path ends in `10x-operator`, you are in the right place. If not, `cd` into it. Then skip to "Step two" below.
+You should see names such as `AGENTS.md`, `CLAUDE.md`, `README.md`, `business`, `docs` and `knowledge`. If you do not, you are probably one folder too high: run `ls`, find the folder with the project's name, `cd` into it, and run `ls` again.
 
-### If you downloaded the zip (Option A)
+## Start Claude Code
 
-You need to point the terminal at the folder. The easiest way is the `cd` plus drag trick:
-
-1. Open your terminal (step 3 reminds you how).
-2. Type `cd` followed by a single space. Do not press the run key yet:
-
-   ```
-   cd 
-   ```
-
-3. Now drag the project folder from your file window (Finder or File Explorer) and drop it onto the terminal window. The terminal fills in the folder's full location for you. No typing the path by hand.
-
-   ![Screenshot: dragging the project folder onto the terminal to fill in its path](img/05-drag-folder-to-terminal.png)
-
-4. Now press the run key (`Return` or `Enter`). You are now inside the project folder.
-
-5. Confirm you are in the right place. Type:
-
-   ```
-   ls
-   ```
-
-   You should see names like `CLAUDE.md`, `README.md`, `business`, `docs`, and `knowledge` in the list. If you see those, you are exactly where you need to be.
-
-   ![Screenshot: the result of ls inside the project folder showing CLAUDE.md and the main folders](img/05-ls-in-project.png)
-
-   If you do not see those names, you are in the wrong folder. You may be one level too high. Run `ls` to see what is around, then `cd` into the folder that has the project name, and run `ls` again.
-
-## Step two: start Claude Code
-
-Now type the one word that starts it:
+Type:
 
 ```
 claude
 ```
 
-Press the run key.
+**The first time only,** Claude Code asks you to sign in. It opens your web browser to connect your account. Follow the steps there, then come back to the terminal. After the first time it remembers you.
 
-**The first time only,** Claude Code asks you to sign in. It walks you through connecting your Anthropic account in your web browser. Follow its prompts. This is also where the account you set up for billing (step 1) gets connected. After the first time, it remembers you and skips this.
+It may also ask whether you trust the files in this folder. This is your own copy of the project, so you can say yes.
 
-When it is ready, the terminal changes. Instead of the plain prompt, you see Claude Code's own welcome and an input line waiting for you to type a message to it.
+When it is ready, you see Claude Code's welcome and a line waiting for your message.
 
-![Screenshot: Claude Code started inside the project, showing its welcome and input line](img/05-claude-code-welcome.png)
+## Run setup
 
-## Step three: type your first thing
-
-You are now talking to Claude Code, inside this project. It can already see the project's files. Type this and press the run key:
+Type this and press the run key:
 
 ```
-What is this project and what should I do first?
+run the setup skill
 ```
 
-It will read the project's own guidance and answer in plain language, pointing you to your real starting point. That answer is the handoff from this setup guide to the rest of the system.
+You can also type `/setup`. Both start the same thing.
 
-A good natural second move is to run the project's setup interview, which personalizes the system to you. When you are ready, type:
+Setup is a conversation. It:
 
-```
-/setup
-```
+1. Asks two or three questions about how you use AI today, and tells you which of the four levels you are on and where this hour takes you.
+2. Offers to read your website or a document about your business, so you confirm what it found instead of typing it all.
+3. Interviews you about your business: who you are, what you sell, who you serve, how you like to work, and anything that is always or never true. Then a few questions on how you sound.
+4. Asks what you need to get done this week.
+5. Offers the packs of skills that fit what you said, and turns on none unless you say yes.
+6. Does one piece of that work with you, such as an email, a proposal outline, a post or a note to a client, and saves it in your folder.
 
-That starts a friendly interview that fills in who you are and how you work. You do not have to do it this minute, but it is the recommended next step once you are comfortable.
+Answer in your own words. Nothing is locked in: every file it writes is yours to change later, by hand or by asking.
 
-## How to stop and how to come back
+## What you have at the end
 
-- **To leave Claude Code:** type `/exit` and press the run key, or press `Ctrl` and `C` twice. That returns you to the plain terminal prompt.
-- **To come back later:** open your terminal, `cd` into the project folder again (the drag trick still works), and type `claude`. You do not repeat the install or the sign-in.
+- Your business profile, `business/profile.md`, read at the start of every session from now on.
+- Your voice and contact details, in `business/brand/`.
+- One finished piece of your own work, saved under `business/`, with its location shown to you.
+- A summary of what was set up, `knowledge/setup-summary.md`, with two or three next steps.
+
+## How to stop and come back
+
+You can stop at any point, in the middle of setup too.
+
+- **To stop:** type `/exit` and press the run key, or press `Ctrl` and `C` twice. You are back at the plain terminal prompt. Everything saved so far stays in your folder.
+- **To come back:** open the terminal, go into the project folder the same way as above, and type `claude`. You do not install or sign in again.
+- **To pick up the last conversation where it stopped:** type `claude --continue` instead of `claude`.
+- **To pick up setup:** say "run the setup skill" again. It reads what is already filled in and carries on from there.
+
+From then on, each new session starts already knowing your business.
 
 ## If something went wrong
 
-- **`claude` says "command not found."** The install from step 2 did not finish, or you have not opened a new terminal window since installing. Close every terminal window, open a fresh one, `cd` back into the project folder, and try again. If it still fails, revisit [step 2](02-install.md).
-- **`ls` does not show `CLAUDE.md`.** You are not inside the project folder. You are probably one level up. Run `ls`, find the folder with the project's name, `cd` into it, and check again.
-- **Sign-in did not complete.** Make sure a browser window opened and you finished signing in there, then return to the terminal. If nothing opened, copy any web address Claude Code printed and paste it into your browser by hand.
-- **You want to confirm billing is set.** Sign-in connects the account; review your plan or usage settings on Anthropic's site. The [pricing pages from step 1](01-what-is-claude-code.md) link to the right place.
+- **`claude` says "command not found" or "not recognized".** Close every terminal window, open a new one, go back into the project folder, and try again. If it still fails, go back to [step 2](02-install.md).
+- **`ls` does not show `AGENTS.md`.** You are not inside the project folder. Use `ls` and `cd` to find it, as above.
+- **Sign-in did not finish.** Make sure a browser window opened and you finished signing in there. If nothing opened, copy the web address Claude Code printed and paste it into your browser.
+- **A step in setup needs a command you cannot run.** Setup shows you the command. Copy it into a second terminal window opened in the same folder, or ask it to skip that step for now.
+- **You want to check your billing.** Signing in connects your account; your plan and usage are on Anthropic's site, linked from [step 1](01-what-is-claude-code.md).
 
 ## You are set up
 
-That is the whole path. You installed Claude Code, learned the handful of terminal commands you need, got the project onto your computer, and started a session inside it. From here, let Claude Code itself guide you. Ask it questions in plain language, and run `/setup` when you are ready to make the system yours.
+You installed Claude Code, learned the few terminal commands you need, got the project onto your computer, and ran setup. From here, ask in plain words. "What should I do next?" runs a checkup. "Explain how this works" runs the guide.

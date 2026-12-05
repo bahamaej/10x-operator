@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **Operator's guide.** A self-contained `docs/operator-guide.html`: a branded, plain-language reference covering what the system is (P.H.A.), how to run a session, every capability with copy-paste command blocks, worked examples, the guardrails, and where the business lives. Generic and rebrandable out of the box (swap the wordmark, edit the `:root` colors, replace the placeholder names), with a "Make this guide yours" callout and rebrand instructions in a header comment. Complements `docs/start-here/` (install path) rather than duplicating it.
+- **Operator's guide.** A self-contained `docs/operator-guide.html`: a branded, plain-language reference covering what the system is, how to run a session, every capability with copy-paste command blocks, worked examples, the guardrails, and where the business lives. Generic and rebrandable out of the box (swap the wordmark, edit the `:root` colors, replace the placeholder names), with a "Make this guide yours" callout and rebrand instructions in a header comment. Complements `docs/start-here/` (install path) rather than duplicating it.
 
 - **Invoice generation.** A `generate-invoice` skill plus a reusable one-page `templates/invoice-template.html`, driven by a `business/brand/billing.md` seller block (entity, bank details, brand colors, default VAT rate). It computes VAT and a flexible installment schedule from the figures you supply, never invents a number, and renders to PDF (browser-print, with an optional Playwright/WeasyPrint helper). Draft-only: it never sends or charges.
 
@@ -26,7 +26,6 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
   At a high level, the launch includes:
 
-  - **The methodology.** P.H.A. (Personalization, Hub, Automation), the lens the whole system is organized around.
   - **The working parts.** The shipped agents, reusable skills (some run by name like `/setup`), and always-on enforcement rules that make the system work day to day.
   - **The documentation.** A start-here path from zero to a first session, plus methodology, integration, and contribution guides.
   - **A worked example.** A fully built fictional workspace so you can see the system in use before you set up your own.

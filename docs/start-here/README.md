@@ -1,33 +1,31 @@
-# Start Here
+# Start here
 
-This is the zero-to-terminal path. It takes you from "I just heard about this" to "I have a working session open inside this project on my own computer." No coding background needed. No tools assumed. If you have never opened a terminal in your life, you are exactly who this was written for.
+This folder gets you from "I just found this" to a working system that knows your business, with one real piece of your own work done. Pick the path that fits you.
 
-Work through the five steps in order. Each one is short. Together they take most people about 30 to 45 minutes the first time, most of which is waiting for downloads.
+## Two paths
 
-## First, what you're building
+**[The short path](short-path.md).** One page. For you if you already work in a terminal and have Claude Code (or another AI coding tool) installed. Get the files, open the tool in the folder, say "run the setup skill".
 
-Before the install steps, read one short page: **[What you're about to build](00-the-system-youre-building.md)**. It gives you the mental model in a few minutes: what this system is, the handful of parts it is made of, and what you will have once it is personalized. Having that picture first makes the rest of the setup make sense as you go.
+**The guided path.** For you if you have never opened a terminal. Six short pages, in order. Plain steps for Mac and Windows, and the official pages to use for anything that changes over time.
 
-## The five steps
+0. **[What you're about to build](00-the-system-youre-building.md).** The four levels of working with AI, and where this hour takes you.
+1. **[What Claude Code is, and what it costs](01-what-is-claude-code.md).** What you are installing and where to check the current price.
+2. **[Open a terminal and install Claude Code](02-install.md).** Opening the terminal on Mac and Windows, then the official install page.
+3. **[Terminal basics](03-terminal-basics.md).** What a folder path is, and the few commands you need.
+4. **[Get the project files](04-get-the-repo.md).** Download a zip, or copy it with `git`.
+5. **[Your first session](05-first-session.md).** Start Claude Code in the folder, run setup, and how to stop and come back.
 
-1. **[What Claude Code is](01-what-is-claude-code.md)** and what it costs. Read this first so you know what you are setting up and what to expect on the bill.
-2. **[Install Claude Code](02-install.md)** on your computer. Separate plain steps for macOS, Windows, and Linux.
-3. **[Terminal basics](03-terminal-basics.md)**. What a terminal is, how to open it, and the five commands you actually need. Skip nothing here if the terminal is new to you.
-4. **[Get the project files](04-get-the-repo.md)**. Two ways to do it: a simple download, or the `git` way. The download works fine, so do not worry if `git` means nothing to you.
-5. **[Your first session](05-first-session.md)**. Start Claude Code inside the project folder, confirm it is working, and type your first thing.
+The guided path takes most people about an hour, plus the time setup takes. You can stop between any two pages and pick up later.
 
-## How to use this guide
+## How to read these pages
 
-- Do the steps in order. Each one builds on the last.
-- When you see a box of text in a `monospace font`, that is something you type or a name of a thing on your screen. Type it exactly.
-- When you see `![Screenshot: ...]`, that is a picture that belongs there. Some pictures are still being added. The words around them tell you everything you need either way.
-- If a step does not work, scroll to the bottom of that step. Each one ends with a short "If something went wrong" list.
+- Text in a `monospace font` is something you type, or the exact name of something on your screen. Type it exactly, or copy and paste it.
+- Each page ends with "If something went wrong", a short list of the usual problems.
+- Where a step depends on someone else's product (installing Claude Code, installing Python), the page sends you to that product's official page. Those pages are kept current; a copy here would go stale.
 
-When you finish step 5, you are set up. The main project README points you to what comes next.
+## Two companion pages
 
-## Two short companion pages
+Not steps; read them when you want them.
 
-Not steps, just helpful when you want them:
-
-- **[Ways to run this](how-to-run.md)** — terminal, VS Code, or the friendlier cmux app. Same engine, different window. Read this if the plain terminal feels like too much.
-- **[Choosing your model](choosing-your-model.md)** — Claude Code can run on different Claude "brains" that trade capability, speed, and cost. This teaches you enough to pick for yourself and change your mind anytime.
+- **[Ways to run this](how-to-run.md).** A plain terminal, VS Code, or another app. Same system, different window.
+- **[Choosing your model](choosing-your-model.md).** How to pick which Claude model does the work, and change it any time.

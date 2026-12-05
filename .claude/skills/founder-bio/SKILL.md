@@ -19,7 +19,7 @@ It reads your `business/canvas.md` and `business/brand/voice.md` if they exist, 
 
 The output is a first-pass founder bio written to `business/founder-bio.md`, populated from your answers, yours to edit by hand any time after. Re-running `/founder-bio` refreshes it.
 
-In the P.H.A. methodology (Personalization, Hub, Automation; `docs/methodology.md`), this is **Personalization**: getting a clean, reusable way to introduce yourself, the founder, in your words, that the rest of the system can draw on.
+On the four levels (`docs/methodology.md`), this is part of the **workspace** level: getting a clean, reusable way to introduce yourself, the founder, in your words, that the rest of the system can draw on.
 
 ---
 
@@ -153,7 +153,7 @@ This is the line readers actually remember. Keep it real and keep it theirs; a s
 
    Frame it honestly: "This is a real, usable bio, and here is what makes it sharper." Never "the free one is incomplete," never a wall in front of the next step. It is a real artifact that points at how to go deeper, not a teaser.
 
-4. **Close.** One plain line: this bio is now something the rest of the system can draw on when it writes as you, and the more honestly you filled it in, the better it reads. Point them at `docs/methodology.md` for the rest of P.H.A.
+4. **Close.** One plain line: this bio is now something the rest of the system can draw on when it writes as you, and the more honestly you filled it in, the better it reads. Point them at `docs/methodology.md` for the four levels.
 
 ---
 

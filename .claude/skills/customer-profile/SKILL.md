@@ -13,7 +13,7 @@ This is a personalization accelerator. Once the profile exists, other tools have
 
 You run this yourself when you want it, with `/customer-profile`. It can also be reached for by the orchestrator or a later personalization pass, because a clear customer is something many other tasks need. The output is a first-pass profile written to `business/customer-profile.md`, populated from your answers, yours to edit by hand any time after.
 
-In the P.H.A. methodology (Personalization, Hub, Automation; `docs/methodology.md`), this is **Personalization**: getting a clear picture of who you serve down on paper so the system works from your real customer, not a generic one.
+On the four levels (`docs/methodology.md`), this is part of the **workspace** level: getting a clear picture of who you serve down on paper so the system works from your real customer, not a generic one.
 
 ---
 
@@ -150,7 +150,7 @@ Steer them toward the customer's definition of done, not their own delivery chec
 
    Frame it honestly: "This is a real, usable profile, and here is what makes it sharper." Never "the free one is incomplete," never a wall in front of the next step. It is a real artifact that points at how to go deeper.
 
-4. **Close.** One plain line: a clear customer is the foundation the offer and the lead triage both work from, and the more honestly this profile is filled in, the more those tools already know when they reach for it. If `business/canvas.md` does not exist yet, mention once that `/business-canvas` maps the whole model around this customer. Point them at `docs/methodology.md` for the rest of P.H.A.
+4. **Close.** One plain line: a clear customer is the foundation the offer and the lead triage both work from, and the more honestly this profile is filled in, the more those tools already know when they reach for it. If `business/canvas.md` does not exist yet, mention once that `/business-canvas` maps the whole model around this customer. Point them at `docs/methodology.md` for the four levels.
 
 ---
 

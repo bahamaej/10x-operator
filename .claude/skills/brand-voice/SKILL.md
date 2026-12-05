@@ -11,7 +11,7 @@ A focused, friendly interview that turns "how do you sound" into a real voice gu
 
 This is the deep, standalone version of the voice pass. `/setup` writes a thin first draft of `business/brand/voice.md` during onboarding; this skill takes that draft and deepens it, or builds a full one from scratch if `/setup` was skipped. The output is the single file every content workflow reads before it writes a word: `content-drafting` drafts from it, and `content-authenticity` checks drafts against it. The better this file, the less your content sounds like generic AI and the more it sounds like you.
 
-In the P.H.A. methodology (Personalization, Hub, Automation; `docs/methodology.md`), this is **Personalization**: teaching the system your actual voice so everything it writes for you starts from your reality, not a default.
+On the four levels (`docs/methodology.md`), this is part of the **workspace** level: teaching the system your actual voice so everything it writes for you starts from your reality, not a default.
 
 ---
 
@@ -204,7 +204,7 @@ A short passage in their real voice:
 
    Frame it honestly: "This is a real voice guide, and here is what makes it sharper over time." Never "the free one is incomplete," never a wall in front of the next step. It is a real artifact that points at how to go deeper, not a teaser.
 
-4. **Close.** One plain line: this file is what every content tool reads before it writes, so the honest detail in it pays off in every draft from here on. Point them at `docs/methodology.md` for the rest of P.H.A.
+4. **Close.** One plain line: this file is what every content tool reads before it writes, so the honest detail in it pays off in every draft from here on. Point them at `docs/methodology.md` for the four levels.
 
 ---
 

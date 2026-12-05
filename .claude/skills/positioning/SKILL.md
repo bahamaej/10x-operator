@@ -13,7 +13,7 @@ Positioning is the single line that does the most work in your whole business. I
 
 This pairs with the rest of the personalization tools. If you have built a `business/canvas.md` or a `business/customer-profile.md`, this skill reads them so it is not asking cold. Once your positioning exists, `offer-builder` can sharpen the offer that sits underneath it, and the content skills can speak from a consistent line.
 
-In the P.H.A. methodology (Personalization, Hub, Automation; `docs/methodology.md`), this is **Personalization**: getting the one line right so everything the system writes for you points the same direction.
+On the four levels (`docs/methodology.md`), this is part of the **workspace** level: getting the one line right so everything the system writes for you points the same direction.
 
 ---
 
@@ -145,7 +145,7 @@ Do not declare one positioning statement as the answer. Offer choices.
 
    Frame it honestly: "This is a real starting statement, and here is what makes it sharper." Never "the free one is incomplete," never a wall in front of the next step.
 
-3. **Confirm and close.** Show them what went into the file and where it is. Invite edits, remind them it is theirs, and that re-running `/positioning` refreshes it. One plain closing line: a sharp line is worth saying out loud a few times this week and adjusting from how it lands. Point them at `docs/methodology.md` for the rest of P.H.A.
+3. **Confirm and close.** Show them what went into the file and where it is. Invite edits, remind them it is theirs, and that re-running `/positioning` refreshes it. One plain closing line: a sharp line is worth saying out loud a few times this week and adjusting from how it lands. Point them at `docs/methodology.md` for the four levels.
 
 ---
 

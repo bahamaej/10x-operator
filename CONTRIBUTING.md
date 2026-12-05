@@ -10,7 +10,7 @@ Thanks for your interest in 10x-operator. This document explains how the project
 
 ## Why code is collaborators-only
 
-10x-operator is a small, opinionated system maintained by a tiny team. The skills, rules, and agents are tightly coupled to a single methodology (P.H.A., see `docs/methodology.md`) and to a consistent voice. Merging unsolicited code from people who are not steeped in those conventions creates more review and rework than it saves. So the project keeps the commit bar high and the idea bar low: anyone can shape the direction through Discussions, and a small set of collaborators turn agreed-on ideas into code.
+10x-operator is a small, opinionated system maintained by a tiny team. The skills, rules, and agents are tightly coupled to one way of working (the four levels, see `docs/methodology.md`) and to a consistent voice. Merging unsolicited code from people who are not steeped in those conventions creates more review and rework than it saves. So the project keeps the commit bar high and the idea bar low: anyone can shape the direction through Discussions, and a small set of collaborators turn agreed-on ideas into code.
 
 If that model does not fit how you want to contribute, you are very welcome to fork. The MIT license (see `LICENSE`) exists precisely so you can take the code and build your own thing.
 

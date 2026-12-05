@@ -1,170 +1,215 @@
 ---
 name: setup
-description: One-time friendly onboarding interview that fills in your CLAUDE.md and brand voice from a short conversation
-argument-hint: "[skip-to: identity|business|voice|wins]"
-user-invocable: true
-disable-model-invocation: true
+description: The first hour on a fresh copy. Places the person on the four levels of AI use, interviews them for their business profile, voice and contact details, offers the packs that fit what they said, then does one real piece of their own work and saves it. Use when the profile still carries its not-set-up marker, or when the person says "run the setup skill", "set this up for me" or wants to redo part of their profile.
+argument-hint: "[optional part to redo: levels | profile | voice | contact | packs | work]"
 ---
 
-# /setup
+# Setup
 
-Welcome. This is the one thing to run first on a fresh copy of your operating system.
+The one thing to run first on a fresh copy. It takes about an hour and ends with two things: a business profile the system reads at the start of every session, and one real piece of the person's own work, finished and saved.
 
-`/setup` is a short, friendly conversation. You answer a handful of plain questions about your business, and this command writes your answers into the two files the whole system reads every time it works for you:
+You (the assistant) run the interview, write the answers into the person's own files, and do the piece of work with them. Any tool that reads this file can run it: the person may have typed `/setup`, or said "run the setup skill" in plain words. Treat both the same.
 
-- `CLAUDE.md`, which carries your identity, mission, and the few facts an agent needs in every session.
-- `business/brand/voice.md`, which carries your full voice guide, so content comes out sounding like you and not like generic AI.
+## The files setup writes, and the ones it never writes
 
-Both files ship with `[CUSTOMIZE]` markers. Your job here is to replace those markers with real answers. Nothing you say is locked in. These are your files; you can edit them by hand any time after.
+Setup writes only the person's own files:
 
-In the P.H.A. methodology (Personalization, Hub, Automation; `docs/methodology.md`), this is **Personalization**: making the system yours before anything else. It is the foundation everything else stands on. Take the questions slowly. The wording of your answers ends up in the voice guide, so answer in your own words rather than the words you think sound impressive.
+- `business/profile.md` (and removes its first line, the `kit:not-set-up-yet` marker)
+- `business/brand/voice.md` and `business/brand/contact.md`, and `business/brand/billing.md` only if they ask for it
+- new files under `business/` and `knowledge/`, including the piece of work and `knowledge/setup-summary.md`
+- `kit/state.json`, only through `scripts/kit.py` when a pack is turned on
+
+Setup never writes `AGENTS.md`, `CLAUDE.md` or `.claude/settings.json`, and never edits anything under `.claude/`, `docs/`, `templates/`, `packs/` or `scripts/`. Those belong to the kit and are replaced by updates. Everything about the person goes in their profile.
+
+## Before you start
+
+1. Read `business/profile.md`.
+   - If its first line is the comment `kit:not-set-up-yet`, this is a first run. Go through every part in order.
+   - If the marker is gone, setup ran before. Show the person what the profile says now, in a few lines, and ask which part they want to redo. Change only that part. Never overwrite their words without showing them the change first.
+2. If the request named a part (levels, profile, voice, contact, packs, work), go straight to it. If no text came with the request, do not ask about parts on a first run; start at Part 1.
+3. Read `business/brand/voice.md` and `business/brand/contact.md` so you know which spots are still placeholders.
+
+**Tone for the whole hour:** warm, plain, unhurried. Ask a few questions at a time, never a wall of them. After each answer, say back what you heard in one sentence so they can correct you before anything is written. Ask open questions that do not hint at an answer: "How would a regular customer describe what you do?" gets a real answer; "You help busy professionals save time, right?" puts your words in their mouth, and those words end up in their files.
 
 ---
 
-## How to run this
+## Part 1 / Where you are on the four levels
 
-You (the assistant running this command) interview the operator, then write their answers into the two files. Follow the flow below.
+People use AI at one of four levels. Place the person in two or three questions, then tell them in one line where they are and what this hour moves them to.
 
-**Tone for the whole interview:** warm, plain, unhurried. One small batch of questions at a time, not a wall of them. After each answer, reflect back what you heard in a sentence so they can correct you before you write anything. Never use jargon. If a question could be read two ways, ask the simpler version.
+The levels (the full page is `docs/methodology.md`):
 
-**Question design matters.** Ask open questions that do not hint at the answer you expect. "How would a regular customer describe what you do?" gets a real answer. "You help busy professionals save time, right?" puts words in their mouth that then leak into their voice guide. Keep your questions neutral.
+1. **Chatbot.** You ask, it answers, nothing is kept. Every chat starts from zero.
+2. **Assistant.** It knows you, through saved instructions, projects or memory in the app.
+3. **Workspace.** Your business lives in files it reads and writes. Work done today is there tomorrow.
+4. **Operating system.** Skills, checks and routines run the work the same way each time.
 
-If `skip-to` was passed, jump straight to that part and skip the opening walkthrough below. Otherwise open with the walkthrough, then run all four parts in order.
+Extensions (packs of skills, connections to other tools) sit on top of any level, and are most useful at the fourth.
 
----
+Ask, in one batch:
 
-## Opening / The system you're about to make yours
+1. "Which AI tools do you use today, and what for?"
+2. "Have you saved anything in them: custom instructions, a project with your files in it, or memory it keeps about you?"
+3. Only if the first two leave it unclear: "Has an AI tool ever worked directly in a folder of your files, or run the same set of steps for you each time?"
 
-Before the first question, give the operator a brief, friendly tour of what they are personalizing. Keep it to a short pass, not a lecture. The point is that they meet the parts by name once, so the interview feels like it is filling in a system they can already picture. Say it in your own warm words, covering these parts at about one line each:
+Place them by the highest level they use regularly. Then say it in one line, for example: "You are at level 2: your assistant knows you, but your business lives in your head and in chats. This hour moves you to level 3, your business in files this system reads and writes, with the level 4 parts (skills and checks) ready to use on it."
 
-- **Agents** are teammates that each do a kind of work: `business-advisor` for strategy and hard calls, `content-writer` for drafting in their voice, `web-researcher` for reading and summarizing the public web.
-- **Skills** are repeatable capabilities the system reaches for, like `decision-toolkit` for a hard call, `offer-builder` and `validate-it` from the operator library, and content skills like `content-drafting` and `brief-generation`. Some you run by name when you want them: `/setup` to personalize, `/interview` to be asked good questions, `/capture-lesson` to save a lesson.
-- **Rules** are the guardrails that keep it safe: it asks before sending anything out, researches external code before wiring it in, and keeps each piece of work separate.
-- **The knowledge layer** is the part that remembers: captured decisions, lessons, and handoffs in files they own, so the system gets smarter the more they use it.
-- **The methodology** is **P.H.A.** (Personalization, Hub, Automation), the spine it is all organized around. This interview is the first move, Personalization.
-
-Close the walkthrough with a plain transition: the questions that follow personalize it to you.
+Keep this short. It is orientation, not a lesson.
 
 ---
 
 ## Optional head start: read what already exists
 
-Before Part 1, offer the operator a shortcut — most people would rather confirm than type from scratch:
+Before the interview, offer a shortcut:
 
-> "Quick shortcut before we start: do you have a website, an About page, or another public page that describes your business? Paste the link and I'll read it first, then I'll just confirm what I picked up instead of asking you everything cold. Totally optional — if you'd rather just talk it through, that's fine too."
+> "If you have a website, an About page, or a document that describes your business (a proposal, a one-pager, a pitch), I can read it first and then just confirm what I picked up, instead of asking you everything cold. Optional. We can also just talk it through."
 
-If they paste a URL:
+- **A web page:** read it with whatever web-reading tool you have. Read only the page they gave, and an obvious About or Services page linked from it. If it needs a login, will not load, or you have no web tool, say so and ask them to paste the text instead.
+- **A document:** ask them to put it in this folder (anywhere under `business/` is fine) or paste its text. Read it.
+- **Pull only what the source supports:** business name, what they do, who they serve, what they sell, how they sound, contact details. Do not infer beyond it or pad it.
+- **Show it back as a draft to confirm, never as settled fact.** "Here is what I got. Right, or fix it?" Nothing from the source is written until they confirm it. What the source did not cover stays a normal question.
 
-1. **Read it** with `WebFetch` (a public page; if it needs a login or won't load, say so plainly and fall back to the normal questions). Read only the page they gave (and an obvious About/Services link from it) — do not crawl the wider web.
-2. **Pull only what the page actually supports:** business name, what they do, who they serve, how they sound, contact details. Do not infer beyond the page or pad it with generic filler.
-3. **Present it back as a draft to confirm, never as settled fact.** Show the handful of things you picked up, each as "here's what I got — right, or fix it?". The operator edits or confirms each. Anything the page did not cover stays a normal question. **Nothing is written from the page until they confirm it.**
-4. Then run the Parts below in *confirm mode*: for anything the ingest already filled and they confirmed, reflect it back for a final ok rather than asking cold; only ask in full for what is still missing or thin.
-
-**This same "confirm, do not assume" rule holds for any pre-filled repo.** If the workspace was handed over already partly personalized (a pre-configured copy, an earlier run, a teammate's setup), treat what is there as a draft the operator owns: show it, invite corrections, and never silently overwrite or silently accept it. The operator is always the source of truth about their own business.
+The same holds for a copy that is already partly filled in (an earlier run, a teammate's setup): show what is there and let them correct it. They are the source of truth about their own business.
 
 ---
 
-## Part 1 / Identity
+## Part 2 / The business profile
 
-The goal is the top of `CLAUDE.md`: who the system works for, who runs it, and what it is for.
+The goal is `business/profile.md`. It has these sections: Who I am, The business, Who we serve, What we sell, How I like to work, Spending line, Standing instructions. Keep each to a few lines; this page loads in every session.
 
-Ask, in one batch:
+Ask in small batches.
 
-1. "What is your business or brand called? If it is just you, your own name is fine."
-2. "What is your name, and what is your role in it?"
-3. "In a sentence or two, what is this business for, and who is it for?"
-4. "What email should customers use to reach you? (And, if you want them in your drafts, a phone number or a booking link — otherwise just the email is fine.)"
+**Batch A, who and what:**
 
-Reflect back the mission in your own words and let them adjust it. People often sharpen it on the second pass.
+1. "What is your name, and your role in the business?"
+2. "What is the business called, and what is it for? If it is just you, your own name is fine."
+3. "Who do you serve? Describe the person or company that is the best fit."
+4. "What do you sell? One plain line per offer, the way a customer would hear it."
 
-**Writes to `CLAUDE.md`:**
-- Identity line: business/brand name and the operator's name + role.
-- Mission line: the one-or-two-sentence purpose.
+**Batch B, how you work:**
 
-**Writes to `business/brand/contact.md`:**
-- Fill the name, business name, and email from their answers; add phone / booking link / website only if they gave them. Leave anything they did not give as its `[CUSTOMIZE]` placeholder — do not guess, and never fill the email from the logged-in account or machine user. This is the file every content and proposal skill reads so a draft never ships the wrong contact detail; if it stays blank, drafts just leave a clear `[your email]` blank for them.
+5. "How do you like to be spoken to, and what do you want asked before it is done?"
+6. "Is there a dollar amount a single paid run (an outside service billed per use) can cost before I ask you first? If you would rather approve every paid call, say so."
+7. "Anything that is always or never true for this business? For example, a client you never name in public, or a claim you never make. Give me the reason too, if there is one."
 
----
+**Batch C, contact and this week:**
 
-## Part 2 / Business context
+8. "What email should customers use to reach you? A phone number, booking link or website too, only if you want them in drafts."
+9. "What do you need to get done this week? An email, a proposal, a post, a note to a client, anything with words in it."
 
-The goal is the `Business Context` block in `CLAUDE.md`: the few lines an agent should have in front of it in every single session.
+Keep the answer to question 9. It decides the piece of work in Part 5 and helps pick packs in Part 4.
 
-Ask, in one batch:
+**Where each answer goes:**
 
-1. "What do you actually sell or offer? One plain line, the way a customer would hear it."
-2. "Who do you serve? Describe the person or company that is the best fit for what you do."
-3. "Is there anything the system should never do without checking with you first? For example, sending anything to a client, or spending money."
+| Answer | File and section |
+|---|---|
+| 1 | `business/profile.md`, Who I am |
+| 2 | `business/profile.md`, The business |
+| 3 | `business/profile.md`, Who we serve |
+| 4 | `business/profile.md`, What we sell |
+| 5 | `business/profile.md`, How I like to work |
+| 6 | `business/profile.md`, Spending line. If they gave no amount, write "Ask before every paid call." |
+| 7 | `business/profile.md`, Standing instructions, one line each with its reason |
+| 8 | `business/brand/contact.md`. Fill only what they gave. Leave every other placeholder as it is. Never take an email from the logged-in account or the computer's user name |
 
-The third question matters more than it looks. Their answer becomes a real boundary the system respects. The file already ships with sensible defaults (no external messages without approval, no fabricated data, keep each client's work separate). Add whatever they name on top of those; do not remove the defaults.
-
-**Writes to `CLAUDE.md`:**
-- "What we do" line.
-- "Who we serve" line.
-- Any operator-specific constraints appended to the `Key constraints` line (keep the shipped defaults).
+If an answer runs long (a detailed customer description, a full offer list), write the short version in the profile and the long version in its own file under `business/` (for example `business/customer-profile.md`), then point to it from the profile.
 
 ---
 
 ## Part 3 / Voice
 
-This is the longest part and the one worth slowing down for. The goal is the full `business/brand/voice.md` file. The richer and more honest these answers, the more every future draft sounds like the operator.
+The goal is `business/brand/voice.md`, which every writing skill reads before it drafts. Keep this part to one batch; `brand-voice` goes deeper later if they want.
 
-Ask in two small batches so it does not feel like a quiz.
+1. "Three words for how you sound to your audience. What does each look like in something you would write?"
+2. "Do you write as 'I', as 'we', or speaking straight to 'you'? More casual or more formal?"
+3. "One thing you always do when you write, and one thing you never do. Any words you cannot stand?"
+4. "Could you paste a few sentences you actually wrote? Or say a few lines the way you would say them out loud, and I will write them down."
 
-**Batch A, the feel:**
-1. "If three words had to describe how you sound to your audience, what would they be? And what does each one actually look like in something you would write?"
-2. "Are you more casual or more formal? More calm or more high-energy? Short and punchy, or longer and considered?"
-3. "Do you write as 'I', as 'we', or speaking straight to 'you'?"
+The sample in question 4 teaches the system more than any list of adjectives. Ask for it gently. If they skip it, leave that spot as a placeholder and say it is worth filling later.
 
-**Batch B, the specifics:**
-4. "Name one thing you always do in your writing, and one thing you never do."
-5. "Are there words or phrases that sound like you? And any that you can't stand and want kept out? Many people ban the obvious AI tells here, like delve, unleash, seamless, robust."
-6. "Could you paste a few sentences you actually wrote, in your real voice? Or just say a few lines the way you'd say them out loud, and I'll write them down."
+Fill the matching sections of `business/brand/voice.md` (who you are, voice in three words, how you sound, do, don't, words and phrases, example). Use their words; clean them lightly at most.
 
-That last one is the single most valuable answer in the whole interview. A real writing sample teaches the system more than any list of adjectives. Press gently for it.
-
-**Writes to `business/brand/voice.md`:**
-- Title (brand or operator name).
-- "Who you are" paragraph (built from Part 1 + Part 2 answers, in their voice).
-- "Voice in three words" with the meaning of each, from Batch A question 1.
-- "How you sound" table (formality, energy, sentence length, person) from Batch A questions 2–3.
-- "Do" and "Don't" lists from Batch B question 4.
-- "Words and phrases" use/avoid lists from Batch B question 5.
-- "Example" passage from Batch B question 6 (their real words, lightly cleaned at most).
+**Billing.** Only if they send invoices and want the invoice skill later, offer to fill `business/brand/billing.md` now or leave it for when they first invoice. Bank details are theirs to type; never guess one.
 
 ---
 
-## Part 4 / Write the files, propose three first wins, then write the summary
+## Write the files, then check them
 
-1. **Write both files.** Replace every `[CUSTOMIZE]` marker in `CLAUDE.md` and `business/brand/voice.md` with the operator's answers. Leave the rest of each file's structure intact. Do not invent details they did not give you; if an answer was thin, write what you have and tell them which spot is worth filling in later by hand. Once the markers are filled, remove the `> **First run?** Run /setup ...` banner line near the top of `CLAUDE.md` (or rewrite it to a one-line note that setup is done) so a personalized system no longer greets them as a fresh one.
-
-2. **Confirm.** Show them, briefly, what you wrote into each file and where. Invite edits.
-
-3. **Propose three first wins.** End by suggesting three small, concrete first tasks they can do right now with the system, each using something that ships in this workspace. Frame them as an invitation, not an assignment. Pick three that fit what they told you about their business. Good options to choose from:
-
-   - **Draft your first piece in your own voice.** "Want to try the `content-writer` agent on a short post or email? It reads the voice guide we just built, so it should already sound like you."
-   - **Capture your first decision.** "Made a real call about the business lately? Run the `decision-toolkit` skill to record it and the reasoning. It is the first entry in the part of the system that remembers things for you."
-   - **Research something you've been meaning to look into.** "Point the `web-researcher` agent at a question about your market or a competitor. It reads the public web and summarizes what it finds."
-   - **Turn an idea into a brief.** "Have a piece of content in mind? `brief-generation` turns a topic into a clear brief, then `content-writer` can draft from it."
-   - **Spec out something you want to build.** "Thinking about a new offer or tool? `/new-prd` runs a short interview and turns the idea into a real plan before you build it."
-   - **Capture a lesson from a past mistake.** "Something that went wrong recently and you don't want repeated? `/capture-lesson` records it so it surfaces before you hit the same wall again."
-
-   Close by pointing them at the methodology: "That's Personalization done, the first move in P.H.A. From here you build your Hub (one home for your work and what the system learns) and add Automation (handing repeatable work to skills and agents). `docs/methodology.md` walks through all three. The more you use the system, the more it already knows when you sit down."
-
-4. **Write `SETUP-SUMMARY.md` at the repo root.** This is the visible artifact the operator can open and keep, a snapshot of what they just made theirs. Build it entirely from their answers in this interview; invent nothing. If an answer was thin, reflect what they gave and note the spot is worth filling in later, the same way you did in the files. Write these sections, in this order:
-
-   - **Title line:** `# Your system, set up for [their business or name]`, using the identity from Part 1.
-   - **What you told it:** a short reflection of their identity, what they do, who they serve, and their voice in brief (the three words or the one-line feel), in plain sentences drawn from their answers.
-   - **What got personalized:** a short list of what changed, so they can see it: the identity and mission lines and the business-context block in `CLAUDE.md`, the full voice guide in `business/brand/voice.md`, and any constraints they added. Name the `[CUSTOMIZE]` markers you filled.
-   - **Your system, annotated for you:** the part-map written for them, not generic. For example: "Your `content-writer` now drafts in your voice," "Your `business-advisor` spars on your business and your boundaries," "Your `web-researcher` reads the public web for you," and "Your knowledge layer will remember the decisions and lessons you capture, so it gets smarter as you go." Keep each to a line.
-   - **Your three first wins:** the three you proposed in step 3, as a short checklist (`- [ ]` items).
-   - **Closing pointer:** one line sending them to `docs/methodology.md`, and the note that the system compounds the more they use it.
-
-   Then tell them the file is written and that it is theirs: they can open it, edit it, or keep it as is, and re-running `/setup` refreshes it. Show them the path (`SETUP-SUMMARY.md` at the repo root).
+1. Write `business/profile.md`: replace each section's italic placeholder line with their answer, keep the headings, and delete the first line (`<!-- kit:not-set-up-yet ... -->`).
+2. Write `business/brand/voice.md` and `business/brand/contact.md` as above. Do not invent anything they did not say. If an answer was thin, write what you have and tell them which spot is worth filling in later.
+3. Read the profile back. Confirm the marker line is gone and every section holds their words, not a placeholder.
+4. Show them, briefly, what went into each file. Invite edits. These are their files; they can change them by hand any time.
 
 ---
+
+## Part 4 / Packs that fit what they said
+
+Packs are groups of skills that are off until the person turns one on. Do not show them as a menu. Offer only the ones that match what they told you, one line each on why, and turn on none without a yes.
+
+| Pack | Offer it when they said they |
+|---|---|
+| `writing` | write things other people read: emails, posts, proposals, pages, newsletters |
+| `revenue` | sell to clients: find leads, write proposals, follow up, run sales calls, send invoices |
+| `thinking` | are weighing a hard decision, stuck on a problem, negotiating or persuading |
+| `planning` | have a bigger build with several parts, or want an outside read on a decision |
+
+Show the current state with:
+
+```
+python3 scripts/kit.py pack list
+```
+
+On Windows the command starts with `python` or `py` instead of `python3`. Say this once, the first time you show a command.
+
+On a yes, turn the pack on:
+
+```
+python3 scripts/kit.py pack on <name>
+```
+
+Run it yourself if your tool can run commands; otherwise ask the person to paste it into their terminal from this folder. The command prints one line per skill it added. If a new skill does not show up in this session, it will in the next one. A pack can be turned off later with `pack off <name>`.
+
+---
+
+## Part 5 / One real piece of their work
+
+The hour ends with something they needed anyway, not a demo. Use their answer to question 9.
+
+1. **Pick one piece** that can be finished in about fifteen minutes: an email, a proposal outline, a post, a note to a client. If they named several, ask which matters most this week. If they named nothing, suggest two that fit their business and let them pick.
+2. **Gather what it needs.** Ask the two or three facts the piece depends on (who it is for, what it must say, any deadline or number). Read `business/profile.md`, `business/brand/voice.md` and `business/brand/contact.md`.
+3. **Write it.** Draft it in their voice. Anything you do not know (a price, a date, a name) stays a visible blank like `[date]`; never invent a fact, a result or a client. If the writing pack is on and the piece is long or goes to a client, you can run it through `writing-memo` instead; for a short piece, drafting it directly is fine.
+4. **Save it to its home**, with a dated file name:
+   - a post or general writing: `business/content/YYYY-MM-DD_<short-name>.md`
+   - anything for one client: `business/clients/<client-name>/YYYY-MM-DD_<short-name>.md`
+   - a proposal or plan for a project: `business/projects/<project-name>/YYYY-MM-DD_<short-name>.md`
+   Create the folder if it is missing.
+5. **Show it.** Paste the text in the conversation and give the file path. Ask what to change, and make the changes.
+6. **It is a draft.** Nothing is sent, posted or shared. They send it themselves when it is right.
+
+---
+
+## Close: the summary file and where they are now
+
+Write `knowledge/setup-summary.md` from this session only; invent nothing:
+
+- `# Your system, set up for <business or name>`
+- **Where you started and where you are now:** the level from Part 1, and the level they are at now (a workspace, with the operating system parts ready).
+- **What you told it:** a few plain lines on who they are, what they sell, who they serve, and their voice in brief.
+- **What was written:** each file setup wrote or changed, one line each, plus any spot left to fill later.
+- **Packs turned on:** names, or "none yet" and how to turn one on.
+- **What you need this week:** their answer to question 9, in their words.
+- **Your first piece of work:** its file path and one line on what it is.
+- **Next:** two or three steps that fit them, for example the `personalize` skill to build out the business in more depth, the `checkup` skill to see what is still thin, or the `guide` skill to learn what each part does.
+
+Then tell them, in a short message:
+
+- where they are now on the four levels, in one line
+- the files that now hold their business, and the path of the piece of work
+- that the summary is at `knowledge/setup-summary.md`, theirs to keep or edit
+- how to stop and come back: they can close the session any time; next time they open the tool in this folder, the system reads their profile and picks up from there. If their tool does not do that on its own, they can say "read my profile and the newest handoff" at the start.
 
 ## Notes
 
-- This is meant to be run once on a fresh clone, but it is safe to run again any time the operator wants to redo a part. Use `skip-to` to jump straight to identity, business, voice, or wins.
-- Only ever propose first wins that point at components actually present in this workspace. The agents (`business-advisor`, `content-writer`, `web-researcher`) and the skills (`content-drafting`, `brief-generation`, `new-prd`, `decision-toolkit`, and the rest under `.claude/skills/`, some run by name like `/interview` and `/capture-lesson`) are the real shipping surface. Do not invent tools.
+- Safe to run again. On a re-run, read every file first, show what is there, and change only what they ask for.
+- Point only at things that exist in this folder: core skills under `.claude/skills/`, pack skills once their pack is on, and the `web-researcher` agent. Do not invent tools.
+- Nothing in setup sends a message, spends money or posts anything.

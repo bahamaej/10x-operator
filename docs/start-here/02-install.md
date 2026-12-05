@@ -1,86 +1,74 @@
-# 2. Install Claude Code
+# 2. Open a terminal and install Claude Code
 
-This step puts Claude Code on your computer. Find your operating system below and follow only that section. You can ignore the other two.
+This step opens a terminal on your computer, installs Claude Code from its official page, and checks that it worked. Follow the part for your computer and skip the rest.
 
-> **One source of truth.** Install steps can change as new versions ship. The commands below are the common path, but the official install page is always correct if anything here looks different from what you see:
-> [https://docs.anthropic.com/en/docs/claude-code/setup](https://docs.anthropic.com/en/docs/claude-code/setup)
-> If a command below does not match that page, trust the page.
+## Open a terminal
 
-You will be typing into the terminal in the steps below. If you have never opened one, that is fine. This step tells you exactly what to type. Step 3 explains what the terminal is in full.
+A terminal is a window where you type commands. Step 3 explains it properly; for now you only need it open.
 
----
+**Mac**
 
-## macOS
+1. Press `Cmd` and the spacebar together. A search box opens.
+2. Type `Terminal` and press `Return`.
+3. A window opens with a line of text ending in `%` or `$` and a blinking cursor. That is where you type.
 
-1. Open the **Terminal** app. Press `Cmd` and the spacebar at the same time to open Spotlight search, type `Terminal`, and press `Return`.
+**Windows**
 
-   ![Screenshot: the macOS Terminal app open and ready](img/02-terminal-mac.png)
+1. Click the Start button, or press the Windows key.
+2. Type `PowerShell` and click **Windows PowerShell** in the results. On newer Windows you may see **Terminal** instead; that works too.
+3. A window opens with a line of text ending in `>` and a blinking cursor. That is where you type.
 
-2. Copy the line below, paste it into the Terminal window, and press `Return`:
+**Linux**
 
-   ```
-   curl -fsSL https://claude.ai/install.sh | bash
-   ```
+Open the app called **Terminal** from your applications, or press `Ctrl`, `Alt` and `T` together.
 
-3. Wait. It downloads and sets up Claude Code. This can take a minute or two. When it finishes, it prints a message and gives you back a fresh line to type on.
+To paste into a terminal: on Mac, `Cmd` and `V`. On Windows, right-click inside the window, or `Ctrl` and `V`.
 
-4. Confirm it worked. Type this and press `Return`:
+## Install Claude Code
 
-   ```
-   claude --version
-   ```
+Install steps change as new versions ship, so this guide does not copy them. Use the official page, which is kept current:
 
-   If you see a version number, you are done. If you see "command not found," close the Terminal window completely, open a new one, and try `claude --version` again. (A new window picks up the change the install made.)
+**[https://code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup)**
 
----
+1. Open that page in your web browser.
+2. Find the install command for your computer (Mac, Windows or Linux). On Windows, pick the one marked for PowerShell if you opened PowerShell.
+3. Copy it, paste it into your terminal, and press `Return` (Mac) or `Enter` (Windows).
+4. Wait. It can take a minute or two. When it is done, you get a fresh line to type on.
+5. The page also lists anything else your computer needs, such as an extra install recommended on Windows. Follow what it says there.
 
-## Windows
+## Check that it worked
 
-1. Open **PowerShell**. Click the Start menu, type `PowerShell`, and click "Windows PowerShell" in the results.
-
-   ![Screenshot: Windows PowerShell open and ready](img/02-powershell-windows.png)
-
-2. Copy the line below, paste it into the PowerShell window (right-click pastes), and press `Enter`:
-
-   ```
-   irm https://claude.ai/install.ps1 | iex
-   ```
-
-3. Wait for it to download and set up. This can take a minute or two. When it finishes, it gives you back a fresh line to type on.
-
-4. Confirm it worked. Close the PowerShell window, open a new one (Start menu, type `PowerShell`, click it), then type this and press `Enter`:
-
-   ```
-   claude --version
-   ```
-
-   If you see a version number, you are done. If you see an error about the command not being found, the official install page has a Windows troubleshooting section: [https://docs.anthropic.com/en/docs/claude-code/setup](https://docs.anthropic.com/en/docs/claude-code/setup).
-
----
-
-## Linux
-
-The Linux path is the same command as macOS. Open your terminal and run:
-
-```
-curl -fsSL https://claude.ai/install.sh | bash
-```
-
-Then close the terminal, open a new one, and confirm with:
+Close the terminal window and open a new one (the same way as above). A new window picks up what the install changed. Then type this and press `Return` or `Enter`:
 
 ```
 claude --version
 ```
 
-If `curl` is not installed, your distribution's package manager installs it (for example, `sudo apt install curl` on Debian or Ubuntu). The official setup page covers the details: [https://docs.anthropic.com/en/docs/claude-code/setup](https://docs.anthropic.com/en/docs/claude-code/setup).
+A version number means it worked.
 
----
+## Optional: check for Python
+
+The kit uses Python, a free programming language, for two things: turning packs on and off, and some steps that run on their own in the background. Everything else works without it, and you can add it later.
+
+To check, type this on Mac or Linux:
+
+```
+python3 --version
+```
+
+On Windows, type this instead:
+
+```
+py --version
+```
+
+If you see `Python 3.9` or any higher number, you are set. If you see an error, or a window offers to install developer tools on a Mac, you can install Python from the official page: **[https://www.python.org/downloads/](https://www.python.org/downloads/)**. On Windows, tick the box that adds Python to your path when the installer offers it.
 
 ## If something went wrong
 
-- **"command not found" after installing.** Close every terminal window and open a brand new one. The install changes a setting that only new windows pick up. Then try `claude --version` again.
-- **The download failed or stalled.** Check that you are connected to the internet, then run the install command again. Running it twice does no harm.
-- **The command looks different from the official page.** Trust the official page: [https://docs.anthropic.com/en/docs/claude-code/setup](https://docs.anthropic.com/en/docs/claude-code/setup). It is kept current; this guide is a snapshot.
-- **You are stuck.** Do not worry about understanding the command yet. Note the exact error message you see and move on to step 3 to get comfortable with the terminal. You can come back to this step.
+- **"command not found" or "not recognized" after installing.** Close every terminal window and open a new one, then try `claude --version` again.
+- **The download failed or stalled.** Check your internet connection and run the install command again. Running it twice does no harm.
+- **Something on the official page does not match this guide.** Trust the official page. It has a troubleshooting section for each computer.
+- **You are stuck.** Note the exact error message, then read step 3 to get more comfortable with the terminal. You can come back to this step.
 
 When `claude --version` shows a version number, go to **[step 3: Terminal basics](03-terminal-basics.md)**.

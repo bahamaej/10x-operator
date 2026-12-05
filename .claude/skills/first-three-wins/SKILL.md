@@ -1,63 +1,73 @@
 ---
 name: first-three-wins
-description: "Turns what the system knows about the user's business into three concrete, do-it-today next actions, each one runnable with a skill or agent that ships here. Use when the user asks 'what should I actually do', wants quick wins, or has just finished setup and wants momentum."
-argument-hint: ""
+description: "Turns what the system knows about the person's business into three concrete, do-it-today actions, each done with a skill or agent that ships here and each ending in a saved file. Use when the person asks 'what should I actually do', wants quick wins, or has finished setup and wants momentum."
 ---
 
-# First Three Wins
+# First three wins
 
-The "I did something useful today" payoff. Reads what the system knows about the user's business and proposes three small, concrete, do-it-now actions, each tied to a capability that ships in this workspace. The point is momentum and a real artifact in the first session, not a plan for later.
+The "I got something useful done today" step. Reads what the system knows about the business and proposes three small actions, each tied to something that ships in this folder and each ending in a real file. The point is finished work, not a plan for later.
 
-## When to Use
+Any tool that reads this file can run it: the person may have typed `/first-three-wins` or said "run the first-three-wins skill" or "give me three quick wins". It needs no other input.
 
-- Right after `/setup` or `/personalize`, to convert "my system is configured" into "I made something."
-- The user asks "what should I actually do with this?" or wants quick wins.
-- The user has a few minutes and wants one useful thing done.
+## When to use
 
-## When NOT to Use
+- Right after setup or the personalize skill, to turn "my system is set up" into "I made something".
+- The person asks "what should I actually do with this?"
+- They have a few minutes and want one useful thing done.
 
-- To check overall setup state, use `/checkup`.
-- To understand the system's parts, use `/guide`.
+## When not to use
+
+- To check what is set up, use the checkup skill.
+- To learn what the parts are, use the guide skill.
 
 ## Instructions
 
-**Tone:** concrete and energizing. Each win is small enough to finish now and produces something real (a draft, a captured decision, a one-page artifact). Frame as an invitation, then offer to do one immediately.
+**Tone:** concrete and plain. Each win is small enough to finish now and leaves something real behind (a draft, a recorded decision, a one-page file).
 
 ### Step 1: Read what the system knows
 
-Ground the wins in the user's actual business, not generic advice. Read what exists:
+Ground the wins in their actual business, not generic advice. Read:
 
-- `CLAUDE.md` (identity, mission, who they serve).
-- `business/brand/voice.md` (voice).
-- Anything under `business/` (canvas, customer-profile/ICP, positioning, offer).
+- `business/profile.md` (who they are, what they sell, who they serve, how they work).
+- `business/brand/voice.md`.
+- Anything else under `business/` (canvas, customer profile, positioning, offers, client folders, earlier work).
+- `knowledge/setup-summary.md` if it exists: it records what they said they needed this week and the piece setup already did.
 
-If little is personalized yet, say so and make the first win "finish personalizing" (point at `/setup` or `/personalize`) rather than inventing business facts.
+If the first line of the profile is still the comment `kit:not-set-up-yet`, say so and make the first win "run the setup skill" rather than inventing business facts.
 
-### Step 2: Propose exactly three wins
+### Step 2: Check which packs are on
+
+Run `python3 scripts/kit.py pack list` (on Windows, `python` or `py` in place of `python3`). If you cannot run commands, ask the person to run it, or read `kit/state.json`. A win that needs a pack that is off still counts: name the pack, and turn it on with `python3 scripts/kit.py pack on <name>` only on a yes.
+
+### Step 3: Propose exactly three wins
 
 Each win must be:
-- **Specific to their business** (uses real facts from Step 1, never invented ones).
-- **Doable now** in this session.
-- **Tied to something that ships here** (a skill or agent), named explicitly.
 
-Draw from what the workspace actually offers, for example:
-- Draft a real piece in their voice (the `content-writer` agent / content-drafting).
-- Turn an idea into a brief (`brief-generation`), then a draft.
-- Write a one-line positioning statement or a single shareable offer summary.
-- Capture a real recent decision and its reasoning (`decision-toolkit`) so the system starts remembering.
-- Research one question about their market or a competitor (the `web-researcher` agent).
-- Qualify or score a real lead if they work with clients (the Revenue Pack skills).
+- **Specific to their business**, using real facts from Step 1, never invented ones.
+- **Doable now**, in this session.
+- **Tied to something that ships here**, named explicitly.
+- **Saved to its home** when done: writing in `business/content/`, client work in `business/clients/<client-name>/`, a decision in `knowledge/decisions/`.
 
-Pick three that fit THEIR business and where they are.
+Draw from what this folder offers:
 
-### Step 3: Offer to start one
+- Write a real piece in their voice: the `writing-memo` route (writing pack) builds a short brief and drafts from it. For a quick piece with the pack off, draft it directly from `business/profile.md` and `business/brand/voice.md`.
+- Write a one-line positioning statement with `positioning`, or a one-page offer summary with `offer-builder` (revenue pack).
+- Record a real recent decision and its reasoning with `decision-toolkit` (thinking pack), so the system starts remembering.
+- Get an outside read on a call they are weighing with `strategy-read` (planning pack).
+- Research one question about their market or a competitor with the `web-researcher` agent.
+- Qualify or score a real lead with `lead-qualification` or `lead-scoring` (revenue pack).
+- Record a lesson from something that went wrong with `capture-lesson`.
 
-Present the three as a short, scannable list, each with a one-line "why this is worth it." Then offer to do the most valuable one right now: "Want me to start with the first one?"
+Pick the three that fit their business and where they are.
+
+### Step 4: Offer to start one
+
+Show the three as a short list, each with one line on why it is worth doing. Then offer to do the most useful one now: "Want me to start with the first one?" When it is done, give the file path and show what was made. Nothing is sent or posted; the person does that themselves.
 
 ## Examples
 
-**Input:** `/first-three-wins` (a local service business, personalized)
-**Expected:** Three concrete wins using real facts (for example: "Draft a post about [their actual service] in your voice," "Capture why you chose [a real decision they mentioned]," "Research what two local competitors are charging"), then an offer to start the first.
+**Request:** `/first-three-wins` for a local service business with setup done
+**Expected:** Three wins using real facts, for example "Draft a post about [their actual service] in your voice", "Record why you chose [a decision they mentioned]", "Research what two nearby competitors offer", each with where it will be saved, then an offer to start the first.
 
-**Input:** `/first-three-wins` (barely personalized)
-**Expected:** Names that the system does not know enough yet, makes win one "finish `/setup` or `/personalize`," and offers two light wins that work with what little is known.
+**Request:** "give me three quick wins" on a copy where setup has not run
+**Expected:** Says the system does not know the business yet, makes win one "run the setup skill", and offers two light wins that work with what little is known.

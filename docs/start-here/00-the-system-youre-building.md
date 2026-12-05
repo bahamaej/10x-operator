@@ -1,27 +1,42 @@
 # What you're about to build
 
-Read this before you start. It is short, and it gives you the mental model for everything that follows. The five install steps after this get Claude Code running on your computer. This page is about what you are running, so the setup makes sense while you do it.
+Read this first. It takes a few minutes and gives you the picture for everything after it.
 
-You are not installing an app with buttons and menus. You are setting up a set of files that turn Claude Code into an operating system for your work. Once it is personalized, it knows who you are, sounds like you, keeps your work in one place, and takes over the parts you do the same way every time. The more you use it, the more it already knows when you sit down.
+You are not installing an app with buttons and menus. You are setting up a folder of plain files that an AI tool works inside. The files hold your business: who you are, what you sell, who you serve, how you sound, your work, and what was decided along the way. The AI reads them before it works and saves what it makes back into them.
+
+## The four levels
+
+There are four ways to work with AI. Each keeps more of your business than the one before.
+
+1. **Chatbot.** You ask, it answers, nothing is kept. Every chat starts from zero.
+2. **Assistant.** It knows you, through saved instructions, projects or memory in the app.
+3. **Workspace.** Your business lives in files it reads and writes. What you did today is there tomorrow.
+4. **Operating system.** Skills, checks and routines run the work the same way each time.
+
+On top of any level you can add **extensions**: packs of extra skills, and connections to the tools you already use.
+
+Most people start at level 1 or 2. This kit takes you to level 3 in your first hour and puts the level 4 parts in place. The full page on the levels is `docs/methodology.md`.
 
 ## What the system is made of
 
-The whole thing is a handful of part-types. You do not need to memorize these now. Read them once so the names are familiar when you meet them.
+You do not need to remember these now. Read them once so the names are familiar later.
 
-- **Agents** are teammates that each do a kind of work for you. Three ship with the system: `business-advisor` (thinks through strategy and hard calls with you), `content-writer` (drafts in your voice), and `web-researcher` (reads the public web and summarizes what it finds).
-- **Skills** are repeatable capabilities the system reaches for when a task needs them. Examples that ship include `decision-toolkit` for making a hard call, an operator library like `problem-solver`, `offer-builder`, and `validate-it`, plus content skills (`content-drafting`, `brief-generation`) and research skills (`technical-research`). There are more; these are the flavor. Some skills you run by name when you want them: `/setup` to personalize the system, `/interview` to be asked good questions about your work, and `/capture-lesson` to save something you learned.
-- **Rules** are the guardrails that keep the system safe and consistent. They make it ask before sending anything outside, research any external code before wiring it in, and keep each piece of work separate from the others. They apply on their own; you do not have to invoke them.
-- **The knowledge layer** is the part that remembers. Decisions you capture, lessons you record, handoffs between sessions, and saved memory all live in plain files you own. This is what lets the system get smarter the more you use it, instead of starting cold every time.
-- **The methodology** is the spine the whole thing is organized around: **P.H.A.**, for Personalization, Hub, Automation. You make the system yours, you give your work one home, then you hand off the repeatable parts. `docs/methodology.md` walks through all three.
+- **Your business profile** (`business/profile.md`). One short page the system reads at the start of every session.
+- **Skills.** A skill is a saved set of steps for one kind of work, such as setting up, writing a brief or capturing a lesson. You run one by asking for it in plain words ("run the setup skill"), or in Claude Code by typing its name after a slash (`/setup`).
+- **Agents.** Helpers that do one focused job in their own space, such as `web-researcher`, which reads the public web and summarizes what it finds.
+- **Packs.** Groups of skills that stay off until you turn one on: `writing`, `revenue`, `thinking` and `planning`. Setup offers the ones that fit what you do.
+- **Checks.** Standing rules the system follows: it asks before anything leaves your folder or costs money, it checks facts before they reach a client, and it keeps each client's work apart.
+- **Memory.** A short index (`knowledge/MEMORY.md`) and folders for decisions, lessons and handoffs. All of it stays in your folder, in files you can open and edit.
 
-## What you'll have once it's personalized
+## What you'll have after the first hour
 
-After you run `/setup` (a short interview, later in this guide), the system stops being generic and becomes yours. Concretely, you will have:
+The guided path gets Claude Code running in the project folder. Then you say "run the setup skill", and setup:
 
-- A system that knows your business and your voice, so a fresh session can act for you without you re-explaining yourself.
-- One home for your work and everything the system learns, so nothing scatters across closed chats and notes apps.
-- A starting point for handing repeatable work to skills and agents, so you stop rebuilding the same prompts from scratch.
+- asks a few questions to see which level you are on today,
+- interviews you about your business and writes your answers into your profile, voice and contact files,
+- offers the packs that fit what you said,
+- and finishes one real piece of work you need this week, such as an email, a proposal outline or a post, saved in your folder.
 
-That is the destination. The five steps below get Claude Code installed and open so you can reach it.
+From then on, a new session starts already knowing your business.
 
 When you are ready, go to **[step 1: What Claude Code is](01-what-is-claude-code.md)**.
