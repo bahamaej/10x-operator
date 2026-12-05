@@ -9,3 +9,6 @@ __pycache__/
 # Kit machine files (written by scripts/kit.py, never part of a release)
 kit/state.json
 kit/backups/
+
+# Maintainer-only: hashed list for the private-name check (never published)
+scripts/ci/leak_hashes.json

@@ -1,21 +1,69 @@
 name: CI
 
 on:
-  pull_request:
   push:
-    branches: [main]
+  pull_request:
 
 permissions:
   contents: read
 
 jobs:
-  markdownlint:
+  checks:
+    name: Checks (${{ matrix.os }}, Python ${{ matrix.python }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest, windows-latest]
+        python: ["3.9", "3.13"]
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - name: Leak check
+        run: python scripts/ci/leak_check.py
+      - name: Frontmatter check
+        run: python scripts/ci/frontmatter_check.py
+      - name: Stale-reference check
+        run: python scripts/ci/reference_check.py
+      - name: Dash check
+        run: python scripts/ci/dash_check.py
+      - name: Image check
+        run: python scripts/ci/image_check.py
+      - name: Prompt-injection scan
+        run: python scripts/ci/injection_scan.py
+      - name: Hook-reference audit
+        run: python scripts/ci/audit_hook_references.py
+      - name: Save-path audit
+        run: python scripts/ci/audit_save_paths.py
+      - name: Check fixtures
+        run: python scripts/ci/test_ci_checks.py
+      - name: Kit verify
+        run: python scripts/kit.py verify
+      - name: Kit tests
+        run: python tests/kit/test_kit.py
+      - name: Hook tests
+        run: |
+          if [ -d tests/hooks ]; then
+            for t in tests/hooks/test_*.py; do
+              [ -e "$t" ] || continue
+              echo "== $t"
+              python "$t"
+            done
+          else
+            echo "tests/hooks not present, skipped"
+          fi
+
+  markdown:
     name: Markdown style
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Lint Markdown
-        uses: DavidAnson/markdownlint-cli2-action@v20
+      - uses: DavidAnson/markdownlint-cli2-action@v20
         with:
           globs: "**/*.md"
 
@@ -24,27 +72,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Check links
-        uses: lycheeverse/lychee-action@v2
+      - uses: lycheeverse/lychee-action@v2
         with:
           args: "--config lychee.toml --no-progress './**/*.md'"
           fail: true
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-
-  lint:
-    name: Custom lint (brand leak, injection, hooks, save paths)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Brand-identity leak gate
-        run: python3 scripts/ci/leak_grep.py
-      - name: Prompt-injection scan
-        run: python3 scripts/ci/injection_scan.py
-      - name: Hook-reference audit
-        run: python3 scripts/ci/audit_hook_references.py
-      - name: Save-path audit
-        run: python3 scripts/ci/audit_save_paths.py
