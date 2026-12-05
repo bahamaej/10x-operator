@@ -4,6 +4,10 @@
       "name": "planning",
       "description": "Plan and build bigger work: a requirements page, a step-by-step plan run by a builder, an outside read on a decision, a close-out, and a check of built work against what was settled.",
       "skills": [
+        "execute-plan",
+        "new-prd",
+        "project-close",
+        "settled-sweep",
         "strategy-read"
       ],
       "agents": [
@@ -54,6 +58,7 @@
       "name": "writing",
       "description": "Write anything another person reads: a sourced brief, a fresh writer, one set of checks, and scanners that catch machine-sounding text before it ships.",
       "skills": [
+        "content-authenticity",
         "writing-memo",
         "writing-standards"
       ],
