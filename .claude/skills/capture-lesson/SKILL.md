@@ -1,129 +1,88 @@
 ---
 name: capture-lesson
-description: Capture a solved problem as a structured lesson in knowledge/lessons/ so a future session avoids the same mistake.
-argument-hint: "[topic] [--category category]"
-user-invocable: true
+description: Captures a solved problem as a structured lesson in the lessons folder so future sessions avoid the same mistake. Use after fixing a tricky bug, discovering a gotcha, or solving something that took several attempts, or when asked to "capture this as a lesson".
 ---
 
-# /capture-lesson
+# Capture a lesson
 
-Capture a non-trivial problem and its solution as a structured lesson in your owned `knowledge/lessons/` layer. Lessons written here surface automatically before similar work in future sessions, so the system stops repeating mistakes.
+Capture a non-trivial problem and its solution as a structured lesson file. The main session extracts context, solution and prevention from the current conversation, since it is the only party that holds it. Where lessons are filed, how they are found later, and the lists used to label them are all in **`references/lesson-setup.md`**. Read it first.
 
-**When to use:** after fixing a tricky problem, discovering a gotcha, or solving something that took several attempts. The lesson should be worth remembering across sessions.
+**When to use:** after fixing a tricky bug, discovering a gotcha, or solving something that took multiple attempts. The lesson should be worth remembering across sessions. Asked in plain words ("capture this as a lesson", "save what we learned") or by name with an optional topic and category.
 
-**When not to use:** for trivial fixes, one-off tasks, or anything already captured in a rule or the README.
-
----
-
-## Categories
-
-Lessons file into a small, general set of operator categories. Pick the closest; if none fits, name a new one; this list is `[CUSTOMIZE]`-friendly.
-
-| Category | Covers |
-|---|---|
-| `tooling` | A tool, integration, or command behaving unexpectedly; setup and config gotchas |
-| `process` | A workflow or way-of-working lesson: what order to do things in, what step was missing |
-| `client-work` | Delivery, scope, and communication lessons from real engagements |
-| `content` | What landed or flopped, voice and channel lessons |
-| `decisions` | A call that went wrong and what the early warning sign was |
-| `system` | The workspace itself: an agent, skill, rule, or setting that misbehaved |
+**When NOT to use:** for trivial fixes, one-off tasks, or things already written in the memory index or a rules file.
 
 ---
 
 ## Workflow
 
-### Phase 0: Setup
+### Phase 0: Setup (main session)
 
-1. If no `topic` is given, ask: "What problem did you just solve?"
-2. If no `category` is given, infer it from the topic using the table above. If ambiguous, ask.
-3. Resolve the output path: `knowledge/lessons/YYYY-MM-DD_{slugified-topic}.md`. Create the directory if needed. If the file already exists, append `-2`, `-3`.
+1. If no topic was given, ask: "What problem did you just solve?"
+2. If no category was given, infer one from the topic using the category list in `references/lesson-setup.md` and its picking rule. If ambiguous, ask.
+3. Resolve the output path: `{lessons folder}/YYYY-MM-DD_{slugified-topic}.md`, with the lessons folder from `references/lesson-setup.md`.
+4. Create the folder if it is missing.
 
-### Phase 1: Extract
+### Phase 1: Extract (main session)
 
-Pull the lesson from the current conversation. You can do this directly, or spawn parallel sub-agents for a richer extraction on a complex incident. Either way, capture three things:
+The main session writes the three sections itself, because it is the only party that holds the conversation. The questions each section answers are in **`references/extraction-prompts.md`**.
 
-**Context:** what was the problem (exact errors, symptoms, what broke); what was attempted that did not work; what files or systems were involved; how it was discovered.
+| Section | Extracts |
+|----------|----------|
+| A: Context | The problem, failed approaches, systems involved, how it surfaced |
+| B: Solution | Root cause, the fix, why it worked, caveats |
+| C: Prevention | Preventive check or rule, related vulnerable systems, spec updates to make |
 
-**Solution:** the root cause; the fix (exact changes or steps); why the fix works; any caveats or edge cases.
+### Phase 2: Assemble and write (main session)
 
-**Prevention:** how this could have been caught earlier (a check, a test, a gate); the rule or pattern that avoids this whole class of problem; related areas that might share the same weakness; whether any rule, skill, or agent should be updated.
+1. Combine the three sections into a single lesson file.
+2. Classify with the controlled lists in `references/lesson-setup.md`: pick one `problem_type`, one `root_cause`, one `resolution_type`.
+3. Set **severity**: `critical` | `high` | `medium` | `low`.
+4. Generate up to 5 searchable tags from the content.
+5. Set `currency: current` on every new lesson. It marks whether the lesson still applies, separate from `severity` and `resolution_type`, which describe the problem. Set `superseded_by` and `superseded_date` only when this lesson is written to replace an earlier one.
+6. Write the lesson file using the structure in **`assets/lesson-template.md`** (frontmatter plus the Problem, Failed Approaches, Root Cause, Solution, Prevention, Related Systems, Action Items and Related sections, each mapped to the section that fills it). Write the Related section in the link style named in `references/lesson-setup.md`.
+7. Index pointer: follow the rule in `references/lesson-setup.md`.
 
-### Phase 2: Assemble and write
+### Phase 3: Report (main session)
 
-Classify with these controlled vocabularies:
-
-- **problem_type:** `config-error` | `integration-failure` | `data-loss` | `performance` | `permission-gap` | `logic-bug` | `process-gap` | `tooling`
-- **root_cause:** `misconfiguration` | `missing-validation` | `external-change` | `permission-gap` | `wrong-assumption` | `documentation-gap` | `tool-limitation` | `human-error`
-- **resolution_type:** `config-fix` | `change` | `workaround` | `process-change` | `documentation` | `escalation`
-- **severity:** `critical` | `high` | `medium` | `low`
-
-Write the file:
-
-```markdown
----
-title: [Descriptive title]
-date: YYYY-MM-DD
-category: [from the table]
-severity: [critical|high|medium|low]
-problem_type: [from enum]
-root_cause: [from enum]
-resolution_type: [from enum]
-tags: [tag1, tag2, tag3]
----
-
-# [Title]
-
-## Problem
-[What broke, the symptoms, exact errors.]
-
-## What didn't work
-[Failed approaches and why.]
-
-## Root cause
-[Why this happened.]
-
-## Solution
-[What fixed it, with the concrete steps or config.]
-
-## Prevention
-[How to avoid this whole class of problem.]
-
-## Related areas
-[Other places that might share the same weakness.]
-
-## Action items
-- [ ] [Any follow-up: a rule to add, a skill to update, a check to introduce.]
-```
-
-### Phase 3: Report
-
-```markdown
-## Lesson captured: [title]
-
-**File:** knowledge/lessons/YYYY-MM-DD_{slug}.md
-**Severity:** [level] | **Type:** [problem_type] | **Root cause:** [root_cause]
-
-[2-3 sentence summary.]
-
-### Follow-up
-- [ ] [Any recommended rule/skill/agent update.]
-```
+Display the capture summary using the report block at the end of **`assets/lesson-template.md`**: file path, severity, problem type, root cause, tags, a 2-3 sentence summary, and any follow-up actions the prevention analysis surfaced.
 
 ---
 
-## Quality Checklist
+## Error Handling
 
-- [ ] Frontmatter complete (all required fields populated)
-- [ ] Problem section has specific details, not a generic description
-- [ ] Solution section has actionable steps, not just "fixed it"
-- [ ] Prevention section proposes a concrete check or rule
+| Phase | Failure Mode | Recovery |
+|-------|-------------|----------|
+| 1 | A section comes out vague | Rewrite it naming the exact files, errors and tools from the conversation |
+| 1 | Conversation context too short to extract from | Ask the person to describe the problem |
+| 2 | Category can't be inferred | Ask the person to pick from the category list in `references/lesson-setup.md` |
+| 2 | Output file already exists | Append `-2`, `-3` suffix |
+
+---
+
+## Validation Checklist
+
+Before presenting the lesson:
+
+- [ ] YAML frontmatter complete (all required fields populated)
+- [ ] `category` is a name on the list in `references/lesson-setup.md`
+- [ ] `currency: current` is set (and `superseded_by`/`superseded_date` are set only if this lesson supersedes an earlier one)
+- [ ] Problem section has specific details (not vague descriptions)
+- [ ] Solution section has actionable steps (not just "fixed it")
+- [ ] Prevention section proposes concrete checks or rules
 - [ ] Tags are searchable and specific (not "bug" or "fix")
-- [ ] No AI clichés in the text
+- [ ] No AI cliches in the lesson text
+
+---
+
+## Bundled Resources
+
+### references/
+- `lesson-setup.md`: the one file that holds this setup's details. Where lessons are filed, how they are found later, the link style, the index-pointer rule, the category list and its contract with the search skill, the three classification lists, and examples
+- `extraction-prompts.md`: the questions each Phase 1 section answers and where each section lands in the lesson file
+
+### assets/
+- `lesson-template.md`: the lesson file structure written in Phase 2, plus the Phase 3 report block
 
 ## Examples
 
-```
-/capture-lesson "the weekly report script silently skipped archived clients"
-/capture-lesson "calendar invites went to the wrong timezone" --category tooling
-/capture-lesson    # prompts for the topic
-```
+See the Examples section of `references/lesson-setup.md`.
