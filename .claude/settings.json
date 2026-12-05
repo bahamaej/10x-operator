@@ -1,6 +1,18 @@
 {
+  "outputStyle": "Plain",
+  "autoMemoryEnabled": false,
   "permissions": {
-    "defaultMode": "acceptEdits"
+    "defaultMode": "acceptEdits",
+    "ask": [
+      "Bash(git push*--force*)",
+      "Bash(git push* -f*)",
+      "Bash(git -C * push*--force*)",
+      "Bash(git -C * push* -f*)"
+    ]
+  },
+  "statusLine": {
+    "type": "command",
+    "command": "python3 .claude/hooks/run.py context-monitor || python .claude/hooks/run.py context-monitor || exit 0"
   },
   "hooks": {
     "SessionStart": [
@@ -8,7 +20,74 @@
         "hooks": [
           {
             "type": "command",
-            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-prime.py\" && python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-prime.py\" || true",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" session-prime || python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" session-prime || exit 0",
+            "timeout": 15
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" handoff-resume || python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" handoff-resume || exit 0",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" transcript-archive || python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" transcript-archive || exit 0",
+            "timeout": 10
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" memory-redirect || python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" memory-redirect || exit 0",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" pretool-bash-guard || python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" pretool-bash-guard || exit 0",
+            "timeout": 10,
+            "onFailure": "continue"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" context-warning || python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" context-warning || exit 0",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PreCompact": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" precompact-capture || python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" precompact-capture || exit 0",
+            "timeout": 30
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" status-staleness || python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" status-staleness || exit 0",
             "timeout": 15
           }
         ]
@@ -19,8 +98,18 @@
         "hooks": [
           {
             "type": "command",
-            "command": "test -f \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-compile.py\" && python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-compile.py\" || true",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" session-compile || python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" session-compile || exit 0",
             "timeout": 30
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" handoff-resume || python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" handoff-resume || exit 0",
+            "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" transcript-archive || python \"${CLAUDE_PROJECT_DIR}/.claude/hooks/run.py\" transcript-archive || exit 0",
+            "timeout": 20
           }
         ]
       }

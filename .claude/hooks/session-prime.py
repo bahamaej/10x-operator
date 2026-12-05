@@ -1,196 +1,135 @@
 #!/usr/bin/env python3
-"""SessionStart hook: inject a lean, bounded context at the top of each session.
+"""SessionStart hook: load the lean baseline at the top of each session.
 
-Design goals (deliberate):
-  - Load an INDEX of what exists (pointers), not the whole knowledge base. As the
-    repo grows, the start-of-session cost stays flat because this injects pointers
-    plus the single most recent handoff plus git state, never the full corpus.
-  - First-run aware: a fresh, un-personalized copy gets a friendly pointer to
-    `/setup` instead of an empty memory dump.
-  - Fail-open and silent on any error: a hook must never block or noise up a
-    session. Everything is wrapped; the script always exits 0.
+Prints, in this order:
+  1. A short note when business/profile.md still starts with the comment
+     `kit:not-set-up-yet` (the copy has not been set up).
+  2. knowledge/MEMORY.md, up to 150 lines. A longer index ends with a line saying
+     how many lines were cut. No other memory file is ever loaded.
+  3. The first 20 lines of the newest file in knowledge/handoffs/.
+  4. `git log --oneline -8` and a short `git status`, skipped when git is absent.
 
-Output goes to stdout, which Claude Code adds to the session context for
-SessionStart hooks. Tone is informational, never imperative.
+Stdout from a SessionStart hook is added to the session's context. The text
+reports facts; it does not instruct. `/prime <focus>` reads the same files plus
+focus-specific ones when deeper context is wanted.
 
-Deeper, focus-scoped loading is the job of `/prime <focus>` (run by hand), not
-this hook. This is only the cheap always-on baseline.
-
-Stdlib only.
+Fails open: any error ends with no output and exit 0.
 """
 
-import os
+import re
 import subprocess
-import sys
 from pathlib import Path
+from typing import List, Optional
 
+import hooklib
+
+MAX_MEMORY_LINES = 150
 MAX_HANDOFF_LINES = 20
 MAX_STATUS_LINES = 15
+NOT_SET_UP = "kit:not-set-up-yet"
+DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}")
 
 
-def repo_root() -> Path:
-    env = os.environ.get("CLAUDE_PROJECT_DIR")
-    if env and Path(env).is_dir():
-        return Path(env)
+def not_set_up(root: Path) -> bool:
     try:
-        out = subprocess.run(
-            ["git", "rev-parse", "--show-toplevel"],
-            capture_output=True, text=True, timeout=5, check=True,
-        )
-        return Path(out.stdout.strip())
+        with (root / "business" / "profile.md").open(encoding="utf-8", errors="replace") as fh:
+            first = fh.readline().strip()
     except Exception:
-        return Path.cwd()
+        return False
+    return first.startswith("<!--") and NOT_SET_UP in first
 
 
-def git(root: Path, args, limit=None):
+def newest_handoff(root: Path) -> Optional[Path]:
+    d = root / "knowledge" / "handoffs"
+    try:
+        files = [f for f in d.glob("*.md") if f.is_file() and f.name.lower() != "readme.md"]
+    except Exception:
+        return None
+    if not files:
+        return None
+
+    def key(f: Path):
+        m = DATE_RE.match(f.name)
+        try:
+            mtime = f.stat().st_mtime
+        except Exception:
+            mtime = 0.0
+        return (m.group(0) if m else "", mtime, f.name)
+
+    return max(files, key=key)
+
+
+def git(root: Path, args: List[str]) -> str:
     try:
         out = subprocess.run(
-            ["git", "-C", str(root), *args],
-            capture_output=True, text=True, timeout=5, check=True,
-        ).stdout.rstrip("\n")
-        if not out:
-            return ""
-        if limit:
-            out = "\n".join(out.splitlines()[:limit])
-        return out
+            ["git", "-C", str(root)] + args,
+            capture_output=True, text=True, timeout=5,
+            encoding="utf-8", errors="replace",
+        )
+        return out.stdout.rstrip("\n") if out.returncode == 0 else ""
     except Exception:
         return ""
 
 
-def is_first_run(root: Path) -> bool:
-    """A fresh copy still has [CUSTOMIZE] markers in CLAUDE.md and no real
-    knowledge entries."""
-    claude_md = root / "CLAUDE.md"
-    try:
-        if claude_md.is_file() and "[CUSTOMIZE]" in claude_md.read_text(encoding="utf-8"):
-            return True
-    except Exception:
-        pass
-    return False
+def main() -> None:
+    hooklib.read_input()  # drain stdin; nothing in it changes the output
+    root = hooklib.repo_root()
+    parts: List[str] = []
 
-
-def is_dfy_handover(root: Path) -> bool:
-    """A done-for-you instance ships a sentinel marking that it was set up in
-    advance and handed over, so the first sessions point to /personalize instead
-    of the generic 'continue where you left off' greeting."""
-    return (root / "business" / "DFY-HANDOVER.md").is_file()
-
-
-def latest_handoff(root: Path):
-    d = root / "knowledge" / "handoffs"
-    if not d.is_dir():
-        return None
-    files = sorted(
-        (f for f in d.glob("*.md") if f.name.lower() != "readme.md"),
-        key=lambda f: f.name,
-        reverse=True,
-    )
-    return files[0] if files else None
-
-
-def main() -> int:
-    root = repo_root()
-
-    # First-run: point to /setup, do not dump empty memory.
-    if is_first_run(root):
-        print(
-            "This operating system has not been personalized yet (CLAUDE.md "
-            "still has [CUSTOMIZE] markers). A natural way to open this session: "
-            "warmly welcome the user, say in a sentence what this system is, and "
-            "offer to walk through `/setup` together to make it theirs. They can "
-            "also just start working and edit the files by hand any time."
+    if not_set_up(root):
+        parts.append(
+            "This copy is not set up yet: business/profile.md still starts with its "
+            "`kit:not-set-up-yet` marker, so the business it serves is not recorded. "
+            "The setup skill (`/setup`, or asking for setup in plain words) runs a "
+            "short interview, fills in the profile and removes the marker."
         )
-        return 0
 
-    # Done-for-you handover: set up in advance from the user's own materials,
-    # not yet used (no session history). Point to the orientation + /personalize
-    # before falling through to the generic greeting.
-    if is_dfy_handover(root) and latest_handoff(root) is None:
-        print(
-            "This operating system was prepared for the user in advance "
-            "(done-for-you) and has not been used yet. A natural way to open: "
-            "warmly welcome them, say this system was set up for them from their "
-            "own materials, point them to `SETUP-SUMMARY.md` for a short tour, and "
-            "offer to walk through `/personalize` to review what is there and make "
-            "it theirs. They can also just start working; the marker file "
-            "`business/DFY-HANDOVER.md` can be deleted once the system feels theirs."
-        )
-        return 0
-
-    lines = ["## Session context (auto-loaded, lean)"]
-
-    # 1. The memory index (pointers only, designed to load in full).
     mem = root / "knowledge" / "MEMORY.md"
     try:
-        if mem.is_file():
-            text = mem.read_text(encoding="utf-8").strip()
-            if text:
-                lines.append("\n### Memory index (`knowledge/MEMORY.md`)\n")
-                lines.append(text)
+        lines = mem.read_text(encoding="utf-8", errors="replace").splitlines() if mem.is_file() else []
     except Exception:
-        pass
+        lines = []
+    while lines and not lines[-1].strip():
+        lines.pop()
+    if lines:
+        shown = lines[:MAX_MEMORY_LINES]
+        block = ["## Memory index (knowledge/MEMORY.md)", ""] + shown
+        if len(lines) > MAX_MEMORY_LINES:
+            block.append(f"Memory index cut: {len(lines) - MAX_MEMORY_LINES} more lines not shown.")
+        parts.append("\n".join(block))
 
-    # 2. The single most recent handoff (a pointer + its opening lines).
-    h = latest_handoff(root)
+    h = newest_handoff(root)
     if h is not None:
         try:
-            body = "\n".join(
-                h.read_text(encoding="utf-8").splitlines()[:MAX_HANDOFF_LINES]
+            body = h.read_text(encoding="utf-8", errors="replace").splitlines()[:MAX_HANDOFF_LINES]
+            parts.append(
+                f"## Newest handoff (knowledge/handoffs/{h.name}, first {MAX_HANDOFF_LINES} lines)\n\n"
+                + "\n".join(body)
             )
-            lines.append(
-                f"\n### Most recent handoff (`knowledge/handoffs/{h.name}`)\n"
-            )
-            lines.append(body)
-            lines.append("\n_(opening lines only; read the file for the rest.)_")
         except Exception:
             pass
 
-    # 3. Git state.
     log = git(root, ["log", "--oneline", "-8"])
-    status = git(root, ["status", "--short"], limit=MAX_STATUS_LINES)
+    status = git(root, ["status", "--short"])
     if log or status:
-        lines.append("\n### Git state\n")
+        block = ["## Git"]
         if log:
-            lines.append("Recent commits:\n```\n" + log + "\n```")
+            block.append("Recent commits:\n" + log)
         if status:
-            lines.append("Uncommitted changes:\n```\n" + status + "\n```")
+            st = status.splitlines()
+            more = len(st) - MAX_STATUS_LINES
+            st = st[:MAX_STATUS_LINES] + ([f"(and {more} more)"] if more > 0 else [])
+            block.append("Uncommitted changes:\n" + "\n".join(st))
         else:
-            lines.append("Working tree clean.")
+            block.append("Working tree clean.")
+        parts.append("\n".join(block))
 
-    has_context = len(lines) > 1  # more than just the header
-
-    # Greeting cue: how to open the session conversationally (informational
-    # guidance, not a command; the assistant decides). Handoff-gated.
-    if h is not None:
-        greeting = (
-            "Opening this session: a recent handoff is shown above. A natural "
-            "way to start is to briefly note where they left off and ask whether "
-            "they want to continue there or pick up something new."
-        )
-    else:
-        greeting = (
-            "Opening this session: there is no recent handoff, so where they left "
-            "off is not obvious. A natural way to start is to greet the user, note "
-            "anything useful from the state above, and ask what they would like to "
-            "focus on today before diving in."
-        )
-
-    if has_context:
-        lines.append("\n" + greeting)
-        lines.append(
-            "\n_This is a lean baseline. For deeper, focus-scoped context run "
-            "`/prime <focus>`._"
-        )
-        print("\n".join(lines))
-    else:
-        # No prior context yet; just the conversational opener.
-        print(greeting)
-    return 0
+    if parts:
+        print("\n\n".join(parts))
 
 
 if __name__ == "__main__":
     try:
-        sys.exit(main())
+        main()
     except Exception:
-        # Fail open: never block or noise up a session.
-        sys.exit(0)
+        pass
