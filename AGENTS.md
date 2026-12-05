@@ -51,7 +51,7 @@ The rule: anything the kit did not ship belongs to the person and is never overw
 - **When a fact arrives from outside** (signed, paid, delivered, corrected by a customer), write it into that project's `STATUS.md` in the same session. Create the file in the project's folder if it is missing.
 - **Saving:** say what you made, save it to its home, and tell the person where in plain words. Work for a client goes in that client's folder under `business/clients/`. Writing goes in `business/content/`. Nothing is saved in the top folder.
 
-Longer guidance for planning, quality checks, research and verification, security and what may leave this folder is in `docs/principles/`. Read the page that matches the work.
+Longer guidance for planning, quality checks, research and verification, security, what may leave this folder and how to add to this system is in `docs/principles/`. Read the page that matches the work.
 
 ## Safety
 

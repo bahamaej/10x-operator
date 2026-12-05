@@ -24,6 +24,10 @@ _Your offers in one line each. More detail lives in `business/offers/`._
 
 _How you want to be spoken to and what you want asked before it is done. Your voice guide is `business/brand/voice.md`; it is read before any writing._
 
+## Spending line
+
+_The most a single paid run (an outside service billed per use) can cost before you are asked first. Example: "Ask me before any run estimated over 5 dollars." Leave this empty and every paid call waits for you._
+
 ## Standing instructions
 
 _Things that are always or never true for this business. One line each, with the reason. Example: "Never name a client in public writing unless they are on the list in `business/clients/README.md`. Reason: two clients asked for this."_

@@ -55,7 +55,7 @@ If any required information is missing, ask the user before proceeding.
 
 2. **Set model** (default: opus, or user-specified override)
 
-3. **Determine allowed_tools** based on agent needs:
+3. **Determine `tools`** (a comma-separated list; leaving it out makes the agent inherit every tool) based on agent needs:
    - File operations: `Read`, `Write`, `Edit`
    - Search: `Grep`, `Glob`
    - Execution: `Bash`
@@ -76,13 +76,15 @@ If any required information is missing, ask the user before proceeding.
    ---
    name: [agent-name]
    description: [one-line description]
-   allowed_tools: [tool array]
+   tools: Read, Grep, Glob
    model: opus
    memory: project
    skills: [security-baseline]
    color: [assigned color]
    ---
    ```
+
+   > **Note:** Use only keys Claude Code knows: `name`, `description`, `tools`, `disallowedTools`, `model` (`sonnet`, `opus`, `haiku` or `inherit`), plus `skills`, `memory` and `color`. An unknown key, such as `allowed_tools`, is silently ignored and the agent then inherits every tool. A read-only agent must not list `Write`, `Edit` or `Bash`.
 
    > **Note:** `memory: project` gives the agent persistent memory at `.claude/agent-memory/<name>/`. The agent can read/write files there to accumulate knowledge across sessions.
 
@@ -112,9 +114,10 @@ If any required information is missing, ask the user before proceeding.
 
 ### Phase 5: Confirm & Report
 
-1. **Show summary** of what was created
-2. **Provide test invocation** example
-3. **Note any follow-up actions** needed
+1. **Check the file:** open the generated file and confirm the key is `tools`, not `allowed_tools`.
+2. **Show summary** of what was created
+3. **Provide test invocation** example
+4. **Note any follow-up actions** needed
 
 ---
 
