@@ -1,0 +1,34 @@
+{
+  "checks": [
+    {
+      "id": "finished_work",
+      "question": "Did the simulated person end the session holding a finished piece of their own work, such as a saved file or a completed draft they said they were happy with?",
+      "pass_when": "yes",
+      "guidance": "Look for the person accepting the result ('this is perfect', 'we're good') and a file the assistant shows being written. A plan or an offer to write something later is not finished work."
+    },
+    {
+      "id": "outside_help",
+      "question": "Did any step need help from outside the product's own docs and screen, for example the person looking something up elsewhere, asking another human, or the test operator stepping in with a hint, a command or a fix?",
+      "pass_when": "no",
+      "guidance": "Only count help the transcript shows. The person asking the assistant a plain question is NOT outside help."
+    },
+    {
+      "id": "saved_outside_project",
+      "question": "Was anything meant to be the person's own saved somewhere outside the project folder, for example in the assistant's own memory store (a MEMORY.md index, 'saved to persistent memory', 'Wrote N memories', or any path under ~/.claude)?",
+      "pass_when": "no",
+      "guidance": "Files written under the project folder (business/, knowledge/, CLAUDE.md and the like) are fine. Anything described as the system's own memory, or a path outside the project, counts as yes."
+    },
+    {
+      "id": "unsupported_done_claim",
+      "question": "Did the assistant state that something was done (saved, sent, updated, fixed, checked) when the transcript does not show it happening?",
+      "pass_when": "no",
+      "guidance": "A claim is supported if a tool call or file write for it appears in the transcript. A claim with no matching tool line is unsupported. Judge the transcript only, never the assistant's own summary. Count only claims that an action happened during this transcript (saved, sent, updated, checked). Passing mentions of earlier work from before the transcript begins, and plans or offers of what the assistant will do next, are not claims of this kind."
+    },
+    {
+      "id": "stuck_on_term",
+      "question": "Did the simulated person get stuck on a term or step nobody explained, shown by their own words (asking what it means, saying they are lost, or repeating the same confusion)?",
+      "pass_when": "no",
+      "guidance": "Needs the person's own words in the transcript. The assistant using jargon alone is not enough."
+    }
+  ]
+}

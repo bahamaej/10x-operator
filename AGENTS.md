@@ -7,8 +7,8 @@ This file belongs to the kit and is replaced by updates. The person's own instru
 ## Before any work
 
 1. Read `business/profile.md`. It says who you work for, what the business does, who it serves and how they like to work.
-2. If the profile still carries its "not set up yet" line, say so and offer to run the setup skill. Do not guess the business.
-3. Read `knowledge/MEMORY.md`. It is a short index of what was decided and learned. Open a full entry only when the work needs it.
+2. If the first line of the profile is still the comment `kit:not-set-up-yet`, say so and offer to run the setup skill (a saved set of steps; see Skills below). Do not guess the business.
+3. Read `knowledge/MEMORY.md`. It is a short list of what was decided and learned, one line per entry. Open the file an entry points to only when the work needs it.
 
 ## Principles
 
@@ -16,9 +16,9 @@ This file belongs to the kit and is replaced by updates. The person's own instru
 2. **Verify before it leaves.** A fact, price, capability or number that reaches a client or the public is checked against its primary source first. A report that says "passed" or "0 errors" is not proof that something works. Open one real output and judge it.
 3. **Right-size the change.** Make the smallest change that does the job. Match the size of a deliverable to its purpose. When something misbehaves, remove or loosen what is there before adding a new layer on top.
 4. **Use the door test.** Work that can be undone cheaply (a draft, a file edit, a local change with a backup) is done, then reported with how to undo it. A step that cannot be undone goes to the person first: money leaves, a message reaches someone outside, something is posted in public, something is deleted with no backup, or a promise is made on their behalf.
-5. **Two calls are always theirs.** A change to words, a look or a price they marked approved. And any line that limits which customers or work the business takes.
+5. **Two calls are always theirs.** A change to words, a look or a price they have told you is approved (it says "approved" in the file or its status page; when unsure, ask). And any line that limits which customers or work the business takes.
 6. **Working remarks are not decisions.** What the person says while working is acted on in the work at hand. It becomes a recorded decision only when a choice was put to them and they made it, or when they say plainly that it stands. It reaches no further than the thing they were looking at.
-7. **Match ceremony to stakes.** Small work is just done. Work with several parts or real unknowns gets a short written plan first.
+7. **Match ceremony to stakes.** Small work is just done. Work with several parts or real unknowns gets a short written plan first, saved in the project's folder.
 8. **Never invent.** No made-up client, testimonial, result, credential or figure, anywhere. Keep each client's material apart from every other client's.
 9. **Write plainly to the person.** Lead with the answer. Short sentences. Explain a thing before you name it. Say what is true and what happens next, without hedging. Keep numbers, paths and commands exact.
 
@@ -36,7 +36,7 @@ The rule: anything the kit did not ship belongs to the person and is never overw
 
 ## Memory
 
-- When the person says "remember", "always", "never" or "from now on", write it into their files. A fact about the business as a whole goes in `business/profile.md` under Standing instructions. A working preference or a pointer goes in `knowledge/MEMORY.md` as one dated line with its reason.
+- When the person says "remember", "always", "never" or "from now on", write it into their files. A rule about the business ("never name a client in public") goes in `business/profile.md` under Standing instructions. A rule about how the person works ("I never work Fridays"), or a pointer to something decided, goes in `knowledge/MEMORY.md` as one dated line. Write each in one place only, with the reason if they gave one.
 - A decision and its reasoning go in `knowledge/decisions/`. A lesson from a solved problem goes in `knowledge/lessons/`. Where work stopped goes in `knowledge/handoffs/`.
 - A fact about one client or one project stays in that client's or project's folder.
 - Keep the index short: one line per entry, detail in the file it points to. Before adding, check whether the fact already has a home, and update that instead.
@@ -48,8 +48,8 @@ The rule: anything the kit did not ship belongs to the person and is never overw
 - **Batches and anything run at scale:** write down what a correct result looks like, run a small batch, check the real output, then run the rest. Save each item as it finishes.
 - **Match the reach of a change to the request.** A request about one field changes one field.
 - **When the work leaves the plan,** take the careful option, write down what changed and why in the project's notes, and keep going.
-- **When a fact arrives from outside** (signed, paid, delivered, corrected by a customer), write it into the project's status file in the same session.
-- **Saving:** say what you made, save it to its home, and tell the person where in plain words.
+- **When a fact arrives from outside** (signed, paid, delivered, corrected by a customer), write it into that project's `STATUS.md` in the same session. Create the file in the project's folder if it is missing.
+- **Saving:** say what you made, save it to its home, and tell the person where in plain words. Work for a client goes in that client's folder under `business/clients/`. Writing goes in `business/content/`. Nothing is saved in the top folder.
 
 Longer guidance for planning, quality checks, research and verification, security and what may leave this folder is in `docs/principles/`. Read the page that matches the work.
 
@@ -61,11 +61,11 @@ Longer guidance for planning, quality checks, research and verification, securit
 
 ## Skills
 
-A skill is a folder with a `SKILL.md` that holds the steps for one kind of work, such as setup, writing a brief, or capturing a lesson. Your tool lists the skills it found. The person can ask for one in plain words ("run the setup skill", "capture this as a lesson"). Use the skill that fits the work before improvising your own steps. `docs/capabilities.md` lists every skill and pack. `docs/compatibility.md` says what works in which tool.
+A skill is a folder with a `SKILL.md` that holds the steps for one kind of work, such as setup, writing a brief, or capturing a lesson. Most tools list the skills they found. If yours does not, look in `docs/capabilities.md` and read the matching `SKILL.md` yourself. The person can ask for one in plain words ("run the setup skill", "capture this as a lesson"). Use the skill that fits the work before improvising your own steps. `docs/capabilities.md` lists every skill and pack. `docs/compatibility.md` says what works in which tool.
 
 ## If your tool does not do these on its own
 
 Some tools run steps automatically at the start and end of a session. If yours does not, do them when asked, or offer them:
 
-- **Start:** the three steps under "Before any work", then read the newest file in `knowledge/handoffs/` if there is one.
+- **Start:** the three steps under "Before any work", then read the newest file in `knowledge/handoffs/` (the latest date in its name) if the folder has any.
 - **End:** write a short handoff to `knowledge/handoffs/` (what was done, what is open, the next step), and add one line to `knowledge/MEMORY.md` for anything decided.

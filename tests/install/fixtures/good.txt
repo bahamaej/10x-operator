@@ -1,0 +1,292 @@
+❯ I just got a new lead email and I want your help to qualify and score it — how good a fit is it for us? Here's the email: From Jordan Lee, owner of "Reef Bistro" — a 2-location island
+  restaurant group in Harbor City. "Hi — I saw the website you built for a friend's restaurant and loved it. We have two locations and our online presence is a mess. We need a new website, online
+  ordering, and help getting more reservations and repeat customers. We're ready to invest if it works. Are you able to take this on? When can we talk?"
+
+⏺ This is a textbook fit for your lead-qualification skill — it organizes what's known, scores fit against your lead-scoring matrix, drafts a reply for your review, and creates a deal record. Let me
+  run it.
+
+⏺ Skill(lead-qualification)
+  ⎿  Successfully loaded skill
+
+⏺ Let me check whether you've got a saved scoring matrix yet, then organize and score.
+
+⏺ Bash(cd /home/user/10x-operator-livetest && echo "=== scoring matrix? ===" && ls business/lead-scoring* business/crm/lead-scoring* 2>/dev/null; find business -…)
+  ⎿  === scoring matrix? ===
+     (eval):1: no matches found: business/lead-scoring*
+     === crm dir ===
+     … +7 lines (ctrl+o to expand)
+
+⏺ No saved matrix yet — so I'll have the lead-scoring skill establish one (it reads your customer profile, which we just built) rather than invent a fork here. First, let me organize what Jordan's
+  email actually tells us.
+
+  Operation 1 — what's known
+
+  Lead: Jordan Lee — Reef Bistro, 2-location Harbor City restaurant group
+
+  Date: 2026-06-16
+  Source: Email (inbound)
+
+  What they said they need: A new website, online ordering, and help getting more reservations and repeat customers — across two locations. Current online presence is "a mess."
+
+  Known facts
+  - Budget: Not stated, but a strong signal — "We're ready to invest if it works."
+  - Timeline: Not stated, but urgency is implied ("When can we talk?").
+  - Authority: High — she's the owner.
+  - Came from: Referral — saw a restaurant site you built for a friend and "loved it."
+
+  Gaps to fill: actual budget range, desired timeline, and how the two locations are run (one menu/system or two).
+
+  Match against your customer profile: This is almost a bullseye. Your best-fit customer is Harbor City restaurants and tourist-facing businesses who want more customers through the door (reservations,
+  repeat customers — her exact words), and your strongest channel is referral and word of mouth — which is exactly how she found you.
+
+  Now I'll hand these facts to lead-scoring for the fit read.
+
+⏺ Skill(lead-scoring)
+  ⎿  Successfully loaded skill
+
+⏺ Using the default matrix (no calibrated one exists yet — these weights are a sensible starting point you'll tune later via calibrate):
+
+  Lead Score: Jordan Lee — Reef Bistro (2-location Harbor City restaurant group)
+
+  Date: 2026-06-16
+  Hard gates: Budget floor — not yet defined in your matrix, so nothing to fail it against. Intent signal is positive ("ready to invest if it works"). Passes, with the caveat that an actual number
+  isn't confirmed.
+
+  ┌───────────┬────────┬─────────────┬──────────┬───────────────────────────────────────────────────────────────────────────────────────────────────────┐
+  │ Criterion │ Weight │ Score (1-5) │ Weighted │                                                 Note                                                  │
+  ├───────────┼────────┼─────────────┼──────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Fit       │ 5      │ 5           │ 25       │ Bullseye — Harbor City restaurant, wants reservations + repeat customers (your exact best-fit job)         │
+  ├───────────┼────────┼─────────────┼──────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Budget    │ 5      │ 4           │ 20       │ Guess. "Ready to invest if it works" + owner of a 2-location group = strong intent, but no number yet │
+  ├───────────┼────────┼─────────────┼──────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Urgency   │ 3      │ 4           │ 12       │ Guess. "When can we talk?" signals she wants to move                                                  │
+  ├───────────┼────────┼─────────────┼──────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Clarity   │ 3      │ 4           │ 12       │ Knows what she needs: site, online ordering, reservations, repeat customers, two locations            │
+  ├───────────┼────────┼─────────────┼──────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Reach     │ 2      │ 5           │ 10       │ Came via referral; a 2-location group is a strong portfolio piece and a source of more referrals      │
+  ├───────────┼────────┼─────────────┼──────────┼───────────────────────────────────────────────────────────────────────────────────────────────────────┤
+  │ Total     │        │             │ 79 / 90  │ 88% of max                                                                                            │
+  └───────────┴────────┴─────────────┴──────────┴───────────────────────────────────────────────────────────────────────────────────────────────────────┘
+
+  Verdict
+
+  Chase — strongly. Driven mainly by Fit (a near-perfect match to who you do your best work for) and reinforced by Reach (referral in, multi-location, more referrals likely).
+
+  What would move it up / lock it in: a confirmed budget number. Everything else is green.
+
+  Override check: the number matches the gut here — this is exactly the client you said you want more of. The only thing the matrix is guessing on is budget, and her own words ("ready to invest if it
+  works") cover the intent. No reason to second-guess the band.
+
+  ---
+  Route → qualified → value-add reply
+
+  Here's a draft reply in your voice — specific, gives value before it asks, and prompts to book. This is a DRAFT for your review — nothing has been sent.
+
+  ▎ Subject: Re: Two locations, one online presence that works
+  ▎
+  ▎ Hi Jordan,
+  ▎
+  ▎ Thanks for reaching out, and glad you liked what we did for your friend's place. That's how most of our best work starts.
+  ▎
+  ▎ What you're describing is right in our wheelhouse. We don't just build restaurant sites that look good; we build them to fill tables. New site, online ordering, and a setup that actually brings in
+  ▎ reservations and repeat customers across both locations is exactly the kind of done-for-you work we take on, and we stay on after launch to keep the leads coming.
+  ▎
+  ▎ A couple of things will help me scope it before we talk:
+  ▎ - Roughly what are you looking to invest to get this right?
+  ▎ - Do the two locations share one menu and ordering system, or run separately?
+  ▎
+  ▎ Easiest next step is a quick call. Grab a time that works for you here: [CUSTOMIZE: your booking link] — or tell me a couple of windows and I'll make one work.
+  ▎
+  ▎ Looking forward to it,
+  ▎ Pat
+  ▎ Harborline Digital
+
+  Why this draft: Chase route. Opens on the specific thing she said (the referral), reflects her real goal back in your "fill tables, not just a pretty page" language, then asks only the two gap
+  questions that actually matter for scoping (budget + how the two locations run) before booking. One call to action, no hype.
+
+  ---
+  Record it in your CRM
+
+  I'd create a deal record so this doesn't get lost — business/crm/deals/2026-06-16_reef-bistro.md from your deal template, with:
+  - fit_score: 79/90
+  - stage: qualified
+  - next_step: send the drafted reply → await budget + timeline · next_step_date: 2026-06-17
+  - A touch-log entry for today's inbound + the referral source
+  - A row added to business/crm/pipeline.md
+
+  Want me to write the deal record and add it to the pipeline? And do you have a booking link to drop in where I left [CUSTOMIZE], or should I leave that for you to fill before sending?
+
+✻ Worked for 1m 12s
+
+❯ Yes please save the deal record. I don't have a booking link yet so just leave that part for me to fill in. Once that's done, can you write up a full proposal for Reef Bistro based on what we offer?
+
+⏺ Let me read your deal template and pipeline so I write into them correctly.
+
+  Read 2 files, listed 1 directory (ctrl+o to expand)
+
+⏺ Creating the contact, the deal record, and adding the pipeline row.
+
+⏺ Write(business/crm/contacts/2026-06-16_jordan-lee.md)
+  ⎿  Wrote 19 lines to business/crm/contacts/2026-06-16_jordan-lee.md
+       1 ---
+       2 name: Jordan Lee
+       3 org: Reef Bistro
+       4 role: Owner (2-location island restaurant group, Harbor City)
+       5 email: [not provided yet — capture on reply]
+       6 phone: [not provided yet]
+       7 source: referral (saw a Harborline Digital restaurant site for a friend)
+       8 status: active
+       9 created: 2026-06-16
+      10 deals: [2026-06-16_reef-bistro]
+     … +11 lines (ctrl+o to expand)
+
+⏺ Write(business/crm/deals/2026-06-16_reef-bistro.md)
+  ⎿  Wrote 28 lines to business/crm/deals/2026-06-16_reef-bistro.md
+       1 ---
+       2 title: Website + online ordering + reservations for Reef Bistro (2 locations)
+       3 contact: 2026-06-16_jordan-lee
+       4 stage: qualified
+       5 fit_score: 79/90
+       6 value: [TBD — awaiting budget; multi-location build + ongoing retainer]
+       7 next_step: Send drafted qualifying reply (add booking link first); await budget + how the two locations run
+       8 next_step_date: 2026-06-17
+       9 created: 2026-06-16
+      10 ---
+     … +23 lines (ctrl+o to expand)
+
+⏺ Update(business/crm/pipeline.md)
+  ⎿  Added 1 line
+       5  | Deal | Contact | Stage | Fit | Value | Next step | Due |
+       6  |---|---|---|---|---|---|---|
+       7  | _Example: Label redesign for a craft roaster_ | mara-quist | qualified | 24/35 | $3k-$5k | Send scope outline | 2026-06-20 |
+       8 +| Website + ordering + reservations, Reef Bistro (2 loc.) | jordan-lee | qualified | 79/90 | TBD | Send qualifying reply (add booking link) | 2026-06-17 |
+       9
+      10  Won deals move to `business/clients/<name>/`. Lost deals stay here for reactivation.
+
+⏺ ✅ Saved — three records, all linked:
+  - Contact: business/crm/contacts/2026-06-16_jordan-lee.md
+  - Deal: business/crm/deals/2026-06-16_reef-bistro.md (stage: qualified · fit 79/90 · next step due 2026-06-17)
+  - Pipeline: new row added to business/crm/pipeline.md
+
+  The booking-link spot is left as [CUSTOMIZE] in the drafted reply for you to fill before sending.
+
+  ---
+  Now the proposal. You've got a dedicated proposal-builder skill for exactly this — it reads the deal record and your business context and drafts from your notes rather than a blank page. One thing
+  up front so I set expectations honestly: I don't have your real pricing anywhere in the system, and the rules here are firm that I never invent prices a client will see. So the draft will lay out
+  the full structure — scope, approach, deliverables, the build-then-retainer shape — with clearly-marked [CUSTOMIZE] placeholders wherever a real number goes, for you to drop in. Let me launch it.
+
+⏺ Skill(proposal-builder)
+  ⎿  Successfully loaded skill
+
+⏺ Let me just check whether you've got a comparable past win on file (so the "Why us" section is true, not invented).
+
+  Listed 1 directory (ctrl+o to expand)
+
+⏺ No past client records on file yet, so I won't invent a named result — I'll keep the "Why us" section to what's genuinely true (your 25 years, the referral, your lead-focused approach) with a marked
+  spot for you to add a specific comparable win.
+
+  Here's the draft. I've written it in your voice and saved it; everything money- or date-related is a [CUSTOMIZE] placeholder for you to set — nothing is invented, and nothing is sent.
+
+⏺ Write(business/content/2026-06-16_reef-bistro_proposal.md)
+  ⎿  Wrote 56 lines to business/content/2026-06-16_reef-bistro_proposal.md
+      1 # Proposal: Reef Bistro — website, online ordering, and more customers
+      2
+      3 **Prepared for:** Jordan Lee, Owner, Reef Bistro
+      4 **Date:** 2026-06-16
+      5 **Status:** Draft, for your review
+      6
+      7 ## The situation
+      8
+      9 Reef Bistro has two locations and a strong reputation in person, but the online side isn't keeping up. Right now the web presence is scattered and isn't bringing people through the door
+        . Customers who look you up don't find a clear way to order online or book a table, and there's nothing in place that turns a first visit into a regular.
+     … +52 lines (ctrl+o to expand)
+
+⏺ Now linking it from the deal record so it's findable from the pipeline:
+
+⏺ Update(business/crm/deals/2026-06-16_reef-bistro.md)
+  ⎿  Added 1 line, removed 1 line
+      25
+      26  ## Linked meetings & notes
+      27
+      28 -- (none yet)
+      28 +- Proposal draft: `business/content/2026-06-16_reef-bistro_proposal.md` (2026-06-16, pricing placeholders to fill)
+
+⏺ Done. Here's where the Reef Bistro deal stands across your system:
+
+  Drafted and saved
+  - Proposal: business/content/2026-06-16_reef-bistro_proposal.md — full structure, in your voice, leading with their problem (scattered online presence costing covers) before the solution.
+  - Linked from the deal record, so it's findable from the pipeline.
+
+  Before this goes to Jordan, fill in the [CUSTOMIZE] spots — all flagged in the draft:
+  1. Pricing — upfront build fee, monthly retainer, optional ad spend (the three numbers; nothing was invented)
+  2. Timeline — the phase durations
+  3. Repeat-customer tools — confirm which you're including (email list, loyalty, etc.)
+  4. A real past win — one true result from a comparable restaurant for "Why us," or leave it out
+  5. Booking link / time windows — same spot that's open in your reply draft
+
+  The whole deal trail now:
+
+  ┌────────────────┬─────────────────────────────────────────────┬──────────────────────────────────────────┐
+  │     Record     │                    File                     │                  State                   │
+  ├────────────────┼─────────────────────────────────────────────┼──────────────────────────────────────────┤
+  │ Contact        │ crm/contacts/2026-06-16_jordan-lee.md   │ active                                   │
+  ├────────────────┼─────────────────────────────────────────────┼──────────────────────────────────────────┤
+  │ Deal           │ crm/deals/2026-06-16_reef-bistro.md        │ qualified · 79/90 · next step 2026-06-17 │
+  ├────────────────┼─────────────────────────────────────────────┼──────────────────────────────────────────┤
+  │ Pipeline       │ crm/pipeline.md                             │ row added                                │
+  ├────────────────┼─────────────────────────────────────────────┼──────────────────────────────────────────┤
+  │ Reply draft    │ (in our chat)                               │ awaiting your booking link               │
+  ├────────────────┼─────────────────────────────────────────────┼──────────────────────────────────────────┤
+  │ Proposal draft │ content/2026-06-16_reef-bistro_proposal.md │ pricing TBD                              │
+  └────────────────┴─────────────────────────────────────────────┴──────────────────────────────────────────┘
+
+  One small call: I left the deal at qualified since nothing's been sent yet. Once you send the proposal, bump it to proposal — I can do that, or you can.
+
+  Want me to tighten anything in the proposal — shorter, a different scope split, or a version that assumes one shared menu across both locations vs. two separate ones?
+
+✻ Baked for 2m 10s
+
+❯ This is great, thank you. Can you also save that follow-up email to Jordan as a file like you did the proposal? I want all three saved so I can find them later.
+
+⏺ Good call — that reply only lived in our chat. Saving it now so all three are on disk.
+
+⏺ Write(business/content/2026-06-16_reef-bistro_reply.md)
+  ⎿  Wrote 30 lines to business/content/2026-06-16_reef-bistro_reply.md
+       1 # Qualifying reply: Reef Bistro (Jordan Lee)
+       2
+       3 **Prepared for:** Jordan Lee, Owner, Reef Bistro
+       4 **Date:** 2026-06-16
+       5 **Status:** DRAFT — review and add booking link before sending. Nothing has been sent.
+       6 **Deal:** business/crm/deals/2026-06-16_reef-bistro.md
+       7
+       8 ---
+       9
+      10 **Subject:** Re: Two locations, one online presence that works
+⏺ Update(business/crm/deals/2026-06-16_reef-bistro.md)
+  ⎿  Added 1 line
+      25
+      26  ## Linked meetings & notes
+      27
+      28 +- Qualifying reply draft: `business/content/2026-06-16_reef-bistro_reply.md` (2026-06-16, add booking link before sending)
+      29  - Proposal draft: `business/content/2026-06-16_reef-bistro_proposal.md` (2026-06-16, pricing placeholders to fill)
+
+⏺ Saved and linked. All three Reef Bistro documents are now on disk and findable from the deal record:
+
+  ┌─────────────┬───────────────────────────────────────────────────────────────┐
+  │  Document   │                             File                              │
+  ├─────────────┼───────────────────────────────────────────────────────────────┤
+  │ Reply email │ business/content/2026-06-16_reef-bistro_reply.md             │
+  ├─────────────┼───────────────────────────────────────────────────────────────┤
+  │ Proposal    │ business/content/2026-06-16_reef-bistro_proposal.md          │
+  ├─────────────┼───────────────────────────────────────────────────────────────┤
+  │ Deal record │ business/crm/deals/2026-06-16_reef-bistro.md (links to both) │
+  └─────────────┴───────────────────────────────────────────────────────────────┘
+
+  So from the pipeline you can open the deal, and both drafts are one click away. Each one carries its own "before sending" note for the placeholders you still need to fill — the booking link on the
+  reply, and pricing on the proposal.
+
+  Anything else on Reef Bistro, or want to set your real pricing somewhere the system can reuse it next time?
+
+✻ Cooked for 25s
+
+❯ This is perfect, thank you so much! I think I have everything I needed — the lead scored, the proposal, and the reply email all saved. We're good for now.
