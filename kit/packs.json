@@ -1,0 +1,64 @@
+{
+  "packs": [
+    {
+      "name": "planning",
+      "description": "Plan and build bigger work: a requirements page, a step-by-step plan run by a builder, an outside read on a decision, a close-out, and a check of built work against what was settled.",
+      "skills": [
+        "strategy-read"
+      ],
+      "agents": [
+        "packet-builder"
+      ],
+      "needs": []
+    },
+    {
+      "name": "revenue",
+      "description": "Find, qualify and win customers, then deliver and bill: offers, lead scoring, proposals, follow-ups, meetings, status reports, invoices.",
+      "skills": [
+        "call-feedback",
+        "cold-outreach",
+        "contract-drafter",
+        "follow-up-writer",
+        "generate-invoice",
+        "lead-qualification",
+        "lead-scoring",
+        "meeting-actions",
+        "meeting-capture",
+        "offer-builder",
+        "pipeline-review",
+        "proposal-builder",
+        "request-from-backend",
+        "status-reporting"
+      ],
+      "agents": [],
+      "needs": []
+    },
+    {
+      "name": "thinking",
+      "description": "Structured ways to think a problem through: decisions, bias checks, systems, focus, persuasion, negotiation.",
+      "skills": [
+        "bias-check",
+        "decision-toolkit",
+        "focus-system",
+        "learn-it",
+        "negotiate-it",
+        "persuade-it",
+        "problem-solver",
+        "systems-thinker",
+        "validate-it"
+      ],
+      "agents": [],
+      "needs": []
+    },
+    {
+      "name": "writing",
+      "description": "Write anything another person reads: a sourced brief, a fresh writer, one set of checks, and scanners that catch machine-sounding text before it ships.",
+      "skills": [
+        "writing-memo",
+        "writing-standards"
+      ],
+      "agents": [],
+      "needs": []
+    }
+  ]
+}

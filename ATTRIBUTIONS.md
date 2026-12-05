@@ -13,7 +13,7 @@ A few honest notes up front:
 
 **P.H.A. (Personalization, Hub, Automation)** is this project's own methodology (`docs/methodology.md`). It is the lens the whole system is organized around.
 
-## Decision toolkit (`.claude/skills/decision-toolkit/`)
+## Decision toolkit (`packs/thinking/decision-toolkit/`)
 
 - **Weighted decision matrices** come from multi-criteria decision analysis, a long-standing practice in decision science.
 - **One-way and two-way door decisions** (the reversible-versus-irreversible distinction): Jeff Bezos, in Amazon shareholder letters.

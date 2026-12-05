@@ -5,3 +5,7 @@ __pycache__/
 # Local secrets (never commit)
 .env
 .env.*
+
+# Kit machine files (written by scripts/kit.py, never part of a release)
+kit/state.json
+kit/backups/

@@ -1,0 +1,19 @@
+{
+  "installed_version": "1.0.0",
+  "packs_on": [
+    "revenue"
+  ],
+  "installed_files": {
+    "AGENTS.md": "<sha256 as received>",
+    ".claude/skills/lead-scoring/SKILL.md": "<sha256 as received>"
+  },
+  "pack_copies": {
+    ".claude/skills/lead-scoring/SKILL.md": "revenue"
+  },
+  "mirror_files": {},
+  "last_update": {
+    "from": "1.0.0",
+    "to": "1.1.0",
+    "backup": "kit/backups/2026-12-20T101500"
+  }
+}
