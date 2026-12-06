@@ -18,6 +18,10 @@ Every format uses this voice. To add a voice (a second brand, a partner, a perso
 
 Each piece gets its own folder: `business/content/<piece>/`. Work for a client goes in that client's folder under `business/clients/<client>/`, one folder per piece. Two clients' folders never read from each other.
 
+The piece's own file (`draft.md`, then `draft.clean.md`) holds the piece alone: no notes, options, checks or process lines. Those go in the sibling files `SKILL.md` names.
+
+An idea waits in `business/content/ideas.md` until it becomes a piece: one line per idea, with the date and where it came from. When work on it starts, it gets its own folder here and its line is removed from the list.
+
 ## Who writes rows
 
 Whoever gathers a fact writes its row at the moment they gather it: meeting notes, an interview, research, a data pull (save the query beside the register). The brief-builder adds the rest, as `SKILL.md` Step 1 says.
@@ -29,12 +33,12 @@ The operator's record of views: `business/profile.md` and any notes the operator
 - Who the business is, who it serves, what it sells: `business/profile.md`.
 - The founder bio: `business/founder-bio.md`, when it exists. Founder facts in any piece come from here.
 - Prices and packages: `business/offers/tiers.md`. A row about a price is written from this file, opened for the register.
-- Contact details (email, phone, booking link, sign-off name): `business/brand/contact.md`. When a detail there is still a placeholder, the piece carries a marked blank such as `[your email]`, never an invented one.
+- Contact details (email, phone, booking link, sign-off name): `business/brand/contact.md`, and only from there. When a detail there is still a placeholder, the piece carries a marked blank such as `[your email]`, never an invented one, and never one taken from the machine, the signed-in account or a name in a file path.
 - Records of past work: wherever you keep them; add the path here.
 
 ## Print standards
 
-- A client's or partner's standard for what may print sits in a `print-standard.md` in that client's folder. Read it before setting Use flags.
+- A client's or partner's standard for what may print sits in `business/clients/<client>/print-standard.md`. Start one from `assets/print-standard-template.md`. Read it before setting Use flags. Lines a search can catch also go into a `print-patterns.txt` beside it, which `content-authenticity`'s `print_scan.py` reads.
 - "Our side" for `internal` rows: you and your own team. An internal piece may print `internal` rows; a piece for a client or the public leaves them out.
 
 ## Output and rendering

@@ -5,6 +5,10 @@
       "class": "kit",
       "sha256": "767eeefea837433603f567b3e3f7598ed70c1763d03f39cbf3f567fdd1bd3d8c"
     },
+    ".claude/hooks/README.md": {
+      "class": "kit",
+      "sha256": "efe48602413db23b2a1d3397aed36da15581cd9a35be0abd397fda08065d4b3f"
+    },
     ".claude/hooks/context-monitor.py": {
       "class": "kit",
       "sha256": "7c7fd2e7cdef1c62e87305542c04cd5c31248f2348ccaccc4ddb955c99424c91"
@@ -27,7 +31,7 @@
     },
     ".claude/hooks/precompact-capture.py": {
       "class": "kit",
-      "sha256": "0fe6f6b2a7efed3485695bc5fd74ecbee55772acb0742b9726d14aa672aeb66f"
+      "sha256": "4834b691a2e341b77e9f6a8eb07486ff33148ffd2da6bfcf37b0db6716cb6a20"
     },
     ".claude/hooks/pretool-bash-guard.py": {
       "class": "kit",
@@ -35,7 +39,7 @@
     },
     ".claude/hooks/run.py": {
       "class": "kit",
-      "sha256": "c0895fc898940fca02deca55af876fb82c43467c86f63e42d86dcec226a5c143"
+      "sha256": "4287d9e2a7c789f60482672bbe7cdac930cd9624b8b779cda3a1206de147ba58"
     },
     ".claude/hooks/session-compile.py": {
       "class": "kit",
@@ -44,6 +48,14 @@
     ".claude/hooks/session-prime.py": {
       "class": "kit",
       "sha256": "0252b6fc01cc295b07610eb2d219f7f82bf09c2cab2bf6b7a26ae1985e4cae38"
+    },
+    ".claude/hooks/status-staleness.py": {
+      "class": "kit",
+      "sha256": "0107b61da8c5f3d172f504f3ec41b0b5b6d659f6fa8a31730113651d61807e43"
+    },
+    ".claude/hooks/transcript-archive.py": {
+      "class": "kit",
+      "sha256": "f1cece836b9688cd7271eafcddc53baabdc79e9921aff71e8567976705b42564"
     },
     ".claude/output-styles/plain.md": {
       "class": "kit",
@@ -75,31 +87,11 @@
     },
     ".claude/settings.json": {
       "class": "kit",
-      "sha256": "3fceed3762ecf51d2fdd6eba2b9e837933b52bfbfc148437f5e953aeca827954"
+      "sha256": "260d6dc57eba6186bb0fa9f307d52aecde4c5b072e97d504a0dc76f6a172e968"
     },
     ".claude/skills/brand-voice/SKILL.md": {
       "class": "kit",
-      "sha256": "04afac5805e9a2340023eefff7f327fd4ba67c2e387a75d8db948473d2579ef8"
-    },
-    ".claude/skills/brief-generation/SKILL.md": {
-      "class": "kit",
-      "sha256": "dc2dc5af3b791e36654d9264131ea03c9df80319c065057c7de6b6c242cdd00e"
-    },
-    ".claude/skills/brief-generation/assets/blog-brief.md": {
-      "class": "kit",
-      "sha256": "86ee37847014665ead93e7dd9993789ddbd834bbdc3f151c2e232066c1243d31"
-    },
-    ".claude/skills/brief-generation/assets/email-brief.md": {
-      "class": "kit",
-      "sha256": "1cfc0cea9fca4cea51d19b69eed75d77c5d305ce7de3264a69dbb13c07b0b470"
-    },
-    ".claude/skills/brief-generation/assets/social-brief.md": {
-      "class": "kit",
-      "sha256": "0091663579aad2b35d784d0bdf95636c5134fdfcf6cddac12b31f4908c6625cb"
-    },
-    ".claude/skills/brief-generation/references/content-types.md": {
-      "class": "kit",
-      "sha256": "88ad5f2ec951d579f66be64ce00cb00f49792679778e64ea16e9e27679cc0425"
+      "sha256": "30edf6ab01fffb2776d61877c5890104d3637ac50fff20dcaad6402856207e7b"
     },
     ".claude/skills/build-skill/SKILL.md": {
       "class": "kit",
@@ -107,7 +99,7 @@
     },
     ".claude/skills/business-canvas/SKILL.md": {
       "class": "kit",
-      "sha256": "50603d992dcd5c55445460237bd45fed67f40d96345723470101a5c32faf528c"
+      "sha256": "ec13b62a068fd8b88a917fcb8f61f4b8adfd335211b344f8f160802a18d55aa8"
     },
     ".claude/skills/capture-lesson/SKILL.md": {
       "class": "kit",
@@ -127,71 +119,23 @@
     },
     ".claude/skills/checkup/SKILL.md": {
       "class": "kit",
-      "sha256": "aa3cd98f22c0461e52d99170d3e0ae73c4c0003f1b89908d6c285adaad1dea82"
-    },
-    ".claude/skills/content-authenticity/SKILL.md": {
-      "class": "kit",
-      "sha256": "8793397924adb2af97be836ef91e98b40083621e5fcf56f623a6800c61636a84"
-    },
-    ".claude/skills/content-authenticity/references/brand-voice-routing.md": {
-      "class": "kit",
-      "sha256": "961f70c7a0e5fbea2c7258d61bd287390311bb229c6dd92f0f3b728eb016bad2"
-    },
-    ".claude/skills/content-authenticity/references/brand-voice-thresholds.json": {
-      "class": "kit",
-      "sha256": "ca5a89060d78ce5606aa6b5c5fc61a96424dfc488dbbf33de809426c42091525"
-    },
-    ".claude/skills/content-authenticity/references/content-type-taxonomy.md": {
-      "class": "kit",
-      "sha256": "d5edb5dc1e6efcaa0aedf5f94c9d76090f4884d49b8ea3a99f57f32c9c121fcf"
-    },
-    ".claude/skills/content-authenticity/references/flow-and-authenticity-checks.md": {
-      "class": "kit",
-      "sha256": "0bcf576b94900c2ce4e7098c269ed0473e33518fe27fecfdd7f0a08d66b123ac"
-    },
-    ".claude/skills/content-authenticity/references/readability-targets.md": {
-      "class": "kit",
-      "sha256": "efc983a382c4fe3843f362a8230b3e8143d5886cc1822772796de10444845457"
-    },
-    ".claude/skills/content-authenticity/references/tier-s-structural-patterns.md": {
-      "class": "kit",
-      "sha256": "844cb4896cfb4e878dd2ee8d926b19a2a0248cc0bdae5c975f9f5da77d3334a9"
-    },
-    ".claude/skills/content-authenticity/scripts/cross_artifact_diversity.py": {
-      "class": "kit",
-      "sha256": "c425ab7e10cc5bb2021db1ded2c300d6799050a0c490c3177741ec9ae9e068ba"
-    },
-    ".claude/skills/content-authenticity/scripts/measure_readability.py": {
-      "class": "kit",
-      "sha256": "3f24672cf7455d74d5848c645595ab287536f0e7144adc9348792dd52292a41e"
-    },
-    ".claude/skills/content-authenticity/scripts/measure_voice_metrics.py": {
-      "class": "kit",
-      "sha256": "db51ccbe95ddd163b740099493d5676a0a94b37f4e1eaa5c1fb540c7b70334a2"
-    },
-    ".claude/skills/content-drafting/SKILL.md": {
-      "class": "kit",
-      "sha256": "a4d531f4515ed1c981964f3975de9958ad0ed3cd1873561a18485d3fa32ff30f"
-    },
-    ".claude/skills/content-drafting/references/platform-formats.md": {
-      "class": "kit",
-      "sha256": "5ce374e1edf372f082d8d60011fbf448c12fc3497399ed1b0664c745662a229a"
+      "sha256": "72c18e064fbe9edd3d2a0d291c3b619c82faca8bbf30baadbb98f017c4a1fcda"
     },
     ".claude/skills/customer-profile/SKILL.md": {
       "class": "kit",
-      "sha256": "b07d93f75928ca2f7d70bfc3b2bdaf058fbb6a327a62860e806ceec2b8683d23"
+      "sha256": "ae5bb8e7d14442a988a281493eeae2b1122ff16fe9f303cc6bd1c1bb788b3557"
     },
     ".claude/skills/first-three-wins/SKILL.md": {
       "class": "kit",
-      "sha256": "64e56145cbb1cd58a9cd7cc34ab29fff2a698a9b001c62a8b3448a619fe6d62e"
+      "sha256": "1e2598a7778f3903970f4627f36754abc723979f43bf6f011b3c68c83ab995c3"
     },
     ".claude/skills/founder-bio/SKILL.md": {
       "class": "kit",
-      "sha256": "f9211f52fc8983f7f371a416a5c51121f86121626d240e7bf35029f62ca4a1b1"
+      "sha256": "2ba31db825067a97b73a0d8540ce0242e8c3138dd045f5e5d7af91b76fb29d37"
     },
     ".claude/skills/guide/SKILL.md": {
       "class": "kit",
-      "sha256": "2c8f8f5db89168dceee3596cb51fac4f2f1f863f4f54fb82a64a202f4840af36"
+      "sha256": "e281a1e257470ed8e698249edaca56621d2fa5c80b093179f33842469a8de632"
     },
     ".claude/skills/interview/SKILL.md": {
       "class": "kit",
@@ -209,25 +153,25 @@
       "class": "kit",
       "sha256": "02f1cd52266991e5a85adc25a29edee5cedd4f53b98a0f781aaf4932b6f6e412"
     },
-    ".claude/skills/new-prd/SKILL.md": {
-      "class": "kit",
-      "sha256": "1b1dfa24adabd5be57d2b24873b4fc85e9acd438864b2a60cd9648dda252d314"
-    },
     ".claude/skills/personalize/SKILL.md": {
       "class": "kit",
-      "sha256": "046dcf121b6fc0f73306e921b7d42d62477b69cca508355e0d353a5aeb1c962f"
+      "sha256": "6cea26741bc578bde8e15498daa25f191dbf20539398357452c7ba3db6f3ec52"
     },
     ".claude/skills/positioning/SKILL.md": {
       "class": "kit",
-      "sha256": "0ca057755db2d8e30dc194e8beb8e1ede5e25a6115ea681763b1102385f15477"
+      "sha256": "5fe2f2b7584b11b707b67b9167761faf3c7223a1c05a6b6846072a56f6aa848c"
     },
     ".claude/skills/prime/SKILL.md": {
       "class": "kit",
-      "sha256": "b2bc2ef9abfc12b280a4ee9cd1f5e37793ca2f5f929851d2839c972646315182"
+      "sha256": "a40cd28a0089bf4fe9593f237fced85c443cbc1582fbef70c68ee94983173d4c"
     },
     ".claude/skills/prime/references/focus-profiles.md": {
       "class": "kit",
-      "sha256": "7a31b59349a75e7d51a6b4b0726473cd8d83b6b8144e1a01f39999f84b48f0bc"
+      "sha256": "e69e45c7f4d965a01f2edadbf591f59390276f8e46825ece9df7ea9ff07aa448"
+    },
+    ".claude/skills/remember/SKILL.md": {
+      "class": "kit",
+      "sha256": "c72937aecafc8ea69ff1a35842825a4dc6ed86aebd824ab720f3b543fbb002d6"
     },
     ".claude/skills/security-baseline/SKILL.md": {
       "class": "kit",
@@ -275,7 +219,7 @@
     },
     ".claude/skills/setup/SKILL.md": {
       "class": "kit",
-      "sha256": "0f90b096d2a18c9c9ed41984c1abaf161ea063a3a098a0673f1818fd0f26e231"
+      "sha256": "ca6b2823487e2aeaed4fac9ccf7bea563350c585e88ed49a827cd6acf760e629"
     },
     ".claude/skills/technical-research/SKILL.md": {
       "class": "kit",
@@ -311,11 +255,11 @@
     },
     ".github/workflows/ci.yml": {
       "class": "kit",
-      "sha256": "c25aceb4b647207d3da59767ad85f2d508e6444f74840565a23a71c5bf1970b4"
+      "sha256": "a3a492ae95b822cc2b54fdbe657343fb1635fc8e42eba479e94f8b73a128702d"
     },
     ".gitignore": {
       "class": "seed",
-      "sha256": "abd59a633b209948c85d312913595efb754ed7924c87b01b1249a385062f219f"
+      "sha256": "11951e32a39078223818025f35e56ba43c91b807e5ad60aed047affc79a2b2ca"
     },
     ".markdownlint.json": {
       "class": "kit",
@@ -327,11 +271,11 @@
     },
     "ATTRIBUTIONS.md": {
       "class": "kit",
-      "sha256": "af919877e09a5233c3dce67ef4759e1cc63e690c07f92479e68a5c68179a86ac"
+      "sha256": "065646dd8ac39b27d69b1ab7fdf101df48a792395c0f052cde24cd0ab0b4d482"
     },
     "CHANGELOG.md": {
       "class": "kit",
-      "sha256": "bcd1ce53787f82ff2933c867dcfb51fed91d392d59277262d275a720f60484fd"
+      "sha256": "3a08844a83c993cc21f84142249e92c5358ad2a9620f720dfb5af193a72d05b0"
     },
     "CLAUDE.md": {
       "class": "kit",
@@ -343,7 +287,7 @@
     },
     "CONTRIBUTING.md": {
       "class": "kit",
-      "sha256": "d988b93d40c1e2ea451c49ebff8bfb7b9d6f04ff79c8d18295b751c9bf883b6b"
+      "sha256": "37380361e052f69caffdec51f2bb98a0d5a836eb3c83dcb07f7a84ce25f5a6af"
     },
     "LICENSE": {
       "class": "kit",
@@ -431,7 +375,7 @@
     },
     "docs/going-further.md": {
       "class": "kit",
-      "sha256": "dddedca53628c478ac1c8501884414b9e976b2241066f4bebc0b5bd4b9fec183"
+      "sha256": "35e2bcb8f7b8a4079acd870213fbb3107be9e11e0a7441441cf17e2343f3070f"
     },
     "docs/img/README.md": {
       "class": "kit",
@@ -455,11 +399,11 @@
     },
     "docs/methodology.md": {
       "class": "kit",
-      "sha256": "e6aa7d9524bb8562aa3d2457b907d2d22578164385c1b5bdac54bfc0c094c070"
+      "sha256": "2d7147ed94891c562c81d24398303907f0d7a490a7bbec796a4674c343985637"
     },
     "docs/operator-guide.html": {
       "class": "kit",
-      "sha256": "74edc3ba7d019d3e9fe919ec94fb88612b82ae6373960980df5f3e4fd2c0216b"
+      "sha256": "089a903daa4f652400df876c3be294cf81a9b8fc945f8f604c83277af6d21cc7"
     },
     "docs/principles/growing-your-system.md": {
       "class": "kit",
@@ -491,31 +435,31 @@
     },
     "docs/start-here/00-the-system-youre-building.md": {
       "class": "kit",
-      "sha256": "890a7c4830e08d2b5bcae8f2e7fd7e4bcd0f4ef5bd59a3518afe6896b63389b0"
+      "sha256": "5da850ad3231a15dfc9db5236c0f1e781e846170a14580a01c2156ce7b4a14d1"
     },
     "docs/start-here/01-what-is-claude-code.md": {
       "class": "kit",
-      "sha256": "27c27c4eb27419f294f1e046aaaafd469a26069c8927e480587fcda854c60877"
+      "sha256": "1042c4b632934f561c42ab7971dc70c678546a0b887b7d5d58dfbc7b51aa6d24"
     },
     "docs/start-here/02-install.md": {
       "class": "kit",
-      "sha256": "a143c13a2bedffd87427bed77e68032cf06897bc10b3a26bc5ff1b06628cda80"
+      "sha256": "c7bfb5de71254e0acca2600137d4f0967fc1d2185a6ff78682ca0a420ef89090"
     },
     "docs/start-here/03-terminal-basics.md": {
       "class": "kit",
-      "sha256": "7ff391fa4f71c6ffab4034e9a7a2043213482bd91c8b27231f32951496679ab8"
+      "sha256": "e34f4934d628e2d8515e0815a601f50f25153edad4c4b5a76795850e072f1b74"
     },
     "docs/start-here/04-get-the-repo.md": {
       "class": "kit",
-      "sha256": "566f60c4c033cfae64ce9745a6caf988964b0e957ea53ff8cdf5390c72880c16"
+      "sha256": "54f4937d4ebe28b654e8e00db2bb48ccff7a2c2f508b03d84e04bfc2ee072838"
     },
     "docs/start-here/05-first-session.md": {
       "class": "kit",
-      "sha256": "b755a1bbfd48755f1c001da9f2ab4f432388db3a29f6e34cfbb5c477f42dda1b"
+      "sha256": "f2154c00d42bc74235d4f80fa7cf737ca5efc5893727dee86c17c54d233064f7"
     },
     "docs/start-here/README.md": {
       "class": "kit",
-      "sha256": "80876734fe17a5771c0cd00ea033d85c4544c44fd8052ecf8d5d5cb21e1639ef"
+      "sha256": "6e6af5b11be244acdc896908cc15528ccaa684df47098cf865064d2588437ddd"
     },
     "docs/start-here/choosing-your-model.md": {
       "class": "kit",
@@ -523,11 +467,11 @@
     },
     "docs/start-here/how-to-run.md": {
       "class": "kit",
-      "sha256": "f3033cab02a46e2304cc3cf8c63b43654f0c9fc93daa73d3ce5154f8b802b4ba"
+      "sha256": "de2fb0c3da5827827fc95477f7acfd88f0404c9594cebd5239589559454f8fdb"
     },
-    "docs/start-here/img/README.md": {
+    "docs/start-here/short-path.md": {
       "class": "kit",
-      "sha256": "06a162934ea974c15de57e5b053bb035849d773308db7a271c66a0c29e6c8a2d"
+      "sha256": "8e2dffb2c776a355cf2de0f5d45c9a69de72548708cf1674de91ba6137611cfd"
     },
     "examples/.gitkeep": {
       "class": "kit",
@@ -575,7 +519,7 @@
     },
     "kit/packs.json": {
       "class": "kit",
-      "sha256": "fd2dc6286efa36350546c13f20f71bc45f4eb11712432850772fcdf9cc4581f3"
+      "sha256": "111bdf08569e89a9f7a8db67fb8490f10ea56a1d84f39fcffe700d46aa59874a"
     },
     "kit/state.example.json": {
       "class": "kit",
@@ -583,11 +527,11 @@
     },
     "knowledge/MEMORY.md": {
       "class": "seed",
-      "sha256": "5fdd2bcbbb417fa2aa7f67b2ca5a2000bd3cc957a574203ff2f82b966d7caca4"
+      "sha256": "0120661359d47a5b1df276a2a01b174cb7959a17bfb48da7ed74e9df14a13049"
     },
     "knowledge/README.md": {
       "class": "seed",
-      "sha256": "a19c3b082e64e326823ef1dc357ed52c0682011b41d9437ad2c2b83a0bc3cc54"
+      "sha256": "5fd8ad298b28ec6765ac30a25867a49927cc04548ff48601b68caa9b82602286"
     },
     "lychee.toml": {
       "class": "kit",
@@ -596,6 +540,86 @@
     "packs/planning/agents/packet-builder.md": {
       "class": "kit",
       "sha256": "7f92a8906447f4473d1292a8fded0e22fa46ea110995b3c0a0a86674c7759123",
+      "pack": "planning"
+    },
+    "packs/planning/execute-plan/SKILL.md": {
+      "class": "kit",
+      "sha256": "610cd87f09c25bf0ff060287acc9fee223ecf128030fc579903ad09a8836d769",
+      "pack": "planning"
+    },
+    "packs/planning/execute-plan/assets/plan-template.md": {
+      "class": "kit",
+      "sha256": "8db290e689b2514df61355f76b375a31dca646141af5e27f53f67cd356930aaf",
+      "pack": "planning"
+    },
+    "packs/planning/execute-plan/references/lifecycle-handoffs.md": {
+      "class": "kit",
+      "sha256": "bd2ae1a1840ce8a14633b6effcc47e7db2b431e22fa38db6345ab3ad678cb996",
+      "pack": "planning"
+    },
+    "packs/planning/execute-plan/references/packet-standard.md": {
+      "class": "kit",
+      "sha256": "2773d0f2be520f66915504a9ba0ca637f91bf8c6230080065e9ff1196fd64ff9",
+      "pack": "planning"
+    },
+    "packs/planning/execute-plan/references/plan-setup.md": {
+      "class": "seed",
+      "sha256": "9b632cff9e02ba442311eea9d01c8545d80cc1db89c0bc02dbd61f478531f05f",
+      "pack": "planning"
+    },
+    "packs/planning/new-prd/SKILL.md": {
+      "class": "kit",
+      "sha256": "96749e4eb0fac4098e498786c6bbbe3391e645b2fde20906477be55c6d8c7c64",
+      "pack": "planning"
+    },
+    "packs/planning/new-prd/assets/prd-output-template.md": {
+      "class": "kit",
+      "sha256": "5a40d189b77a685ba456d7f72ac46bf79d368ae6c74ad183a10c13325f31f552",
+      "pack": "planning"
+    },
+    "packs/planning/new-prd/assets/prd-template.md": {
+      "class": "kit",
+      "sha256": "1dff5b8652210e14eda6d10c80d9ad558dcbecd4e49be0867dbd5ac747b15803",
+      "pack": "planning"
+    },
+    "packs/planning/new-prd/references/prd-setup.md": {
+      "class": "seed",
+      "sha256": "c723d07be3d4053b287ede0722d2490f15f33932bb5a2c81c4f7a7d5228da37e",
+      "pack": "planning"
+    },
+    "packs/planning/new-prd/references/quality-checklist.md": {
+      "class": "kit",
+      "sha256": "6bf44019a8df03835b2f0daf0f04cd0404040ee01b5f132ba38795a34da1b2dc",
+      "pack": "planning"
+    },
+    "packs/planning/project-close/SKILL.md": {
+      "class": "kit",
+      "sha256": "ac63efd7342f07865ecf65fda7fed3060a0752eb191a2e80d1bad0f6e50384c2",
+      "pack": "planning"
+    },
+    "packs/planning/project-close/references/artifact-templates.md": {
+      "class": "kit",
+      "sha256": "75febf48ff251b34f94029cc1981be7c21540bff3b3b18235dbe446197c4cdfc",
+      "pack": "planning"
+    },
+    "packs/planning/project-close/references/close-setup.md": {
+      "class": "seed",
+      "sha256": "ed01c6e5079b67c2d7ae830ff7cac3cc84c2c079c0bb563e3fa302a12dfded44",
+      "pack": "planning"
+    },
+    "packs/planning/settled-sweep/SKILL.md": {
+      "class": "kit",
+      "sha256": "d12b2a3755aa48a898285576fbbd70048b8ec366b2e1d68f9ac4475f40503762",
+      "pack": "planning"
+    },
+    "packs/planning/settled-sweep/assets/settled-page-template.md": {
+      "class": "kit",
+      "sha256": "23c32de886ad9c49723b4a0450077cd8948acd5adf1b19af2c8dc15183ca9959",
+      "pack": "planning"
+    },
+    "packs/planning/settled-sweep/references/sweep-setup.md": {
+      "class": "seed",
+      "sha256": "be063ce8f4ffced92c75ad3e0d34c1c064cfe1fabd4e8acad65ee323ba1e0f32",
       "pack": "planning"
     },
     "packs/planning/strategy-read/SKILL.md": {
@@ -743,9 +767,59 @@
       "sha256": "d3a5ad5f5758df7dc58b1b776843a4b5041866d5ee9f5a4e3edbff862aac3fcd",
       "pack": "thinking"
     },
+    "packs/writing/content-authenticity/SKILL.md": {
+      "class": "kit",
+      "sha256": "dc1292dd6765e2127fb9d85a7c80570ce459ce6d7e635a1b47847676d257b57a",
+      "pack": "writing"
+    },
+    "packs/writing/content-authenticity/references/check-setup.md": {
+      "class": "seed",
+      "sha256": "9646ec7fc79daba791b8fc507ae0bfbfb80e5a187ba131c8930c6d7dd04a42b5",
+      "pack": "writing"
+    },
+    "packs/writing/content-authenticity/scripts/dash_scan.py": {
+      "class": "kit",
+      "sha256": "99906d84674a44fd8e844ebe23865efc3e457d4b96ac1baf65ec2e6a73700ffe",
+      "pack": "writing"
+    },
+    "packs/writing/content-authenticity/scripts/fixtures/dash_fixture.html": {
+      "class": "kit",
+      "sha256": "fb114a941f3e00c1bd85e633f61305bfb04f71d6b42e8687a818b498d40a30d0",
+      "pack": "writing"
+    },
+    "packs/writing/content-authenticity/scripts/fixtures/held-limits.example.txt": {
+      "class": "kit",
+      "sha256": "9c10749fe37917056f1f6829c9c81c436cf95dcd614e5a558f2c758944a08164",
+      "pack": "writing"
+    },
+    "packs/writing/content-authenticity/scripts/held_limits_scan.py": {
+      "class": "kit",
+      "sha256": "98e2e5018f9e6b00a22d26937a03e32b54209122c91bf8bcff0cbd616cb650af",
+      "pack": "writing"
+    },
+    "packs/writing/content-authenticity/scripts/print_scan.py": {
+      "class": "kit",
+      "sha256": "27a24847a30e6fb33ed579c612639f6733b3a48ee593d99098feaa97b6c38efd",
+      "pack": "writing"
+    },
+    "packs/writing/content-authenticity/scripts/test_dash_scan.py": {
+      "class": "kit",
+      "sha256": "577e6fc7042ce67459f7211a098d148d18c6d36e2dea3deb6d16dc989f9b49a9",
+      "pack": "writing"
+    },
+    "packs/writing/content-authenticity/scripts/test_held_limits_scan.py": {
+      "class": "kit",
+      "sha256": "995c438cd970c82d50ddd14e5c407326f19b545d484fd3bf7fc0aa03249fa7b7",
+      "pack": "writing"
+    },
+    "packs/writing/content-authenticity/scripts/test_print_scan.py": {
+      "class": "kit",
+      "sha256": "6815ba0906e16c96936c653ce9236c2aae95732b60f54b2f5ccf968be8f0918b",
+      "pack": "writing"
+    },
     "packs/writing/writing-memo/SKILL.md": {
       "class": "kit",
-      "sha256": "3fe729fbf9856e02f8eda04bd65d23a8214974de8f8da4520f33119421e38530",
+      "sha256": "df5ddb4b6f4669f3f27b9e4ba5abe33685620839bc94ae29ea741dca7a4978fb",
       "pack": "writing"
     },
     "packs/writing/writing-memo/assets/memo-template.md": {
@@ -756,6 +830,11 @@
     "packs/writing/writing-memo/assets/page-memo-template.md": {
       "class": "kit",
       "sha256": "d34702ae6cc5e2906ea496c6a72862cde464357f50504474804b72d03968c6d1",
+      "pack": "writing"
+    },
+    "packs/writing/writing-memo/assets/print-standard-template.md": {
+      "class": "kit",
+      "sha256": "b2ff5f6b8a89d7a628b5cd1eaf3da742ef2eac2e9fb7323b7f24709f994a8c4c",
       "pack": "writing"
     },
     "packs/writing/writing-memo/assets/site-memo-template.md": {
@@ -770,12 +849,17 @@
     },
     "packs/writing/writing-memo/references/our-setup.md": {
       "class": "seed",
-      "sha256": "ec0a65575855a537245809de256df3026fd3dcd1f18a223f91efe65c2a761d52",
+      "sha256": "8f994bbb29c88bf671c350688ab5a53b10d91250d147b1a5451c4923e2cd7b0e",
+      "pack": "writing"
+    },
+    "packs/writing/writing-memo/references/platform-formats.md": {
+      "class": "kit",
+      "sha256": "2f9b03817ae95f72bc37917b7dee1a8825713571faf106106e082e27e92ef741",
       "pack": "writing"
     },
     "packs/writing/writing-memo/references/register-format.md": {
       "class": "kit",
-      "sha256": "e8b39308d1fdd83fa9a9ac943ae2eb0c39527310ef85456b3a8d00bc7d379d32",
+      "sha256": "0a8aabed30b65b18fd56047d534de35cefc68ff0955adff79c7a59562abb1903",
       "pack": "writing"
     },
     "packs/writing/writing-memo/scripts/fixlist_check.py": {
@@ -838,6 +922,10 @@
       "sha256": "6936f3e0288390a86cb007b3e7703a36c296ed21acd61704fd93f469d1596ff1",
       "pack": "writing"
     },
+    "scripts/ci/_common.py": {
+      "class": "kit",
+      "sha256": "a7edd5d61c2e63da7337e7cc703ed96c11f4964a98114c8727e1858f429d9fe2"
+    },
     "scripts/ci/audit_hook_references.py": {
       "class": "kit",
       "sha256": "ebca6866bb36c687ec104d4218c06720834d3505a0c2ac65ee18b49ed8acbe9e"
@@ -846,13 +934,33 @@
       "class": "kit",
       "sha256": "2e71ff42b84b650f9c64b80fcb185bf1c98e33b6581f7997619fa255f0172068"
     },
+    "scripts/ci/dash_check.py": {
+      "class": "kit",
+      "sha256": "84cd51505681a141dd8d708f68522c58b7c4e3aa32afecca01068ac9ebc267fd"
+    },
+    "scripts/ci/frontmatter_check.py": {
+      "class": "kit",
+      "sha256": "e2663db5b9f4d60e7914a7932e96f3b4df6d96b0986439152eecc29222a37c14"
+    },
+    "scripts/ci/image_check.py": {
+      "class": "kit",
+      "sha256": "1e3abc08da0bd057e0a77c4fdbed0958b1d1aa13d7c0028898a855d711e1b779"
+    },
     "scripts/ci/injection_scan.py": {
       "class": "kit",
       "sha256": "0db909144f81aebe50e98efe1e21d76a1d1ec1abb49a3f69a66b57b39283b68f"
     },
-    "scripts/ci/leak_grep.py": {
+    "scripts/ci/leak_check.py": {
       "class": "kit",
-      "sha256": "985874490e83cdb7b093e4c58d49c12f41dea8f1951a3fd4ef96d6b95429c68e"
+      "sha256": "f0443accfd652b0b8ecd1a121f9eb1ec79e1a9809bbcfd25588c34fa6c2520f3"
+    },
+    "scripts/ci/reference_check.py": {
+      "class": "kit",
+      "sha256": "32dc2102784807fe9ff202d1e3751dead5cffad3d8398ca606766e874caa6fa7"
+    },
+    "scripts/ci/test_ci_checks.py": {
+      "class": "kit",
+      "sha256": "e05bb3889a66c5873add0a22585f8254636efee848f0f0572502ff9b563f8fab"
     },
     "scripts/kit.py": {
       "class": "kit",
@@ -897,6 +1005,10 @@
     "templates/terms-and-release.md": {
       "class": "kit",
       "sha256": "09ef8c782a671b596b212a3d780a48d6a523729bb91fa62fb6b726cc36dcaad3"
+    },
+    "tests/hooks/test_hooks.py": {
+      "class": "kit",
+      "sha256": "81c1fd4e69181d8e1a4617bf3567a739e43a25750b8e9ebb88bdba5dfbe94f8e"
     },
     "tests/install/README.md": {
       "class": "kit",

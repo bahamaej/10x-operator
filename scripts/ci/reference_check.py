@@ -78,7 +78,8 @@ def check(root: Path) -> List[str]:
                 path = candidate(tok)
                 if not path.startswith(PREFIXES) or "\\" in path:
                     continue
-                if not exists(root, path):
+                near = any((root / d / path).exists() for d in Path(rel).parents)
+                if not near and not exists(root, path):
                     missing.append((rel, n, path))
     skip = ignored(root, sorted({p for _, _, p in missing}))
     return ["%s:%d: path does not exist: %s" % (r, n, p) for r, n, p in missing if p not in skip]

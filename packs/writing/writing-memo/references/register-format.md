@@ -90,7 +90,7 @@ Use: ok · internal · sensitive · hold
 |---|---|---|---|---|---|---|---|---|
 | N-012 | 412 of the 1,050 shops we scanned have no working booking link. | measured | confirmed | 1,050 shops scanned, as of 30 Sep 2026 | Query q-012, saved beside the register | ok | | "Booking link" means a link that opens a booking form. |
 | M-001 | Instagram was not measured in this scan. | method | confirmed | Scan scope, 30 Sep 2026 | Scan method note, section 2 | ok | | For the section on how we measured. |
-| C-004 | The audit costs $1,500, paid at kickoff. | commitment | confirmed | Operator, 5 Oct 2026 | The operator's message in the session of 5 Oct 2026 | ok | The audit is $1,500, paid at kickoff. | |
+| C-004 | The first draft is delivered five working days after kickoff. | commitment | confirmed | Operator, 5 Oct 2026 | The operator's message in the session of 5 Oct 2026 | ok | The first draft arrives five working days after kickoff. | |
 
 ## Older vocabularies
 

@@ -1,0 +1,15 @@
+# Example held limits, used by test_held_limits_scan.py and as a format sample.
+# Format: reason :: regex [:: path-glob, path-glob, ...]   (regex case-insensitive; globs match the absolute path)
+# The businesses here are invented: a plumbing firm that does white-label work for a home builder,
+# and a corner bakery with a service charge.
+
+# 1. The plumbing firm's name never appears in the builder's client-facing output (white label).
+Our name in the builder's client-facing output :: \bNorthside Plumbing\b|northsideplumbing\.example :: */clients/harbor-homes/*deliverables*, */clients/harbor-homes/*/drafts/*
+
+# 2. The bakery: how its service charge is divided between the business and staff is never stated.
+Bakery charge split stated :: \b\d{1,2}\s?%\s+(?:goes\s+)?(?:to|for)\s+(?:the\s+)?(?:house|business|bakery|owners?|management)\b :: */clients/corner-bakery/*
+Bakery charge split stated :: \b(?:staff|team|bakers?|employees)\s+(?:get|gets|receive|receives|keep|keeps)\s+\d{1,2}\s?% :: */clients/corner-bakery/*
+Bakery charge split stated :: \b(?:split|divided)\b.{0,40}\b(?:between|among)\s+(?:the\s+)?(?:house|business|bakery|owners?)\b :: */clients/corner-bakery/*
+
+# 3. A struck claim on the builder's site.
+Struck claim: more than 500 leaks :: \b(?:more than|over|upwards of)\s+500\s+leaks\b|\b500\s*\+\s*leaks\b :: */clients/harbor-homes/*
