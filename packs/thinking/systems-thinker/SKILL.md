@@ -1,11 +1,15 @@
 ---
 name: systems-thinker
-description: This skill should be used when the same problem keeps coming back and you want to stop firefighting and fix the system that produces it. Four operations (map-the-system, find-leverage, trace-consequences, check-the-metric) for seeing a recurring problem as the output of a system, finding the small change that shifts the whole thing, thinking past the first effect to second- and third-order consequences, and stress-testing a metric before you optimize it. Each produces a structured, editable output you can act on. In the THINK pillar.
-user-invocable: true
+description: Fixes the system behind a problem that keeps coming back, instead of firefighting each instance. Four operations (map-the-system, find-leverage, trace-consequences, check-the-metric) for seeing a recurring problem as the output of a system, finding the small change that shifts the whole thing, thinking past the first effect to second- and third-order consequences, and stress-testing a metric before you optimize it. Each produces a structured, editable output. Use for "this keeps happening", "where is the leverage", "and then what happens" or "will this target get gamed".
 argument-hint: "[map-the-system|find-leverage|trace-consequences|check-the-metric] [topic]"
+license: MIT
+metadata:
+  pack: thinking
 ---
 
 # Systems Thinker
+
+Ask for it in plain words ("why does this keep happening") or run it as `/systems-thinker` in Claude Code.
 
 Four thinking operations for the operator who is tired of solving the same problem twice. Each one operationalizes a different move from systems thinking, turning "this keeps happening and I keep patching it" into a structured output that targets the cause instead of the symptom.
 
@@ -28,7 +32,7 @@ This is the partner skill to the `problem-solver` skill. That one chases the roo
 
 ## How to invoke
 
-Parse the operation and topic from `$ARGUMENTS`. The first word selects the operation; the rest is the topic.
+Parse the operation and topic from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for). The first word selects the operation; the rest is the topic.
 
 - `map-the-system support tickets keep spiking every Monday`
 - `find-leverage` (then describe the system when asked)

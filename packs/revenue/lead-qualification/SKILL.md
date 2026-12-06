@@ -1,26 +1,30 @@
 ---
 name: lead-qualification
-description: "This skill should be used when an inbound lead arrives and you want to qualify it fast and route it: organize what is known from the message, score fit with the existing lead-scoring matrix, then draft either a short value-add reply with a booking prompt (if qualified) or a brief respectful decline (if not), and create or update a deal record. The reply is always a draft for review and is never sent."
+description: "Qualifies an inbound lead fast and routes it: organizes what is known from the message, scores fit with the lead-scoring matrix, then drafts either a short value-add reply with a booking prompt (if qualified) or a brief respectful decline (if not), and offers to create or update a deal record. The reply is always a draft for review and is never sent. Use when a new inquiry, form fill, DM or referral arrives."
 argument-hint: "[paste the inbound lead's message and source]"
-user-invocable: true
+license: MIT
+metadata:
+  pack: revenue
 ---
 
 # Lead Qualification
 
+Ask for it in plain words ("qualify this lead") or run it as `/lead-qualification` in Claude Code.
+
 Fast triage for an inbound lead. Paste what came in (an email, a form fill, a DM, a referral note) and this organizes what you know, scores the fit, routes the lead, and drafts the reply, so a fresh inquiry turns into a decision and a deal record in a couple of minutes instead of sitting in an inbox.
 
-This skill does not re-invent scoring. It hands the fit question to the existing `lead-scoring` skill so there is one matrix, calibrated once, used everywhere. What this skill adds is the speed-to-lead wrapper around it: organize, score, route, draft, record.
+This skill does not re-invent scoring. It hands the fit question to the lead-scoring skill (same pack) so there is one matrix, calibrated once, used everywhere. What this skill adds is the speed-to-lead wrapper around it: organize, score, route, draft, record.
 
-This is the inbound front door that pairs with `lead-scoring` (the matrix) and the `business-advisor` agent (for the one hard call where the number and your gut disagree). Reach for this skill when a lead lands and you want it triaged now.
+This is the inbound front door that pairs with `lead-scoring` (the matrix). For the one hard call where the number and your gut disagree, the decision-toolkit skill (thinking pack, which must be on) or the strategy-read skill (planning pack, which must be on) gives an outside read. Reach for this skill when a lead lands and you want it triaged now.
 
 ---
 
 ## How to invoke
 
-The operator pastes the lead's message and, where known, its source. The skill reads `business/customer-profile.md` (if it exists) to know who a good fit is, and invokes the `lead-scoring` matrix for the score.
+The operator pastes the lead's message and, where known, its source. The skill reads `business/customer-profile.md` (written by the customer-profile skill, if it exists) to know who a good fit is, and invokes the `lead-scoring` matrix for the score.
 
-- `lead-qualification` then paste the inbound message
-- `lead-qualification referral from a past client, wants help fixing their booking flow, no budget mentioned`
+- "Qualify this lead" then paste the inbound message
+- "Qualify this lead: referral from a past client, wants help fixing their booking flow, no budget mentioned"
 
 If the lead details are thin, ask one or two questions to fill the score criteria, then proceed. Do not over-interview; this is a fast triage, not a discovery call.
 
@@ -124,10 +128,10 @@ The reply is always a DRAFT. This skill never sends a message; sending is the op
 Offer to create or update a deal record at `business/crm/deals/YYYY-MM-DD_<slug>.md`, built from `templates/crm-deal.md`:
 
 - `fit_score`: the total from `lead-scoring` (e.g. `26/35`).
-- `stage`: from the verdict, mapping chase to `qualified`, nurture to `new`, not-a-fit to `lost`. Never `won` — a new or qualified lead is not a closed deal. `won` is only set later, and only when the operator confirms the client actually agreed (see the stage note in `templates/crm-deal.md`).
+- `stage`: from the verdict, mapping chase to `qualified`, nurture to `new`, not-a-fit to `lost`. Never `won`: a new or qualified lead is not a closed deal. `won` is only set later, and only when the operator confirms the client actually agreed (see the stage note in `templates/crm-deal.md`).
 - `next_step` / `next_step_date`: the concrete next action (send the drafted reply, await their answer, etc.).
 - **Touch log:** a dated bullet recording the inbound and the route taken.
-- A row added to `business/crm/pipeline.md` for any deal that is open.
+- A row added to `business/crm/pipeline.md` for any deal that is open. The customer list and deals live only in these kit files.
 
 Keep it as an offer; do not write without confirmation. If a deal already exists for this contact, update it rather than creating a duplicate.
 
@@ -142,11 +146,11 @@ Before showing the output, check:
 - [ ] Any hard gate that fired is named before the band reads as a green light.
 - [ ] The reply is clearly a DRAFT, in the operator's voice, with the booking link left as `[CUSTOMIZE]`; nothing is sent.
 - [ ] Gaps the message did not cover are named, not silently filled in.
-- [ ] No AI cliches in the prose (delve, tapestry, realm, unleash, seamless, robust, leverage).
+- [ ] Plain prose, no filler or hype words.
 
 ## Honest edge
 
-The win this skill protects is speed-to-lead: a fast, thoughtful reply while the lead is still warm beats a perfect reply that goes out three days later. What it does not do is contact anyone or pull in outside context on its own. Sending the reply automatically, and enriching the lead from external sources, both need an integration you wire up separately, and both carry their own judgment calls about consent and accuracy. What lives here is the human part: reading the lead honestly, scoring it, and drafting a reply worth sending. For a single lead where the score and your instinct disagree, take it to the `business-advisor` agent rather than trusting the band alone.
+The win this skill protects is speed-to-lead: a fast, thoughtful reply while the lead is still warm beats a perfect reply that goes out three days later. What it does not do is contact anyone or pull in outside context on its own. Sending the reply automatically, and enriching the lead from external sources, both need an integration you wire up separately, and both carry their own judgment calls about consent and accuracy. What lives here is the human part: reading the lead honestly, scoring it, and drafting a reply worth sending. For a single lead where the score and your instinct disagree, ask for an outside read (see the pairing note at the top) rather than trusting the band alone.
 
 ## Inspired by
 

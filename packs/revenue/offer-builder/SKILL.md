@@ -1,17 +1,21 @@
 ---
 name: offer-builder
-description: This skill should be used when you need to turn what you do into an offer people actually want to buy, sharpen who an offer is for, uncover the real job a customer is hiring you for, translate features into benefits, pressure-test the value and packaging of an offer, or package one offer as a three-tier Good / Better / Best ladder. Five operations (define-customer, find-the-job, shape-offer, package-and-position, package-tiers), each producing a structured, editable output you can act on. Focuses on value over features, in the SELL pillar.
-user-invocable: true
-argument-hint: "[define-customer|find-the-job|shape-offer|package-and-position] [topic]"
+description: "Turns what you do into an offer people actually want to buy: sharpens who an offer is for, uncovers the real job a customer is hiring you for, translates features into benefits, pressure-tests the value and packaging of an offer, or packages one offer as a three-tier Good / Better / Best ladder. Five operations (define-customer, find-the-job, shape-offer, package-and-position, package-tiers), each producing a structured, editable draft. Focuses on value over features. Use for \"shape my offer\", \"who is this for\", \"package this service\", or \"set up tiers\"."
+argument-hint: "[define-customer|find-the-job|shape-offer|package-and-position|package-tiers] [topic]"
+license: MIT
+metadata:
+  pack: revenue
 ---
 
 # Offer Builder
 
-Four operations for turning a capability into an offer people actually want. Each one moves you from "here is what I can do" to "here is what someone will pay for," and ends in something you can act on, not just a diagram.
+Ask for it in plain words ("help me shape this offer") or run it as `/offer-builder` in Claude Code.
+
+Five operations for turning a capability into an offer people actually want. Each one moves you from "here is what I can do" to "here is what someone will pay for," and ends in something you can act on, not just a diagram.
 
 The trap this skill exists to break is describing offers by their features. Buyers do not buy features; they buy a better version of their situation. Every operation here pushes the description back toward the buyer's world: who they are, what they are trying to get done, and what changes for them when they say yes.
 
-The four operations answer four different questions:
+The five operations answer five different questions:
 
 | Operation | The question it answers | Use when |
 |---|---|---|
@@ -21,7 +25,7 @@ The four operations answer four different questions:
 | **package-and-position** | "Does the whole thing hang together?" | You have an offer and need a fast coherence check before launch. |
 | **package-tiers** | "How do I offer it as a choice of levels?" | You want one offer as a Good / Better / Best ladder the buyer picks from. |
 
-This is the partner skill to the `content-writer` agent and the `business-advisor` agent. Those spar with you live; this skill gives you the structured, repeatable instruments. Reach for the agents for a back-and-forth; reach for this skill when you want a worksheet.
+This is the structured, repeatable set of instruments for shaping an offer. For a live back-and-forth on a hard call, use `strategy-read` (planning pack, which must be on); reach for this skill when you want a worksheet. Everything it produces is a draft for you to edit. It helps you set your own prices; it never sets them, and nothing is sent anywhere.
 
 **Customize freely.** Every operation ships with default prompts and lenses. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to your market. The output is yours to edit.
 
@@ -29,15 +33,15 @@ This is the partner skill to the `content-writer` agent and the `business-adviso
 
 ## How to invoke
 
-Parse the operation and topic from `$ARGUMENTS`. The first word selects the operation; the rest is the topic.
+Parse the operation and topic from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for). The first word selects the operation; the rest is the topic.
 
 - `define-customer the freelance designer who keeps undercharging`
 - `find-the-job` (then describe what you sell when asked)
-- `shape-offer a done-with-you positioning sprint`
+- `shape-offer a guided positioning sprint`
 - `package-and-position the paid community before launch`
 - `package-tiers a three-tier ladder for the website offer`
 
-If no operation is named, ask which of the four fits, using the question-it-answers column above. The operations also chain: a sharp `define-customer` feeds `find-the-job`, which feeds `shape-offer`, which `package-and-position` stress-tests. Run them in that order for a cold offer, or jump straight to the one you are stuck on. If the topic is missing, ask one or two questions to get it, then proceed. Do not over-interview; these are fast instruments.
+If no operation is named, ask which of the five fits, using the question-it-answers column above. The operations also chain: a sharp `define-customer` feeds `find-the-job`, which feeds `shape-offer`, which `package-and-position` stress-tests. Run them in that order for a cold offer, or jump straight to the one you are stuck on. If the topic is missing, ask one or two questions to get it, then proceed. Do not over-interview; these are fast instruments.
 
 ---
 
@@ -139,22 +143,22 @@ If no operation is named, ask which of the four fits, using the question-it-answ
 
 ## Operation 3: shape-offer
 
-**Goal:** turn a capability into an offer a specific buyer would choose, by mapping what relieves their pains and creates their gains, translating features into benefits, and pressure-testing the offer's perceived value.
+**Goal:** turn a capability into an offer a specific buyer would choose, by mapping what removes their pains and delivers their gains, translating features into benefits, and pressure-testing the offer's perceived value.
 
 ### Method
 
 1. **Restate buyer and job.** Pull in the one buyer and the job statement (from the prior operations, or capture them quickly). The offer answers to them.
 2. **List your features plainly.** Write what the offer includes: deliverables, sessions, access, assets. Raw, no spin. This is the supply side.
 3. **Translate every feature into a benefit.** For each feature, answer "so what, for this buyer?" until you reach a change in their situation. A feature is what it is; a benefit is what changes for them. Drop any feature that cannot be translated into a benefit they care about.
-4. **Map relievers and creators.** Against the buyer's pains and gains:
-   - **Pain relievers:** which parts of the offer remove or reduce a specific pain?
-   - **Gain creators:** which parts produce a specific gain?
+4. **Map what each part does for the buyer.** Against the buyer's pains and gains:
+   - **Pain removed:** which parts of the offer remove or reduce a specific pain?
+   - **Gain delivered:** which parts produce a specific gain?
    - A feature that does neither is a candidate to cut. Coverage of the sharpest pains and gains is the test of fit.
-5. **Run the value-equation lens.** This operationalizes Alex Hormozi's way of thinking about offer strength: an offer feels more valuable when two things go up and two go down. Rate the current offer on each lever, then name one move per lever:
-   - **Dream outcome:** how big and desirable is the result they get? (Raise it: aim at the outcome they actually want, not a smaller proxy.)
-   - **Perceived likelihood of success:** how sure are they it will work for them? (Raise it: proof, guarantees, track record, removing their risk.)
-   - **Time to result:** how long until they feel the win? (Lower it: faster first result, quick early milestone.)
-   - **Effort and sacrifice:** how much work or giving-up does it cost them? (Lower it: do more for them, remove steps, reduce what they must change.)
+5. **Run the four-lever value check.** An offer feels more valuable when two things go up and two go down. Rate the current offer on each lever, then name one move per lever:
+   - **The result they want:** how big and desirable is the result they get? (Raise it: aim at the outcome they actually want, not a smaller proxy.)
+   - **How sure they are it will work for them:** (Raise it: proof, guarantees, track record, removing their risk.)
+   - **How long until they see it:** how long until they feel the win? (Lower it: faster first result, quick early milestone.)
+   - **What it costs them in effort:** how much work or giving-up does it take? (Lower it: do more for them, remove steps, reduce what they must change.)
 6. **Recommend the shaped offer.** State the offer in one line aimed at the buyer, the single strongest reason they would choose it, and the weakest lever you still need to fix.
 
 ### Structured output
@@ -170,19 +174,19 @@ If no operation is named, ask which of the four fits, using the question-it-answ
 |---|---|
 | [feature] | [the change in their situation] |
 
-## Fit check: relievers and creators
-| Offer element | Relieves which pain / creates which gain |
+## Fit check: what each part does for them
+| Offer element | Removes which pain / delivers which gain |
 |---|---|
 | [element] | [pain it removes or gain it makes] |
 | [element to cut] | [neither -> candidate to drop] |
 
-## Value-equation lens
+## Four-lever value check
 | Lever | Now (1-5) | One move to improve it |
 |---|---|---|
-| Dream outcome (raise) | [1-5] | [concrete move] |
-| Perceived likelihood (raise) | [1-5] | [proof / guarantee / risk removal] |
-| Time to result (lower) | [1-5] | [faster first win] |
-| Effort & sacrifice (lower) | [1-5] | [remove a step / do it for them] |
+| The result they want (raise) | [1-5] | [concrete move] |
+| How sure they are it will work (raise) | [1-5] | [proof / guarantee / risk removal] |
+| How long until they see it (lower) | [1-5] | [faster first win] |
+| What it costs them in effort (lower) | [1-5] | [remove a step / do it for them] |
 
 ## The shaped offer
 **[One line, aimed at the buyer.]**
@@ -252,7 +256,7 @@ Offer to save a strong result to `business/content/YYYY-MM-DD_offer_<slug>.md` (
    - **Top:** the full engagement, scoped bespoke (often gated on extra discovery), with full recurring. The "we run and grow this with you" tier.
 3. **Scale flexibility with the tier.** None at entry (simplicity is the product), a few curated dials in the middle, fully bespoke at the top. This gives real choice where it helps without a nine-option menu.
 4. **Decide recurring per tier.** None at entry, some in the middle (maintenance plus a monthly or quarterly analysis-and-recommendations cadence, so it earns its fee), full at the top. Recurring should carry an analysis component, never bare upkeep.
-5. **Hold prices as the operator's to set.** Anchor the entry tier if the operator has a number; leave the middle and top as figures the operator confirms. NEVER invent a price or a band.
+5. **Hold prices as the operator's to set.** Anchor the entry tier if the operator has a number; leave the middle and top as figures the operator confirms. NEVER invent a price or a band for the operator's real offer. If an example is needed to show the shape, use an invented business (for instance a made-up bakery) and amounts that are plainly made up, never numbers that look like a real firm's price list.
 6. **Set the guarantee posture and the anchor.** A "we deliver the work and the clarity; you execute" posture fits a consultative offer. Present to anchor on the middle tier: the entry is the approachable floor, the top is the premium anchor that makes the middle feel right.
 
 ### Structured output
@@ -291,7 +295,7 @@ Before showing the output, check:
 
 - These are fast instruments. If an operation is taking more than a handful of questions to set up, simplify it rather than deepen it.
 - The operations chain, but each stands alone. If you only have ten minutes, `define-customer` or `find-the-job` alone will sharpen most offers.
-- The value-equation levers in `shape-offer` are a lens for spotting the weakest part of an offer, not a scoreboard. A "3" you can raise is worth more than a "5" you cannot explain.
+- The four levers in `shape-offer` are a lens for spotting the weakest part of an offer, not a scoreboard. A "3" you can raise is worth more than a "5" you cannot explain.
 - Any price you quote for a competitor or platform is dynamic data. Verify it against a live source before it reaches a buyer; do not trust a number from memory or an old note.
 
 ## Inspired by
@@ -300,7 +304,7 @@ These operations operationalize well-established thinking tools into repeatable 
 
 - **define-customer** draws on customer personas (a long-standing marketing and UX practice) and the Empathy Map (Dave Gray / XPLANE).
 - **find-the-job** draws on Jobs To Be Done, the theory that people hire products to make progress, associated with Clayton Christensen and with Tony Ulwick's outcome-driven work.
-- **shape-offer** draws on the Value Proposition Canvas (Alexander Osterwalder / Strategyzer) for the pains-and-gains versus relievers-and-creators mapping, the long-standing features-versus-benefits distinction in selling, and the value-equation way of thinking about offers from Alex Hormozi's "$100M Offers."
+- **shape-offer** draws on the Value Proposition Canvas (Alexander Osterwalder / Strategyzer) for the pains-and-gains mapping (the canvas calls the offer's side "pain relievers" and "gain creators"), the long-standing features-versus-benefits distinction in selling, and Alex Hormozi's "$100M Offers," whose value equation names the four levers (the dream outcome, perceived likelihood of success, time delay, and effort and sacrifice). This skill describes those levers in its own words in the steps and tables.
 - **package-and-position** draws on the 4Ps of the marketing mix (E. Jerome McCarthy).
 
 For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.

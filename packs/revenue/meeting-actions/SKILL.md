@@ -1,9 +1,14 @@
 ---
 name: meeting-actions
-description: "This skill should be used when you need to turn a meeting capture or transcript into tracked action items, each with an owner and due date, routed to the right deal, project, or client record. Complements meeting-capture, which produces the synthesis; this one extracts and routes the commitments."
+description: "Turns a meeting capture, transcript file or notes file into tracked action items, each with an owner and due date, routed to the right deal, project, or client record. Complements meeting-capture, which produces the synthesis; this one extracts and routes the commitments. Use for \"pull the action items from this call\", \"what did we commit to\", or \"file the follow-ups\"."
+license: MIT
+metadata:
+  pack: revenue
 ---
 
 # Meeting Actions
+
+Ask for it in plain words ("pull the action items from this meeting") or run it as `/meeting-actions` in Claude Code.
 
 Turns a meeting into tracked action items, routed to the record that should carry each one. Where `meeting-capture` produces the synthesis of what a conversation meant, this skill extracts the actionable commitments and files them where the work actually lives, so nothing agreed-to falls through the gap between the call and the system.
 
@@ -13,7 +18,7 @@ Run this **after** `meeting-capture` on the same conversation (capture first for
 
 ## When to Use
 
-This skill should be used when:
+Use this skill when:
 - A meeting just happened and you need the commitments tracked before they evaporate
 - You have a transcript and want the action items pulled out and routed
 - You ran `meeting-capture` and now want the actionable layer filed to the right records
@@ -23,7 +28,7 @@ This skill should be used when:
 
 ## Required Inputs
 
-1. **A meeting source:** a capture file (for example `business/clients/<client>/YYYY-MM-DD_meeting-capture.md`) or a raw transcript / notes pasted in.
+1. **A meeting source:** a capture file (for example `business/clients/<client>/YYYY-MM-DD_meeting-capture.md`), or a transcript or notes file you provide (or paste in). The kit does not record calls or fetch transcripts from a recording service; the text comes from you.
 
 If the source is missing, ask for it. Do not invent commitments that were not in the conversation.
 

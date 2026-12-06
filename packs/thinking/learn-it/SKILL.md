@@ -1,11 +1,15 @@
 ---
 name: learn-it
-description: This skill should be used when you need to learn a new skill, tool, software, language, or AI workflow fast and actually retain it. Four operations (break-it-down, practice, retain, test-understanding) for decomposing a skill into its high-payoff pieces, designing effortful practice with feedback, spacing review so it sticks, and proving you understand it by explaining it simply. Use when adopting a new tool, picking up a craft, ramping on unfamiliar software, or onboarding to anything you need to get good at quickly.
-user-invocable: true
+description: Helps you learn a new skill, tool, software, language or AI workflow fast and keep it. Four operations (break-it-down, practice, retain, test-understanding) for splitting a skill into its high-payoff pieces, designing effortful practice with feedback, spacing review so it sticks, and proving you understand it by explaining it simply. Use when adopting a new tool, picking up a craft, ramping on unfamiliar software, or onboarding to anything you need to get good at quickly.
 argument-hint: "[break-it-down|practice|retain|test-understanding] [skill or tool]"
+license: MIT
+metadata:
+  pack: thinking
 ---
 
 # Learn It
+
+Ask for it in plain words ("help me learn this tool") or run it as `/learn-it` in Claude Code.
 
 Four operations for the operator who has to get good at something new without a teacher standing over them. Each one turns "I need to learn this" into a structured plan you can run today, check against later, and revise as your understanding grows.
 
@@ -18,7 +22,7 @@ The four operations answer four different questions:
 | **retain** | "How do I stop forgetting it?" | You learned something and want it to stick past next week. |
 | **test-understanding** | "Do I really get this?" | You think you understand it and want to find out where you are fooling yourself. |
 
-This is the EXTEND/THINK partner to the doing skills. Reach for it the moment you adopt a new tool, language, or AI workflow and want to compress the ramp from months to weeks.
+This is the learning partner to the skills that do the work. Reach for it the moment you adopt a new tool, language, or AI workflow and want to compress the ramp from months to weeks.
 
 **Customize freely.** Every operation ships with default counts, intervals, and prompts. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to how you actually learn. The output is yours to edit.
 
@@ -26,7 +30,7 @@ This is the EXTEND/THINK partner to the doing skills. Reach for it the moment yo
 
 ## How to invoke
 
-Parse the operation and subject from `$ARGUMENTS`. The first word selects the operation; the rest names the skill or tool.
+Parse the operation and subject from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for). The first word selects the operation; the rest names the skill or tool.
 
 - `break-it-down learning to use a video editor`
 - `practice cold outreach calls`
@@ -41,7 +45,7 @@ If no operation is named, ask which of the four fits, using the question-it-answ
 
 **Goal:** turn an intimidating skill into a short, ordered starting plan, so the first move is obvious instead of paralyzing.
 
-This operationalizes the deconstruct, select, sequence, and stake approach to fast skill acquisition: take the skill apart, keep only the few pieces that produce most of the result, put them in the order that builds on itself, then attach a real deadline so you follow through.
+This follows a four-part route to fast skill acquisition credited to Tim Ferriss (see Inspired by below). In our own words: take the skill apart, keep only the few pieces that produce most of the result, put them in the order that builds on itself, then attach a real deadline so you follow through.
 
 ### Method
 

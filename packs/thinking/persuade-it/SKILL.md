@@ -1,15 +1,19 @@
 ---
 name: persuade-it
-description: "This skill should be used when you need to say something so it lands: structure a pitch, sharpen a landing page, open a sales email, or prepare for a hard conversation. Three operations (structure-the-message, make-it-land, frame-and-influence) that turn raw points into a persuasion structure: lead with the answer, balance credibility with emotion and logic, choose the frame that changes how the same facts feel, and apply influence principles ethically. Use it to order an argument, win attention before detail, or pressure-test whether a case persuades. This is persuasion structure for any message, distinct from drafting content to a brief."
-user-invocable: true
+description: Structures a message so it lands: lead with the answer, balance credibility with emotion and logic, choose the frame that changes how the same facts feel, and apply influence principles honestly. Three operations (structure-the-message, make-it-land, frame-and-influence) that turn raw points into a persuasion structure for a pitch, landing page, sales email or hard conversation. This is persuasion structure for any message, distinct from writing the draft to a brief. Use for "structure this pitch", "why does this read flat", "how should I frame this" or "pressure-test whether this persuades".
 argument-hint: "[structure-the-message|make-it-land|frame-and-influence] [what you are trying to say]"
+license: MIT
+metadata:
+  pack: thinking
 ---
 
 # Persuade It
 
-Three operations for the operator who has to make the message land, not just send it. Each one turns a pile of points into a structure that earns attention, carries the argument, and moves the reader to act. This is the persuasion layer of the SELL/CREATE pillar.
+Ask for it in plain words ("help me structure this pitch") or run it as `/persuade-it` in Claude Code.
 
-It is distinct from content drafting. The `content-drafting` skill and the `content-writer` agent take a brief and produce a finished draft in your voice. This skill works one level up: it decides what to say first, why it should be believed, and how to frame it so it feels the way the facts deserve. Run it before drafting, or on a draft that reads flat.
+Three operations for the operator who has to make the message land, not just send it. Each one turns a pile of points into a structure that earns attention, carries the argument, and moves the reader to act. This is the persuasion layer for anything you send.
+
+It is distinct from writing the draft. The writing pack (`writing-memo`, then the writer; pack must be on) takes a brief and produces a finished draft in your voice. This skill works one level up: it decides what to say first, why it should be believed, and how to frame it so it feels the way the facts deserve. Run it before drafting, or on a draft that reads flat.
 
 The three operations answer three different questions:
 
@@ -25,7 +29,7 @@ The three operations answer three different questions:
 
 ## How to invoke
 
-Parse the operation and topic from `$ARGUMENTS`. The first word selects the operation; the rest is what you are trying to say and to whom.
+Parse the operation and topic from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for). The first word selects the operation; the rest is what you are trying to say and to whom.
 
 - `structure-the-message pitch our retainer to a prospect who thinks they can do it in-house`
 - `make-it-land the case for raising prices, going to existing clients`
@@ -43,11 +47,11 @@ If no operation is named, ask which of the three fits, using the question-it-ans
 
 1. **Name the audience and the one thing.** Who reads this, and what is the single takeaway if they remember nothing else? If you cannot state the one thing in a sentence, the message is not ready to structure.
 2. **Pick the spine.** Two defaults; choose the fit:
-   - **Answer first** (default): state the conclusion, then group the support beneath it. Each top-level reason stands on its own and is mutually distinct, so the support reads as a tidy set rather than a ramble. Operationalizes the Minto pyramid: lead with the governing thought, support it with grouped, non-overlapping reasons.
-   - **Set up the tension first:** describe the stable situation, name the complication that breaks it, pose the question that complication raises, then answer it. Operationalizes the SCQA pattern (situation, complication, question, answer). Good for a reader who does not yet feel the problem.
-3. **Group the support.** Sort every supporting point under the conclusion (answer-first) or under the answer (SCQA). Aim for a small number of groups, ideally three, because a set of three is easy to hold and hard to forget. Operationalizes the rule of three. Merge or cut until the groups are distinct and do not overlap.
+   - **Answer first** (default): state the conclusion, then group the support beneath it. Each top-level reason stands on its own and is mutually distinct, so the support reads as a tidy set rather than a ramble. This follows the pyramid structure credited to Barbara Minto (see Inspired by below).
+   - **Set up the tension first:** describe the stable situation, name the complication that breaks it, pose the question that complication raises, then answer it. Good for a reader who does not yet feel the problem.
+3. **Group the support.** Sort every supporting point under the conclusion (answer first) or under the answer (tension first). Aim for a small number of groups, ideally three, because a set of three is easy to hold and hard to forget (the rule of three). Merge or cut until the groups are distinct and do not overlap.
 4. **Order the groups.** Strongest first if attention is scarce; build-to-strongest only if the reader is already committed to reading. State which you chose and why.
-5. **Write the one-line opener.** The first sentence carries the conclusion (answer first) or the tension (SCQA). If it needs a second sentence to make sense, it is not the opener yet.
+5. **Write the one-line opener.** The first sentence carries the conclusion (answer first) or the tension (tension first). If it needs a second sentence to make sense, it is not the opener yet.
 6. **Recommend the structure.** Lay out the spine, the opener, and the ordered groups, and name the one point that does the most work.
 
 ### Structured output
@@ -57,7 +61,7 @@ If no operation is named, ask which of the three fits, using the question-it-ans
 
 **Audience:** [who reads it, and what they currently believe]
 **The one thing:** [the single takeaway in one sentence]
-**Spine:** [answer-first / SCQA]; [one line on why this spine fits]
+**Spine:** [answer first / tension first]; [one line on why this spine fits]
 **Date:** YYYY-MM-DD
 
 ## Opener (the first line)
@@ -83,7 +87,7 @@ If no operation is named, ask which of the three fits, using the question-it-ans
 
 ### Method
 
-1. **Start from why.** Before the what and the how, name the belief or purpose behind the message: why this matters, what you are really for. People connect to the reason before the offer. Operationalizes the Golden Circle: lead with the why, then the how, then the what. If the why is missing, the rest will read as features.
+1. **Start from why.** Before the what and the how, name the belief or purpose behind the message: why this matters, what you are really for. People connect to the reason before the offer. Lead with the why, then the how, then the what (the start-with-why idea credited below). If the why is missing, the rest will read as features.
 2. **Check the three legs.** A message persuades on three legs at once; operationalizes Aristotle's ethos, pathos, logos. Rate each as thin, present, or strong:
    - **Credibility (ethos):** why should this reader trust the source? Proof of standing, track record, plain honesty, named limits.
    - **Emotion (pathos):** what does the reader feel, and is it the right feeling for the action you want? Stakes, relief, belonging, urgency that is real.
@@ -132,13 +136,13 @@ If no operation is named, ask which of the three fits, using the question-it-ans
    - **Reference point:** set the fact against a comparison that makes it read fairly ("still below market," "first increase in three years").
    - **Time horizon:** near-term pain against the longer-term payoff, or the reverse.
    Pick the frame that is both honest and most fitting, and say why.
-3. **Choose influence principles that fit, honestly.** Operationalizes the six principles of influence. Select only the ones that are genuinely true here:
-   - **Reciprocity:** you gave first, so the ask is balanced, not cold.
-   - **Commitment and consistency:** tie the ask to something the reader already chose or said.
-   - **Social proof:** others like them already do this (only if real).
-   - **Authority:** relevant expertise or credentials, stated plainly.
-   - **Liking:** genuine common ground and warmth, not flattery.
-   - **Scarcity:** a real limit on time or supply (never a fake countdown).
+3. **Choose influence principles that fit, honestly.** The six levers below follow the list of influence principles credited to Robert Cialdini (see Inspired by below). Select only the ones that are genuinely true here:
+   - **Give first:** you gave something first, so the ask is balanced, not cold.
+   - **Build on their own words:** tie the ask to something the reader already chose or said.
+   - **Show what others like them do:** only if it is real.
+   - **Show relevant expertise:** credentials or track record, stated plainly.
+   - **Find real common ground:** genuine warmth, not flattery.
+   - **Name a real limit:** a true limit on time or supply (never a fake countdown).
 4. **Run the ethics guardrail.** For every frame and principle, ask: is this making a true case land, or is it a trick that props up a weak case? These tools are for the former. If the message only works through a manufactured scarcity, a fake reference point, or a borrowed authority, the case itself is the problem; fix the case, not the framing. State that any principle you keep is true as stated.
 5. **Name the one ask.** End with the single action you want the reader to take. A frame with no ask is just spin.
 6. **Recommend the frame and the principles.** State the chosen frame, the one or two true principles in play, and the ask.
@@ -186,8 +190,8 @@ Before showing the output, check:
 ## Notes
 
 - These are fast instruments. If an operation takes more than a handful of questions to set up, simplify it rather than deepen it.
-- Run this before drafting to fix the structure, then hand the result to `content-drafting` or the `content-writer` agent to produce the voiced draft. Run it on an existing draft when the draft reads flat but you cannot say why.
-- The honesty guardrail in frame-and-influence is not optional decoration. Persuasion that needs a trick is a signal the offer or argument underneath needs work; that is a `business-advisor` or `offer-builder` problem, not a wording problem.
+- Run this before drafting to fix the structure, then hand the result to `writing-memo` (writing pack, must be on) to produce the voiced draft. Run it on an existing draft when the draft reads flat but you cannot say why.
+- The honesty guardrail in frame-and-influence is not optional decoration. Persuasion that needs a trick is a signal the offer or argument underneath needs work; that is an offer problem (`offer-builder`, revenue pack, must be on) or a decision problem, not a wording problem.
 - The defaults (answer-first spine, three groups, three legs) are deliberately generic. The first time one feels wrong for your audience, that is the signal to edit it here.
 
 ## Inspired by

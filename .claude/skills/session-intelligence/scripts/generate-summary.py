@@ -56,7 +56,7 @@ def find_project_root() -> Path:
 PROJECT_DIR = find_project_root()
 SESSIONS_DIR = PROJECT_DIR / "logs" / "sessions"
 SUMMARIES_DIR = PROJECT_DIR / "knowledge" / "summaries"
-GOALS_FILE = PROJECT_DIR / "docs" / "goals.md"
+GOALS_FILE = PROJECT_DIR / "business" / "goals.md"
 
 # Configuration
 MAX_RESULT_CHARS = 500  # How much of agent results to show
@@ -379,7 +379,7 @@ def aggregate_sessions(session_files: List[Path]) -> Dict[str, Any]:
                 agg["by_agent"][agent]["tasks"].append(task_info)
 
                 # Track strategic discussions from a strategy/advisor agent
-                if agent == "business-advisor" or "advisor" in agent or "strateg" in agent:
+                if "advisor" in agent or "strateg" in agent:
                     agg["strategic_discussions"].append({
                         "description": data.get("description", ""),
                         "result": result,

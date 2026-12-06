@@ -1,15 +1,19 @@
 ---
 name: status-reporting
-description: This skill should be used when you need to produce a weekly client status report with a green/yellow/red health signal. It reads the project's tracking artifacts (STATUS.md, progress.md, PRD.md) and turns them into a concise, sendable report instead of a from-scratch write-up. Use at your weekly reporting cadence or before any client check-in.
-user-invocable: true
+description: "Produces a weekly client status report with a green/yellow/red health signal. It reads the project's tracking artifacts (STATUS.md, progress.md, PRD.md) and turns them into a concise report for you to review and send, instead of a from-scratch write-up. Use at your weekly reporting cadence, before any client check-in, or for \"write the status report for this project\"."
 argument-hint: "[project name or path under business/projects/ or business/clients/]"
+license: MIT
+metadata:
+  pack: revenue
 ---
 
 # Status Reporting
 
+Ask for it in plain words ("status report for the website project") or run it as `/status-reporting` in Claude Code.
+
 Turns the tracking artifacts you already keep into a clean, sendable weekly client report with a clear green / yellow / red health signal. The report writes itself from the project's state; you review, adjust the framing, and send.
 
-The skill reads the **3-artifact tracking convention** that this workspace uses for tracked projects (see `.claude/rules/planning-lifecycle.md`). It does not invent status; it summarizes what the artifacts already say, and flags where they are silent so you can fill the gap before a client sees it.
+The skill reads the **3-artifact tracking convention** that this workspace uses for tracked projects (see `.claude/rules/planning.md`, long form in `docs/principles/planning.md`). It does not invent status; it summarizes what the artifacts already say, and flags where they are silent so you can fill the gap before a client sees it.
 
 ---
 
@@ -29,7 +33,7 @@ Projects live under `business/projects/<project>/` or, for client engagements, `
 
 ## How to invoke
 
-Parse the project from `$ARGUMENTS` (a name or a path). Then:
+Parse the project from `$ARGUMENTS` (a name or a path; if your tool does not fill it in, use what the person asked for). Then:
 
 1. **Locate the project folder** under `business/projects/` or `business/clients/`. If you cannot find it, list what is there and ask.
 2. **Read the artifacts that exist.** Missing artifacts are normal for lighter projects; note which were absent so the report's gaps are honest rather than fabricated.

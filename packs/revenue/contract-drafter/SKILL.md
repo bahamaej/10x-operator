@@ -1,17 +1,21 @@
 ---
 name: contract-drafter
-description: "This skill should be used when you need to turn agreed terms into a draft engagement letter or simple statement of work, draft a one-sided access-release or handover-terms document (releasing admin access, transferring files to a new provider), get a first draft of a client agreement off the blank page, or check a set of terms for what is missing before a lawyer sees it. Produces a clearly-labeled DRAFT only, never legal advice, and never sends or signs anything. Every draft must be reviewed by a qualified attorney before use."
-user-invocable: true
+description: "Turns agreed terms into a draft engagement letter or simple statement of work, drafts a one-sided access-release or handover-terms document, and flags what is missing before a lawyer sees it. Produces a clearly labeled DRAFT for a lawyer's review only: not legal advice, and it never sends, files or signs anything. Use for a draft contract, an engagement letter, a statement of work, a client agreement, or handover terms."
 argument-hint: "[client name or a short description of the engagement]"
+license: MIT
+metadata:
+  pack: revenue
 ---
 
 # Contract Drafter
 
-> **THIS SKILL DOES NOT GIVE LEGAL ADVICE.** Everything it produces is a draft starting point to save you blank-page time, not a legal opinion and not a contract you should rely on. A qualified attorney must review any draft before it is sent, signed, or used. The skill is not your lawyer and must never present itself as one.
+Ask for it in plain words ("draft the agreement for...") or run it as `/contract-drafter` in Claude Code.
+
+> **THIS SKILL DOES NOT GIVE LEGAL ADVICE.** Everything it produces is a draft for a lawyer's review, a starting point to save you blank-page time, not a legal opinion and not a contract you should rely on. A qualified attorney must review any draft before it is sent, signed, or used. The skill is not your lawyer and must never present itself as one. It never sends, files, signs or submits anything; sending and signing are your steps, after a lawyer has read it.
 
 Turns terms you have already agreed with a client into a draft engagement letter or simple statement of work, and flags what looks off-standard or missing before it goes to an attorney. You supply the terms; the skill assembles them into a conservative draft and tells you where the gaps are.
 
-This sits downstream of `proposal-builder` and `negotiate-it`: once the deal is agreed, this gets the paperwork started. It does not decide terms, set prices, or replace legal review.
+This sits downstream of the proposal-builder skill (same pack) and the negotiate-it skill (thinking pack, which must be on): once the deal is agreed, this gets the paperwork started. It does not decide terms, set prices, or replace legal review.
 
 **Customize freely.** The structure below is a standard skeleton, not law for your situation. Every specific term is yours to set, and a lawyer has the final word.
 
@@ -19,10 +23,10 @@ This sits downstream of `proposal-builder` and `negotiate-it`: once the deal is 
 
 ## How to invoke
 
-Parse the engagement from `$ARGUMENTS`. It is either a client name or a short description of the work.
+Take the engagement from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for). It is either a client name or a short description of the work.
 
-- `contract-drafter mara-quist`
-- `contract-drafter the booking system build for the bakery`
+- "Draft the agreement for mara-quist"
+- "Draft the contract for the booking system build for the bakery"
 
 If no engagement is named, ask which client this is for and whether a related deal or proposal exists. Then gather the agreed terms (below) before drafting. Never fill an agreed term with a guess; an unsupplied term is a flag, not an invention.
 
@@ -30,7 +34,7 @@ If no engagement is named, ask which client this is for and whether a related de
 
 ## Inputs (the operator supplies the terms)
 
-Collect these from the operator. Optionally read the related deal at `business/crm/deals/<slug>.md` or a proposal at `business/content/` to pre-fill what is already written down, but treat the operator's stated terms as authoritative.
+Collect these from the operator. Optionally read the related deal at `business/crm/deals/<slug>.md` or a proposal in the client's folder under `business/clients/` to pre-fill what is already written down, but treat the operator's stated terms as authoritative.
 
 1. **Parties:** legal names of both sides (the operator's business entity and the client).
 2. **Scope:** what is being delivered, bounded. The clearer the scope, the fewer disputes later.
@@ -117,13 +121,13 @@ Before showing the draft, check:
 - [ ] Every missing or off-standard term from the checklist is surfaced as a visible flag, not silently dropped.
 - [ ] Nothing in the phrasing implies the draft is final, vetted, or legally sufficient.
 - [ ] The output ends with a plain reminder to get attorney review.
-- [ ] No AI clichés in the prose (delve, tapestry, realm, unleash, seamless, robust).
-- [ ] Nothing is sent or signed.
+- [ ] Plain prose, no filler or hype words.
+- [ ] Nothing is sent, filed or signed, and the output says it is for a lawyer's review.
 
 ## Notes
 
 - This is a starting draft, deliberately conservative. When in doubt about a clause, flag it for the attorney rather than writing confident language the operator might rely on.
-- A fee in a deal record or proposal is the operator's working number. Carry it into the draft as a term to confirm, never as settled legal language.
+- A fee in a deal record or proposal is the operator's working number. Carry it into the draft as a term to confirm, never as settled legal language. Any example amounts or names in a draft shown as a sample must be plainly invented and belong to an invented business.
 
 ## Honest edge
 

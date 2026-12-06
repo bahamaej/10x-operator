@@ -1,15 +1,19 @@
 ---
 name: problem-solver
-description: This skill should be used when something broke, an effort is stuck, or a result is confusing and you need to find the real cause and the next move. Four operations (diagnose, reframe, decompose, interrogate) for root-cause analysis, getting unstuck, breaking a big problem into solvable parts, and exposing hidden angles. Each produces a structured, editable output you can act on. Use it to chase a causal chain, spread causes across categories, rebuild a problem from scratch, or run a question battery.
-user-invocable: true
+description: Finds the real cause of something broken, stuck or confusing, and the next move. Four operations (diagnose, reframe, decompose, interrogate) for root-cause analysis, getting unstuck, breaking a big problem into solvable parts, and exposing hidden angles with a question battery. Each produces a structured, editable output. Use for "why did this break", "I'm stuck", "how do I attack something this big" or "what am I not seeing".
 argument-hint: "[diagnose|reframe|decompose|interrogate] [the problem]"
+license: MIT
+metadata:
+  pack: thinking
 ---
 
 # Problem Solver
 
+Ask for it in plain words ("help me find the cause of this") or run it as `/problem-solver` in Claude Code.
+
 Four thinking operations for the operator staring at something that broke, stalled, or stopped making sense. Each one turns "I'm stuck and I'm not sure why" into a structured output that names a likely cause and a concrete next move.
 
-This skill is the THINK pillar's diagnostic instrument. Its sibling, `decision-toolkit`, helps you choose between options you already have. This skill is for the step before that: figuring out what is actually wrong, or what the problem even is, so the choice you make later is the right one.
+This skill is the diagnostic instrument of the thinking pack. Its sibling, `decision-toolkit`, helps you choose between options you already have. This skill is for the step before that: figuring out what is actually wrong, or what the problem even is, so the choice you make later is the right one.
 
 The four operations answer four different questions:
 
@@ -26,7 +30,7 @@ The four operations answer four different questions:
 
 ## How to invoke
 
-Parse the operation and the problem from `$ARGUMENTS`. The first word selects the operation; the rest is the problem.
+Parse the operation and the problem from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for). The first word selects the operation; the rest is the problem.
 
 - `diagnose our trial-to-paid conversion dropped 30 percent last month`
 - `reframe` (then describe what you are stuck on when asked)

@@ -1,11 +1,15 @@
 ---
 name: bias-check
-description: "This skill should be used when you want to pressure-test your own thinking before you commit to a decision, belief, plan, or conclusion. Catches the common cognitive traps: confirmation bias (only seeing supporting evidence), sunk cost (continuing because of what you already spent), the availability trap (overweighting a vivid recent example), anchoring (an early number stuck in your head), and the halo effect (one strong trait coloring a whole judgment). Also flags fast intuitive snap calls that deserve slow scrutiny, and tests whether your mental model matches reality and whether you are learning from failures or explaining them away. Three operations (run-the-checklist, slow-it-down, check-the-map), each producing a structured, editable output you can act on. In the THINK pillar."
-user-invocable: true
+description: Pressure-tests your own thinking before you commit to a decision, belief, plan or conclusion. Catches common traps (confirmation bias, sunk cost, the availability trap, anchoring, the halo effect), flags fast snap calls that deserve slow scrutiny, and tests whether your mental model matches reality and whether you are learning from failures or explaining them away. Three operations (run-the-checklist, slow-it-down, check-the-map), each producing a structured, editable output. Use for "check my thinking", "am I biased on this", "pressure-test this call" or "what am I missing".
 argument-hint: "[run-the-checklist|slow-it-down|check-the-map] [the decision or belief]"
+license: MIT
+metadata:
+  pack: thinking
 ---
 
 # Bias Check
+
+Ask for it in plain words ("check my thinking on this") or run it as `/bias-check` in Claude Code.
 
 Three thinking operations for the operator who has to trust their own judgment but knows judgment runs on autopilot. Each one turns a quiet "I think I'm right" into a structured pass over the traps that make smart people confidently wrong, with an output you can act on and revise as you learn.
 
@@ -17,7 +21,7 @@ The three operations answer three different questions:
 | **slow-it-down** | "Is this a snap call that deserves slow scrutiny?" | Something feels obvious and fast, and the stakes are high enough that fast might be wrong. |
 | **check-the-map** | "Does my model match reality, and am I learning from failure?" | Your plan rests on a mental model, or something went wrong and you want the lesson, not an excuse. |
 
-This is the partner skill to the `business-advisor` agent. The agent spars with you live and in conversation, pushing back in real time; this skill is a checklist you run on your OWN thinking before you commit. Reach for the agent when you want an argument; reach for this skill when you want a quiet self-audit you can run in seconds.
+This is a checklist you run on your OWN thinking before you commit. When you want a live argument instead, ask your assistant to take the other side and push back in conversation; reach for this skill when you want a quiet self-audit you can run in seconds.
 
 **Customize freely.** Each operation ships with default prompts and correctives. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to the traps you personally fall into most. The output is yours to edit.
 
@@ -25,7 +29,7 @@ This is the partner skill to the `business-advisor` agent. The agent spars with 
 
 ## How to invoke
 
-Parse the operation and topic from `$ARGUMENTS`. The first word selects the operation; the rest is the decision, belief, or plan to test.
+Parse the operation and topic from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for). The first word selects the operation; the rest is the decision, belief, or plan to test.
 
 - `run-the-checklist should I keep investing in the course that is not selling`
 - `slow-it-down hiring this candidate, they remind me of my best past hire`
@@ -192,7 +196,7 @@ Before showing the output, check:
 ## Notes
 
 - These are fast self-audits. If an operation is taking more than a handful of questions to set up, simplify it rather than deepen it.
-- The instrument works on your own thinking. For a live opponent who argues back, the `business-advisor` agent is the better tool; this skill is the checklist you run alone before you commit.
+- The instrument works on your own thinking. For a live opponent who argues back, ask your assistant to take the other side; this skill is the checklist you run alone before you commit.
 - The hardest part is honesty, not method. The point of writing the lean and the easy story down is to make self-deception harder, not impossible. Treat a row that always clears as a sign to sharpen its prompt.
 - The defaults are deliberately generic. The first time a prompt feels slightly wrong for how you think, that is the signal to edit it or add your own recurring trap here.
 

@@ -1,15 +1,20 @@
 ---
 name: meeting-capture
-description: "This skill should be used when processing meeting notes, synthesizing conversations, or extracting actionable intelligence from calls. Structures insights across three lenses: Technical, Process, and Organizational."
+description: "Processes meeting notes or a transcript file you provide and structures the insights across three lenses: Technical, Process, and Organizational. Use for \"process these meeting notes\", \"summarize this discovery call\", \"capture this call\", or when preparing intelligence for a proposal."
+license: MIT
+metadata:
+  pack: revenue
 ---
 
 # Meeting Capture
+
+Ask for it in plain words ("capture this call") or run it as `/meeting-capture` in Claude Code.
 
 Processes and synthesizes meeting notes using a three-lens capture approach. Transforms raw conversation notes into structured, actionable intelligence for proposals and follow-up.
 
 ## When to Use
 
-This skill should be used when:
+Use this skill when:
 - Processing notes after a meeting
 - Synthesizing insights from a discovery call
 - User asks to "summarize" or "process" meeting notes
@@ -70,10 +75,10 @@ Before processing, load:
 - `references/three-lens-capture.md` - Complete method with capture template
 
 ### 1. Gather Raw Notes
-Accept meeting notes in any format:
+The kit does not record calls or pull transcripts from a recording service. The input is notes or a transcript that you provide, as a file in your workspace or pasted in. Accept meeting notes in any format:
 - Bullet points
 - Transcript excerpts
-- Audio summary
+- A summary you wrote or got from your own recording tool
 - Quick shorthand
 
 ### 2. Extract Three Lenses

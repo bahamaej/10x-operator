@@ -1,11 +1,15 @@
 ---
 name: decision-toolkit
-description: This skill should be used when you need to make a hard call, rank competing work, stress-test a plan before committing, or audit where your time is actually going. Four operations (decide, prioritize, premortem, focus-audit), each producing a structured, editable output you can act on.
-user-invocable: true
+description: Four worksheets for making the call yourself: decide (weighted scoring of options), prioritize (rank competing work), premortem (imagine the plan failed, then work backward to why) and focus-audit (compare where your time went with where it should go). Each produces a structured, editable output you can act on. Use for "help me decide", "what should I do first", "stress-test this plan before I commit" or "where is my time actually going".
 argument-hint: "[decide|prioritize|premortem|focus-audit] [topic]"
+license: MIT
+metadata:
+  pack: thinking
 ---
 
 # Decision Toolkit
+
+Ask for it in plain words ("help me decide between these two") or run it as `/decision-toolkit` in Claude Code.
 
 Four thinking operations for the operator who has to make the call themselves. Each one turns a fuzzy "I'm not sure what to do" into a structured output you can act on, defend later, and revise as you learn.
 
@@ -18,7 +22,7 @@ The four operations answer four different questions:
 | **premortem** | "What will I wish I had known?" | You are about to commit to a plan and want to catch failure early. |
 | **focus-audit** | "Is my time going where it should?" | You feel busy but unsure the busyness is the right busyness. |
 
-This is the partner skill to the `business-advisor` agent. The agent spars with you live and in conversation; this skill gives you the structured, repeatable instruments. Reach for the agent when you want a back-and-forth; reach for this skill when you want a worksheet.
+This skill is a set of tools you work through yourself in the session, as a worksheet. For an outside read on one decision from a fresh context, use `strategy-read` (planning pack, must be on).
 
 **Customize freely.** Every operation ships with default criteria and weights. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to how you actually think. The output is yours to edit.
 
@@ -26,7 +30,7 @@ This is the partner skill to the `business-advisor` agent. The agent spars with 
 
 ## How to invoke
 
-Parse the operation and topic from `$ARGUMENTS`. The first word selects the operation; the rest is the topic.
+Parse the operation and topic from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for). The first word selects the operation; the rest is the topic.
 
 - `decide should I take on the retainer client or keep chasing project work`
 - `prioritize` (then list the items when asked)
@@ -230,7 +234,7 @@ Before showing the output, check:
 ## Notes
 
 - These are fast instruments. If an operation is taking more than a handful of questions to set up, simplify it rather than deepen it.
-- For a live, conversational version of decide and premortem, the `business-advisor` agent is the better tool. This skill is for when you want the worksheet.
+- For a live back-and-forth on decide or premortem, just talk it through with your assistant. For an outside read from a fresh context, use `strategy-read` (planning pack, must be on). This skill is for when you want the worksheet.
 - The defaults are deliberately generic. The first time an operation feels slightly wrong for how you think, that is the signal to edit its criteria or lens here.
 
 ## Inspired by

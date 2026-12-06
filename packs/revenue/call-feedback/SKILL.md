@@ -1,17 +1,21 @@
 ---
 name: call-feedback
-description: "This skill should be used after a sales, discovery, or scoping call to turn a transcript or notes into honest coaching: a per-criterion read of how the call went, the questions and signals that got missed, the objection that got fumbled with a stronger line for next time, and the one highest-leverage change to make on the next call."
+description: "Turns a sales, discovery or scoping call transcript or notes into honest coaching: a per-criterion read of how the call went, the questions and signals that got missed, the objection that got fumbled with a stronger line for next time, and the one highest-leverage change for the next call. Use after a call, or when asked to review a call, debrief a call, or coach me on this call."
 argument-hint: "[paste the transcript or notes, or point to a file; optionally name the related deal]"
-user-invocable: true
+license: MIT
+metadata:
+  pack: revenue
 ---
 
 # Call Feedback
+
+Ask for it in plain words ("give me feedback on this call") or run it as `/call-feedback` in Claude Code.
 
 A self-review instrument for the operator who runs their own sales calls and has no one to debrief with. Paste in the transcript (or your notes from memory) and this turns the raw call into coaching: where it went well, where it leaked, the objection you could have handled better, and the single change worth carrying into the next one.
 
 The skill ships the **shape** of a discovery-call rubric, not the verdict. Every criterion below is a starting point marked `[CUSTOMIZE]`. The first time a score feels wrong for how you sell, that is the signal to edit the rubric here so it matches your actual playbook.
 
-This is the call-debrief partner to the `business-advisor` agent. The agent spars with you live before a call; this skill reviews the call after it happened and gives you a worksheet you can act on.
+This reviews the call after it happened and gives you a worksheet you can act on. For a rehearsal before the next call, ask the assistant to play the prospect and practice the stronger line out loud.
 
 ---
 
@@ -19,9 +23,9 @@ This is the call-debrief partner to the `business-advisor` agent. The agent spar
 
 The operator pastes a call transcript or notes, or points to a file. Optionally they name the related deal (so coaching points can land in `business/crm/deals/`) and hand over their own call rubric.
 
-- `call-feedback` then paste the transcript when asked
-- `call-feedback here are my notes from the discovery call with the bakery owner`
-- `call-feedback review business/crm/deals/2026-06-14_acme.md and the transcript below`
+- "Give me call feedback" then paste the transcript when asked
+- "Call feedback: here are my notes from the discovery call with the bakery owner"
+- "Call feedback: review business/crm/deals/2026-06-14_acme.md and the transcript below"
 
 If only thin notes are available, work with them; say up front that a fuller transcript yields sharper coaching. If the operator supplied their own rubric, use it in place of the default below and say so. Do not over-interview; this is a fast debrief, not a fresh discovery.
 
@@ -145,7 +149,7 @@ Weights run 1 (minor) to 5 (decisive). The defaults say diagnosing first and set
 
 ## Output: append to the deal
 
-If a related deal was named, offer to append the key coaching points and the agreed next step to that deal's touch log. Update `business/crm/deals/YYYY-MM-DD_<slug>.md` (the deal record built from `templates/crm-deal.md`): add a dated bullet to the **Touch log** summarizing the call and the next step, and set `next_step` / `next_step_date` to whatever was agreed on the call. If no deal exists yet for this contact, offer to create one at `business/crm/deals/YYYY-MM-DD_<slug>.md` instead. Keep it as an offer; do not write without confirmation.
+If a related deal was named, offer to append the key coaching points and the agreed next step to that deal's touch log. Update `business/crm/deals/YYYY-MM-DD_<slug>.md` (the deal record built from `templates/crm-deal.md`; the open deals are listed in `business/crm/pipeline.md`): add a dated bullet to the **Touch log** summarizing the call and the next step, and set `next_step` / `next_step_date` to whatever was agreed on the call. If no deal exists yet for this contact, offer to create one at `business/crm/deals/YYYY-MM-DD_<slug>.md` instead. Keep it as an offer; do not write without confirmation.
 
 Any follow-up message that comes out of the call (a recap email, a next-step note to the prospect) is produced as a DRAFT for your review and is never sent. The skill writes records and drafts; it does not contact anyone.
 
@@ -160,11 +164,11 @@ Before showing the output, check:
 - [ ] The output ends in one concrete behavior change, not a list of resolutions.
 - [ ] The stronger objection line is in the operator's voice, with offer-specifics left as `[CUSTOMIZE]`.
 - [ ] No real third-party names are exposed beyond what the operator already supplied; no other operator's calls enter the review.
-- [ ] No AI cliches in the prose (delve, tapestry, realm, unleash, seamless, robust, leverage).
+- [ ] Plain prose, no filler or hype words.
 
 ## Honest edge
 
-A transcript self-review is good at surfacing patterns: the question you keep forgetting to ask, the objection that keeps winning, the next step you keep leaving vague. What it cannot do is build the skill. Reading about a stronger objection line is not the same as delivering it under pressure, and a worksheet cannot give you the live reps that actually move you from knowing to doing. Use this to spot the pattern; get the reps from real calls, and get a second read from a coach or a peer group who can hear what a transcript flattens. For a live rehearsal before the next call, the `business-advisor` agent is the better tool than this after-the-fact worksheet.
+A transcript self-review is good at surfacing patterns: the question you keep forgetting to ask, the objection that keeps winning, the next step you keep leaving vague. What it cannot do is build the skill. Reading about a stronger objection line is not the same as delivering it under pressure, and a worksheet cannot give you the live reps that actually move you from knowing to doing. Use this to spot the pattern; get the reps from real calls, and get a second read from a coach or a peer group who can hear what a transcript flattens. For a live rehearsal before the next call, ask the assistant to play the prospect; that is better practice than this after-the-fact worksheet.
 
 ## Inspired by
 

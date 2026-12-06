@@ -25,11 +25,11 @@ These are always available. A skill is a folder with a `SKILL.md` that holds the
 | `positioning` | Re-runnable builder that interviews you and writes a crisp positioning statement plus a few usable variants to business/positioning.md. |
 | `prime` | Loads working context at the start of a session or when switching focus, reading the same files the session-start hook reads (profile, memory index, newest handoff, git state) plus focus-specific... |
 | `remember` | Saves something the person wants kept into this project's own files, in the one place it belongs, and says exactly what was written where. |
-| `security-baseline` | Security baseline for all agents in this workspace. |
-| `session-handoff` | This skill should be used when creating handoff documents for session state transfer, saving work context before pausing, resuming from a previous handoff, or when context window is approaching... |
-| `session-intelligence` | This skill should be used when generating session summaries, reviewing work history, mining content from activity, or preparing for daily/weekly reviews. |
+| `security-baseline` | Security baseline for every agent and script in this workspace: prompt injection defense, how scripts hand outside text to an AI tool, data handling rules and trust levels for outside content. |
+| `session-handoff` | Creates and resumes session handoff documents that carry work context across a pause, a session boundary or a full context window, saved in knowledge/handoffs/. |
+| `session-intelligence` | Turns Claude Code session logs into daily, weekly, project or single-session summaries of what was worked on, what changed, where errors and stalls showed up, and how activity lines up with goals. |
 | `setup` | The first hour on a fresh copy. Places the person on the four levels of AI use, interviews them for their business profile, voice and contact details, offers the packs that fit what they said, then... |
-| `technical-research` | This skill should be used when researching GitHub repositories, technical documentation, libraries, APIs, or evaluating technical solutions before implementation. |
+| `technical-research` | Researches and evaluates a GitHub repository, library, API, tool server, plugin or technical approach before it is adopted, covering security, license, maintenance health, fit with your setup and... |
 
 ## Packs (4)
 
@@ -56,7 +56,7 @@ Agents this pack brings:
 |---|---|
 | `packet-builder` | Builds one step of a plan from a written packet that has everything decided. |
 
-### revenue (14 skills)
+### revenue (13 skills)
 
 Find, qualify and win customers, then deliver and bill: offers, lead scoring, proposals, follow-ups, meetings, status reports, invoices.
 
@@ -65,20 +65,19 @@ Find, qualify and win customers, then deliver and bill: offers, lead scoring, pr
 
 | Skill | What it does and when |
 |---|---|
-| `call-feedback` | This skill should be used after a sales, discovery, or scoping call to turn a transcript or notes into honest coaching: a per-criterion read of how the call went, the questions and signals that got... |
-| `cold-outreach` | This skill should be used when you need to reach a prospect you have no prior relationship with: a first cold email, a Facebook or WhatsApp message to a business that does not know you yet, or a... |
-| `contract-drafter` | This skill should be used when you need to turn agreed terms into a draft engagement letter or simple statement of work, draft a one-sided access-release or handover-terms document (releasing admin... |
-| `follow-up-writer` | This skill should be used when a deal has gone quiet and you need follow-up touches that each add something instead of just checking in. |
-| `generate-invoice` | This skill should be used when you need to turn an agreed engagement into a clean, branded sales or VAT invoice: bill a deposit or an installment, send a client an invoice for work already agreed, or... |
-| `lead-qualification` | This skill should be used when an inbound lead arrives and you want to qualify it fast and route it: organize what is known from the message, score fit with the existing lead-scoring matrix, then... |
-| `lead-scoring` | This skill should be used when you need to triage inbound inquiries or leads, decide which to chase and which to decline, or build a repeatable scoring matrix so the call is consistent instead of... |
+| `call-feedback` | Turns a sales, discovery or scoping call transcript or notes into honest coaching: a per-criterion read of how the call went, the questions and signals that got missed, the objection that got fumbled... |
+| `cold-outreach` | Drafts a first cold email, a Facebook or WhatsApp message, or a short multi-touch sequence for a prospect who does not know you yet, in your voice, anchored on something real about them, with a soft... |
+| `contract-drafter` | Turns agreed terms into a draft engagement letter or simple statement of work, drafts a one-sided access-release or handover-terms document, and flags what is missing before a lawyer sees it. |
+| `follow-up-writer` | Drafts a short follow-up sequence for a deal that has gone quiet, where each touch adds something (a resource, an insight, a specific question, an honest deadline) instead of just checking in. |
+| `generate-invoice` | Turns an agreed engagement into a clean, branded sales or VAT invoice: bills a deposit or an installment, fills your invoice template from your billing details and the figures you supply, computes... |
+| `lead-qualification` | Qualifies an inbound lead fast and routes it: organizes what is known from the message, scores fit with the lead-scoring matrix, then drafts either a short value-add reply with a booking prompt (if... |
+| `lead-scoring` | Scores an inbound inquiry or lead against a weighted matrix and gives a chase, nurture or decline verdict, plus a self-calibration exercise that tunes the matrix to your real outcomes. |
 | `meeting-actions` | Turns a meeting capture, transcript file or notes file into tracked action items, each with an owner and due date, routed to the right deal, project, or client record. |
 | `meeting-capture` | Processes meeting notes or a transcript file you provide and structures the insights across three lenses: Technical, Process, and Organizational. |
-| `offer-builder` | This skill should be used when you need to turn what you do into an offer people actually want to buy, sharpen who an offer is for, uncover the real job a customer is hiring you for, translate... |
-| `pipeline-review` | This skill should be used when you want to keep the deal pipeline clean and surface what needs attention: scan the open deals, flag stale ones, deals with no next step, deals past their next-step... |
-| `proposal-builder` | This skill should be used when you need to turn a deal's context into a first-draft proposal, write a proposal for a prospect you have been talking to, or get a blank-page proposal started from your... |
-| `request-from-backend` | This skill should be used when a request needs a standing data backend this file-based OS does not run locally: a database, web crawlers, lead scoring, enrichment, or external API keys. |
-| `status-reporting` | This skill should be used when you need to produce a weekly client status report with a green/yellow/red health signal. |
+| `offer-builder` | Turns what you do into an offer people actually want to buy: sharpens who an offer is for, uncovers the real job a customer is hiring you for, translates features into benefits, pressure-tests the... |
+| `pipeline-review` | Keeps the deal pipeline clean and surfaces what needs attention: scans the open deals, flags stale ones, deals with no next step, deals past their next-step date, and skipped stages, surfaces a... |
+| `proposal-builder` | Turns a deal's context into a first-draft proposal: reads the deal record and your business context, then drafts a proposal you edit instead of starting from nothing. |
+| `status-reporting` | Produces a weekly client status report with a green/yellow/red health signal. |
 
 ### thinking (9 skills)
 
@@ -89,15 +88,15 @@ Structured ways to think a problem through: decisions, bias checks, systems, foc
 
 | Skill | What it does and when |
 |---|---|
-| `bias-check` | This skill should be used when you want to pressure-test your own thinking before you commit to a decision, belief, plan, or conclusion. |
-| `decision-toolkit` | This skill should be used when you need to make a hard call, rank competing work, stress-test a plan before committing, or audit where your time is actually going. |
-| `focus-system` | This skill should be used when you need to design how you work so the important things actually get done. |
-| `learn-it` | This skill should be used when you need to learn a new skill, tool, software, language, or AI workflow fast and actually retain it. |
-| `negotiate-it` | This skill should be used when you need to prepare for a negotiation, work out your walk-away number, size up the other side's limits, find the zone where a deal can actually happen, or plan where to... |
-| `persuade-it` | This skill should be used when you need to say something so it lands: structure a pitch, sharpen a landing page, open a sales email, or prepare for a hard conversation. |
-| `problem-solver` | This skill should be used when something broke, an effort is stuck, or a result is confusing and you need to find the real cause and the next move. |
-| `systems-thinker` | This skill should be used when the same problem keeps coming back and you want to stop firefighting and fix the system that produces it. |
-| `validate-it` | This skill should be used when you need to test the riskiest assumption behind an idea before you build it or spend real money, design the cheapest possible experiment, run a build-measure-learn... |
+| `bias-check` | Pressure-tests your own thinking before you commit to a decision, belief, plan or conclusion. |
+| `decision-toolkit` | Four worksheets for making the call yourself: decide (weighted scoring of options), prioritize (rank competing work), premortem (imagine the plan failed, then work backward to why) and focus-audit... |
+| `focus-system` | Designs how you work so the important things actually get done. |
+| `learn-it` | Helps you learn a new skill, tool, software, language or AI workflow fast and keep it. |
+| `negotiate-it` | Prepares you for a negotiation before you say a word. |
+| `persuade-it` | Structures a message so it lands: lead with the answer, balance credibility with emotion and logic, choose the frame that changes how the same facts feel, and apply influence principles honestly. |
+| `problem-solver` | Finds the real cause of something broken, stuck or confusing, and the next move. |
+| `systems-thinker` | Fixes the system behind a problem that keeps coming back, instead of firefighting each instance. |
+| `validate-it` | Tests the riskiest assumption behind an idea before you build it or spend real money. |
 
 ### writing (3 skills)
 

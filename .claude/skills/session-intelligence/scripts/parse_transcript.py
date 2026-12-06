@@ -393,7 +393,7 @@ def _has_unnegated_hang(text: str) -> bool:
 # do NOT match. Normal forward iteration ("can you also...", "next let's...",
 # "now add...") does NOT fire. error_class for ALL of these is "user_rework".
 USER_FRICTION_PATTERNS: List[Tuple[re.Pattern, str]] = [
-    (re.compile(r"\bno[,\s\-–—]+(?:i\s+)?meant\b", re.IGNORECASE), "no-i-meant"),
+    (re.compile(r"\bno[,\s\-\u2013\u2014]+(?:i\s+)?meant\b", re.IGNORECASE), "no-i-meant"),
     (re.compile(r"\bthat'?s\s+(?:wrong|not\s+right|incorrect|not\s+what)\b", re.IGNORECASE), "thats-wrong"),
     (re.compile(r"\bthat\s+is\s+(?:wrong|not\s+right|incorrect|not\s+what)\b", re.IGNORECASE), "thats-wrong"),
     (re.compile(r"\bnot\s+what\s+i\s+(?:asked|wanted|meant|said)\b", re.IGNORECASE), "not-what-i-asked"),
@@ -402,8 +402,8 @@ USER_FRICTION_PATTERNS: List[Tuple[re.Pattern, str]] = [
     (re.compile(r"(?:^|[.!?]\s+)incorrect\b", re.IGNORECASE | re.MULTILINE), "flagged-incorrect"),
     (re.compile(r"(?:^|[.!?\n]\s*)actually[,\s]", re.IGNORECASE), "actually-correction"),
     (re.compile(r"(?:^|[.!?\n]\s*)i\s+said\b", re.IGNORECASE), "i-said-reassert"),
-    (re.compile(r"(?:^|[.!?\n]\s*)stop[,\s\-–—]", re.IGNORECASE), "stop-redirect"),
-    (re.compile(r"(?:^|[.!?\n]\s*)no[,.\s\-–—]", re.IGNORECASE), "no-reversal"),
+    (re.compile(r"(?:^|[.!?\n]\s*)stop[,\s\-\u2013\u2014]", re.IGNORECASE), "stop-redirect"),
+    (re.compile(r"(?:^|[.!?\n]\s*)no[,.\s\-\u2013\u2014]", re.IGNORECASE), "no-reversal"),
     (re.compile(r"\b(?:redo|re-do)\b", re.IGNORECASE), "redo-request"),
     (re.compile(r"\b(?:revert|roll\s+back|rollback)\b", re.IGNORECASE), "revert-request"),
     (re.compile(r"\bundo\b", re.IGNORECASE), "undo-request"),

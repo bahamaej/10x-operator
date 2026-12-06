@@ -20,6 +20,8 @@ Usage:
 Output: knowledge/handoffs/YYYY-MM-DD-HHMMSS-<slug>.md
 """
 
+from __future__ import annotations
+
 import argparse
 import json
 import os

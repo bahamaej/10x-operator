@@ -1,26 +1,30 @@
 ---
 name: pipeline-review
-description: "This skill should be used when you want to keep the deal pipeline clean and surface what needs attention: scan the open deals, flag stale ones, deals with no next step, deals past their next-step date, and skipped stages, surface a couple of pipeline insights like a stage bottleneck or concentration risk, propose a specific next action per flagged deal, and offer to write the updates back to the pipeline board and the affected deal records."
+description: "Keeps the deal pipeline clean and surfaces what needs attention: scans the open deals, flags stale ones, deals with no next step, deals past their next-step date, and skipped stages, surfaces a couple of pipeline insights like a stage bottleneck or concentration risk, proposes a specific next action per flagged deal, and offers to write the updates back to the pipeline board and the affected deal records. Use for \"review my pipeline\", \"what deals need attention\", or a weekly pipeline check."
 argument-hint: "[optional: a staleness threshold in days, e.g. 14]"
-user-invocable: true
+license: MIT
+metadata:
+  pack: revenue
 ---
 
 # Pipeline Review
+
+Ask for it in plain words ("review my pipeline") or run it as `/pipeline-review` in Claude Code.
 
 A hygiene pass over the file-based CRM. It reads every open deal, flags the ones that have gone quiet or lost their next step, surfaces a couple of patterns across the whole pipeline, and proposes a specific action for each thing it flags, so a pile of deal files turns into a short list of what to actually do today.
 
 The skill ships the **mechanics** of the review, not a judgment about which deals matter. It can tell you a deal has not been touched in three weeks and has no next step; it cannot tell you whether that deal is worth chasing. That call stays yours. The thresholds below are starting points marked `[CUSTOMIZE]`.
 
-This pairs with `lead-qualification` (which feeds new deals in) and the `business-advisor` agent (for deciding how hard to push a specific deal). Reach for this skill on a weekly cadence, or whenever the pipeline feels foggy.
+This pairs with `lead-qualification` (which feeds new deals in) and `strategy-read` (planning pack, which must be on; for deciding how hard to push a specific deal). Reach for this skill on a weekly cadence, or whenever the pipeline feels foggy.
 
 ---
 
 ## How to invoke
 
-The skill reads the deal records in `business/crm/deals/` and the board at `business/crm/pipeline.md`. The operator may pass a staleness threshold in days; otherwise the default below applies.
+The skill reads the deal records in `business/crm/deals/` and the board at `business/crm/pipeline.md`. The operator may pass a staleness threshold in days (from `$ARGUMENTS`; if your tool does not fill it in, use what the person asked for); otherwise the default below applies.
 
-- `pipeline-review`
-- `pipeline-review 21` (treat 21 days of no touch as stale)
+- "review my pipeline"
+- "review my pipeline, treat 21 days as stale" (treat 21 days of no touch as stale)
 
 First, read every open deal file and the pipeline board. Use today's date to compute staleness and overdue flags. Treat the deal files as the source of truth where they and the board disagree, and note the disagreement.
 
@@ -123,7 +127,7 @@ Pick the one or two that the current pipeline actually shows; do not force all o
 Offer to write the review's conclusions back into the CRM:
 
 - **Update `business/crm/pipeline.md`:** correct any stage or next-step rows that drifted from the deal files, and refresh the `Next step` / `Due` columns for flagged deals to the proposed actions.
-- **Update the affected deal records** at `business/crm/deals/YYYY-MM-DD_<slug>.md`: set `next_step` and `next_step_date` to the proposed action, and add a dated **Touch log** bullet noting the review and what changed. For a deal being retired, set `stage: lost`. **Never advance a deal to `won`** during a review — `won` is a closed-won and only the operator confirms a client actually agreed; a sent proposal or an awaited reply is still an open deal.
+- **Update the affected deal records** at `business/crm/deals/YYYY-MM-DD_<slug>.md`: set `next_step` and `next_step_date` to the proposed action, and add a dated **Touch log** bullet noting the review and what changed. For a deal being retired, set `stage: lost`. **Never advance a deal to `won`** during a review: `won` is a closed-won and only the operator confirms a client actually agreed; a sent proposal or an awaited reply is still an open deal.
 
 Keep it as an offer; do not write without confirmation, and update only the fields the review actually changed rather than rewriting whole records. Any re-touch message the review suggests is produced as a DRAFT for the operator to review and is never sent; this skill updates records and proposes actions, it does not contact anyone.
 
@@ -143,7 +147,7 @@ Before showing the output, check:
 
 ## Honest edge
 
-This review is good at the mechanics: it will reliably catch the deal nobody touched, the next step that went missing, the action whose date slipped past. What it cannot judge is which deals genuinely matter and how hard to push each one. A deal that looks stale by the calendar might be exactly right to let sit; a fresh deal with every field filled might be going nowhere. The flags tell you where to look; the call on what to do with your limited time is yours, and for a specific deal you are unsure about, the `business-advisor` agent is the better place to think it through than a hygiene scan.
+This review is good at the mechanics: it will reliably catch the deal nobody touched, the next step that went missing, the action whose date slipped past. What it cannot judge is which deals genuinely matter and how hard to push each one. A deal that looks stale by the calendar might be exactly right to let sit; a fresh deal with every field filled might be going nowhere. The flags tell you where to look; the call on what to do with your limited time is yours, and for a specific deal you are unsure about, the `strategy-read` skill (planning pack) is the better place to think it through than a hygiene scan.
 
 ## Inspired by
 

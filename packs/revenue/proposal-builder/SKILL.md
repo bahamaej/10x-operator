@@ -1,15 +1,19 @@
 ---
 name: proposal-builder
-description: "This skill should be used when you need to turn a deal's context into a first-draft proposal, write a proposal for a prospect you have been talking to, or get a blank-page proposal started from your notes. Reads the deal record and your business context, then drafts a proposal you edit instead of starting from nothing. Produces a DRAFT for your review and never sends anything. In the SELL pillar."
-user-invocable: true
+description: "Turns a deal's context into a first-draft proposal: reads the deal record and your business context, then drafts a proposal you edit instead of starting from nothing. Produces a DRAFT for your review, leaves every price for you to set, and never sends anything. Use for \"write a proposal for this prospect\", \"draft the proposal\", or to get a blank-page proposal started from your notes."
 argument-hint: "[deal slug or a short description of the prospect]"
+license: MIT
+metadata:
+  pack: revenue
 ---
 
 # Proposal Builder
 
+Ask for it in plain words ("draft a proposal for this deal") or run it as `/proposal-builder` in Claude Code.
+
 Turns what you already know about a deal into a first-draft proposal, so you spend your time editing and sharpening instead of staring at a blank page. The draft leads with the prospect's situation and the problem you have diagnosed, because a proposal that proves you understand the problem earns the right to propose a solution. Money stays a placeholder you fill in; the skill never invents a price.
 
-This is the partner skill to the `content-writer` agent and the `business-advisor` agent, and it sits downstream of `offer-builder`. Those shape the offer and spar with you live; this skill assembles the proposal document from the deal context. Reach for it once a deal is real enough to put something in writing.
+This sits downstream of `offer-builder`, which shapes the offer; this skill assembles the proposal document from the deal context. For the wording of the prose itself, the writing pack (`writing-memo` builds the brief, `writing-standards` is the page the writer reads, `content-authenticity` is the check before anything ships) applies; that pack must be on. Reach for it once a deal is real enough to put something in writing.
 
 **Customize freely.** The section order below is a sensible default, not law. The `[CUSTOMIZE]` markers show where the words and numbers are yours. The output is a draft to edit.
 
@@ -17,10 +21,10 @@ This is the partner skill to the `content-writer` agent and the `business-adviso
 
 ## How to invoke
 
-Parse the deal from `$ARGUMENTS`. It is either a deal slug under `business/crm/deals/` or a short description of the prospect.
+Parse the deal from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for). It is either a deal slug under `business/crm/deals/` or a short description of the prospect.
 
-- `proposal-builder 2026-06-11_mara-quist`
-- `proposal-builder the bakery that wants a booking system` (then point me at notes when asked)
+- "draft a proposal for the deal 2026-06-11_example-bakery"
+- "draft a proposal for the bakery that wants a booking system" (then point me at notes when asked)
 
 If no deal is named, ask which deal or prospect this is for, and whether a deal record or call notes exist. If neither exists, gather the minimum by hand: who they are, the problem in their words, and what they asked for. Do not over-interview; a first draft from thin context is still a head start.
 
@@ -31,9 +35,9 @@ If no deal is named, ask which deal or prospect this is for, and whether a deal 
 Pull context from these, in order. Read the ones present; note the ones missing rather than inventing their content.
 
 1. **The deal record** at `business/crm/deals/<slug>.md` (situation, touch log, value estimate, next step), and any call or meeting notes the operator points at.
-2. **`business/customer-profile.md`** if present, for who the work is for and the job they are hiring you to do. (Built by `/customer-profile`.)
-3. **`business/positioning.md`** if present, for how you describe what you do, so the proposal speaks in one consistent line. (Built by `/positioning`.)
-4. **`business/brand/voice.md`** for tone, signature patterns, and any punctuation rules. The proposal sounds like the operator, not like generic AI. If it is empty or missing, ask the operator to fill it in or run `/setup`; do not improvise a voice.
+2. **`business/customer-profile.md`** if present, for who the work is for and the job they are hiring you to do. (Built by the customer-profile skill, `/customer-profile` in Claude Code.)
+3. **`business/positioning.md`** if present, for how you describe what you do, so the proposal speaks in one consistent line. (Built by the positioning skill, `/positioning` in Claude Code.)
+4. **`business/brand/voice.md`** for tone, signature patterns, and any punctuation rules. The proposal sounds like the operator, not like generic AI. If it is empty or missing, ask the operator to fill it in or run the setup skill (`/setup` in Claude Code); do not improvise a voice.
 5. **A shaped offer from `offer-builder`**, if one exists at `business/content/YYYY-MM-DD_offer_<slug>.md` or `business/projects/<project>/offer.md`. Use its features-to-benefits and value framing rather than re-deriving them.
 6. **The closest past win**, if `business/clients/` holds a comparable engagement. Pull one specific, true result to reference. If none exists, omit the reference rather than fabricating one.
 7. **`business/brand/contact.md`** for any contact detail the proposal needs (email, phone, booking link, sign-off name). Use only what is filled in there. If a detail is still a `[CUSTOMIZE]` placeholder or the file is missing, leave a clearly-marked blank (`[your email]`, `[your name]`) and tell the operator to fill it. Never invent a contact detail or borrow one from the environment (login, machine user, a name in a file path).
@@ -46,7 +50,7 @@ Pull context from these, in order. Read the ones present; note the ones missing 
 1. **Restate the situation and the diagnosed problem first.** Open in the prospect's world: what they are dealing with and the underlying problem you have identified, in their language pulled from the deal notes. This section proves understanding before anything is proposed. If the notes are thin, say what you know and mark what still needs confirming; never invent a pain they did not name.
 2. **Scope the work and name the deliverables.** What you will do and what they receive, concrete and bounded. State what is out of scope as clearly as what is in, so the proposal sets expectations instead of leaving them open.
 3. **Lay out the approach and timeline.** The path from here to done, in phases or milestones a non-expert can follow. Keep dates and durations as `[CUSTOMIZE]` unless the operator has given real ones; do not guess a timeline.
-4. **Mark the investment as a placeholder, and offer tiers if a ladder exists.** The price section is `[CUSTOMIZE]` the operator fills in. NEVER invent a number, a range, or a payment schedule. If a shaped offer or the deal record carries a value estimate, surface it as a starting point the operator confirms, clearly labeled as their figure to set, not a quote. If a tier ladder exists at `business/offers/tiers.md`, build the proposal's Tier options from it, adapting each tier's contents to this deal's diagnosed needs and presenting to anchor on the middle tier; tier prices stay `[CUSTOMIZE]` or operator figures. If no ladder exists, omit the Tier options section.
+4. **Mark the investment as a placeholder, and offer tiers if a ladder exists.** The price section is `[CUSTOMIZE]` the operator fills in. NEVER invent a number, a range, or a payment schedule. The skill helps the operator set their own price; it does not set it. Any example amount used to show the format must be plainly invented, for an invented business, and never resemble a real firm's price list. If a shaped offer or the deal record carries a value estimate, surface it as a starting point the operator confirms, clearly labeled as their figure to set, not a quote. If a tier ladder exists at `business/offers/tiers.md`, build the proposal's Tier options from it, adapting each tier's contents to this deal's diagnosed needs and presenting to anchor on the middle tier; tier prices stay `[CUSTOMIZE]` or operator figures. If no ladder exists, omit the Tier options section.
 5. **Pull the operator's voice through.** Apply `business/brand/voice.md` to every line: tone, sentence length, words to use and avoid, punctuation policy. A proposal that reads like a template loses the trust the diagnosis just earned.
 6. **Reference a comparable past win, if one is real.** One specific result from a similar past engagement, true and verifiable, placed where it backs the approach. If there is no comparable win, leave it out.
 7. **End with one clear next step.** A single, concrete action that moves the deal forward (a call to confirm scope, a date to start, a sign-off). One next step beats a menu of options.
@@ -121,7 +125,7 @@ Before showing the draft, check:
 
 ## Honest edge
 
-This skill gets a proposal off the blank page using the context you already have. What it cannot settle for you: the actual price, the terms, and the negotiation. Those depend on your read of the prospect, your costs, and your appetite for the deal, and no single pass from notes can decide them well. Shape the underlying offer with `offer-builder` before you draft, and work the price and pushback with `negotiate-it`. For the judgment calls in between, the operator community is the better room than one more pass here.
+This skill gets a proposal off the blank page using the context you already have. What it cannot settle for you: the actual price, the terms, and the negotiation. Those depend on your read of the prospect, your costs, and your appetite for the deal, and no single pass from notes can decide them well. Shape the underlying offer with `offer-builder` before you draft, and work the price and pushback with `negotiate-it` (thinking pack, which must be on). For the judgment calls in between, the community (see `docs/going-further.md`) is the better room than one more pass here.
 
 ## Inspired by
 

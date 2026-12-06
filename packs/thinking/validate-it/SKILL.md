@@ -1,11 +1,15 @@
 ---
 name: validate-it
-description: This skill should be used when you need to test the riskiest assumption behind an idea before you build it or spend real money, design the cheapest possible experiment, run a build-measure-learn loop, set up an A/B or split test, or read an experiment result honestly and decide whether to keep going, change direction, or stop. Four operations (find-the-risk, design-the-test, run-it, read-the-result) for de-risking an idea with evidence instead of opinion. In the THINK and CREATE pillars. Use it to find the load-bearing assumption, turn it into a hypothesis, run a minimum viable test, and interpret the signal.
-user-invocable: true
+description: Tests the riskiest assumption behind an idea before you build it or spend real money. Four operations (find-the-risk, design-the-test, run-it, read-the-result) for finding the load-bearing assumption, turning it into a hypothesis and the cheapest experiment, running it (including an A/B or split test), and reading the result honestly to decide whether to keep going, change direction or stop. Use for "is this idea worth building", "design a cheap test", "set up an A/B test" or "what does this result mean".
 argument-hint: "[find-the-risk|design-the-test|run-it|read-the-result] [the idea or assumption]"
+license: MIT
+metadata:
+  pack: thinking
 ---
 
 # Validate It
+
+Ask for it in plain words ("help me test this idea cheaply") or run it as `/validate-it` in Claude Code.
 
 Four operations for the operator who is about to build something or spend money and wants to know, cheaply, whether the idea holds up. Each one turns "I think this will work" into a test you can run and a result you can read, so the call rests on evidence instead of hope.
 
@@ -18,7 +22,7 @@ The four operations answer four different questions:
 | **run-it** | "What happened when I tried it?" | You are ready to put the test in front of reality. |
 | **read-the-result** | "Keep going, change course, or stop?" | The test produced a signal and you owe yourself an honest read. |
 
-This is the partner skill to the `decision-toolkit`. That skill helps you choose between options you already understand; this one helps you find out whether an idea is true at all before you bet on it. Reach for this skill when the honest answer is "I do not actually know yet, and building it the long way to find out would be expensive."
+This is the partner skill to the `decision-toolkit` skill. That skill helps you choose between options you already understand; this one helps you find out whether an idea is true at all before you bet on it. Reach for this skill when the honest answer is "I do not actually know yet, and building it the long way to find out would be expensive."
 
 **Customize freely.** Every operation ships with default prompts and thresholds. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to your situation. The output is yours to edit.
 
@@ -26,7 +30,7 @@ This is the partner skill to the `decision-toolkit`. That skill helps you choose
 
 ## How to invoke
 
-Parse the operation and topic from `$ARGUMENTS`. The first word selects the operation; the rest is the idea or assumption.
+Parse the operation and topic from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for). The first word selects the operation; the rest is the idea or assumption.
 
 - `find-the-risk a paid newsletter for indie founders`
 - `design-the-test people will pay 20 dollars a month for the newsletter`
@@ -176,7 +180,7 @@ Operationalizes the build-measure-learn loop and split (A/B) testing: build the 
 
 **Goal:** interpret the signal honestly against the threshold you set, and decide to keep going, change direction, or stop.
 
-Operationalizes the build-measure-learn decision point: a result is only useful if it changes what you do next, so the loop ends in persevere, pivot, or kill.
+Closes the loop: a result is only useful if it changes what you do next, so every test ends in a call to keep going, change direction, or stop.
 
 ### Method
 
@@ -184,10 +188,10 @@ Operationalizes the build-measure-learn decision point: a result is only useful 
 2. **Check the result is real, not noise.** Ask: was the sample big enough? Could something other than the thing you tested explain it (timing, audience, a fluke)? If the result is thin, the honest call may be "test again, bigger," not a verdict.
 3. **Read what the signal is actually telling you.** A fail is not just "no"; it usually points somewhere. Was it the wrong audience, the wrong price, the wrong message, or genuinely the wrong idea? Name the most likely reason.
 4. **Make the call.** Pick one and say why:
-   - **Persevere:** the signal passed or is trending toward pass; keep building on this path.
-   - **Pivot:** the core idea has life but this version missed; change one major thing (audience, price, format) and test again.
-   - **Kill:** the riskiest assumption failed and there is no cheap reshape that saves it. Stopping here is a win, not a loss; you spent little to avoid spending a lot.
-5. **Name the next test or the next move.** Persevere and pivot both lead to a new riskiest assumption; loop back to find-the-risk. Kill leads to freed-up time and money; say where they go.
+   - **Keep going:** the signal passed or is trending toward pass; keep building on this path.
+   - **Change direction:** the core idea has life but this version missed; change one major thing (audience, price, format) and test again.
+   - **Stop:** the riskiest assumption failed and there is no cheap reshape that saves it. Stopping here is a win, not a loss; you spent little to avoid spending a lot.
+5. **Name the next test or the next move.** Keeping going and changing direction both lead to a new riskiest assumption; loop back to find-the-risk. Stopping leads to freed-up time and money; say where they go.
 
 ### Structured output
 
@@ -208,13 +212,13 @@ Operationalizes the build-measure-learn decision point: a result is only useful 
 [The most likely reason behind the result, not just the raw outcome.]
 
 ## The call
-**[Persevere / Pivot / Kill]:** [one line on why].
+**[Keep going / Change direction / Stop]:** [one line on why].
 
 ## Next move
-[Persevere or pivot: the next riskiest assumption to test. Kill: where the freed time and money go.]
+[Keep going or change direction: the next riskiest assumption to test. Stop: where the freed time and money go.]
 ```
 
-Offer to save a real persevere/pivot/kill call to `knowledge/decisions/YYYY-MM-DD_<slug>.md` so the result is on record and you do not re-litigate it.
+Offer to save a real keep-going, change-direction or stop call to `knowledge/decisions/YYYY-MM-DD_<slug>.md` so the result is on record and you do not re-litigate it.
 
 ---
 
@@ -233,7 +237,7 @@ Before showing the output, check:
 
 - These are fast instruments. If designing a test is taking longer than running a small version would, the test is too big; shrink it.
 - The strongest demand signal is money or a real commitment, not praise. "I love this" is cheap; a pre-order is not. Weight the test toward action over opinion.
-- A failed test that cost you a weekend and saved you a six-month build is the best outcome this skill produces. Treat a clean kill as a success.
+- A failed test that cost you a weekend and saved you a six-month build is the best outcome this skill produces. Treat a clean stop as a success.
 - The defaults are deliberately generic. The first time an instrument or threshold feels wrong for your situation, that is the signal to edit it here.
 
 ## Inspired by
@@ -243,6 +247,6 @@ These operations operationalize well-established thinking tools into repeatable 
 - **find-the-risk** draws on the riskiest-assumption-test framing associated with David Bland and the lean experimentation community: test the most load-bearing, least proven belief first.
 - **design-the-test** draws on the scientific method (a long-standing practice of forming a falsifiable hypothesis) and the minimum-viable-product and prototype idea (the MVP term is associated with Frank Robinson and was popularized by Eric Ries and Steve Blank): build the smallest thing that produces a real signal.
 - **run-it** draws on the build-measure-learn loop from Eric Ries's the Lean Startup, with customer-development thinking from Steve Blank, and on A/B (split) testing as a standard experimentation practice.
-- **read-the-result** draws on the build-measure-learn decision point in the Lean Startup tradition (Eric Ries): each loop ends in a persevere, pivot, or kill call.
+- **read-the-result** draws on the build-measure-learn decision point in the Lean Startup tradition (Eric Ries): each loop ends in a persevere, pivot, or kill call (the source's own terms; the steps above use plain labels for the same three calls).
 
 For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.

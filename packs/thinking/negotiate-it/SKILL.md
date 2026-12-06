@@ -1,11 +1,15 @@
 ---
 name: negotiate-it
-description: This skill should be used when you need to prepare for a negotiation, work out your walk-away number, size up the other side's limits, find the zone where a deal can actually happen, or plan where to set your opening number and how to frame concessions. Three operations (know-your-floor, map-the-zone, plan-your-moves), each producing a structured, editable output you can act on. Covers best alternative to a deal, cost-benefit reads, anchoring, and loss-framing, in the SELL pillar.
-user-invocable: true
+description: Prepares you for a negotiation before you say a word. Three operations (know-your-floor, map-the-zone, plan-your-moves) for finding your walk-away number and your real alternative, estimating the other side's limits and the overlap where a deal can exist, and planning your opening number and how to frame concessions. Each produces a structured, editable output. Use for "prep me for this negotiation", "what is my walk-away", "where should I open" or "how do I frame this concession".
 argument-hint: "[know-your-floor|map-the-zone|plan-your-moves] [the deal]"
+license: MIT
+metadata:
+  pack: thinking
 ---
 
 # Negotiate It
+
+Ask for it in plain words ("prep me for this negotiation") or run it as `/negotiate-it` in Claude Code.
 
 Three preparation operations for the operator who has to sit across the table themselves. Each one turns "I'm not sure what I'd accept" into a structured output you can act on, hold to under pressure, and revise as you learn more.
 
@@ -19,7 +23,7 @@ The three operations answer three different questions:
 | **map-the-zone** | "Where can a deal actually exist between us?" | You want to estimate their limits and find the overlap, or learn there is none. |
 | **plan-your-moves** | "Where do I open, and how do I frame what I give up?" | You have your numbers and want a fair, prepared opening and concession plan. |
 
-This is a SELL-pillar skill. It is preparation, not a live coach: you run it before the conversation so you walk in with your numbers settled instead of inventing them in the room.
+This skill is preparation, not a live coach: you run it before the conversation so you walk in with your numbers settled instead of inventing them in the room.
 
 **Customize freely.** Every operation ships with default prompts and structure. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to your situation. The output is yours to edit.
 
@@ -27,7 +31,7 @@ This is a SELL-pillar skill. It is preparation, not a live coach: you run it bef
 
 ## How to invoke
 
-Parse the operation and the deal from `$ARGUMENTS`. The first word selects the operation; the rest names the deal.
+Parse the operation and the deal from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for). The first word selects the operation; the rest names the deal.
 
 - `know-your-floor the annual retainer renewal with my biggest client`
 - `map-the-zone buying out the contractor's remaining hours`

@@ -1,11 +1,15 @@
 ---
 name: focus-system
-description: This skill should be used when you need to design how you work so the important things actually get done. Three operations (design-deep-work, build-a-habit, kill-a-distraction) for protecting blocks of focused time, engineering a behavior to run on autopilot, and raising friction on whatever derails you. Each produces a structured, editable output you can act on. Use it to box a hard task into a tight time window, wire up a new habit with a cue and a reward, or pre-commit against a distraction before it tempts you. Covers deep work, timed work intervals, habit loops, activation energy, temptation bundling, and pre-commitment devices.
-user-invocable: true
+description: Designs how you work so the important things actually get done. Three operations (design-deep-work, build-a-habit, kill-a-distraction) for protecting blocks of focused time, wiring a behavior to run on autopilot with a cue and a reward, and raising friction on whatever derails you. Each produces a structured, editable output. Use for "protect time for deep work", "help me build this habit", "stop me getting distracted" or "box this hard task into a time window".
 argument-hint: "[design-deep-work|build-a-habit|kill-a-distraction] [topic]"
+license: MIT
+metadata:
+  pack: thinking
 ---
 
 # Focus System
+
+Ask for it in plain words ("help me protect time for deep work") or run it as `/focus-system` in Claude Code.
 
 Three operations for the operator who has to design their own working conditions. Each one turns a vague "I keep meaning to focus" into a concrete setup you can run, defend, and revise as you learn what actually sticks.
 
@@ -25,7 +29,7 @@ This is the ongoing-design counterpart to the `focus-audit` operation in the `de
 
 ## How to invoke
 
-Parse the operation and topic from `$ARGUMENTS`. The first word selects the operation; the rest is the topic.
+Parse the operation and topic from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for). The first word selects the operation; the rest is the topic.
 
 - `design-deep-work writing the quarterly strategy memo`
 - `build-a-habit review the pipeline every morning before email`

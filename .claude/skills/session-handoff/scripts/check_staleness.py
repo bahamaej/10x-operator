@@ -211,9 +211,9 @@ def assess_staleness(handoff_path: Path) -> dict:
 
 
 def main():
-    if len(sys.argv) < 2:
+    if len(sys.argv) < 2 or sys.argv[1] in ("-h", "--help"):
         print("Usage: check_staleness.py <handoff-file>", file=sys.stderr)
-        sys.exit(1)
+        sys.exit(0 if len(sys.argv) > 1 else 1)
 
     handoff_path = Path(sys.argv[1])
     if not handoff_path.is_absolute():

@@ -31,7 +31,6 @@
         "offer-builder",
         "pipeline-review",
         "proposal-builder",
-        "request-from-backend",
         "status-reporting"
       ],
       "agents": [],

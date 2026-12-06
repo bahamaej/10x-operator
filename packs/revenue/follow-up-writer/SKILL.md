@@ -1,17 +1,22 @@
 ---
 name: follow-up-writer
-description: "This skill should be used when a deal has gone quiet and you need follow-up touches that each add something instead of just checking in. Reads the deal's actual context and drafts a short sequence in your voice, for you to review and send yourself."
+description: "Drafts a short follow-up sequence for a deal that has gone quiet, where each touch adds something (a resource, an insight, a specific question, an honest deadline) instead of just checking in. Reads the deal's real history and writes in your voice. Produces drafts only and never sends. Use for a follow-up, a quiet deal, a stalled proposal, or when you are about to write "just checking in"."
+license: MIT
+metadata:
+  pack: revenue
 ---
 
 # Follow-Up Writer
 
+Ask for it in plain words ("write follow-ups for the bakery deal") or run it as `/follow-up-writer` in Claude Code.
+
 Writes follow-ups for a deal that has gone quiet, where each touch carries something new (a useful resource, a fresh insight, a specific question, an honest deadline) rather than nagging. It reads the deal's real history so the follow-ups reference what was actually discussed, not a generic template.
 
-Every touch this skill produces is a **draft for you to review**. It never sends anything. Sending is your call, and so is the relationship judgment underneath it.
+Every touch this skill produces is a **draft for you to review**. It never sends anything, by any channel. Sending is your step, and so is the relationship judgment underneath it.
 
 ## When to Use
 
-This skill should be used when:
+Use it when:
 - A deal has not moved in a while and you want to re-open the conversation
 - You catch yourself about to write "just checking in" and want something better
 - A proposal is out and you need a follow-up cadence that keeps adding value
@@ -21,13 +26,13 @@ This skill should be used when:
 
 ## Required Inputs
 
-1. **The deal record** at `business/crm/deals/<slug>.md`, including its touch log, stage, value, and last contact date. If you do not know the slug, list `business/crm/deals/` and confirm which deal this is for.
+1. **The deal record** at `business/crm/deals/<slug>.md`, including its touch log, stage, value, and last contact date. If you do not know the slug, check `business/crm/pipeline.md` or list `business/crm/deals/` and confirm which deal this is for. Client history, if any, is in the folder under `business/clients/`.
 2. **Your brand voice** from `business/brand/voice.md`, so the drafts sound like you.
 3. **Your contact details** from `business/brand/contact.md` for the sign-off name and any email/phone/booking link the follow-up needs.
 
 If the deal record is missing or empty, ask for it (or the key facts: what was discussed, the open question, the value on the table). Do not invent context.
 
-**Contact details: never guess, never borrow.** Take the sign-off name, email, phone, and booking link only from `business/brand/contact.md`. If a detail there is a `[CUSTOMIZE]` placeholder or the file is missing, leave a clearly-marked blank (`[your email]`, `[your name]`) and tell the operator to fill it — never invent an address or borrow an identity from the environment (the logged-in account, machine user, or a name in a file path). A follow-up that ships the wrong person's email is worse than one with an obvious blank.
+**Contact details: never guess, never borrow.** Take the sign-off name, email, phone, and booking link only from `business/brand/contact.md`. If a detail there is a `[CUSTOMIZE]` placeholder or the file is missing, leave a clearly-marked blank (`[your email]`, `[your name]`) and tell the operator to fill it. Never invent an address or borrow an identity from the environment (the logged-in account, machine user, or a name in a file path). A follow-up that ships the wrong person's email is worse than one with an obvious blank.
 
 ---
 

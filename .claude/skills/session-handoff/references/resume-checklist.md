@@ -6,7 +6,7 @@ Follow this checklist when loading a handoff document to resume work.
 
 1. **Run staleness check**
    ```bash
-   python3 ${CLAUDE_SKILL_DIR}/scripts/check_staleness.py <handoff-file>
+   python3 <this skill folder>/scripts/check_staleness.py <handoff-file>
    ```
    - FRESH: Proceed directly
    - SLIGHTLY_STALE: Review changes, then proceed

@@ -1,28 +1,32 @@
 ---
 name: lead-scoring
-description: This skill should be used when you need to triage inbound inquiries or leads, decide which to chase and which to decline, or build a repeatable scoring matrix so the call is consistent instead of vibes-based. Produces a weighted score per inquiry plus a self-calibration exercise that tunes the matrix to your real outcomes.
-user-invocable: true
+description: "Scores an inbound inquiry or lead against a weighted matrix and gives a chase, nurture or decline verdict, plus a self-calibration exercise that tunes the matrix to your real outcomes. Use to triage leads, decide which to chase and which to decline, or build a repeatable scoring matrix so the call is consistent instead of vibes-based."
 argument-hint: "[score|calibrate] [the inquiry, or paste a few]"
+license: MIT
+metadata:
+  pack: revenue
 ---
 
 # Lead Scoring
+
+Ask for it in plain words ("score this lead") or run it as `/lead-scoring` in Claude Code.
 
 A weighted matrix that turns "should I take this one?" into a number you can defend, plus a calibration loop that tunes the matrix to how your deals actually turn out. Built for the operator who fields inbound inquiries themselves and cannot afford to chase every one.
 
 The skill ships the **shape**, not the answer. Every criterion and weight below is a starting point marked `[CUSTOMIZE]`. The first time a score feels wrong, that is the signal to edit the matrix here. The calibration operation exists to make that tuning evidence-based rather than a guess.
 
-This is the inbound-triage partner to the `business-advisor` agent. The agent spars with you on a single hard call in conversation; this skill gives you the repeatable instrument for the stream of inquiries.
+This is the repeatable instrument for a stream of inquiries. For a single hard call, talk it through with the assistant, or use the strategy-read skill (planning pack, which must be on) for an outside read.
 
 ---
 
 ## How to invoke
 
-Parse the operation from `$ARGUMENTS`. The first word selects it; the rest is the inquiry.
+Take the operation from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for). The first word selects it; the rest is the inquiry.
 
-| Operation | What it does | Invoke like |
+| Operation | What it does | Ask like |
 |---|---|---|
-| **score** (default) | Scores one inquiry against the weighted matrix and gives a chase / nurture / decline verdict. | `score web design inquiry, $3k budget, wants it next week` |
-| **calibrate** | Walks the self-calibration exercise: score your last 5 real inquiries, compare to how they turned out, adjust the weights. | `calibrate` |
+| **score** (default) | Scores one inquiry against the weighted matrix and gives a chase / nurture / decline verdict. | "Score this: web design inquiry, $3k budget, wants it next week" |
+| **calibrate** | Walks the self-calibration exercise: score your last 5 real inquiries, compare to how they turned out, adjust the weights. | "Calibrate my lead scoring" |
 
 If no operation is named, assume `score`. If the inquiry details are thin, ask one or two questions to fill the criteria below, then proceed. Do not over-interview; this is a fast triage instrument.
 
@@ -83,7 +87,7 @@ Weights run 1 (minor) to 5 (decisive). The defaults above say fit and budget dec
 **Override check:** [does the number match your gut? if not, what is the gut catching that the matrix missed?]
 ```
 
-Offer to record the scored lead in the CRM (the company brain): create or update a deal at `business/crm/deals/YYYY-MM-DD_<slug>.md` from `templates/crm-deal.md`, populating `fit_score` with the total and `stage` from the verdict (chase to `qualified`, nurture to `new`, decline to `lost`), and add a row to `business/crm/pipeline.md`. Keep it as an offer; do not write without confirmation.
+Offer to record the scored lead in the CRM (the company brain): create or update a deal at `business/crm/deals/YYYY-MM-DD_<slug>.md` from `templates/crm-deal.md` (the kit's own customer list, never a hosted CRM), populating `fit_score` with the total and `stage` from the verdict (chase to `qualified`, nurture to `new`, decline to `lost`), and add a row to `business/crm/pipeline.md`. Keep it as an offer; do not write without confirmation.
 
 ---
 
@@ -138,10 +142,10 @@ Before showing the output, check:
 - [ ] The verdict ends in an action (chase / nurture / decline), not just a number.
 - [ ] Weights and criteria were treated as editable, not as the right answer.
 - [ ] No real client names or another operator's data entered the matrix; calibration uses only the operator's own outcomes.
-- [ ] No AI cliches in the prose (delve, tapestry, realm, unleash, seamless, robust).
+- [ ] Plain prose, no filler or hype words.
 
 ## Notes
 
 - The shipped weights are deliberately generic. They will be wrong for your business until you calibrate; that is expected, not a bug.
-- For a single high-stakes inquiry where the matrix and your gut disagree, take it to the `business-advisor` agent for a conversation rather than trusting the number alone.
+- For a single high-stakes inquiry where the matrix and your gut disagree, talk it through with the assistant (or get an outside read from the strategy-read skill, planning pack) rather than trusting the number alone.
 - Keep the matrix small. A scoring instrument with ten criteria is slower than reading the inquiry; if you find yourself adding criteria, ask whether you are tuning or just avoiding the call.
