@@ -1,8 +1,8 @@
 # Content Brief (template)
 
-A single starting point for briefing any piece of content. The `content-writer` agent (and the `brief-generation` skill) use a brief like this as input. Fill the sections the piece needs; delete the ones it doesn't. A brief is a menu of useful direction, not a form where every field must be filled.
+A single starting point for briefing any piece of content. The writing pack's `writing-memo` skill builds a fuller brief for a piece; this template is a lighter starting point you can fill by hand. Fill the sections the piece needs; delete the ones it doesn't. A brief is a menu of useful direction, not a form where every field must be filled.
 
-> For type-specific brief shapes (blog / social / email), the `brief-generation` skill has detailed templates in its `assets/` folder. This template is the generic, all-purpose version.
+> If the writing pack is on (`python3 scripts/kit.py pack on writing`), `writing-memo` runs the full route: it builds the brief, hands it to the writer, and runs the one check. This template is the generic, all-purpose version.
 
 ## What & why
 

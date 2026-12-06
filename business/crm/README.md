@@ -17,6 +17,6 @@ A deal that closes-won graduates to its own engagement folder under `business/cl
 
 ## Integrations
 
-External CRMs (Notion, Airtable, and the like) connect as optional add-ons that mirror these files; the files stay the source of truth. See `docs/integrations/`.
+An outside CRM or spreadsheet tool can connect as optional add-ons that mirror these files; the files stay the source of truth. See `docs/integrations/`.
 
 The `.gitkeep` files just keep the empty folders in version control; delete them once you have real records.

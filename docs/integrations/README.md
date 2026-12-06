@@ -10,10 +10,10 @@ You connect a tool through two gates: first you research it, then you approve th
 
 | Tool | What it lets you do |
 |---|---|
-| Notion / Airtable | Mirror `business/crm/` to a shared CRM others can read. |
+| A shared CRM or spreadsheet tool | Mirror `business/crm/` to a place others can read. |
 | Google Calendar | Schedule from a deal's next step. |
 | Gmail | Send follow-ups from the inbox. |
 | Slack | Get notifications when a deal changes stage. |
-| Obsidian | A graph and backlink lens over `knowledge/`. It reads the same Markdown files, so there is zero migration. |
+| A Markdown note app | A second way to browse `knowledge/`. It reads the same plain files, so nothing has to move. |
 
 Connecting a tool may require its own account, API key, or subscription, so it is not part of the zero-setup core.

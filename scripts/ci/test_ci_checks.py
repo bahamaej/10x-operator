@@ -85,6 +85,10 @@ class OtherTests(Base):
         make(self.root, {"a.md": "fine\nbad " + chr(0x2014) + " here\n"})
         self.assertEqual(dash_check.check(self.root), ["a.md:2: em dash"])
 
+    def test_dash_skips_recorded_fixtures(self):
+        make(self.root, {"tests/install/fixtures/t.txt": "a " + chr(0x2014) + " b\n"})
+        self.assertEqual(dash_check.check(self.root), [])
+
     def test_frontmatter(self):
         good = "---\nname: good\ndescription: >\n  Folded text.\n  More.\n---\nbody\n"
         make(self.root, {

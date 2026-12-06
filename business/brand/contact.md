@@ -1,6 +1,6 @@
 # Contact details
 
-> Your real contact info, in one place. Any skill that writes something a customer might see — an email signature, a call-to-action, a proposal footer — reads this file first. If a detail here is still a `[CUSTOMIZE]` placeholder, the system leaves a clearly-marked blank like `[your email]` in the draft for you to fill, rather than guessing. Fill in what you have; leave the rest. `/setup` can fill this from a short question, or you can edit it by hand anytime.
+> Your real contact info, in one place. Any skill that writes something a customer might see (an email signature, a call-to-action, a proposal footer) reads this file first. If a detail here is still a `[CUSTOMIZE]` placeholder, the system leaves a clearly-marked blank like `[your email]` in the draft for you to fill, rather than guessing. Fill in what you have; leave the rest. `/setup` can fill this from a short question, or you can edit it by hand anytime.
 
 | Detail | Value |
 |---|---|

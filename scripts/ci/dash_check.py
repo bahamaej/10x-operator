@@ -19,6 +19,9 @@ EM_DASH = chr(0x2014)
 def check(root: Path) -> List[str]:
     out: List[str] = []
     for rel, text in C.text_files(root):
+        # Recorded session transcripts calibrate a judge; their text must stay as recorded.
+        if rel.startswith("tests/install/fixtures/"):
+            continue
         for n, line in enumerate(text.splitlines(), 1):
             if EM_DASH in line:
                 out.append("%s:%d: em dash" % (rel, n))

@@ -8,7 +8,7 @@ This is where the work lives: the brand voice your content is written in, the cl
 |---|---|---|
 | `brand/` | Your voice guide (`voice.md`): tone, signature patterns, words to use and avoid. Loaded before any content is drafted. | `/setup`, or by hand |
 | `clients/` | One folder per client engagement: status, reports, deliverables, and any nested projects. Kept isolated, never cross-referenced between clients. | client work, or by hand |
-| `content/` | Dated content work: briefs, drafts, and their `.qc.md` siblings. | `brief-generation`, `content-drafting`, the `content-writer` agent |
+| `content/` | Dated content work: briefs, drafts, and their `.qc.md` check files. | the writing pack (`python3 scripts/kit.py pack on writing`), or by hand |
 | `projects/` | One folder per project: requirements, status, progress, and deliverables. | `/new-prd`, status skills, or by hand |
 
 ## Filename conventions

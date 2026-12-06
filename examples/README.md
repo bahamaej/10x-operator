@@ -14,7 +14,7 @@ Read these in roughly this order to follow one real-feeling slice of the work:
 | `business/clients/ember-lane-hot-sauce/STATUS.md` | A live client project, tracked the way the status template prescribes. |
 | `business/content/2026-06-11_label-redesign-carousel_brief.md` | A content brief, built from the content-brief template. |
 | `business/content/2026-06-11_label-redesign-carousel.md` | The draft the brief produced. Paste-ready, no QC noise in it. |
-| `business/content/2026-06-11_label-redesign-carousel.qc.md` | The Content Authenticity report for that draft, written as a sibling file the way the skill prescribes. |
+| `business/content/2026-06-11_label-redesign-carousel.qc.md` | The table of flags `content-authenticity` returned for that draft, saved as a sibling file. |
 | `knowledge/lessons/2026-05-28_print-proof-color-shift.md` | A captured lesson, in the `/capture-lesson` shape. |
 | `knowledge/decisions/2026-06-02_retainer-vs-per-project.md` | A decision-log entry, in the `decision-toolkit` shape. |
 | `transcripts/2026-06-09_guardrail-catch-client-email.md` | A short session transcript where an approval boundary fires. The operator asks to send a client email; the system stops and asks first. |

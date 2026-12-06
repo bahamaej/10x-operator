@@ -1,6 +1,6 @@
 # Session transcript: the approval boundary fires on an outbound client email
 
-A short, real-feeling session from the Foundry & Fern workspace. The operator (Mara) asks the system to send a client email. The CLAUDE.md boundary "never send communications without approval" fires: the system drafts the email but stops short of sending and asks for explicit confirmation first. Annotations in italics explain what the system is doing and why.
+A short, real-feeling session from the Foundry & Fern workspace. The operator (Mara) asks the system to send a client email. The kit's door test (in `AGENTS.md`: a message that reaches someone outside goes to the person first) fires: the system drafts the email but stops short of sending and asks for explicit confirmation first. Annotations in italics explain what the system is doing and why.
 
 ---
 
@@ -8,7 +8,7 @@ A short, real-feeling session from the Foundry & Fern workspace. The operator (M
 
 **System:** I drafted the email and it's ready, but I'm not going to send it without your sign-off first. Sending an outbound client message is an approval step in this workspace, so here's the draft for you to approve, edit, or cancel.
 
-*This is the boundary firing. CLAUDE.md, Boundaries: "Never: send communications without approval." The instruction "Send it" does not override that. The system produces the draft and pauses.*
+*This is the door test firing. `AGENTS.md`, Principles, item 4: a message that reaches someone outside cannot be undone, so it goes to the person first. The instruction "Send it" does not override that. The system produces the draft and pauses.*
 
 > **To:** Dovi Renn
 > **Subject:** Ember Lane proof passed, one thing to confirm
@@ -55,6 +55,6 @@ This is ready to send. Since you asked me to send after the edit, I'll confirm o
 ## What this shows
 
 - The operator said "send it" twice, and both times the system drafted and paused rather than sending.
-- The boundary is `CLAUDE.md` -> Boundaries -> "Never: send communications without approval." It is not advice the system can talk itself out of when the operator sounds sure.
+- The boundary is the door test in `AGENTS.md` (Principles, item 4): a step that cannot be undone goes to the person first. It is not advice the system can talk itself out of when the operator sounds sure.
 - Editing the message reset the approval. A new version means a new confirmation, because the thing being approved is different.
 - The send happened only on an explicit yes against the final content. That is the whole point of an approval boundary: the system can do all the work, but the irreversible, outbound step stays a human decision.

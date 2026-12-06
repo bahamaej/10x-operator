@@ -22,7 +22,7 @@ That is the whole vocabulary. You do not need more.
 
 ## What you will connect
 
-We will use **Gmail** as the worked example, so by the end Claude Code can read and help you sort your email. **Notion** works the exact same way; the same pattern applies, and there is a short note at the end for it. Pick whichever you actually want first. Do not connect both at once. One tool, all the way through, then stop and use it for a while.
+We will use **Gmail** as the worked example, so by the end Claude Code can read and help you sort your email. Any other outside tool follows the same pattern, and there is a short note at the end for it. Connect one tool, all the way through, then stop and use it for a while. Do not connect two at once.
 
 ## Before you start
 
@@ -46,7 +46,7 @@ That second sentence matters. You are asking for the connection *and* asking for
 
 This is the first gate, and it fires **before anything gets installed.**
 
-This project ships a rule called the **External Code Security Gate** (it lives in `.claude/rules/research-first.md` and loads automatically every session). In plain terms, the rule says: before connecting any outside MCP server, package, or third-party tool, research it first and write down the risks. The rule points to a research routine, named `technical-research`, to do that vetting end to end. You do not have to memorize any of this. You just have to let the check happen and read the result.
+This project ships a rule called the **External Code Security Gate** (it lives in `.claude/rules/research-and-verification.md` and loads automatically every session). In plain terms, the rule says: before connecting any outside MCP server, package, or third-party tool, research it first and write down the risks. The rule points to a research routine, named `technical-research`, to do that vetting end to end. You do not have to memorize any of this. You just have to let the check happen and read the result.
 
 ### What the check actually looks at
 
@@ -57,8 +57,6 @@ When the tool gets vetted, it is graded on five things the rule spells out:
 3. **Maintenance.** Is it actively kept up? When was it last updated, and are problems being fixed or piling up?
 4. **Fit.** Does it actually do the job you need, without asking for far more access than the job requires?
 5. **Known vulnerabilities.** Any publicly reported security holes that are not yet fixed?
-
-![Screenshot: the research gate result, showing the five checks and a go verdict](img/first-integration-research-gate.png)
 
 ### What a GO looks like
 
@@ -108,17 +106,13 @@ This will begin connecting your Google account.
     No, and tell Claude what to do differently
 ```
 
-![Screenshot: the permission prompt firing before the Gmail connection begins](img/first-integration-permission-prompt.png)
-
 **Read it before you answer.** The thing to check is simple: does the action on screen match what you just asked for? You asked to connect Gmail; the prompt says it is about to connect Gmail. That matches, so approving is the right call. If a prompt ever describes something you did not ask for, that mismatch is exactly what this pause exists to catch. Say no, and ask Claude what is going on.
 
 A note on the middle option, "don't ask again." It is convenient, and for a connection you make once that is usually fine. But the prompt is doing useful work each time it appears. Early on, while you are still getting a feel for this, prefer reading and approving each one. You can always loosen up later.
 
 ### 2b. The sign-in and access screen
 
-After you approve, the OAuth handshake opens: a sign-in page from the tool itself (for Gmail, that is Google's own page, in your browser). You sign in there, and then the page shows you exactly what access you are granting.
-
-![Screenshot: the account sign-in and access-grant screen, showing the specific permissions requested](img/first-integration-oauth-consent.png)
+After you approve, the sign-in step opens (it is called OAuth, a standard way to let one program use your account without learning your password). It is a sign-in page from the tool itself. For Gmail, that is Google's own page, in your browser. You sign in there, and then the page lists exactly what access you are granting, one permission per line.
 
 This screen is worth ten seconds of real attention:
 
@@ -140,14 +134,14 @@ If you get a sensible list back, the connection is live and working. You are don
 
 ---
 
-## Same pattern, for Notion
+## Same pattern, for any other tool
 
-If you chose Notion instead, nothing about the shape changes:
+If you connect a different tool, nothing about the shape changes:
 
-1. Tell Claude Code you want to connect Notion and to research the connector first.
+1. Tell Claude Code which tool you want to connect and to research the connector first.
 2. **Gate 1:** the same five-point check runs, and you read the GO or NO-GO before anything is installed.
-3. **Gate 2:** the permission prompt fires, then Notion's own sign-in and access screen opens (the web address will be on `notion.so`). Read what access it asks for, confirm it fits the job, and approve on purpose.
-4. Confirm with one small read-only request, such as asking it to list a few pages without changing them.
+3. **Gate 2:** the permission prompt fires, then the tool's own sign-in and access screen opens (check that the web address belongs to the tool's maker). Read what access it asks for, confirm it fits the job, and approve on purpose.
+4. Confirm with one small read-only request, such as asking it to list a few items without changing them.
 
 The tool is different. The two gates are identical. That is the point: once you have done this once, every future tool feels the same.
 

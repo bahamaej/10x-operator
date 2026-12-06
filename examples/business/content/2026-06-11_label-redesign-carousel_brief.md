@@ -1,6 +1,6 @@
 # Content Brief: "Why your three products shouldn't look like three companies"
 
-A LinkedIn carousel built from the Ember Lane work (anonymized, with the client's verbal OK to use the before/after as an example). Briefed for the `content-writer` agent.
+A LinkedIn carousel built from the Ember Lane work (anonymized, with the client's verbal OK to use the before/after as an example). Written as a brief for a writer.
 
 ## What & why
 

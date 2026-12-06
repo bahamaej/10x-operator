@@ -42,6 +42,8 @@ jobs:
         run: python scripts/ci/audit_save_paths.py
       - name: Check fixtures
         run: python scripts/ci/test_ci_checks.py
+      - name: Capabilities page
+        run: python scripts/capabilities.py --check
       - name: Kit verify
         run: python scripts/kit.py verify
       - name: Kit tests
