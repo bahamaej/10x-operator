@@ -1,11 +1,13 @@
 ---
 name: founder-bio
-description: "Re-runnable builder that interviews you, the founder, briefly and writes a real bio of YOU, the person behind the business, in your own voice at three lengths (a one-liner, a short ~50-word bio, and a longer ~150-word bio) to business/founder-bio.md. Use when you need your own founder, about, speaker, or author bio, a byline, or a personal profile intro for a website, social profile, proposal, or directory, in both a short and a long version."
+description: "Interviews you briefly and writes a real bio of you, the person behind the business, in your own voice at three lengths (a one-liner, a short bio of about 50 words and a longer one of about 150) to business/founder-bio.md. Use when you need your founder, about, speaker or author bio, a byline, or a personal profile intro for a website, social profile, proposal or directory. Re-runnable."
+license: MIT
 argument-hint: "[skip-to: basics|what|credibility|human]"
-user-invocable: true
 ---
 
-# /founder-bio
+# Founder bio
+
+Ask for it in plain words ("write my founder bio") or run it as `/founder-bio` in Claude Code.
 
 A short, friendly interview that turns "who are you and what do you do" into a real bio of you, the founder, that you can use anywhere, written in your own voice at three lengths:
 
@@ -17,7 +19,7 @@ This is your bio as the person behind the business, not a description of the bus
 
 It reads your `business/canvas.md` and `business/brand/voice.md` if they exist, so the bio reflects what you actually do and sounds like you rather than like generic AI. If those files are not there yet, the interview still works on its own; it just asks you the few things it would otherwise have pulled from them.
 
-The output is a first-pass founder bio written to `business/founder-bio.md`, populated from your answers, yours to edit by hand any time after. Re-running `/founder-bio` refreshes it.
+The output is a first-pass founder bio written to `business/founder-bio.md`, populated from your answers, yours to edit by hand any time after. Running this skill again refreshes it.
 
 On the four levels (`docs/methodology.md`), this is part of the **workspace** level: getting a clean, reusable way to introduce yourself, the founder, in your words, that the rest of the system can draw on.
 
@@ -25,7 +27,7 @@ On the four levels (`docs/methodology.md`), this is part of the **workspace** le
 
 ## How to run this
 
-You (the assistant running this command) interview the operator about themselves, the founder, then write their answers into `business/founder-bio.md`. Follow the flow below.
+You (the assistant running this skill) interview the operator about themselves, the founder, then write their answers into `business/founder-bio.md`. Follow the flow below.
 
 **Tone for the whole interview:** warm, plain, unhurried. One small batch of questions at a time, never a wall of them. After each batch, reflect back what you heard in a sentence or two, in your own words, so they can correct you before anything is written. No jargon. If a question could be read two ways, ask the simpler version.
 
@@ -38,7 +40,7 @@ You (the assistant running this command) interview the operator about themselves
 2. If `business/canvas.md` exists, read it. Pull what you do, who you serve, and your value from it as a starting draft, so you confirm rather than ask cold.
 3. If `business/brand/voice.md` exists, read it before writing a single word of the bio. It carries how the operator sounds; the bio must match it. If it does not exist, lean on the voice you hear in their interview answers.
 
-**If `skip-to` was passed**, jump straight to that part (`basics`, `what`, `credibility`, or `human`) and skip the opening. Otherwise open with the short framing below, then run all four parts in order.
+**If a `skip-to` word was given** (the argument; if your tool does not fill it in, use what the person asked for), jump straight to that part (`basics`, `what`, `credibility`, or `human`) and skip the opening. Otherwise open with the short framing below, then run all four parts in order.
 
 ---
 
@@ -141,15 +143,15 @@ This is the line readers actually remember. Keep it real and keep it theirs; a s
 [written per step 3 below]
 ```
 
-2. **Confirm.** Show them the three versions and where the file is. Invite edits. Remind them it is theirs and that re-running `/founder-bio` refreshes it. If any `> Worth strengthening:` notes are in there, point them out plainly so they know which spots are thin and why.
+2. **Confirm.** Show them the three versions and where the file is. Invite edits. Remind them it is theirs and that running this skill again refreshes it. If any `> Worth strengthening:` notes are in there, point them out plainly so they know which spots are thin and why.
 
 3. **Write the honest edge into the file and say it plainly.** End the bio file with a short **"What makes this sharper"** section, and say the same thing out loud to them. Name, without false completeness, what a single pass cannot settle:
    - **Strategic positioning.** This bio describes what you do; it does not work out how you stand apart in a crowded field, or which angle to lead with for which audience. That is a sharper, separate question.
    - **A full founder dossier.** A deep, sourced account of your story, your results, and your proof, the kind a long profile or an investor page needs, goes well beyond what one short interview can build.
 
    Then point softly, in plain language, at where each gets sharper using what ships in this workspace:
-   - `offer-builder` (its package-and-position work) to sharpen how you position what you do, and `business-canvas` if you have not yet mapped the model the bio speaks from.
-   - the community and the done-with-you path for the deeper version, when you want a researched, pressure-tested founder story rather than a first-pass bio.
+   - `offer-builder` (revenue pack, turned on with `python3 scripts/kit.py pack on revenue`; its package-and-position work) to sharpen how you position what you do, and `business-canvas` if you have not yet mapped the model the bio speaks from.
+   - The community (see `docs/going-further.md`) for a researched, pressure-tested founder story rather than a first-pass bio.
 
    Frame it honestly: "This is a real, usable bio, and here is what makes it sharper." Never "the free one is incomplete," never a wall in front of the next step. It is a real artifact that points at how to go deeper, not a teaser.
 
@@ -173,5 +175,5 @@ Before saving, check each of the three bios against these. They are the same qua
 
 - This is safe to run as many times as they like. Re-running refreshes the founder bio; always read the existing `business/founder-bio.md` first and confirm before overwriting, so hand edits are not lost.
 - The founder bio sits downstream of the canvas and the voice guide. If both exist, this skill should feel like it already half-knows the answers; lean on them so the interview is short. If neither exists, the bio still gets built, just with a couple more questions.
-- Only ever point at tools that actually ship in this workspace: `offer-builder`, `business-canvas`, the content skills, and the agents under `.claude/agents/`. Do not invent tools or external services. This is Claude Code-native, with no API keys and nothing to sign up for.
+- Only ever point at tools that actually ship in this workspace: `offer-builder` (revenue pack), `business-canvas`, and the writing pack's skills. Do not invent tools or external services. This skill needs no API keys and nothing to sign up for.
 - Keep all three versions consistent with each other. They are the same person at three lengths, not three different introductions; a fact in the long one should not contradict the short one.

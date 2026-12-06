@@ -1,17 +1,19 @@
 ---
 name: business-canvas
-description: "Re-runnable builder that interviews you and writes a complete, editable one-page business canvas you own to business/canvas.md. Use when you want to map your whole business model in one place: the problem, who it is for, your value, how you make and spend money, how you reach people, and your edge."
+description: "Interviews you and writes a complete, editable one-page business canvas to business/canvas.md. Use when you want to map your whole business model in one place: the problem, who it is for, your value, how you make and spend money, how you reach people, and your edge. Triggers: \"business canvas\", \"map my business model\", \"one-page plan\". Re-runnable."
+license: MIT
 argument-hint: "[skip-to: problem|customer|value|money|reach|edge]"
-user-invocable: true
 ---
 
-# /business-canvas
+# Business canvas
+
+Ask for it in plain words ("build my business canvas") or run it as `/business-canvas` in Claude Code.
 
 A focused, friendly interview that turns "what's your business" into a real one-page canvas you can keep and edit. It maps your whole model on a single sheet: the problem you solve, who you solve it for, what makes you worth choosing, how money comes in and goes out, how people find you, and the edge that is hard to copy.
 
-This is the first personalization accelerator. Once your canvas exists, the rest of the system has something solid to work from: `offer-builder` sharpens the offer inside it, `validate-it` tests the assumptions under it, and the content skills speak from it. You are building the foundation other tools stand on.
+This is the first personalization accelerator. Once your canvas exists, the rest of the system has something solid to work from: `offer-builder` (revenue pack) sharpens the offer inside it, `validate-it` (thinking pack) tests the assumptions under it, and writing work speaks from it. A pack's skills appear once the pack is on: `python3 scripts/kit.py pack on revenue`. You are building the foundation other tools stand on.
 
-You run this yourself when you want it, with `/business-canvas`. It does not fire on its own. The output is a first-pass canvas written to `business/canvas.md`, populated from your answers, yours to edit by hand any time after.
+You run this yourself when you want it. It does not fire on its own. The output is a first-pass canvas written to `business/canvas.md`, populated from your answers, yours to edit by hand any time after.
 
 On the four levels (`docs/methodology.md`), this is part of the **workspace** level: getting the shape of your business down on one page so the system works from your reality, not a generic one.
 
@@ -19,7 +21,7 @@ On the four levels (`docs/methodology.md`), this is part of the **workspace** le
 
 ## How to run this
 
-You (the assistant running this command) interview the operator, then write their answers into `business/canvas.md`. Follow the flow below.
+You (the assistant running this skill) interview the operator, then write their answers into `business/canvas.md`. Follow the flow below.
 
 **Tone for the whole interview:** warm, plain, unhurried. One small batch of questions at a time, never a wall of them. After each batch, reflect back what you heard in a sentence or two, in your own words, so they can correct you before anything is written. No jargon. If a question could be read two ways, ask the simpler version.
 
@@ -27,9 +29,9 @@ You (the assistant running this command) interview the operator, then write thei
 
 **First, read what already exists.** Before the opening, check two files:
 1. If `business/canvas.md` already exists, read it. This is a refresh, not a blank start. Acknowledge what is there, carry forward any hand-written detail the interview does not touch, and confirm before you overwrite.
-2. If `CLAUDE.md` already carries real business context (the `[CUSTOMIZE]` markers in its identity, mission, and Business Context block have been filled in, usually by `/setup`), read it so you do not re-ask what they already told the system. Pull those answers in as a starting draft and ask them to confirm or sharpen, rather than asking cold.
+2. If `business/profile.md` already carries real business context (its placeholder lines have been filled in, usually by the setup skill), read it so you do not re-ask what they already told the system. Pull those answers in as a starting draft and ask them to confirm or sharpen, rather than asking cold.
 
-**If `skip-to` was passed**, jump straight to that part (`problem`, `customer`, `value`, `money`, `reach`, or `edge`) and skip the opening. Otherwise open with the short framing below, then run all six parts in order.
+**If a `skip-to` word was given** (the argument; if your tool does not fill it in, use what the person asked for), jump straight to that part (`problem`, `customer`, `value`, `money`, `reach`, or `edge`) and skip the opening. Otherwise open with the short framing below, then run all six parts in order.
 
 ---
 
@@ -186,7 +188,7 @@ Unfair advantage is the box people most often cannot fill honestly, and a blank-
 [written per step 3 below]
 ```
 
-2. **Confirm.** Show them, briefly, what went into each section and where the file is. Invite edits. Remind them it is theirs and that re-running `/business-canvas` refreshes it.
+2. **Confirm.** Show them, briefly, what went into each section and where the file is. Invite edits. Remind them it is theirs and that running this skill again refreshes it.
 
 3. **Write the honest edge into the file and say it plainly.** End the canvas with a short **"What makes this sharper"** section, and say the same thing out loud to them. Name, without false completeness, what a single pass cannot settle:
    - Deep competitive and market analysis (this canvas captures how *you* see the field, not a researched map of it).
@@ -194,13 +196,14 @@ Unfair advantage is the box people most often cannot fill honestly, and a blank-
    - Validating the assumptions in it against real customers (every box still holds guesses until someone pays or says no).
 
    Then point softly, in plain language, at where each of those gets sharper using tools that ship in this workspace:
-   - `validate-it` to test the riskiest assumption in the canvas before betting on it.
-   - `offer-builder` to sharpen the value and the offer inside it.
-   - the community and the done-with-you path for the deeper version, when they want a researched, pressure-tested model rather than a first pass.
+   - `validate-it` (thinking pack) to test the riskiest assumption in the canvas before betting on it.
+   - `offer-builder` (revenue pack) to sharpen the value and the offer inside it.
+   - The community (see `docs/going-further.md`) for the deeper version, when they want a researched, pressure-tested model rather than a first pass.
+   If a pack is off, say so and give the command: `python3 scripts/kit.py pack on <pack>`.
 
    Frame it honestly: "This is a real starting canvas, and here is what makes it sharper." Never "the free one is incomplete," never a wall in front of the next step. It is a real artifact that points at how to go deeper, not a teaser.
 
-4. **Offer to sharpen `CLAUDE.md`, only on a yes.** If `CLAUDE.md` still carries the thin shipped `[CUSTOMIZE]` lines for "what we do" and "who we serve," tell them the canvas now has sharper versions and ask whether they want those two lines updated from it. Only edit `CLAUDE.md` if they say yes. If `CLAUDE.md` already has real business context, do not duplicate it into the canvas or the other way around; just note that the two are aligned and cross-reference. Never silently rewrite `CLAUDE.md`.
+4. **Offer to sharpen `business/profile.md`, only on a yes.** If the profile's "The business" and "Who we serve" sections are still the shipped placeholder lines or are thinner than the canvas, tell them the canvas now has sharper versions and ask whether they want those two sections updated from it. Only edit the profile if they say yes. If the profile already has real business context, do not duplicate it into the canvas or the other way around; just note that the two are aligned and cross-reference. Never silently rewrite the profile. Never write the person's details into `AGENTS.md` or `CLAUDE.md`.
 
 5. **Close.** One plain line: the canvas is the foundation the rest of the system works from, and the more of it they fill in honestly, the more every other tool already knows when they reach for it. Point them at `docs/methodology.md` for the four levels.
 
@@ -210,7 +213,7 @@ Unfair advantage is the box people most often cannot fill honestly, and a blank-
 
 - This is safe to run as many times as they like. Re-running refreshes the canvas; always read the existing `business/canvas.md` first and confirm before overwriting, so hand edits are not lost.
 - The nine sections are the standard shape of a one-page model. Keep them all, even when a box is thin; a visibly empty box is information, and inventing a filler answer is the one thing this skill must never do.
-- Only ever point at tools that actually ship in this workspace: `validate-it`, `offer-builder`, the content skills, and the agents under `.claude/agents/`. Do not invent tools or external services. This is Claude Code-native, with no API keys and nothing to sign up for.
+- Only ever point at tools that actually ship in this workspace: `validate-it` (thinking pack), `offer-builder` (revenue pack) and the writing pack's skills. Do not invent tools or external services. This skill needs no API keys and nothing to sign up for.
 - Keep the automation or AI angle optional and to the side. A canvas should read the same a year from now; dating it to today's tooling ages it badly.
 
 ## Inspired by

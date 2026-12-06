@@ -1,13 +1,15 @@
 ---
 name: build-skill
-description: This skill should be used when creating a new skill for your workspace. Guides through interview, invocation mode, isolation decisions, skill structure creation, and content generation.
+description: "Builds a new skill for your workspace: interviews you about the use case, picks how it is invoked and whether it runs isolated, creates the folder and SKILL.md, and writes a description that says what the skill does and when to use it. Use when you want to create a new skill, a reusable capability, a saved set of steps or a slash command."
+license: MIT
 argument-hint: "[skill-name]"
-user-invocable: true
 ---
 
-# Build Skill
+# Build skill
 
-Create a new skill for your workspace. Skills are instruction packages that Claude auto-loads when relevant, NOT agents (though with `context: fork`, skills can run as isolated subagents).
+Ask for it in plain words ("build me a skill that...") or run it as `/build-skill` in Claude Code.
+
+Create a new skill for your workspace. A skill is a folder with a `SKILL.md` page of instructions that the assistant loads when the work matches. It is not an agent (though in Claude Code a skill can run as an isolated subagent with `context: fork`). The format is the open Agent Skills format, so the same folder works in any tool that reads it.
 
 ---
 
@@ -16,18 +18,18 @@ Create a new skill for your workspace. Skills are instruction packages that Clau
 | Aspect | Agent | Skill (inline) | Skill (context: fork) |
 |--------|-------|----------------|----------------------|
 | What | Autonomous worker | Instruction package | Isolated subagent |
-| Model/Tools | Has own settings | Inherits from caller | Can override model, grant tools |
-| Invocation | Explicit delegation | Auto-loaded or `/name` | Auto-loaded or `/name` |
+| Model/Tools | Has own settings | Inherits from caller | Can grant tools |
+| Invocation | Explicit delegation | Loaded when relevant, or asked for by name (`/name` in Claude Code) | Same |
 | Structure | Single `.md` in `agents/` | Folder with SKILL.md + resources | Same folder structure |
-| Frontmatter | name, description, model, tools, etc. | name, description + up to 8 more fields | Same 10 fields available |
+| Frontmatter | name, description, tools, etc. | name, description, license + a few optional fields | Same |
 
-**Key:** Skills support 10 frontmatter fields (name, description, argument-hint, user-invocable, disable-model-invocation, allowed-tools, model, context, agent, hooks). Most skills only need name + description.
+**Key:** The kit's skills use `name`, `description` and `license`, plus `argument-hint` when the skill takes an argument. Claude Code adds a few optional keys (`disable-model-invocation`, `user-invocable`, `allowed-tools`, `context`, `agent`, `hooks`). Most skills need only the first three. Never pin a model in a skill: the person's own tool settings decide.
 
 ---
 
 ## Input
 
-Parse from `$ARGUMENTS` or gather via questions:
+Parse from the argument (`$ARGUMENTS` in Claude Code; if your tool does not fill it in, use what the person asked for) or gather via questions:
 
 1. **Skill Name** (required) - kebab-case identifier (e.g., `lead-scoring`, `pdf-editor`)
 2. **Purpose** (required) - What capability does this skill provide?
@@ -67,17 +69,17 @@ For a lead-scoring skill:
 
 **Goal:** Decide who can invoke this skill and how it appears.
 
-**Ask one question:** "Who triggers this skill: the user explicitly, Claude automatically, or both?"
+**Ask one question:** "Who triggers this skill: the person explicitly, the assistant automatically, or both?"
 
 Then apply pattern-matching to recommend the right setting:
 
 | Signal from Phase 1 | Recommended Setting | Why |
 |---|---|---|
-| Calls paid APIs (OpenAI, external services) | `disable-model-invocation: true` | Prevents accidental cost from auto-loading |
-| Destructive or irreversible actions (deploy, delete, migrate) | `disable-model-invocation: true` | User must opt in |
-| Provides reference knowledge (schemas, policies, checklists) | `user-invocable: false` | Background knowledge agents load automatically |
-| Security/compliance rules loaded by all agents | `user-invocable: false` | Never manually invoked, always auto-loaded |
-| General-purpose capability (scoring, formatting, analysis) | No extra fields (defaults) | Available everywhere |
+| Calls paid APIs or outside services | `disable-model-invocation: true` (Claude Code) | Prevents accidental cost from auto-loading |
+| Destructive or irreversible actions (deploy, delete, migrate) | `disable-model-invocation: true` (Claude Code) | The person must opt in |
+| Provides reference knowledge (schemas, policies, checklists) | `user-invocable: false` (Claude Code) | Background knowledge loaded automatically |
+| Security/compliance rules loaded by all agents | `user-invocable: false` (Claude Code) | Never manually invoked, always auto-loaded |
+| General-purpose capability (scoring, formatting, analysis) | No extra fields (defaults) | Available everywhere (a skill is user-invocable by default, so do not write `user-invocable: true`) |
 
 If `disable-model-invocation: true`, ask: "What arguments does the user pass?" to set `argument-hint`.
 
@@ -94,8 +96,8 @@ For each use case example, analyze:
 
 | Resource Type | When to Include | Examples |
 |---------------|-----------------|----------|
-| **scripts/** | Same code rewritten repeatedly; deterministic reliability needed | `rotate_pdf.py`, `calculate_score.py` |
-| **references/** | Documentation needed during execution | `schema.md`, `api_docs.md`, `policies.md` |
+| **scripts/** | Same code rewritten repeatedly; deterministic reliability needed | `rotate_pdf.py`, `calculate_score.py` (example names) |
+| **references/** | Documentation needed during execution. A business's own details (its names, prices, accounts, preferences) go in one `references/<noun>-setup.md` file, which updates never overwrite | `schema.md`, `api_docs.md`, `<noun>-setup.md` |
 | **assets/** | Templates or files used in output | `template.docx`, `logo.png`, `boilerplate/` |
 
 ### Phase 2.5: Context & Isolation
@@ -113,20 +115,20 @@ For each use case example, analyze:
 
 If forking, ask two follow-ups:
 - "Which agent type?" `Explore` (research/reading), `Plan` (planning), or a custom agent from `.claude/agents/`
-- "Should it use a faster/cheaper model?" `haiku` for high-volume tasks, `sonnet` for most, `opus` for complex reasoning
+- Do not ask about or set a model. Skills in this kit carry no model pin.
 
 **Critical note for forked skills:** The subagent starts fresh with no conversation history. The SKILL.md content becomes its entire prompt. Ensure the skill body is self-contained: include all necessary context, not references to "the above" or "as discussed."
 
 ### Phase 3: Create Skill Structure
 
-1. **Create folder** at `.claude/skills/[skill-name]/`
+1. **Create folder** at `.claude/skills/[skill-name]/` (the folder name must equal the `name` in the frontmatter)
 2. **Create subdirectories** based on Phase 2:
    - `scripts/` (if deterministic code needed)
    - `references/` (if documentation needed)
    - `assets/` (if templates/files for output)
 3. **Create SKILL.md** with:
-   - YAML frontmatter with applicable fields (always name + description; add others only if needed)
-   - "When to Use" section with third-person triggers
+   - YAML frontmatter with applicable fields (always name, description and `license: MIT`; add others only if needed)
+   - "When to Use" section with triggers
    - Imperative instructions
    - Bundled resource references
    - Concrete examples
@@ -135,7 +137,8 @@ If forking, ask two follow-ups:
 ```yaml
 ---
 name: [skill-name]
-description: This skill should be used when [trigger description].
+description: "[What the skill does, in one sentence. Use when [the situations and phrases that should bring it up].]"
+license: MIT
 # Include only if determined in Phase 1.5:
 # argument-hint: "[expected arguments]"
 # disable-model-invocation: true
@@ -143,7 +146,6 @@ description: This skill should be used when [trigger description].
 # Include only if determined in Phase 2.5:
 # context: fork
 # agent: Explore
-# model: sonnet
 # Include only if determined in Phase 3.5:
 # allowed-tools: ["Read", "Grep", "Glob"]
 # hooks:
@@ -156,8 +158,10 @@ description: This skill should be used when [trigger description].
 ```
 
 **Frontmatter validation:**
-- `name`: max 64 chars, pattern `^[a-z0-9-]+$`, must not contain "anthropic" or "claude"
-- `description`: max 1024 chars, no XML tags
+- `name`: max 64 chars, pattern `^[a-z0-9-]+$`, must not contain "anthropic" or "claude", and must equal the folder name
+- `description`: one string under 1024 characters, no XML tags. It says what the skill does and when to use it, with the phrases a person would say folded in
+- `license: MIT` line present
+- No `model` pin, and no keys outside the open Agent Skills format or Claude Code's documented skill keys
 
 **SKILL.md body:** Follow the detailed structure in Phase 4. The body must include at minimum: `# Title`, `## When to Use`, `## Instructions`, and `## Examples`.
 
@@ -191,9 +195,11 @@ When a skill DOES register a hook, command paths must use portable substitution 
 **CAUTION:** `allowed-tools` is an **additive grant**: it auto-approves listed tools but does NOT restrict access to others. Setting it too narrow creates a false sense of restriction. When in doubt, omit it.
 
 **String substitutions (apply automatically):**
-If the skill references its own scripts or assets, use `${CLAUDE_SKILL_DIR}` for portable paths (never hardcode `.claude/skills/name/`):
+If the skill references its own scripts or assets, use `${CLAUDE_SKILL_DIR}` for portable paths (never hardcode `.claude/skills/<skill-name>/`). `${CLAUDE_SKILL_DIR}` means this skill's own folder; if your tool does not fill it in, use that folder's path:
 ```markdown
 Run: `python3 ${CLAUDE_SKILL_DIR}/scripts/analyze.py $1`
+
+Scripts must run on Python 3.9 with the standard library only, on macOS, Linux and Windows. Avoid macOS-only commands (`pbcopy`, `open`, `osascript`, `sed -i ''`); do the job in Python or write a plain instruction instead.
 ```
 
 Available: `$ARGUMENTS`, `$1`/`$2`/etc., `${CLAUDE_SESSION_ID}`, `${CLAUDE_EFFORT}`, `${CLAUDE_SKILL_DIR}`, and dynamic context injection.
@@ -202,7 +208,7 @@ Available: `$ARGUMENTS`, `$1`/`$2`/etc., `${CLAUDE_SESSION_ID}`, `${CLAUDE_EFFOR
 
 | Skill distribution | Where to persist state | Resolves to |
 |---|---|---|
-| Repo-local skill (`.claude/skills/`), the default | `${CLAUDE_PROJECT_DIR}/...` (e.g. a project-local `/tmp/` or a tracked state dir) | The project root Claude Code launched from |
+| Repo-local skill (`.claude/skills/`), the default | `${CLAUDE_PROJECT_DIR}/...` (e.g. a state folder inside the project) | The project root Claude Code launched from |
 | Skill distributed as part of an installed plugin | `${CLAUDE_PLUGIN_DATA}` | A persistent dir that survives plugin updates; created automatically on first reference |
 
 `${CLAUDE_PLUGIN_DATA}` is plugin-scoped: it only resolves when the skill ships inside an installed plugin (it is undefined for a bare repo-local skill). Never persist state in `${CLAUDE_SKILL_DIR}`; that path is treated as ephemeral and changes on plugin update. Source: [Plugins reference (Environment variables)](https://code.claude.com/docs/en/plugins-reference).
@@ -211,7 +217,7 @@ Available: `$ARGUMENTS`, `$1`/`$2`/etc., `${CLAUDE_SESSION_ID}`, `${CLAUDE_EFFOR
 
 **Decision Point:** Does the skill require complex instruction engineering (multi-step workflows, nuanced decision logic, specialized domain knowledge)?
 
-**If YES:** Draft the SKILL.md with extra care, or hand the drafting to a writing-focused agent with the structure and quality rules below.
+**If YES:** Draft the SKILL.md with extra care, using the structure and quality rules below.
 
 **If NO:** Generate the SKILL.md directly using the structure and quality rules below.
 
@@ -256,25 +262,26 @@ This skill should be used when:
 - [Trust boundaries for this skill's data sources]
 ```
 
-**Approved alternate: operation-based skills.** A skill that exposes several named operations may use `## How to invoke` + `## Operation N` (each with `### Method` and `### Structured output`) + `## Quality bar` + `## Inspired by` in place of the standard `## Instructions` / `## Examples` headers, as long as the `description` carries the trigger keywords. The operator-library skills (`decision-toolkit`, `problem-solver`, `offer-builder`, and the rest) follow this shape; match it when a skill is a toolkit of discrete operations rather than one linear workflow.
+**Approved alternate: operation-based skills.** A skill that exposes several named operations may use `## How to invoke` + `## Operation N` (each with `### Method` and `### Structured output`) + `## Quality bar` + `## Inspired by` in place of the standard `## Instructions` / `## Examples` headers, as long as the `description` carries the trigger keywords. The operator-library skills in the thinking and revenue packs (`decision-toolkit`, `problem-solver`, `offer-builder`, and the rest) follow this shape; match it when a skill is a toolkit of discrete operations rather than one linear workflow.
 
 **Generation Quality Rules:**
 
-1. **Description is the most important line.** It determines auto-loading. Include domain keywords. Format: "This skill should be used when [specific trigger with keywords]."
+1. **Description is the most important line.** It decides whether the skill is found. Say what the skill does, then when to use it, and fold the phrases a person would say into the same string ("Use when the person says..."). Keep it one string under 1024 characters, and keep every claim true to what the skill does.
 2. **"When to Use" must be specific.** Bad: "when working with data." Good: "when scoring job listings against the rubric."
 3. **Instructions are imperative and minimal.** Claude is already smart; tell it WHAT to do, not HOW to think. Omit obvious steps.
 4. **Progressive disclosure.** Core instructions in SKILL.md. Detailed schemas, policies, edge cases in `references/`. If SKILL.md approaches 400 lines, extract.
 5. **Scripts over generation.** If the skill would make Claude write the same code each time, put it in `scripts/` and reference via `${CLAUDE_SKILL_DIR}/scripts/`.
-6. **Use `$ARGUMENTS` for input.** If the skill always takes an argument, reference it: "Analyze the target: $ARGUMENTS"
-7. **No AI cliches** in generated content (delve, tapestry, realm, unleash, leverage, harness, robust, seamless).
-8. **Populate `## Gotchas` from the interview.** Use the edge cases surfaced in Phase 2 step 3. If genuinely none exist, omit the section rather than padding it with generic filler.
+6. **Use `$ARGUMENTS` for input.** If the skill always takes an argument, reference it: "Analyze the target: $ARGUMENTS", and add a fallback: "If your tool does not fill this in, use what the person asked for."
+7. **Plain invocation.** Write "run the x skill (`/x` in Claude Code)", never only "run `/x`", and title the page with the skill's plain name. Remove em dashes and spaced double hyphens.
+8. **No AI cliches** in generated content (delve, tapestry, realm, unleash, leverage, harness, robust, seamless).
+9. **Populate `## Gotchas` from the interview.** Use the edge cases surfaced in Phase 2 step 3. If genuinely none exist, omit the section rather than padding it with generic filler.
 
 ### Phase 5: Confirm & Report
 
 Display completion summary including:
 - File path created
 - Frontmatter fields used (and why)
-- Trigger conditions (when skill auto-loads)
+- Trigger conditions (when the skill is picked up)
 - Bundled resources structure
 - Example trigger phrase
 
@@ -305,7 +312,7 @@ description: [description]
 [other fields if applicable]
 ```
 
-### Triggers (auto-loads when)
+### Triggers (picked up when)
 - [Trigger condition 1]
 - [Trigger condition 2]
 
@@ -327,16 +334,16 @@ After all interview phases, select frontmatter fields using this consolidated ch
 |---|---|---|
 | `name` | Always | Required |
 | `description` | Always | Required |
+| `license` | Always (`MIT`) | Required |
 | `argument-hint` | Skill takes explicit arguments from user | Omit |
 | `disable-model-invocation` | Paid APIs, destructive actions, heavy operations | `false` |
 | `user-invocable` | Set `false` for background knowledge skills | `true` |
 | `context` | Heavy research, large intermediate artifacts, pipeline skills | Inline |
 | `agent` | Only with `context: fork` | Omit |
-| `model` | Only with `context: fork` when non-default model needed | Inherited |
 | `allowed-tools` | Script-runner or scanner skills with predictable tool usage | Inherited |
 | `hooks` | Validation gates or one-time setup needs | Omit |
 
-**Most skills need only `name` + `description`.** Add fields only when a specific interview answer justifies them.
+**Most skills need only `name`, `description` and `license`.** Add fields only when a specific interview answer justifies them.
 
 ## Description Templates by Skill Type
 
@@ -344,26 +351,26 @@ When generating the `description` field, match the skill's category to a templat
 
 | Skill Type | Description Pattern |
 |---|---|
-| **Operational** (scoring, qualifying, routing) | "This skill should be used when [action]ing [objects] based on [criteria]." |
-| **Integration** (API, MCP, external service) | "This skill should be used when [action]ing with [service] for [purpose]." |
-| **Content** (drafting, editing, formatting) | "This skill should be used when [creating/editing] [content type] for [audience/platform]." |
-| **Security/Compliance** (validation, auditing) | "This skill should be used when [checking/validating] [target] for [concern]." |
-| **Research** (analysis, synthesis, extraction) | "This skill should be used when [researching/analyzing] [domain] to produce [output]." |
-| **Tool wrapper** (script runner, CLI wrapper) | "This skill should be used when [action]ing [objects] using [tool/script]." |
+| **Operational** (scoring, qualifying, routing) | "[Action]s [objects] based on [criteria]. Use when [situations and phrases]." |
+| **Integration** (API, MCP, external service) | "Works with [service] to [purpose]. Use when [situations and phrases]." |
+| **Content** (drafting, editing, formatting) | "[Creates/Edits] [content type] for [audience/platform]. Use when [situations and phrases]." |
+| **Security/Compliance** (validation, auditing) | "[Checks/Validates] [target] for [concern]. Use when [situations and phrases]." |
+| **Research** (analysis, synthesis, extraction) | "[Researches/Analyzes] [domain] to produce [output]. Use when [situations and phrases]." |
+| **Tool wrapper** (script runner, CLI wrapper) | "[Action]s [objects] using [tool/script]. Use when [situations and phrases]." |
 
 ## Examples
 
 ### Example 1: Minimal (name + description only)
-`/build-skill lead-scoring`: Scoring instructions, `scripts/calculate_score.py`
+"Build a skill called lead-scoring" (or `/build-skill lead-scoring` in Claude Code): scoring instructions, optionally a `scripts/<scoring-script>.py`
 
 ### Example 2: Manual-Only (invocation control)
-`/build-skill deploy-production`: `disable-model-invocation: true`, `argument-hint: "[environment]"`
+"Build a skill called deploy-production": `disable-model-invocation: true`, `argument-hint: "[environment]"`
 
 ### Example 3: Isolated (context: fork)
-`/build-skill codebase-analysis`: `context: fork`, `agent: Explore`, `model: sonnet`
+"Build a skill called codebase-analysis": `context: fork`, `agent: Explore`
 
 ### Example 4: With Hooks
-`/build-skill secure-deploy`: `hooks:` with PreToolUse Bash validation
+"Build a skill called secure-deploy": `hooks:` with PreToolUse Bash validation
 
 ---
 
@@ -371,7 +378,7 @@ When generating the `description` field, match the skill's category to a templat
 
 The `security-baseline` skill is a special skill that ALL agents include via `skills: [security-baseline]` in their frontmatter. This pattern exists because:
 
-1. **Rules files do NOT load for subagents.** Only the main session gets `.claude/rules/` content
+1. **Do not rely on rules files alone for subagents.** Whether a rules file reaches a subagent depends on the tool
 2. **Skills listed in frontmatter DO load for subagents.** This is the officially supported mechanism
 3. **Single source of truth.** Security content lives in one skill, not duplicated across every agent spec
 

@@ -1,17 +1,19 @@
 ---
 name: customer-profile
-description: "Re-runnable builder that interviews you and writes a light, usable profile of who your business serves to business/customer-profile.md. Use when you want to get clear on your best-fit customer: who they are, the main problem they have and the job they are really trying to get done, where their attention is, what makes them start looking for a solution, and what success looks like for them. Feeds offer-builder and lead-scoring."
+description: "Interviews you and writes a light, usable profile of who your business serves to business/customer-profile.md. Use when you want to get clear on your best-fit customer: who they are, their main problem and the job they are trying to get done, where their attention is, what makes them start looking, and what success looks like to them. Triggers: \"customer profile\", \"who is my ideal customer\", \"best-fit customer\". Re-runnable; feeds offer-builder and lead-scoring (revenue pack)."
+license: MIT
 argument-hint: "[skip-to: who|problem|attention|triggers|success]"
-user-invocable: true
 ---
 
-# /customer-profile
+# Customer profile
+
+Ask for it in plain words ("build my customer profile") or run it as `/customer-profile` in Claude Code.
 
 A short, friendly interview that turns "who do you serve" into a real profile you can keep and edit. It captures the person your business is for: who they are, the main problem they carry, the job they are trying to get done, where their attention already is, what sends them looking for help, and what a win looks like from their side of the table.
 
-This is a personalization accelerator. Once the profile exists, other tools have a real customer to work from: `offer-builder` shapes the offer around the job this customer is hiring you for, and `lead-scoring` triages inbound against who is actually a fit. You are building a piece of foundation the rest of the system stands on.
+This is a personalization accelerator. Once the profile exists, other tools have a real customer to work from: `offer-builder` shapes the offer around the job this customer is hiring you for, and `lead-scoring` triages inbound against who is actually a fit. Both are in the revenue pack and appear once it is on: `python3 scripts/kit.py pack on revenue`. You are building a piece of foundation the rest of the system stands on.
 
-You run this yourself when you want it, with `/customer-profile`. It can also be reached for by the orchestrator or a later personalization pass, because a clear customer is something many other tasks need. The output is a first-pass profile written to `business/customer-profile.md`, populated from your answers, yours to edit by hand any time after.
+You run this yourself when you want it. Other tasks may also ask for it, because a clear customer is something many of them need. The output is a first-pass profile written to `business/customer-profile.md`, populated from your answers, yours to edit by hand any time after.
 
 On the four levels (`docs/methodology.md`), this is part of the **workspace** level: getting a clear picture of who you serve down on paper so the system works from your real customer, not a generic one.
 
@@ -19,7 +21,7 @@ On the four levels (`docs/methodology.md`), this is part of the **workspace** le
 
 ## How to run this
 
-You (the assistant running this command) interview the operator, then write their answers into `business/customer-profile.md`. Follow the flow below.
+You (the assistant running this skill) interview the operator, then write their answers into `business/customer-profile.md`. Follow the flow below.
 
 **Tone for the whole interview:** warm, plain, unhurried. One small batch of questions at a time, never a wall of them. After each batch, reflect back what you heard in a sentence or two, in your own words, so they can correct you before anything is written. No jargon. If a question could be read two ways, ask the simpler version.
 
@@ -27,9 +29,9 @@ You (the assistant running this command) interview the operator, then write thei
 
 **First, read what already exists.** Before the opening, check two files:
 1. If `business/customer-profile.md` already exists, read it. This is a refresh, not a blank start. Acknowledge what is there, carry forward any hand-written detail the interview does not touch, and confirm before you overwrite.
-2. If `business/canvas.md` exists, read it. The Customer Segments and Problem boxes already hold a first cut of who they serve and what hurts. Pull those in as a starting draft and ask them to confirm or sharpen, rather than asking cold. If the canvas does not exist, no problem; just run the interview from scratch and mention the canvas builder once at the end as a way to see the whole model around this customer.
+2. If `business/canvas.md` exists, read it. The Customer Segments and Problem boxes already hold a first cut of who they serve and what hurts. Pull those in as a starting draft and ask them to confirm or sharpen, rather than asking cold. If the canvas does not exist, no problem; just run the interview from scratch and mention the business-canvas skill once at the end as a way to see the whole model around this customer.
 
-**If `skip-to` was passed**, jump straight to that part (`who`, `problem`, `attention`, `triggers`, or `success`) and skip the opening. Otherwise open with the short framing below, then run all four parts in order.
+**If a `skip-to` word was given** (the argument; if your tool does not fill it in, use what the person asked for), jump straight to that part (`who`, `problem`, `attention`, `triggers`, or `success`) and skip the opening. Otherwise open with the short framing below, then run all four parts in order.
 
 ---
 
@@ -136,7 +138,7 @@ Steer them toward the customer's definition of done, not their own delivery chec
 [written per step 3 below]
 ```
 
-2. **Confirm.** Show them, briefly, what went into each section and where the file is. Invite edits. Remind them it is theirs and that re-running `/customer-profile` refreshes it.
+2. **Confirm.** Show them, briefly, what went into each section and where the file is. Invite edits. Remind them it is theirs and that running this skill again refreshes it.
 
 3. **Write the honest edge into the file and say it plainly.** End the profile with a short **"What makes this sharper"** section, and say the same thing out loud to them. Name, without false completeness, what a single pass cannot settle:
    - Deep segmentation (this is one clear best-fit customer, not a researched breakdown of every segment you could serve and how they differ).
@@ -144,13 +146,14 @@ Steer them toward the customer's definition of done, not their own delivery chec
    - Confirming any of it against real customers (every line here is your best read until someone in this group tells you, in their words, that it is right).
 
    Then point softly, in plain language, at where this goes next using tools that ship in this workspace:
-   - `offer-builder` to shape an offer around the job this customer is hiring you for.
-   - `lead-scoring` to turn this profile into a way to triage who is actually a fit when inquiries come in.
-   - the community and the done-with-you path for the heavier version, when they want real segmentation and market sizing rather than a first pass.
+   - `offer-builder` (revenue pack) to shape an offer around the job this customer is hiring you for.
+   - `lead-scoring` (revenue pack) to turn this profile into a way to triage who is actually a fit when inquiries come in.
+   - The community (see `docs/going-further.md`) for the heavier version, when they want real segmentation and market sizing rather than a first pass.
+   If the revenue pack is off, say so and give the command: `python3 scripts/kit.py pack on revenue`.
 
    Frame it honestly: "This is a real, usable profile, and here is what makes it sharper." Never "the free one is incomplete," never a wall in front of the next step. It is a real artifact that points at how to go deeper.
 
-4. **Close.** One plain line: a clear customer is the foundation the offer and the lead triage both work from, and the more honestly this profile is filled in, the more those tools already know when they reach for it. If `business/canvas.md` does not exist yet, mention once that `/business-canvas` maps the whole model around this customer. Point them at `docs/methodology.md` for the four levels.
+4. **Close.** One plain line: a clear customer is the foundation the offer and the lead triage both work from, and the more honestly this profile is filled in, the more those tools already know when they reach for it. If `business/canvas.md` does not exist yet, mention once that the business-canvas skill (`/business-canvas` in Claude Code) maps the whole model around this customer. Point them at `docs/methodology.md` for the four levels.
 
 ---
 
@@ -158,7 +161,7 @@ Steer them toward the customer's definition of done, not their own delivery chec
 
 - This is safe to run as many times as they like. Re-running refreshes the profile; always read the existing `business/customer-profile.md` first and confirm before overwriting, so hand edits are not lost.
 - Keep all five sections, even when one is thin; a visibly empty section is information, and inventing a filler answer is the one thing this skill must never do.
-- Only ever point at tools that actually ship in this workspace: `offer-builder`, `lead-scoring`, `business-canvas`, the other skills under `.claude/skills/`, and the agents under `.claude/agents/`. Do not invent tools or external services. This is Claude Code-native, with no API keys and nothing to sign up for.
+- Only ever point at tools that actually ship in this workspace: `offer-builder` and `lead-scoring` (revenue pack), `business-canvas`, and the other skills under `.claude/skills/`. Do not invent tools or external services. This skill needs no API keys and nothing to sign up for.
 - Keep it light on purpose. The value of this profile is that it stays short enough to actually use. Resist the pull to grow it into a full persona document; the heavier version is a separate, deliberate exercise.
 
 ## Inspired by
