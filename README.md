@@ -74,7 +74,7 @@ So far the kit tool's tests and the hook tests have passed as unit tests on macO
 
 ## Updates never write your files
 
-Everything in `business/` and `knowledge/` is yours from the first minute, and so is anything else the kit did not ship. An update never writes any of it. When a skill needs details about your business, it keeps them in one setup file in its `references/` folder (such as `.claude/skills/capture-lesson/references/lesson-setup.md`), and that file is yours too.
+Everything in `business/` and `knowledge/` is yours from the first minute, and so is anything else the kit did not ship. An update never changes or removes any of it. When a skill needs details about your business, it keeps them in one setup file in its `references/` folder (such as `.claude/skills/capture-lesson/references/lesson-setup.md`), and that file is yours too.
 
 When a new release comes out, download it and point the kit tool at it:
 
