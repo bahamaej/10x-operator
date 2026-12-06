@@ -2,7 +2,7 @@
 
 This page is for you if you took a copy of the kit in June, before release 1.0. Your business files come with you. The kit's own files are replaced by the new ones.
 
-There is no automatic update from a June copy. The update tool in 1.0 (`python3 scripts/kit.py update`) tells your changes apart from the kit's by a list of the kit's files and a version number, both kept in the `kit/` folder. A June copy has neither, so the tool cannot tell which files are yours. The move is done by hand instead: take a fresh copy of 1.0, then bring your own files across. After that, every later release can arrive through the update tool, which never writes your files.
+There is no automatic update from a June copy. The update tool in 1.0 (you run it as `python3 scripts/kit.py update --plan --from <the new release>`, then again with `--apply`) tells your changes apart from the kit's by a list of the kit's files and a version number, both kept in the `kit/` folder. A June copy has neither, so the tool cannot tell which files are yours. The move is done by hand instead: take a fresh copy of 1.0, then bring your own files across. After that, every later release can arrive through the update tool, which never writes your files.
 
 Your June folder stays exactly as it is through every step below. Keep it until the new copy is working; it is your backup.
 
@@ -173,6 +173,6 @@ It should end with "Verify passed". On the way it prints a line for each file it
 
 Open Claude Code in the new folder and ask: "What does my business sell?" The answer should come from your profile. Then ask it to remember one small thing, and find the new dated line in `knowledge/MEMORY.md`. If both work, the move is done. Keep the June folder a while longer, then archive it.
 
-From here on, a new release arrives through `python3 scripts/kit.py update`, which shows its plan before writing anything and never touches `business/` or `knowledge/`. `docs/keeping-current.md` explains how.
+From here on, a new release arrives through the update tool. Run `python3 scripts/kit.py update --plan --from <the new release>` to see what it would change, then `python3 scripts/kit.py update --apply --from <the new release>`. It shows its plan before writing anything and never changes or removes a file of yours in `business/` or `knowledge/`. `docs/keeping-current.md` explains how.
 
 If something in the move does not match this page, open an issue on the repo's GitHub page and say what you saw.

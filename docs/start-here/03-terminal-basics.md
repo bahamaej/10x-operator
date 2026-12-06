@@ -29,7 +29,7 @@ At every moment, the terminal is "inside" one folder. Commands you type act on t
 
 ## The commands you need
 
-These work the same way on Mac, Windows PowerShell and Linux.
+These work the same way on Mac, Windows PowerShell and Linux. Command Prompt on Windows is different, and these commands may fail there. If your Windows prompt does not start with `PS`, see the `PS` check in step 2.
 
 ### `pwd`: where am I?
 

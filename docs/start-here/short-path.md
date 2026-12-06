@@ -45,7 +45,7 @@ python3 scripts/kit.py pack on writing
 - One finished piece of your own work, saved under `business/`.
 - `knowledge/setup-summary.md`: what was written, which packs are on, and two or three next steps.
 
-Setup writes only files in `business/` and `knowledge/`. It never edits `AGENTS.md`, `CLAUDE.md` or `.claude/settings.json`; those belong to the kit, and an update replaces them without touching your files.
+Setup writes only files in `business/` and `knowledge/`, plus the kit tool's own record of which packs are on (`kit/state.json`). It never edits `AGENTS.md`, `CLAUDE.md` or `.claude/settings.json`; those belong to the kit, and an update replaces them without touching your files.
 
 ## Stop and come back
 

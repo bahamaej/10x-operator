@@ -17,6 +17,7 @@ A terminal is a window where you type commands. Step 3 explains it properly; for
 1. Click the Start button, or press the Windows key.
 2. Type `PowerShell` and click **Windows PowerShell** in the results. On newer Windows you may see **Terminal** instead; that works too.
 3. A window opens with a line of text ending in `>` and a blinking cursor. That is where you type.
+4. Check the line starts with `PS`, as in `PS C:\Users\you>`. That means you are in PowerShell. If it does not start with `PS`, you are in Command Prompt, a different program where the install command and later commands fail. Type `powershell` and press `Enter`, and the line will start with `PS`.
 
 **Linux**
 
@@ -34,7 +35,7 @@ Install steps change as new versions ship, so this guide does not copy them. Use
 2. Find the install command for your computer (Mac, Windows or Linux). On Windows, pick the one marked for PowerShell if you opened PowerShell.
 3. Copy it, paste it into your terminal, and press `Return` (Mac) or `Enter` (Windows).
 4. Wait. It can take a minute or two. When it is done, you get a fresh line to type on.
-5. The page also lists anything else your computer needs, such as an extra install recommended on Windows. Follow what it says there.
+5. The page also lists anything else your computer needs, such as Git for Windows, which it recommends on Windows. It is recommended, not required. The kit's background steps (hooks) on Windows need Git for Windows or PowerShell 7 to run. Follow what the page says there.
 
 ## Check that it worked
 

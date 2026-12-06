@@ -42,7 +42,7 @@ Type:
 claude
 ```
 
-**The first time only,** Claude Code asks you to sign in. It opens your web browser to connect your account. Follow the steps there, then come back to the terminal. After the first time it remembers you.
+**The first time only,** Claude Code asks you to sign in. It opens your web browser to connect your account. Follow the steps there, then come back to the terminal. After the first time it remembers you. The account needs a plan that includes Claude Code; see [step 1](01-what-is-claude-code.md) if sign-in does not let you in.
 
 It may also ask whether you trust the files in this folder. This is your own copy of the project, so you can say yes.
 

@@ -379,7 +379,7 @@
     },
     "docs/compatibility.md": {
       "class": "kit",
-      "sha256": "e0a817c7b0984c35285c11ce5b3234e795af485e2c7fcf3753f92408d777de9f"
+      "sha256": "0c0bcf8015cf160eeead5bac94f0cef85cf6f2c5fa3e4a5e5a36ad7ad6cadbb0"
     },
     "docs/going-further.md": {
       "class": "kit",
@@ -431,7 +431,7 @@
     },
     "docs/retrofit.md": {
       "class": "kit",
-      "sha256": "6eb7a429ecbbe2e35c10f6b30ec69d268910d62550ba2187c5da2ef79d94ab86"
+      "sha256": "bf0a46bfdbd46b45d5a4e23623a7e4c2de22f5f4bb83fb1dbf3c645b1afca524"
     },
     "docs/start-here/00-the-system-youre-building.md": {
       "class": "kit",
@@ -439,23 +439,23 @@
     },
     "docs/start-here/01-what-is-claude-code.md": {
       "class": "kit",
-      "sha256": "1042c4b632934f561c42ab7971dc70c678546a0b887b7d5d58dfbc7b51aa6d24"
+      "sha256": "6e1834c08d7b4a916d7883a4a3b790806e22b85079f8c3e89869c0d1d823f9c0"
     },
     "docs/start-here/02-install.md": {
       "class": "kit",
-      "sha256": "c7bfb5de71254e0acca2600137d4f0967fc1d2185a6ff78682ca0a420ef89090"
+      "sha256": "2e9a336e3dc777d7a1b747a0ea0a1f29eecd6aa866f4aac1b97fa8efb3da1695"
     },
     "docs/start-here/03-terminal-basics.md": {
       "class": "kit",
-      "sha256": "e34f4934d628e2d8515e0815a601f50f25153edad4c4b5a76795850e072f1b74"
+      "sha256": "05ef931442ae6cf8723c63e16e9555e414f1bdbdadaac6eca9bfdbe7885795fa"
     },
     "docs/start-here/04-get-the-repo.md": {
       "class": "kit",
-      "sha256": "54f4937d4ebe28b654e8e00db2bb48ccff7a2c2f508b03d84e04bfc2ee072838"
+      "sha256": "28b2b32d5ece06a4404b602eac6282213c877cf9181bf86a9654c90089cba164"
     },
     "docs/start-here/05-first-session.md": {
       "class": "kit",
-      "sha256": "f2154c00d42bc74235d4f80fa7cf737ca5efc5893727dee86c17c54d233064f7"
+      "sha256": "9042d247c28a9ade8d0dedcb90798cfe5330fa3b83ff03713e9ae6a2b8603229"
     },
     "docs/start-here/README.md": {
       "class": "kit",
@@ -467,15 +467,15 @@
     },
     "docs/start-here/how-to-run.md": {
       "class": "kit",
-      "sha256": "de2fb0c3da5827827fc95477f7acfd88f0404c9594cebd5239589559454f8fdb"
+      "sha256": "d79db3f8b3911c86e39981a3da98938c3ba154cac5226a4c364c7f886a3f3809"
     },
     "docs/start-here/short-path.md": {
       "class": "kit",
-      "sha256": "8e2dffb2c776a355cf2de0f5d45c9a69de72548708cf1674de91ba6137611cfd"
+      "sha256": "d4ab2f326a91e6461911db789377fdd869bc7fede0ad766e227048f944d636c4"
     },
     "docs/upgrading-from-june.md": {
       "class": "kit",
-      "sha256": "ecd4acd53e892fcc04da88f28946ab7b128c53896c7f72750c075a5d5bb3c046"
+      "sha256": "c2f36acc4579417c65093f827a7236d9a254ed54fb199ca741a7da34b8ee0b59"
     },
     "examples/.gitkeep": {
       "class": "kit",
@@ -763,7 +763,7 @@
     },
     "packs/writing/content-authenticity/SKILL.md": {
       "class": "kit",
-      "sha256": "dc1292dd6765e2127fb9d85a7c80570ce459ce6d7e635a1b47847676d257b57a",
+      "sha256": "a19cad07562824d19bacde8b92269f4d00d4347c15a605cb157a63f2b22cacbb",
       "pack": "writing"
     },
     "packs/writing/content-authenticity/references/check-setup.md": {
@@ -773,7 +773,7 @@
     },
     "packs/writing/content-authenticity/scripts/dash_scan.py": {
       "class": "kit",
-      "sha256": "99906d84674a44fd8e844ebe23865efc3e457d4b96ac1baf65ec2e6a73700ffe",
+      "sha256": "93e4f53956b28e83909ef886c4b82e586920ab119f731c9a95e144e6f4be21e8",
       "pack": "writing"
     },
     "packs/writing/content-authenticity/scripts/fixtures/dash_fixture.html": {
@@ -793,7 +793,7 @@
     },
     "packs/writing/content-authenticity/scripts/print_scan.py": {
       "class": "kit",
-      "sha256": "27a24847a30e6fb33ed579c612639f6733b3a48ee593d99098feaa97b6c38efd",
+      "sha256": "a991fbd035217013f1d212d547028e20ac16a86ffa7943e29f88c41022c5b9a6",
       "pack": "writing"
     },
     "packs/writing/content-authenticity/scripts/test_dash_scan.py": {

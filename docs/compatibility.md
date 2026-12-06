@@ -56,6 +56,7 @@ This kit is plain files. Any AI tool that reads a file called `AGENTS.md` can us
 
 ## What you need
 
-- Python 3.9 or later, for the kit tool and the hooks. On Windows the command may be `python` instead of `python3`.
-- Git is optional for use. You need it to clone the kit.
+- Python 3.9 or later, for the kit tool and the hooks. On Windows the command may be `python` or `py` instead of `python3`.
+- On Windows, the hooks need a shell: Git Bash (it comes with Git for Windows) or PowerShell 7. In Windows PowerShell 5.1 the hooks do not run, and tool calls still work.
+- Git is optional, because the kit can also be downloaded as a zip. You need it only to clone the kit.
 - The hooks fail open. A machine without Python still runs sessions, without the hooks.

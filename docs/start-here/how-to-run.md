@@ -26,6 +26,8 @@ VS Code is a free editor many people already have. With the Claude Code extensio
 2. Open the project folder in VS Code (**File**, then **Open Folder**, then pick the folder).
 3. Add the Claude Code extension. The official page says how: [https://code.claude.com/docs/en/vs-code](https://code.claude.com/docs/en/vs-code)
 
+The extension does not replace the install from step 2. The `claude` command still comes from that install.
+
 - **Good:** you see your files; it looks like a normal app.
 - **Less good:** one more thing to install and learn.
 

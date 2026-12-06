@@ -71,7 +71,7 @@ python3 scripts/kit.py pack on writing
 python3 scripts/kit.py pack off writing
 ```
 
-Turning a pack on copies its skills into `.claude/skills/`, beside the always-on ones. Turn packs on this way in your tool too, even though the folder is named for Claude. Some pack skills point to other skills by their place in `.claude/skills/`, and those places exist only once the pack is on. The kit tool needs Python 3.9 or later. On Windows the command may be `python` instead of `python3`.
+Turning a pack on copies its skills into `.claude/skills/`, beside the always-on ones. Turn packs on this way in your tool too, even though the folder is named for Claude. Some pack skills point to other skills by their place in `.claude/skills/`, and those places exist only once the pack is on. The kit tool needs Python 3.9 or later. On Windows the command may be `python` or `py` instead of `python3`.
 
 ## The start and end of a session
 
