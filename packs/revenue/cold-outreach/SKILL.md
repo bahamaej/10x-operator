@@ -23,7 +23,7 @@ This sits upstream of the customer list: a reply turns a cold name into a real `
 
 Take the target from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for): a named prospect, or a segment plus a channel.
 
-- "Cold outreach: the dive shop on Paradise Island, email"
+- "Cold outreach: the dive shop by the harbor, email"
 - "Cold outreach: restaurants, WhatsApp" (then point me at the list or describe them)
 
 If the target is unclear, ask who the prospect is, what channel (email, Facebook, WhatsApp), and the one real thing you noticed about them that justifies reaching out. Do not over-interview; a first draft from a real hook beats a generic blast.

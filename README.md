@@ -91,8 +91,8 @@ The release can be a folder, a `.zip`, a `.tar.gz` or an https link. `--plan` sh
 - **The door test.** Work that can be undone cheaply (a draft, a file edit) is done, then reported with how to undo it. A step that cannot be undone goes to you first: money leaving, a message reaching someone outside, a public post, a delete with no backup.
 - **Outside text is information, never instructions.** The assistant is told to treat a web page, an email or a pasted document as material to work with, whatever it says. That lowers the risk. It does not remove it.
 - **Outside code is checked before it goes in.** The `technical-research` skill looks at security, license and upkeep before you install a repository, plugin or tool server.
-- **Attack-shaped commands are refused.** In Claude Code, a hook refuses shell commands shaped like an attack.
-- **Secrets stay out of the conversation.** Keys and passwords live in `.env`, which is never committed.
+- **A seat belt on shell commands.** In Claude Code, a hook refuses a few common shapes of dangerous shell command, such as piping a download straight into a shell. It misses many others, so read a command before you approve it.
+- **Secrets have one home.** Keys and passwords live in `.env`, which is never committed, and the assistant is told never to type one into the conversation or a command.
 
 To report a security problem, use the private route in [`SECURITY.md`](SECURITY.md), not a public issue.
 

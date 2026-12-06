@@ -161,7 +161,7 @@ The tool is different. The two gates are identical. That is the point: once you 
 
 Everything above reduces to this:
 
-1. **Vet before you connect.** The research gate runs before anything is installed, grades the tool on security, license, maintenance, fit, and known holes, and stops you on high risk. You never wire in software you have not checked.
+1. **Vet before you connect.** The research gate runs before anything is installed, grades the tool on security, license, maintenance, fit, and known holes, and stops you on high risk. The assistant is told to run it every time. It is a habit the kit sets, not a lock, so ask for the check yourself if you do not see it.
 2. **Approve on purpose.** The system pauses before it touches your real account. You read what it is about to do, confirm it matches what you asked for, and approve because you decided to.
 
 Keep those two and you can connect as many tools as you like, one at a time, without ever feeling like you lost track of what your system can reach. That is what makes this powerful *and* safe at the same time.

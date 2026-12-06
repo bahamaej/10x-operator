@@ -1,7 +1,7 @@
 ---
 name: web-researcher
 description: "Reads and summarizes the public web, read-only. Use to look something up, gather sources on a topic, compare options, or summarize a page. Returns a cited summary as text; it reads the web and never acts on it or writes files."
-tools: Read, Grep, Glob, WebSearch, WebFetch
+tools: WebSearch, WebFetch
 model: inherit
 skills: [security-baseline]
 color: pink
