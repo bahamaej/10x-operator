@@ -12,6 +12,7 @@ already running. It never writes STATUS.md itself.
 Fails open: any error prints nothing.
 """
 
+import os
 from pathlib import Path
 from typing import Dict, Optional, Set, Tuple
 
@@ -40,7 +41,7 @@ def main() -> None:
     if not sid:
         return
     marker = hooklib.state_dir() / f"staleness-{sid}"
-    if marker.exists():
+    if marker.exists() or os.path.islink(str(marker)):
         return
     root = hooklib.repo_root().resolve()
     path = hooklib.transcript_path(data, root)
@@ -62,7 +63,8 @@ def main() -> None:
     if not stale:
         return
     where = ", ".join(f"{'/'.join(k)} ({n} edits)" for k, n in stale)
-    marker.touch()
+    if not hooklib.write_marker(marker, ""):
+        return
     hooklib.add_context(
         "Stop",
         f"This session changed {where} and no STATUS.md there. If a milestone "

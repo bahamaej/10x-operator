@@ -26,7 +26,10 @@ import sys
 from datetime import datetime
 from pathlib import Path
 
+import re
+
 MAX_SUMMARY_LINES = 40
+SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
 
 
 def repo_root() -> Path:
@@ -83,8 +86,17 @@ def main() -> int:
     if pt is None:
         return 0
 
-    # Resolve the transcript: explicit path first, else the session id.
-    arg = payload.get("transcript_path") or payload.get("session_id") or ""
+    # Resolve the transcript: an existing .jsonl path first, else a session id
+    # that matches a strict pattern (it is used in a file name and a glob).
+    tp = payload.get("transcript_path")
+    sid_in = payload.get("session_id")
+    arg = ""
+    if isinstance(tp, str) and tp and "\x00" not in tp:
+        p = Path(tp).expanduser()
+        if p.suffix == ".jsonl" and p.is_file():
+            arg = str(p)
+    if not arg and isinstance(sid_in, str) and SESSION_ID_RE.match(sid_in):
+        arg = sid_in
     if not arg:
         return 0
     try:
@@ -108,6 +120,8 @@ def main() -> int:
     summary = "\n".join(summary_lines)
 
     sid = str(payload.get("session_id") or (meta or {}).get("session_id") or "")
+    if not SESSION_ID_RE.match(sid):
+        sid = ""
     sid_short = sid[:8] if sid else "session"
     date = digest_date(meta)
 
@@ -131,7 +145,9 @@ def main() -> int:
         block.append(
             "_Auto-written at session end from the native transcript. Edit, prune, "
             "or promote anything worth keeping into `knowledge/decisions/` or "
-            "`knowledge/MEMORY.md`._\n"
+            "`knowledge/MEMORY.md`._\n\n"
+            "_This file may quote the person's own messages word for word. Read it "
+            "before committing, sharing or publishing it._\n"
         )
     block.append(f"\n## Session {sid_short}\n")
     block.append(summary)

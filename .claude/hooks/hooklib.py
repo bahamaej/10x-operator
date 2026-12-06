@@ -4,9 +4,12 @@ Standard library only. Python 3.9 and later. Every helper fails soft: it returns
 an empty value instead of raising, so a hook can stay short.
 """
 
+import getpass
 import hashlib
 import json
 import os
+import re
+import stat
 import sys
 import tempfile
 from pathlib import Path
@@ -36,17 +39,94 @@ def read_input() -> Dict[str, Any]:
         return {}
 
 
+def _user_tag() -> str:
+    """The current user's id on POSIX, the user name on Windows, for a folder name."""
+    getuid = getattr(os, "getuid", None)
+    if getuid is not None:
+        return str(getuid())
+    try:
+        name = getpass.getuser()
+    except Exception:
+        name = os.environ.get("USERNAME") or "user"
+    cleaned = "".join(c for c in name if c.isalnum() or c in "-_")
+    return cleaned[:40] or "user"
+
+
 def state_dir() -> Path:
-    """Where runtime markers live: the system temp folder, never the repo."""
-    d = Path(tempfile.gettempdir()) / "kit-hooks"
-    d.mkdir(parents=True, exist_ok=True)
+    """Where runtime markers live: a per-user folder in the system temp folder,
+    never the repo.
+
+    On POSIX the folder is created with mode 0o700 and checked after creation: it
+    must be a real directory (not a symbolic link) owned by the current user. Any
+    other state raises OSError, which every hook catches and turns into silence.
+    """
+    d = Path(tempfile.gettempdir()) / f"kit-hooks-{_user_tag()}"
+    try:
+        os.mkdir(str(d), 0o700)
+    except FileExistsError:
+        pass
+    st = os.lstat(str(d))
+    if stat.S_ISLNK(st.st_mode) or not stat.S_ISDIR(st.st_mode):
+        raise OSError(f"{d} is not a real directory")
+    getuid = getattr(os, "getuid", None)
+    if getuid is not None:
+        if st.st_uid != getuid():
+            raise OSError(f"{d} is owned by another user")
+        if st.st_mode & 0o077:
+            os.chmod(str(d), 0o700)
     return d
 
 
-def safe_id(value: str) -> str:
-    """A session id reduced to characters that are safe in a file name."""
-    cleaned = "".join(c for c in str(value) if c.isalnum() or c in "-_")
-    return cleaned[:80]
+def _is_link(path: Path) -> bool:
+    try:
+        return stat.S_ISLNK(os.lstat(str(path)).st_mode)
+    except FileNotFoundError:
+        return False
+
+
+def marker_exists(path: Path) -> bool:
+    """True when a marker file is there and is a regular file, not a link."""
+    try:
+        return stat.S_ISREG(os.lstat(str(path)).st_mode)
+    except OSError:
+        return False
+
+
+def read_marker(path: Path) -> Optional[str]:
+    """A marker's text, or None when it is missing, a link or unreadable."""
+    try:
+        if not marker_exists(path):
+            return None
+        flags = os.O_RDONLY | getattr(os, "O_NOFOLLOW", 0)
+        fd = os.open(str(path), flags)
+        with os.fdopen(fd, "r", encoding="utf-8", errors="replace") as fh:
+            return fh.read(1024 * 1024)
+    except Exception:
+        return None
+
+
+def write_marker(path: Path, text: str) -> bool:
+    """Write a marker (mode 0o600), refusing a path that is a symbolic link."""
+    try:
+        if _is_link(path):
+            return False
+        flags = os.O_WRONLY | os.O_CREAT | os.O_TRUNC | getattr(os, "O_NOFOLLOW", 0)
+        fd = os.open(str(path), flags, 0o600)
+        with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write(text)
+        return True
+    except Exception:
+        return False
+
+
+SESSION_ID_RE = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
+
+
+def safe_id(value: Any) -> str:
+    """The session id when it matches a strict pattern (letters, digits, dash,
+    underscore; 1 to 128 characters), else ''. A hook given '' does nothing."""
+    s = value if isinstance(value, str) else ""
+    return s if SESSION_ID_RE.match(s) else ""
 
 
 def project_key(root: Path) -> str:
@@ -91,13 +171,13 @@ def load_parser(root: Optional[Path] = None):
 def transcript_path(payload: Dict[str, Any], root: Optional[Path] = None) -> Optional[Path]:
     """The session transcript named in the hook input, if the file exists."""
     tp = payload.get("transcript_path")
-    if isinstance(tp, str) and tp:
+    if isinstance(tp, str) and tp and "\x00" not in tp:
         p = Path(tp).expanduser()
-        if p.is_file():
+        if p.suffix == ".jsonl" and p.is_file():
             return p
-    sid = payload.get("session_id")
+    sid = safe_id(payload.get("session_id"))
     pt = load_parser(root)
-    if pt is not None and isinstance(sid, str) and sid:
+    if pt is not None and sid:
         try:
             found = pt.resolve_transcript(sid)
             if found and Path(found).is_file():

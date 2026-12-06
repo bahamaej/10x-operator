@@ -885,7 +885,8 @@ def summarize(events: List[Dict[str, Any]], meta: Dict[str, Any]) -> str:
 
     lines = []
     lines.append(f"Session:     {meta['session']}")
-    lines.append(f"Transcript:  {meta['transcript']}")
+    # File name only: the full path holds the person's home folder and user name.
+    lines.append(f"Transcript:  {Path(str(meta['transcript'])).name}")
     lines.append(f"Lines:       {meta['total_lines']}  (parse_errors={meta['parse_errors']})")
     dur = meta.get("session_duration_s")
     if dur is not None:

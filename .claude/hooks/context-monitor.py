@@ -45,7 +45,9 @@ def write_bridge(session_id: str, pct: float) -> None:
         return
     path = hooklib.state_dir() / f"ctx-{sid}.json"
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps({"timestamp": int(time.time()), "used_pct": round(pct, 1)}), encoding="utf-8")
+    if not hooklib.write_marker(tmp, json.dumps({"timestamp": int(time.time()), "used_pct": round(pct, 1)})):
+        return
+    # os.replace swaps the name itself and never follows a link at the target.
     os.replace(str(tmp), str(path))
 
 

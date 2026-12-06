@@ -30,10 +30,10 @@ def main() -> None:
     if not sid:
         return
     d = hooklib.state_dir()
-    bridge = d / f"ctx-{sid}.json"
-    if not bridge.is_file():
+    raw = hooklib.read_marker(d / f"ctx-{sid}.json")
+    if raw is None:
         return
-    metrics = json.loads(bridge.read_text(encoding="utf-8"))
+    metrics = json.loads(raw)
     if time.time() - float(metrics.get("timestamp") or 0) > STALE_SECONDS:
         return
     used = float(metrics.get("used_pct") or 0)
@@ -43,15 +43,17 @@ def main() -> None:
 
     marker = d / f"ctx-{sid}-warned.json"
     said = []
-    if marker.is_file():
+    raw_said = hooklib.read_marker(marker)
+    if raw_said is not None:
         try:
-            said = json.loads(marker.read_text(encoding="utf-8")).get("said", [])
+            said = json.loads(raw_said).get("said", [])
         except Exception:
             said = []
     if level in said:
         return
     said.append(level)
-    marker.write_text(json.dumps({"said": said}), encoding="utf-8")
+    if not hooklib.write_marker(marker, json.dumps({"said": said})):
+        return  # cannot record it was said; stay quiet rather than repeat
 
     if level == "critical":
         text = (

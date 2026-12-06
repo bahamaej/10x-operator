@@ -58,43 +58,58 @@ def on_end(data: Dict[str, Any], root: Path, d: Path) -> None:
     if saved is None:
         return
     record = json.dumps({"handoff": str(saved), "session_id": sid, "at": time.time()})
-    (d / f"handoff-{sid}.json").write_text(record, encoding="utf-8")
-    (d / f"handoff-project-{hooklib.project_key(root)}.json").write_text(record, encoding="utf-8")
+    hooklib.write_marker(d / f"handoff-{sid}.json", record)
+    hooklib.write_marker(d / f"handoff-project-{hooklib.project_key(root)}.json", record)
 
 
-def read(path: Path, max_age: float) -> Optional[Dict[str, Any]]:
+def read(path: Path, max_age: float, root: Path) -> Optional[Dict[str, Any]]:
+    """A marker record, or None when it is a link, stale, dated in the future, or
+    names a file outside this project's knowledge/handoffs/ folder."""
+    raw = hooklib.read_marker(path)
+    if raw is None:
+        return None
     try:
-        rec = json.loads(path.read_text(encoding="utf-8"))
+        rec = json.loads(raw)
+        at = float(rec.get("at") or 0)
     except Exception:
         return None
-    if time.time() - float(rec.get("at") or 0) > max_age:
+    now = time.time()
+    if at > now or now - at > max_age:
         return None
-    if not Path(str(rec.get("handoff") or "")).is_file():
+    try:
+        hdir = (root / "knowledge" / "handoffs").resolve()
+        target = Path(str(rec.get("handoff") or "")).resolve()
+    except Exception:
         return None
+    if target.parent != hdir or target.suffix != ".md" or not target.is_file():
+        return None
+    rec["handoff"] = str(target)
     return rec
 
 
 def on_start(data: Dict[str, Any], root: Path, d: Path) -> None:
     if data.get("source") != "clear":
         return
-    sid = hooklib.safe_id(str(data.get("session_id") or ""))
+    sid = hooklib.safe_id(data.get("session_id"))
     own = d / f"handoff-{sid}.json" if sid else None
     pointer = d / f"handoff-project-{hooklib.project_key(root)}.json"
-    rec = read(own, MARKER_MAX_AGE) if own is not None and own.is_file() else None
-    if rec is None and pointer.is_file():
-        rec = read(pointer, POINTER_MAX_AGE)
+    rec = read(own, MARKER_MAX_AGE, root) if own is not None else None
+    if rec is None:
+        rec = read(pointer, POINTER_MAX_AGE, root)
     for f in (own, pointer):
         try:
-            if f is not None and f.is_file():
-                f.unlink()
+            if f is not None and (f.is_file() or f.is_symlink()):
+                f.unlink()  # unlinks a link itself, never its target
         except Exception:
             pass
     if rec is None:
         return
-    try:
-        (d / f"handoff-{rec.get('session_id')}.json").unlink()
-    except Exception:
-        pass
+    other = hooklib.safe_id(rec.get("session_id"))
+    if other:
+        try:
+            (d / f"handoff-{other}.json").unlink()
+        except Exception:
+            pass
     shown = hooklib.rel(Path(rec["handoff"]), root)
     minutes = int((time.time() - float(rec["at"])) / 60)
     print(
