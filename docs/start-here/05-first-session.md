@@ -48,6 +48,8 @@ It may also ask whether you trust the files in this folder. This is your own cop
 
 When it is ready, you see Claude Code's welcome and a line waiting for your message.
 
+**One thing to know before you start.** This kit sets Claude Code to make ordinary file edits in this folder without asking you each time, so setup can write your profile and notes as it goes. It still asks before it runs a shell command (apart from simple file steps in this folder, such as making a folder or copying a file), before it changes the kit's own settings, hooks or scripts, and before anything that reaches outside your computer. Every file it changes is in this folder, where you can read it, and if you use git you can see each change with `git diff`.
+
 ## Run setup
 
 Type this and press the run key:

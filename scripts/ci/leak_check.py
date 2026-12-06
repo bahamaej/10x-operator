@@ -10,7 +10,7 @@ names them as its source). Blocked:
   2. Home-folder paths (/Users/<name>/, /home/<name>/, C:\\Users\\<name>\\).
   3. Email addresses, except placeholders (example.com and the like).
   4. Account-style IDs: UUIDs and hex strings of 32 or more characters, outside lock
-     files, kit/owned.json and the hash file itself.
+     files, kit/owned.json, the hash file itself and GitHub Actions pinned to a commit.
 
 How names are matched: each tracked text file is split into lowercase words
 ([a-z0-9]+), and every 1-, 2- and 3-word window on a line is hashed with the salt.
@@ -62,6 +62,8 @@ PLACEHOLDER_LOCALS = {"you", "your", "yourname", "name", "user", "username", "me
 HEXID = re.compile(r"\b[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}\b|\b[0-9a-fA-F]{32,}\b")
 ID_EXEMPT_NAMES = ("package-lock.json", "yarn.lock", "pnpm-lock.yaml", "poetry.lock", "Cargo.lock", "Pipfile.lock", "uv.lock", "composer.lock")
 ID_EXEMPT_PATHS = {"kit/owned.json", "scripts/ci/leak_hashes.json"}
+# A GitHub Action pinned to a commit (`uses: owner/repo@<40 hex>`) in a workflow file.
+ACTION_PIN = re.compile(r"^\s*(?:-\s*)?uses:\s*[\w.-]+/[\w./-]+@[0-9a-f]{40}(?:\s*#.*)?\s*$")
 
 
 def words(text: str) -> List[str]:
@@ -144,7 +146,8 @@ def check(root: Path, hash_file: Path) -> List[str]:
                 if addr in PLACEHOLDER_EMAILS or domain in PLACEHOLDER_EMAIL_DOMAINS or local in PLACEHOLDER_LOCALS:
                     continue
                 findings.append("%s:%d: email address" % (rel, n))
-            if not id_exempt and HEXID.search(line):
+            if (not id_exempt and HEXID.search(line)
+                    and not (rel.startswith(".github/workflows/") and ACTION_PIN.match(line))):
                 findings.append("%s:%d: account-style ID (UUID or long hex string)" % (rel, n))
     return findings
 
