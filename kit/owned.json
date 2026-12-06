@@ -87,7 +87,7 @@
     },
     ".claude/settings.json": {
       "class": "kit",
-      "sha256": "045ee44536d827971a8b7dacca700d8ef551c32b9910f2716df72a472b3c389b"
+      "sha256": "1a30a5a2319725cc2163e3c24dbbf9e904cd8b3dcb7131982e62dd089f089c4a"
     },
     ".claude/skills/brand-voice/SKILL.md": {
       "class": "kit",
@@ -455,7 +455,7 @@
     },
     "docs/start-here/05-first-session.md": {
       "class": "kit",
-      "sha256": "83ca46487666fa5a94caa1157d4592a6afa6262f155278f89cfa3ba12b22d515"
+      "sha256": "6bcff886b6a8482b94b6dd84e0f6fb74e59c82fdf81b5a22372707bc5ea9cec7"
     },
     "docs/start-here/README.md": {
       "class": "kit",

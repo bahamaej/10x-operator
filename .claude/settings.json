@@ -2,7 +2,6 @@
   "outputStyle": "Plain",
   "autoMemoryEnabled": false,
   "permissions": {
-    "defaultMode": "acceptEdits",
     "ask": [
       "Bash(git push*--force*)",
       "Bash(git push* -f*)",
