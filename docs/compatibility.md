@@ -45,6 +45,7 @@ This kit is plain files. Any AI tool that reads a file called `AGENTS.md` can us
 - A full first hour in a live Claude Code session, on macOS and on Windows.
 - Hooks firing inside a live session.
 - The neutral core driven end to end in Codex.
+- The Claude desktop app's Code tab. It runs Claude Code on the folder and reads its skills and settings; whether every hook fires there has not been checked.
 - Any other tool, such as Cursor or Gemini CLI. They are expected to work at the `AGENTS.md` level. Nobody has run them.
 
 ## If your tool is not Claude Code

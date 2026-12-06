@@ -75,8 +75,7 @@ Then apply pattern-matching to recommend the right setting:
 
 | Signal from Phase 1 | Recommended Setting | Why |
 |---|---|---|
-| Calls paid APIs or outside services | `disable-model-invocation: true` (Claude Code) | Prevents accidental cost from auto-loading |
-| Destructive or irreversible actions (deploy, delete, migrate) | `disable-model-invocation: true` (Claude Code) | The person must opt in |
+| Calls paid services, or does something irreversible (send, deploy, delete) | No extra fields; put a stop in the steps that asks before the paid call or the irreversible step | The assistant can still find and start the skill when the work calls for it; the stop is where the person's yes matters. Use `disable-model-invocation: true` (Claude Code) only when merely starting the skill is itself irreversible |
 | Provides reference knowledge (schemas, policies, checklists) | `user-invocable: false` (Claude Code) | Background knowledge loaded automatically |
 | Security/compliance rules loaded by all agents | `user-invocable: false` (Claude Code) | Never manually invoked, always auto-loaded |
 | General-purpose capability (scoring, formatting, analysis) | No extra fields (defaults) | Available everywhere (a skill is user-invocable by default, so do not write `user-invocable: true`) |

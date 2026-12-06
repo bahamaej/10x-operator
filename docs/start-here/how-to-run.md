@@ -7,6 +7,7 @@ The system is a folder of files. The AI tool you run on it can sit in a few diff
 | Way | What it is like | Best if |
 |---|---|---|
 | **Terminal** | A plain text window. You type, it answers. | You want the simplest thing, with nothing extra to install. |
+| **Claude desktop app** | The Claude app for Mac or Windows, on its Code tab, pointed at the project folder. | You already use the Claude app and want windows and menus, not a terminal. |
 | **VS Code** | A free code editor with Claude Code in a side panel and your files in a list on the left. | You want to see your files while you work, and prefer menus to a bare window. |
 | **Another terminal app** | A terminal built with extras for AI tools, such as tabs and notifications. | You will run several sessions at once and want them easier to keep track of. |
 | **Another AI tool** | A different AI coding tool that reads `AGENTS.md`. | You already use one and want to stay with it. |
@@ -17,6 +18,13 @@ This is what the [guided path](README.md) walks you through. You open the termin
 
 - **Good:** always there, nothing extra.
 - **Less good:** a plain text window can feel bare at first.
+
+## Claude desktop app
+
+The Claude app for Mac and Windows has a Code tab that runs Claude Code on a folder on your computer. Open the app, go to the Code tab, choose the local environment, then pick the project folder with the folder control. Say "run the setup skill" as in the terminal. The official page: [https://code.claude.com/docs/en/desktop](https://code.claude.com/docs/en/desktop)
+
+- **Good:** a normal app window, and no terminal to learn.
+- **Less good:** the guided pages in this folder are written for the terminal, so a few steps look different.
 
 ## VS Code
 

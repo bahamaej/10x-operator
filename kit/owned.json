@@ -91,7 +91,7 @@
     },
     ".claude/skills/build-skill/SKILL.md": {
       "class": "kit",
-      "sha256": "0c67244d9c1a1da3a74e0b3ac846125f7f2339d3ce9fccc8f4b173de5e6f5c09"
+      "sha256": "76c268a841f3e19e32fbd458268a648b6e19519f2e68e106a2f58e93c201a3cf"
     },
     ".claude/skills/business-canvas/SKILL.md": {
       "class": "kit",
@@ -215,7 +215,7 @@
     },
     ".claude/skills/setup/SKILL.md": {
       "class": "kit",
-      "sha256": "ae4c42ccfd4559ae0c0c913cc5c48a5d6529e0afffda498e845970b66454a7f0"
+      "sha256": "a5318baaa66e7dbeef3250bb27c0de5e6c3fbc793f2fa963433fa42e061525d5"
     },
     ".claude/skills/technical-research/SKILL.md": {
       "class": "kit",
@@ -375,7 +375,7 @@
     },
     "docs/compatibility.md": {
       "class": "kit",
-      "sha256": "fda5348d0d71d243b3ad8e1ba0940ed885a693359b667c11b78c7b2bf499e862"
+      "sha256": "242f2dc5c737e3f8da90855b1a4b93e7c88f394bae7e6e4b5cec140423f32590"
     },
     "docs/going-further.md": {
       "class": "kit",
@@ -463,7 +463,7 @@
     },
     "docs/start-here/how-to-run.md": {
       "class": "kit",
-      "sha256": "d79db3f8b3911c86e39981a3da98938c3ba154cac5226a4c364c7f886a3f3809"
+      "sha256": "b9698debf2ca8e71a5bb7bc64bcba5d58721827987c0c43a63c2d7d1092b9ce6"
     },
     "docs/start-here/short-path.md": {
       "class": "kit",

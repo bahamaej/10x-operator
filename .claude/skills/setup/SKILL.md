@@ -62,9 +62,10 @@ Keep this short. It is orientation, not a lesson.
 
 Before the interview, offer a shortcut:
 
-> "If you have a website, an About page, or a document that describes your business (a proposal, a one-pager, a pitch), I can read it first and then just confirm what I picked up, instead of asking you everything cold. Optional. We can also just talk it through."
+> "If you have a website, an About page, a LinkedIn profile, or a document that describes your business (a proposal, a one-pager, a pitch), I can read it first and then just confirm what I picked up, instead of asking you everything cold. Optional. We can also just talk it through."
 
 - **A web page:** read it with whatever web-reading tool you have. Read only the page they gave, and an obvious About or Services page linked from it. If it needs a login, will not load, or you have no web tool, say so and ask them to paste the text instead.
+- **A LinkedIn profile:** LinkedIn shows little without a login, so do not try to fetch it. Ask them to paste their headline, About section and the experience lines that describe this business.
 - **A document:** ask them to put it in this folder (anywhere under `business/` is fine) or paste its text. Read it.
 - **Pull only what the source supports:** business name, what they do, who they serve, what they sell, how they sound, contact details. Do not infer beyond it or pad it.
 - **Show it back as a draft to confirm, never as settled fact.** "Here is what I got. Right, or fix it?" Nothing from the source is written until they confirm it. What the source did not cover stays a normal question.
