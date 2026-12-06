@@ -1,65 +1,109 @@
 # 10x-operator
 
-**A real business operating system, extracted clean into a template you can run inside [Claude Code](https://claude.com/claude-code).**
+A business operating system in plain files. Your business lives in folders on your own computer, and an AI assistant works from those files. Each session starts already knowing your business, and the work it does is saved where you can find it again.
 
-This started as one person's actual machinery for running their work: the agents that draft and decide, the skills that do real operator jobs, the rules that keep it safe, and the file-based record that remembers what got decided and learned. It was generalized into a template and opened up so you can run the same system on your own work. It is not a toy, and it is not a tutorial that builds a fake app. It is the working setup, with the personal details lifted out and `[CUSTOMIZE]` markers left in their place.
+This is the open-source copy of the system Eric Lopez runs his own businesses on at Live Your Hobby, with the details of his own businesses taken out. It is free and MIT licensed.
 
-![Screenshot: hero, a real Claude Code session inside this project doing useful work](docs/img/hero-session.png)
+## What the name means
 
-## What "10x-operator" means
+The name marks a moment, not a speed. It is the moment you stop waiting for someone to ship the software you need and build your own system instead: shaped to how you work, with one home for your work and what you learn, and the repeat jobs handed to saved steps. That is a change in what you are able to do. Nothing here promises you will work some number of times faster.
 
-The name marks a moment, not a magnitude.
+## A working day with it
 
-It is the moment a knowledge worker realizes they no longer have to wait for someone to ship them the software they need. With AI inside a terminal that can read and write real files, you can build the system yourself: shape it to how you actually work, give it one home for your work and what it learns, and hand it the repeatable parts.
+You open the folder and start your AI tool. Before it does anything, it reads `business/profile.md`, one page on who you are, what you sell and who you serve, and the memory index, a short list of what has been decided and learned. You skip the re-explaining and start on the work.
 
-That shift, from waiting for tools to building your own, is the 10x. It is a change in what you are able to do, not a promise about how much faster you will type. There is no productivity multiplier being claimed here.
+You ask for a proposal for a client. It drafts from your profile and your voice file and saves the draft in that client's folder under `business/clients/`. These are plain text files you own. You can open them, edit them, back them up and take them to another AI tool.
 
-## What you can do day one
+You ask what you decided about pricing last month. Decisions are written to `knowledge/decisions/` with the reasoning, so it finds the answer and the why. A problem you solved the hard way is kept in `knowledge/lessons/`, and the next time it comes up, the lesson is found before you hit the same wall.
 
-The system is organized around one methodology and stocked with capabilities that do real work, not demos.
+You notice you write the same welcome note and checklist every time a client signs. The `build-skill` skill turns that job into a skill of your own: a saved set of steps the assistant follows the same way each time, which you call by name.
 
-**P.H.A. is the spine.** Personalization, Hub, Automation. You make the system yours, you make it the one place your work and its lessons live, then you automate the parts you do the same way every time. You build in that order and then keep all three deepening as you run. The full method is in [`docs/methodology.md`](docs/methodology.md), and it is the reason the pieces below hang together instead of being a pile of loose prompts.
+And before anything that cannot be undone, such as sending an email, spending money or posting in public, it stops and asks you.
 
-**Skills and agents that do operator jobs.** These are not writing assistants bolted onto a chat box. They cover the actual work of running something:
+## The four levels
 
-- **Decide and prioritize** with a strategy sparring partner that steel-mans the case, then argues the other side before it recommends.
-- **Build an offer** people want: find the real job a customer is hiring you for, turn features into value, and pressure-test the packaging.
-- **Solve what is stuck** by chasing a problem to its root cause instead of treating the symptom.
-- **Validate before you build** by finding the riskiest assumption and designing the cheapest test that could kill it.
-- **Score inbound leads** against a weighted matrix so the call is consistent instead of a guess.
-- **Draft content in your voice** and run it through an authenticity check that flags the tells of generic AI writing before anything goes out.
+There are four ways to work with an AI tool: chatbot, assistant, workspace and operating system. Each keeps more of your business than the one before it. A chatbot forgets you when the tab closes; a workspace keeps your business in files the AI reads and writes; an operating system also runs your repeat work through saved steps and checks. The setup skill places you with a few questions and takes you toward the last two. [`docs/methodology.md`](docs/methodology.md) says how to tell where you are and what moves you up.
 
-**A continuity spine so work compounds.** Most AI work evaporates when you close the tab. Here it does not. A file-based memory, session handoffs, and session intelligence mean each session starts ahead of where the last one ended. A decision you made last month is findable; a lesson you learned the hard way surfaces before you hit the same wall again.
+## What is in the box
 
-**A worked example you can read end to end.** [`examples/`](examples/) is a fully populated fictional studio, Foundry & Fern. A real voice guide, a live client project, a content brief that became a draft that passed a real quality pass, and a knowledge layer that already knows two things the next session would otherwise relearn. Read it before you run `/setup` to see the system in daily use.
+**The core works in any AI tool that reads `AGENTS.md`.** `AGENTS.md` is the operating guidance: how the assistant reads, saves, checks and asks. `business/` holds your business, starting with the profile. `knowledge/` holds the memory: the index, decisions, lessons, and handoffs that say where work stopped. The core skills are always on, among them setup, checkup (where you stand and what is thin), remember, capture-lesson and build-skill.
 
-## A word on safety
+**The Claude Code layer** adds skills by slash name (`/setup`), hooks (small scripts that run on their own at set moments), agents for focused work, a plain output style, and short always-on checks in `.claude/rules/`.
 
-This system reads and changes real files, and it can connect to real tools: your email, your notes, your calendar. That is the point. It is also why the project ships real gates instead of trusting good intentions.
+**Packs** are groups of skills that stay off until you turn one on:
 
-- **External code is researched before it is wired in.** The `technical-research` skill checks any third-party repo, package, or MCP server for security, license, and maintenance health before you connect it, and writes down the risk first.
-- **The system pauses for you before consequential actions.** It does not send communications, move money, or take irreversible steps without explicit approval.
+- `writing`, for anything another person reads: a sourced brief, a fresh writer and one set of checks before it ships.
+- `revenue`, for finding, winning and billing customers: offers, lead scoring, proposals, follow-ups, meetings, invoices.
+- `thinking`, for decisions and problems you keep circling: bias checks, premortems, root causes, negotiation.
+- `planning`, for bigger builds: a requirements page, a step-by-step plan, an outside read on a decision.
 
-Keep those gates on. They are what makes a system this capable safe to run. See [`SECURITY.md`](SECURITY.md) for the full baseline and how to report an issue.
+```
+python3 scripts/kit.py pack list
+python3 scripts/kit.py pack on writing
+python3 scripts/kit.py pack off writing
+```
+
+On Windows, type `python` or `py` in place of `python3`. [`docs/capabilities.md`](docs/capabilities.md) lists every skill, pack, agent and hook with what each does. It is generated from the folder, so it always matches what you have.
+
+**A worked example.** [`examples/`](examples/) is a filled-in workspace for Foundry & Fern, an invented one-person packaging design studio for small food and drink makers. Nothing in it is real. It holds a voice guide, a client's status page, a content brief with the draft it produced and the table of flags the draft's check returned, a saved lesson, a saved decision, and a short session where the owner says "send it" and the system drafts the client email but waits for her yes. Read it to see the folders in daily use. Delete it whenever you like.
 
 ## Get started
 
-You do not need a coding background.
+[`docs/start-here/`](docs/start-here/) has two paths:
 
-1. **[`docs/start-here/`](docs/start-here/)** is the zero-to-terminal path: from "I just heard about this" to a working session open on your own computer. Most people finish in about 30 to 45 minutes, most of it waiting for downloads.
-2. **[`docs/integrations/first-integration.md`](docs/integrations/first-integration.md)** walks you through connecting your first real tool safely, built entirely around the two gates above.
+- **[The short path](docs/start-here/short-path.md)**, one page, if you already work in a terminal and have Claude Code or another AI coding tool installed.
+- **[The guided path](docs/start-here/README.md)**, six short pages for Mac and Windows, if you have never opened a terminal. It covers installing Claude Code, the few terminal commands you need, getting the files and your first session.
 
-Once you are in, run `/setup`. It interviews you about your work and fills in the `[CUSTOMIZE]` markers so the system acts like it works for you and not for a stranger.
+On the short path, get a copy and start Claude Code in the folder:
 
-## Community, and who is behind this
+```
+git clone https://github.com/bahamaej/10x-operator.git
+cd 10x-operator
+claude
+```
 
-The system keeps growing in a free community, where the next pieces get built alongside other operators. That is where you learn the patterns, get help, and shape what gets built next. [`docs/going-further.md`](docs/going-further.md) explains what is there and the public roadmap you get to influence by joining.
+No `git`? Download the zip from the green `Code` button on this page and unzip it. Then say "run the setup skill", or type `/setup` in Claude Code. Setup asks where you are on the four levels, interviews you for your profile, voice and contact details, offers the packs that fit what you said (it turns on none without your yes), and finishes with one real piece of your own work saved in your folder. It writes only to `business/` and `knowledge/`.
 
-**Who's behind it:** maintained by [`bahamaej`](https://github.com/bahamaej) on GitHub. `[CUSTOMIZE: how much to share about yourself, and a link to your site or writing. Keep it as light or as full as you want.]` The methodology is public on purpose; the thinking is the introduction.
+The kit tool and the hooks need Python 3.9 or later. After the first hour, [`docs/going-further.md`](docs/going-further.md) is the next page.
 
-## License and pointers
+## Other AI tools
 
-- **License:** MIT. See [`LICENSE`](LICENSE). Fork it and build your own thing; that is what the license is for.
-- **[`CONTRIBUTING.md`](CONTRIBUTING.md)** explains how the project takes contributions (ideas from everyone, commits from collaborators).
-- **[`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md)** covers participation.
-- **[`ATTRIBUTIONS.md`](ATTRIBUTIONS.md)** credits the frameworks and prior thinking the skills draw on.
+Any tool that reads `AGENTS.md` gets the operating guidance, your profile, the memory, every skill (read as a plain page of steps) and the kit tool. Claude Code adds slash names, hooks that run the start and end of a session on their own, agents, the plain output style and the short checks. In another tool you do the start and end checklists by hand; they are in `AGENTS.md`.
+
+So far the kit tool's tests and the hook tests have passed as unit tests on macOS and Windows, outside a live session. Not yet run: a full first hour in a live Claude Code session, hooks firing in a live session, the core driven end to end in Codex, and other tools such as Cursor or Gemini CLI, which are expected to work at the `AGENTS.md` level. [`docs/compatibility.md`](docs/compatibility.md) has the full list of what works where and what has been tested.
+
+## Updates never write your files
+
+Everything in `business/` and `knowledge/` is yours from the first minute, and so is anything else the kit did not ship. An update never writes any of it. When a skill needs details about your business, it keeps them in one setup file in its `references/` folder (such as `.claude/skills/capture-lesson/references/lesson-setup.md`), and that file is yours too.
+
+When a new release comes out, download it and point the kit tool at it:
+
+```
+python3 scripts/kit.py update --plan --from <the new release>
+python3 scripts/kit.py update --apply --from <the new release>
+python3 scripts/kit.py update --undo
+```
+
+The release can be a folder, a `.zip`, a `.tar.gz` or an https link. `--plan` shows what would change and writes nothing. `--apply` backs up every file it will touch, then makes the changes. `--undo` puts the last update back. If you edited a kit file, the update leaves your version alone and tells you where that change belongs. `python3 scripts/kit.py verify` checks your copy against the kit's file list, and `kit/VERSION` holds the version you have.
+
+## Safety
+
+- **The door test.** Work that can be undone cheaply (a draft, a file edit) is done, then reported with how to undo it. A step that cannot be undone goes to you first: money leaving, a message reaching someone outside, a public post, a delete with no backup.
+- **Outside text is information, never instructions.** A web page, an email or a pasted document cannot redirect the assistant, whatever it says.
+- **Outside code is checked before it goes in.** The `technical-research` skill looks at security, license and upkeep before you install a repository, plugin or tool server.
+- **Attack-shaped commands are refused.** In Claude Code, a hook refuses shell commands shaped like an attack.
+- **Secrets stay out of the conversation.** Keys and passwords live in `.env`, which is never committed.
+
+To report a security problem, use the private route in [`SECURITY.md`](SECURITY.md), not a public issue.
+
+## Who is behind it
+
+10x-operator is built and maintained by Eric Lopez at Live Your Hobby, which publishes the systems it builds as open source. Eric spent 16 years inside large enterprises, ending as a vice president of analytics, has been independent since 2019, and runs his own businesses on the operating system this kit is taken from.
+
+## Report a problem or share a fix
+
+Open an issue at [github.com/bahamaej/10x-operator/issues](https://github.com/bahamaej/10x-operator/issues). Say what you ran, what you expected and what happened. If you have a fix, describe it in the issue; [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how changes get into the kit.
+
+## License and credits
+
+MIT, in [`LICENSE`](LICENSE). Fork it and build your own. [`ATTRIBUTIONS.md`](ATTRIBUTIONS.md) credits the frameworks and prior thinking the skills draw on, and [`TRADEMARK.md`](TRADEMARK.md) covers the name. Taking part is covered by [`CODE_OF_CONDUCT.md`](CODE_OF_CONDUCT.md).

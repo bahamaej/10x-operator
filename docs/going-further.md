@@ -1,39 +1,71 @@
-# Going Further
+# After the first hour
 
-You have the system running. You have made it yours, you have a hub your work lives in, and you have started handing off the repeatable parts. The natural next question is: where does this keep growing, and who else is doing it?
+You have a profile, a voice file and one real piece of your own work saved in your folder. This page is what to do next. None of it has to happen this week. Pick the part that matches the work in front of you.
 
-The answer is the community.
+## Move up from where you are
 
-## The free community
+Start by asking "where do I stand?" or running the `checkup` skill. It reads your files, says which of the four levels you are on (chatbot, assistant, workspace, operating system) and what is still thin, and ends with one next step. [`methodology.md`](methodology.md) explains the levels.
 
-The system you cloned is a snapshot. The living version is built in the open, with other operators, in a free community. That is where the next pieces get designed, tested, and shipped, and where you find out how people are running this on work that looks nothing like yours.
+**If you are building the workspace (level 3),** the job is to get your business into the folder and keep it there.
 
-What you get by joining:
+- Let work land in `business/`. Each time the assistant makes something for you, it saves it and tells you where. Client work goes in that client's folder under `business/clients/`.
+- Say "remember" when something should stick. The `remember` skill writes it in one place: a rule about the business goes in your profile under Standing instructions, and a rule about how you work goes in `knowledge/MEMORY.md` as one dated line.
+- Run the `personalize` skill. It builds your business canvas, customer profile, positioning, voice and bio in order, so every draft after it starts from more of what is true about you.
 
-- **Learn the patterns.** The methodology is in the repo, but watching how other people move up the four levels with their own work is where it clicks. You see real profiles, real workspaces and real skills at work, not just the documented shape of them.
-- **Get help.** When something does not behave, when you are not sure how to wire a tool in safely, or when you want a second read on a decision, there are people who have hit the same thing.
-- **Shape what gets built.** The roadmap below is not a fixed plan handed down from above. It is a backlog the community votes with, argues over, and pulls forward. The skills people want most are the ones that get built next.
+**If you are moving toward an operating system (level 4),** the job is to hand the repeat work to saved steps and keep what you learn.
 
-`[CUSTOMIZE: free community URL, the Skool space. The community is not live at the time of writing; drop the link in here at launch.]`
+- Notice the work you do the same way each time, and make it a skill (see below).
+- When a problem takes several tries to solve, say "capture this as a lesson". The `capture-lesson` skill writes it to `knowledge/lessons/`, and the `learnings-researcher` skill finds it the next time the problem comes up.
+- When you make a real decision, ask for it to be written to `knowledge/decisions/` with the reasoning. Next month, "what did we decide about this?" has an answer.
+- At the end of a session, ask for a handoff. The `session-handoff` skill writes where the work stopped to `knowledge/handoffs/`, so the next session picks up there. In Claude Code, hooks save one on their own before the context is compacted or cleared.
 
-## What's next, together: the build-along roadmap
+## Turn on a pack when the work calls for it
 
-These are the next operator skills on the backlog. They are listed here as the public roadmap, not as a finished feature list. Each one gets built in the community, in the open, with the people who will use it. Joining is how you get to influence what comes first and how it works.
+A pack is a group of skills that stays off until you turn it on. Take your cue from the work, not the list:
 
-| Skill | What it does for you |
-|---|---|
-| **strategy-scan** | Size up your market and find where you can actually win, instead of competing everywhere at once. |
-| **reflect-it** | Run a real retro on a project or a week, so the lessons get captured instead of forgotten. |
-| **meeting-runner** | Run a meeting that respects everyone's time and ends with decisions, not vague follow-ups. |
-| **risk-map** | See what could go wrong before it does, and decide what is worth guarding against. |
-| **price-it** | Set a price with a real floor underneath it, not a number you guessed and hoped for. |
-| **change-it** | Get a new habit or process to actually stick, instead of fading after a week. |
-| **map-the-customer** | See the whole customer experience end to end and find the friction that costs you. |
+- You are drafting something another person will read: turn on `writing`.
+- A lead came in, a proposal is due or an invoice needs to go out: turn on `revenue`.
+- You keep circling a decision or a problem that keeps coming back: turn on `thinking`.
+- A build has several parts and will run over several sessions: turn on `planning`.
 
-Each of these follows the same shape as the skills already in the repo: a focused capability that does a real job, grounded in a method, that you invoke instead of rebuilding from a blank prompt. The difference is that you get to be in the room while they take shape.
+```
+python3 scripts/kit.py pack list
+python3 scripts/kit.py pack on revenue
+python3 scripts/kit.py pack off revenue
+```
 
-## How the launch works
+On Windows, type `python` or `py` in place of `python3`. Turning a pack off removes its skills, except any file in them you changed: that one stays, and it is yours from then on. [`capabilities.md`](capabilities.md) lists every skill in every pack with what it does.
 
-The motion is simple, and worth being clear about: **free community first.** Join, learn the patterns, get help, and help build the roadmap. That is the whole ask on this page.
+A pack you never use is just more to read, so turn one on when you have a use for it.
 
-`[CUSTOMIZE: optional single soft line if you ever want one, for example a note that more advanced or done-with-you options may exist down the line. Leave this out entirely unless and until it is true; the launch is the free community, full stop.]`
+## Make a skill of your own
+
+When the same kind of job keeps coming up, say "build me a skill that..." or type `/build-skill` in Claude Code. The `build-skill` skill interviews you about the job and the times you would use it, then creates a folder under `.claude/skills/` with a `SKILL.md`: the steps, in plain words, that the assistant follows each time. It uses the open skill format, so the same folder works in any tool that reads skills.
+
+Your skill is yours. The kit did not ship it, so no update ever writes it.
+
+Keep your business detail out of the steps. Names, prices, accounts and preferences go in one setup file in the skill's `references/` folder, named after what it holds in the form `<noun>-setup.md`. The kit's own skills work the same way: `.claude/skills/capture-lesson/references/lesson-setup.md` is where you tell the lesson skill how your lessons work, and it is yours to edit. Updates never overwrite a setup file. To change how a kit skill behaves for your business, edit its setup file or your profile, or make a skill of your own with a new name. Editing a kit skill's steps in place works too, but an update then leaves your edited file as it is, so that file stops getting the kit's improvements.
+
+## Keep your copy current
+
+When a new release comes out, download it (a folder, a `.zip` or a `.tar.gz`, or use its https link) and ask the kit tool what it would change:
+
+```
+python3 scripts/kit.py update --plan --from <the new release>
+```
+
+The plan lists each kit file it would add, update or remove, and writes nothing. Your files in `business/` and `knowledge/`, your own skills and every setup file are never written. If you edited a kit file, the plan says it will keep your version and where that change belongs. When the plan looks right:
+
+```
+python3 scripts/kit.py update --apply --from <the new release>
+```
+
+This backs up every file it will touch, then makes the changes. If anything looks wrong afterwards, `python3 scripts/kit.py update --undo` puts the last update back. `python3 scripts/kit.py verify` checks your copy against the kit's file list at any time, and `kit/VERSION` holds the version you have.
+
+## What comes later
+
+Later releases add more packs, each one taken from the working system after it has held up in real use.
+
+## Ask or report
+
+Open an issue at [github.com/bahamaej/10x-operator/issues](https://github.com/bahamaej/10x-operator/issues). For a problem, say what you ran, what you expected and what happened. For a security problem, use the private route in [`SECURITY.md`](../SECURITY.md) instead.

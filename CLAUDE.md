@@ -11,4 +11,4 @@ The two lines above load the operating guidance and the person's business profil
 - **Memory.** Claude Code's own memory is turned off for this project in `.claude/settings.json`. The files in `knowledge/` and `business/profile.md` are the record. Use the remember skill.
 - **Agents** in `.claude/agents/` do focused work in their own context. Name a model on any agent you start when the result depends on it: a cheaper one for gathering and reading, the strongest for judgment.
 - **Settings.** `.claude/settings.json` belongs to the kit. Personal settings go in `.claude/settings.local.json`.
-- **Updates.** `python3 scripts/kit.py update --plan` shows what a new release would change before anything is written. It never writes files in `business/` or `knowledge/`.
+- **Updates.** `python3 scripts/kit.py update --plan --from <the new release>` shows what a new release would change before anything is written. It never writes files in `business/` or `knowledge/`.
