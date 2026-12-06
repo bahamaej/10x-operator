@@ -26,7 +26,7 @@ Everything true only of this business (whose privacy rules apply, where shared f
 | The privacy rules | check-setup § Privacy rules |
 | `scripts/dash_scan.py`, `scripts/print_scan.py` | Run on the final text |
 
-Where the piece has no register (a spot check on a file written outside the memo route), the facts check works from whatever sources the draft or its folder names, and every unsourced figure, quote, price, commitment or claim about a person or an engagement is flagged as unsourced.
+Where the piece has no register (a spot check on a file written outside the memo route), the facts check works from whatever sources the draft or its folder names, and every unsourced figure, quote, price, commitment or claim about a person or an engagement is flagged as unsourced. What the piece says about a file, a command or a setting that sits in the same folder (a guide or a README) is checked by opening that file or running that command, and needs no register row.
 
 ## When this check does not run
 

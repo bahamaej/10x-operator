@@ -183,6 +183,7 @@ def main() -> int:
     args = parser.parse_args()
 
     total = 0
+    checked = 0
     for path in args.files:
         try:
             files = args.patterns or pattern_files(path)
@@ -196,6 +197,10 @@ def main() -> int:
         for h in hits:
             print(f'HIT  {h.where} line {h.line}: {h.reason}: "{h.snippet}"')
         total += len(hits)
+        checked += len(rules)
+    if not total and not checked:
+        print('result: NOTHING CHECKED (no rules were found, so this is not a pass)')
+        return 0
     print('result: FAIL' if total else 'result: PASS')
     return 1 if total else 0
 

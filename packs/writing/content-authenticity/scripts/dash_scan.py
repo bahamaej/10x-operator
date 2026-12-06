@@ -192,7 +192,10 @@ def main() -> int:
         found = found or bool(hits)
     if found:
         return 1
-    return 2 if unreadable else 0
+    if unreadable:
+        return 2
+    print("dash scan: 0 hits in %d file(s)" % len(sys.argv[1:]))
+    return 0
 
 
 if __name__ == "__main__":
