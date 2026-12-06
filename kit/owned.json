@@ -375,7 +375,7 @@
     },
     "docs/capabilities.md": {
       "class": "kit",
-      "sha256": "3ffffa148788845f94e93e4c92c910e53f22b9f455abad6cb512dccfa0908b17"
+      "sha256": "52eafce82408be4a5b2dc693ed9e8728de5833ab363994bce9eabcd2c7023b7f"
     },
     "docs/compatibility.md": {
       "class": "kit",
@@ -523,7 +523,7 @@
     },
     "kit/packs.json": {
       "class": "kit",
-      "sha256": "89119590665d9d7917e7d20f96ab795ed2238be5b26617164cd745d9c09770f9"
+      "sha256": "4413ed32bef65bdbba23cd81b76bd59c6be680d6c4afd5f2b71ea552682e7bc4"
     },
     "kit/state.example.json": {
       "class": "kit",

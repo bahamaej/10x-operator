@@ -100,7 +100,7 @@ Structured ways to think a problem through: decisions, bias checks, systems, foc
 
 ### writing (3 skills)
 
-Write anything another person reads: a sourced brief, a fresh writer, one set of checks, and scanners that catch machine-sounding text before it ships.
+Write anything another person reads: a sourced brief, a fresh writer, one set of checks, and scanners for dashes and for content your own rules keep out of print.
 
 - Needs: nothing beyond the kit.
 - Turn it on: `python3 scripts/kit.py pack on writing`

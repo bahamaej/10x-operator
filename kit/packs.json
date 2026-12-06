@@ -55,7 +55,7 @@
     },
     {
       "name": "writing",
-      "description": "Write anything another person reads: a sourced brief, a fresh writer, one set of checks, and scanners that catch machine-sounding text before it ships.",
+      "description": "Write anything another person reads: a sourced brief, a fresh writer, one set of checks, and scanners for dashes and for content your own rules keep out of print.",
       "skills": [
         "content-authenticity",
         "writing-memo",
