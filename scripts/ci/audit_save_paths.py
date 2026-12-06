@@ -7,7 +7,7 @@ Scans the files an agent treats as instructions:
 
 for save destinations (e.g. "save ... to `knowledge/summaries/daily/YYYY-MM-DD.md`")
 whose target DIRECTORY does not exist in the repo. This is the failure described
-in .claude/rules/quality-gates.md as Registration-vs-Resource-Scope: a skill that
+in .claude/rules/quality-checks.md as Registration-vs-Resource-Scope: a skill that
 tells the agent to write durable output into a folder that was never created sends
 that output into the void on a fresh clone.
 

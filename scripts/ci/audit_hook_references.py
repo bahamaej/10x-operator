@@ -4,7 +4,7 @@
 Parses .claude/settings.json and confirms that every script a hook command
 references actually exists on disk. A hook pointing at a missing script is the
 Registration-vs-Resource-Scope failure described in
-.claude/rules/quality-gates.md: the hook is registered but its resource is gone,
+.claude/rules/quality-checks.md: the hook is registered but its resource is gone,
 so a fresh clone breaks.
 
 Exit 0 when every referenced script exists (or there are no hooks), 1 otherwise.

@@ -4,11 +4,66 @@ All notable changes to 10x-operator are recorded here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## 1.0.0
+
+Not yet released.
+
+The first release with a version number. It splits the kit into a core any AI tool can read and a layer only Claude Code runs, moves optional skills into packs you turn on when you want them, and adds a tool that takes a new release without touching your own files.
 
 ### Added
 
-- **Operator's guide.** A self-contained `docs/operator-guide.html`: a branded, plain-language reference covering what the system is, how to run a session, every capability with copy-paste command blocks, worked examples, the guardrails, and where the business lives. Generic and rebrandable out of the box (swap the wordmark, edit the `:root` colors, replace the placeholder names), with a "Make this guide yours" callout and rebrand instructions in a header comment. Complements `docs/start-here/` (install path) rather than duplicating it.
+- **One page about your business.** `business/profile.md` holds who you are, what you sell, who you serve, how you like to work and your standing instructions. It loads at the start of every session, and it is yours: no release ever writes it. The setup skill fills it in with you.
+- **Packs.** A pack is a group of skills you turn on when you want them, and off when you do not. Release 1.0 has four: planning, revenue, thinking and writing. `python3 scripts/kit.py pack list` shows them, `pack on <name>` turns one on, `pack off <name>` turns it off.
+- **The planning pack (new).** For bigger work: a requirements page before you build (`new-prd`), a step-by-step plan where each step goes to a fresh builder and gets checked at each milestone (`execute-plan`, with the `packet-builder` agent), an outside read on one decision (`strategy-read`), a close-out when a project ends (`project-close`), and a check of what you built against what you decided (`settled-sweep`).
+- **The writing pack (new).** For anything another person reads. `writing-memo` gathers your sources into a brief and hands it to a fresh writer; `writing-standards` is the page that writer reads first; `content-authenticity` runs one set of checks on the draft, with three scanners for dashes, machine-sounding patterns and limits you set yourself.
+- **Updates that leave your work alone.** `python3 scripts/kit.py update --plan` shows what a new release would change and writes nothing. `--apply` backs up every file it touches, then makes the change. `--undo` puts the last update back. A kit file you edited is left alone and reported to you. An update never changes or removes a file of yours in `business/` or `knowledge/`.
+- **A check on your copy.** `python3 scripts/kit.py verify` confirms the kit's files are in place.
+- **A version number.** `kit/VERSION` says which release you have.
+- **Memory kept in your folder.** Say "remember that..." or "from now on..." and the remember skill writes it once, in the one place it belongs (`business/profile.md` or `knowledge/MEMORY.md`, or a client or project folder), and tells you where. Claude Code's own memory, which lives outside your project, is turned off in `.claude/settings.json`, and a hook sends any stray write back to `knowledge/MEMORY.md`.
+- **Hooks for Claude Code.** A hook is a small script Claude Code runs on its own at a set moment. The new set loads your memory index at the start of a session (and says when it had to cut it short), refuses shell commands shaped like an attack, shows how full the context is and warns near the limit, saves where work stood before the context is compacted or cleared, and notes when a project folder changed but its status file did not. Every hook fails open: if Python or a file is missing, the session carries on without that hook. `.claude/hooks/README.md` lists each one.
+- **A confirm before a force push.** `.claude/settings.json` asks before any `git push --force`.
+- **A plain output style.** `.claude/output-styles/plain.md` sets how the assistant writes to you in chat: the answer first, short sentences, terms explained.
+- **Principles pages.** `docs/principles/` explains the ways of working in full: planning, quality checks, research and verification, security, what may leave your folder, and growing your system. A short check for each sits in `.claude/rules/` and loads on its own.
+- **A capabilities page.** `docs/capabilities.md` lists every skill, pack, agent, hook, check and template with one line on what it does. `scripts/capabilities.py` writes it from the folder, so it always matches what you have.
+- **A compatibility page.** `docs/compatibility.md` says what works in any tool that reads `AGENTS.md`, what only Claude Code adds, and what has not been tested yet.
+- **A short path for the first hour.** `docs/start-here/short-path.md` is for someone already at home in a terminal. The guided path is still in `docs/start-here/`.
+- **Checks on every change.** `.github/workflows/ci.yml` runs on macOS, Linux and Windows, on Python 3.9 and 3.13: the leak check, frontmatter check, stale-reference check, dash check, image check, prompt-injection scan, hook-reference audit, save-path audit, the capabilities page check, `python3 scripts/kit.py verify`, and the kit and hook tests. Markdown style and links are checked too.
+
+### Changed
+
+- **`AGENTS.md` is a real file.** It holds the operating guidance and works in any AI tool that reads it, not only Claude Code. In June it was a link to `CLAUDE.md`, which can break on Windows. `CLAUDE.md` is now short: it imports `AGENTS.md` and your profile, then adds notes that apply only in Claude Code.
+- **Your business details no longer go in `CLAUDE.md`.** They go in `business/profile.md`, so an update can replace the kit's instruction files without touching yours.
+- **The four levels replace the earlier method name.** The kit now says where you are and what comes next with four levels: chatbot, assistant, workspace, operating system. `docs/methodology.md` explains them.
+- **The first hour is rebuilt on the four levels.** The setup skill places you on a level, interviews you for your profile, voice and contact details, offers the packs that fit, and ends with one real piece of your own work, saved. It writes only your files.
+- **Revenue and thinking skills moved into packs.** They now live in `packs/revenue/` and `packs/thinking/`. Turn them on with `python3 scripts/kit.py pack on revenue` and `pack on thinking`.
+- **Skills are rewritten in the open format,** so a tool that is not Claude Code can read and follow them. Where a skill needs details about your business, they sit in one setup file in that skill's `references/` folder, and that file is yours.
+- **The web-researcher agent is read-only.** It reads the web and returns a cited summary. It writes no files.
+- **Long rule files became principles pages and short checks.** See `docs/principles/` and `.claude/rules/`.
+
+### Removed
+
+- **The business-advisor agent.** Replaced by the `strategy-read` skill in the planning pack.
+- **The content-writer agent.** Replaced by the writing pack: `writing-memo` hands each piece to a fresh writer.
+- **The brief-generation and content-drafting skills.** Replaced by `writing-memo` and `writing-standards` in the writing pack.
+- **The old readability and voice scoring in content-authenticity,** with its scoring scripts and the separate authenticity checklist. Replaced by the new `content-authenticity` in the writing pack and its three scanners.
+- **The request-from-backend skill.** Nothing replaces it: it wrote requests for a data backend the kit does not run.
+- **The HTML operator guide.** Replaced by `docs/start-here/`, `docs/capabilities.md` and `docs/compatibility.md`.
+- **The old rule files** for planning, quality gates, research, batch work and compaction. Replaced by the principles pages and short checks above.
+- **The PRD template in `templates/`.** It moved to `packs/planning/new-prd/assets/prd-template.md`.
+- **The handover greeting** for a copy set up by someone else and handed over. The session-start hook now says when a copy is not set up yet and points to the setup skill.
+- **The old leak scan.** Replaced by `scripts/ci/leak_check.py`.
+
+### If you have a copy from before 1.0
+
+Follow `docs/upgrading-from-june.md` to bring it to 1.0 with your business files kept.
+
+## Earlier public version (June 2026)
+
+The first public version carried no version number. These were its additions.
+
+### Added
+
+- **Operator's guide.** A self-contained HTML guide: a branded, plain-language reference covering what the system is, how to run a session, every capability with copy-paste command blocks, worked examples, the guardrails, and where the business lives. Generic and rebrandable out of the box. Removed in 1.0.
 
 - **Invoice generation.** A `generate-invoice` skill plus a reusable one-page `templates/invoice-template.html`, driven by a `business/brand/billing.md` seller block (entity, bank details, brand colors, default VAT rate). It computes VAT and a flexible installment schedule from the figures you supply, never invents a number, and renders to PDF (browser-print, with an optional Playwright/WeasyPrint helper). Draft-only: it never sends or charges.
 
@@ -18,13 +73,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 - **Cold outreach.** A `cold-outreach` skill for prospects with no prior relationship: a first cold email or a Facebook/WhatsApp message, anchored on something real about the prospect, with a soft reply-based call to action. Drafts in your voice, fabricates no claim, and never sends.
 
-- **Backend-request boundary.** A `request-from-backend` skill for capabilities that need a standing data backend (a database, crawlers, scoring, external APIs) this file-based OS does not run. Instead of faking the result, it names the boundary and produces a structured request to hand to your backend team. The capability list is configurable per instance.
+- **Backend-request boundary.** A `request-from-backend` skill for capabilities that need a standing data backend (a database, crawlers, scoring, external APIs) this file-based system does not run. Instead of faking the result, it names the boundary and produces a structured request to hand to your backend team. Removed in 1.0.
 
-- **Done-for-you handover greeting.** The SessionStart primer detects a `business/DFY-HANDOVER.md` sentinel (a pre-configured, handed-over instance) and, on the first sessions, points the new owner to `SETUP-SUMMARY.md` and `/personalize` instead of the generic greeting. Absent the sentinel, behavior is unchanged. This makes a done-for-you handover a first-class flow.
+- **Handover greeting.** The session-start hook detected a marker file in `business/` (a copy someone set up and handed to a new owner) and, on the first sessions, pointed the new owner to a setup summary and `/personalize` instead of the generic greeting. Removed in 1.0.
 
-- **v1.0.0, the first public launch.** The initial open-source release of 10x-operator: a file-based business operating system you run from your terminal.
+- **The first public launch.** The initial open-source release of 10x-operator: a file-based business operating system you run from your terminal.
 
-  At a high level, the launch includes:
+  At a high level, the launch included:
 
   - **The working parts.** The shipped agents, reusable skills (some run by name like `/setup`), and always-on enforcement rules that make the system work day to day.
   - **The documentation.** A start-here path from zero to a first session, plus methodology, integration, and contribution guides.

@@ -4,12 +4,9 @@
 
 ## Reporting a vulnerability
 
-**Please do not open a public issue or Discussion for a security vulnerability.** Public disclosure before a fix puts every user at risk.
+**Please do not open a public issue for a security vulnerability.** Public disclosure before a fix puts every user at risk.
 
-Report privately through one of these channels:
-
-1. **GitHub private vulnerability reporting** (preferred). On the repository's **Security** tab, choose **Report a vulnerability**. This opens a private advisory visible only to you and the maintainer.
-2. **Email**, if you cannot use GitHub's reporting: send details to the maintainer at the address listed on the `bahamaej` GitHub profile. Use a subject line that makes the nature of the report clear.
+Report it privately through GitHub: on the repository's **Security** tab, choose **Report a vulnerability**. This opens a private advisory visible only to you and the maintainer.
 
 Please include enough for the issue to be reproduced:
 
@@ -20,10 +17,11 @@ Please include enough for the issue to be reproduced:
 
 ## Scope
 
-This project is a collection of configuration, prompts, skills, rules, agents, and documentation that runs inside Claude Code. The kinds of issues that are in scope:
+This project is a collection of configuration, prompts, skills, rules, agents, hooks, scripts, and documentation. It runs in Claude Code and in other AI tools that read `AGENTS.md`. The kinds of issues that are in scope:
 
 - Prompt-injection paths that let untrusted content override the system's rules or boundaries.
-- Skills, rules, or agent definitions that could cause data exfiltration, unsafe command execution, or cross-client data leakage.
+- Skills, rules, hooks, or agent definitions that could cause data exfiltration, unsafe command execution, or cross-client data leakage.
+- A way for `scripts/kit.py` to write or remove a file in `business/` or `knowledge/`, or to lose a person's work during an update.
 - Instructions or examples that would lead a user to expose credentials or secrets.
 - Anything in this repository that weakens the security baseline the project documents.
 
