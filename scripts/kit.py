@@ -518,7 +518,11 @@ def cmd_verify(root: Path, strict: bool = False) -> int:
             if not t.is_file():
                 problems.append("Pack copy missing: %s" % target)
             elif file_hash(t) != file_hash(abs_of(root, src)):
-                problems.append("Pack copy differs from packs/: %s" % target)
+                received = (st or {}).get("installed_files", {}).get(target)
+                if not strict and received and file_hash(t) != received:
+                    notes.append("You changed your copy of the pack file %s." % target)
+                else:
+                    problems.append("Pack copy differs from packs/: %s" % target)
     mirror = abs_of(root, MIRROR)
     if mirror.is_dir():
         src_root = abs_of(root, SKILLS)
@@ -1012,8 +1016,8 @@ def cmd_undo(root: Path) -> int:
     m["undone"] = True
     guard.write_bytes(brel + "/manifest.json", dump_json(m))
     for rel in left:
-        print("Left %s because it changed after the update." % rel)
-    print("Undid the update from %s to %s." % (m["from"], m["to"]))
+        print("Left %s because it changed after the update. It may no longer match version %s." % (rel, m["from"]))
+    print("Undid the update from %s to %s. The backup it was restored from is %s." % (m["from"], m["to"], brel))
     return 0
 
 

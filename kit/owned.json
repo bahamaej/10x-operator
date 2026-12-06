@@ -962,7 +962,7 @@
     },
     "scripts/kit.py": {
       "class": "kit",
-      "sha256": "64f102ba53dc65c854fbe376ea298e1982c7f366675404a1f663963d17194dc0"
+      "sha256": "d95ac316172791c56456dc2d86348d15f08fddb4f4baf5e56a5d1b328fec4c53"
     },
     "templates/agreement-draft.md": {
       "class": "kit",
@@ -1046,7 +1046,7 @@
     },
     "tests/kit/test_kit.py": {
       "class": "kit",
-      "sha256": "3bd07cc3b14055879f8399a16d766b4095bc8c5bfd8595ddbc0ff1841f5cc2b4"
+      "sha256": "079134e89cc16fbb1929e2202b188e82ebafdb931c62c149d2974cf9e070c21a"
     }
   }
 }

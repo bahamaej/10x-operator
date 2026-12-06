@@ -190,6 +190,17 @@ class TestUpdate(KitTestCase):
         run(self.copy, "update", "--apply", "--from", str(self.rel_b))
         self.assertEqual(self.read(".claude/skills/s1/SKILL.md"), "Pack skill s1, version B.\n")
 
+    def test_edited_pack_copy_is_the_persons_before_and_after_an_update(self):
+        run(self.copy, "pack", "on", "p1")
+        write_tree(self.copy, {".claude/skills/s1/SKILL.md": "My own version.\n"})
+        code, out = run(self.copy, "verify")
+        self.assertEqual(code, 0, out)
+        self.assertIn("You changed your copy of the pack file .claude/skills/s1/SKILL.md", out)
+        run(self.copy, "update", "--apply", "--from", str(self.rel_b))
+        self.assertEqual(self.read(".claude/skills/s1/SKILL.md"), "My own version.\n")
+        code, out = run(self.copy, "verify")
+        self.assertEqual(code, 0, out)
+
 
 class TestPacks(KitTestCase):
     def test_t5_on_off_round_trip(self):
