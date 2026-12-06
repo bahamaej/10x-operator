@@ -215,7 +215,7 @@
     },
     ".claude/skills/setup/SKILL.md": {
       "class": "kit",
-      "sha256": "ca6b2823487e2aeaed4fac9ccf7bea563350c585e88ed49a827cd6acf760e629"
+      "sha256": "ae4c42ccfd4559ae0c0c913cc5c48a5d6529e0afffda498e845970b66454a7f0"
     },
     ".claude/skills/technical-research/SKILL.md": {
       "class": "kit",
@@ -263,7 +263,7 @@
     },
     "AGENTS.md": {
       "class": "kit",
-      "sha256": "0f0ef81d6b6b86affdebd1fd353610de7ce8ac9ffb2291a444851c95cac2f7c0"
+      "sha256": "b895afb637e14816191ee0de5c902364ea079d2bcca9111cc6ce029803e236d2"
     },
     "ATTRIBUTIONS.md": {
       "class": "kit",

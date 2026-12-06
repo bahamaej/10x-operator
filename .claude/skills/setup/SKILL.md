@@ -183,7 +183,7 @@ The hour ends with something they needed anyway, not a demo. Use their answer to
    - anything for one client: `business/clients/<client-name>/YYYY-MM-DD_<short-name>.md`
    - a proposal or plan for a project: `business/projects/<project-name>/YYYY-MM-DD_<short-name>.md`
    Create the folder if it is missing.
-5. **Show it.** Paste the text in the conversation and give the file path. Ask what to change, and make the changes.
+5. **Show it.** Paste the text in the conversation and give the file path. Then say where that is on their computer: the folder's full location from the top of the drive, and how to open it in Finder on a Mac or File Explorer on Windows. A file ending in `.md` is plain text; any text app opens it, and Word opens it if they choose All Files. Ask what to change, and make the changes.
 6. **It is a draft.** Nothing is sent, posted or shared. They send it themselves when it is right.
 
 ---
