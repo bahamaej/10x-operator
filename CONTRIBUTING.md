@@ -58,7 +58,7 @@ Every change to the kit, from us or from a collaborator, passes the checks in `.
 - `scripts/ci/audit_hook_references.py` and `scripts/ci/audit_save_paths.py`: hooks and skill outputs point at real places.
 - `scripts/ci/test_ci_checks.py`: the checks themselves still catch what they should.
 
-CI also checks that `docs/capabilities.md` matches the folder (`python3 scripts/capabilities.py --check`), runs `python3 scripts/kit.py verify`, runs the tests in `tests/kit/` and `tests/hooks/`, and checks Markdown style and links.
+CI also checks that `docs/capabilities.md` matches the folder (`python3 scripts/capabilities.py --check`), runs `python3 scripts/kit.py verify --strict`, runs the tests in `tests/kit/` and `tests/hooks/`, and checks Markdown style and links.
 
 ## AI-assisted contributions
 

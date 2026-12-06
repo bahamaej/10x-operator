@@ -45,7 +45,7 @@ jobs:
       - name: Capabilities page
         run: python scripts/capabilities.py --check
       - name: Kit verify
-        run: python scripts/kit.py verify
+        run: python scripts/kit.py verify --strict
       - name: Kit tests
         run: python tests/kit/test_kit.py
       - name: Hook tests

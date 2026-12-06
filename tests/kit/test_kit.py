@@ -250,10 +250,16 @@ class TestGuard(KitTestCase):
     def test_verify_catches_stale_manifest(self):
         write_tree(self.copy, {"AGENTS.md": "Changed without a new manifest.\n",
                                "docs/unlisted.md": "New page.\n"})
-        code, out = run(self.copy, "verify")
+        code, out = run(self.copy, "verify", "--strict")
         self.assertEqual(code, 1)
         self.assertIn("AGENTS.md", out)
         self.assertIn("docs/unlisted.md", out)
+
+    def test_verify_in_a_fresh_copy_treats_new_files_as_the_persons(self):
+        write_tree(self.copy, {".claude/skills/my-own/SKILL.md": "Mine.\n"})
+        code, out = run(self.copy, "verify")
+        self.assertEqual(code, 0)
+        self.assertIn("Treated as yours: .claude/skills/my-own/SKILL.md", out)
 
 
 if __name__ == "__main__":

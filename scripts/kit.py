@@ -466,7 +466,7 @@ def cmd_release_manifest(root: Path) -> int:
 
 # ---------------------------------------------------------------- verify
 
-def cmd_verify(root: Path) -> int:
+def cmd_verify(root: Path, strict: bool = False) -> int:
     kit = Kit(root)
     owned = kit.owned()
     problems: List[str] = []
@@ -483,7 +483,7 @@ def cmd_verify(root: Path) -> int:
         if not p.is_file():
             problems.append("Listed but missing: %s" % rel)
         elif e["class"] == "kit" and file_hash(p) != e["sha256"]:
-            if st is None:
+            if strict:
                 problems.append("Changed since the list was made: %s" % rel)
             else:
                 notes.append("You changed the kit file %s." % rel)
@@ -492,7 +492,7 @@ def cmd_verify(root: Path) -> int:
             continue
         cls = classify(rel)
         if cls in ("kit", "seed"):
-            if st is None:
+            if strict:
                 problems.append("Not in the kit list: %s" % rel)
             elif cls == "kit":
                 notes.append("Treated as yours: %s" % rel)
@@ -1036,7 +1036,9 @@ def main(argv: Optional[List[str]] = None, root: Optional[Path] = None) -> int:
     sub.add_parser("version")
     sub.add_parser("release-manifest")
     sub.add_parser("packs-manifest")
-    sub.add_parser("verify")
+    pv = sub.add_parser("verify")
+    pv.add_argument("--strict", action="store_true",
+                    help="for the kit's own repo and its checks: fail on any file that is changed or not in the kit list")
     sub.add_parser("mirror")
     pk = sub.add_parser("pack")
     pk.add_argument("action", choices=["list", "on", "off"])
@@ -1057,7 +1059,7 @@ def main(argv: Optional[List[str]] = None, root: Optional[Path] = None) -> int:
             print("Wrote kit/packs.json: %d packs." % len(write_packs_manifest(root)))
             return 0
         if args.cmd == "verify":
-            return cmd_verify(root)
+            return cmd_verify(root, args.strict)
         if args.cmd == "mirror":
             return cmd_mirror(root)
         if args.cmd == "pack":

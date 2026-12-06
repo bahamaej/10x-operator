@@ -245,21 +245,17 @@
       "class": "kit",
       "sha256": "98a292c1b60ff6768f2c09bb0a69494aae551226615b15641d6f27f3cb15a025"
     },
-    ".github/FUNDING.yml": {
-      "class": "kit",
-      "sha256": "f2f1804ad0db24d87a44926a834aca9a7ac7abde4837c211fd286cea7113a0a3"
-    },
     ".github/ISSUE_TEMPLATE/bug_report.yml": {
       "class": "kit",
       "sha256": "3e572221fbed29df39c985000450bbd1a66cb118626359be15936db7fd8f57a4"
     },
     ".github/ISSUE_TEMPLATE/config.yml": {
       "class": "kit",
-      "sha256": "55e4c70f5c685ee6e77e1d2259d0fefe1efa093769d44e84fcfb49104043e0c4"
+      "sha256": "13064e7bea658e01e718b414fbb7b3b244f36411fe25ee2055c151f7b534547a"
     },
     ".github/workflows/ci.yml": {
       "class": "kit",
-      "sha256": "c1817b8a9d80d71dc2b2240fe12f8ecfe31424dd0c2454e8cd1c7a3fd1ce52ea"
+      "sha256": "e09fedeefddde631785a1677d139f7da7808fc1312b5403ffbd16dbd92696a6e"
     },
     ".gitignore": {
       "class": "seed",
@@ -275,15 +271,15 @@
     },
     "ATTRIBUTIONS.md": {
       "class": "kit",
-      "sha256": "9a5b1de04957deaac614e07c2175de53bbd2899cd2b77372b97bac27a78bb5db"
+      "sha256": "0fe6183d470471d79edb05b01d6be51146532f0031a44eef631e73d589a15f15"
     },
     "CHANGELOG.md": {
       "class": "kit",
-      "sha256": "3a08844a83c993cc21f84142249e92c5358ad2a9620f720dfb5af193a72d05b0"
+      "sha256": "14df04c945a54a5f44bb3cd9d6ae6a57363e43b6e0c6488c4caa8a047f76fae3"
     },
     "CLAUDE.md": {
       "class": "kit",
-      "sha256": "d1e5152c7b504d9fd3b1b376bb35bff75b80ef9f83da02d864b8e7821fd9b514"
+      "sha256": "0ceba10b6ba5461359222c649a750b882af781c037b46af774689a86fbe6e3d1"
     },
     "CODE_OF_CONDUCT.md": {
       "class": "kit",
@@ -291,7 +287,7 @@
     },
     "CONTRIBUTING.md": {
       "class": "kit",
-      "sha256": "37380361e052f69caffdec51f2bb98a0d5a836eb3c83dcb07f7a84ce25f5a6af"
+      "sha256": "a947c90c78a84b7e7f727c43942d1e749cf59a10757e28f92e7c33e6143b2ae7"
     },
     "LICENSE": {
       "class": "kit",
@@ -299,19 +295,19 @@
     },
     "PULL_REQUEST_TEMPLATE.md": {
       "class": "kit",
-      "sha256": "05f4fa39e2db1e62a1a41a441efcb9e82ae57fbfc242682ce2f337689c3233c3"
+      "sha256": "7ac5cf3a6c7f83052b0a0a06ff788731211dda794a61167ef3a415421c4a8b21"
     },
     "README.md": {
       "class": "kit",
-      "sha256": "2f4e51001bb67a04c8e7d93a50b6f13e53e61c70ad16000865dea56a0af19ecf"
+      "sha256": "7e39e0a0a64c4adeb88b96e292fefe5a0fdf3aa49020e500145dff4d33c501ab"
     },
     "SECURITY.md": {
       "class": "kit",
-      "sha256": "508bb2a831913edb2cfdb0895291041bc55e5837ae3e7b8b14e6ad4821a05297"
+      "sha256": "17c86ce4e41435e8da32d5121fe663ed43d5347fd3c925c41875158960ca9063"
     },
     "SUPPORT.md": {
       "class": "kit",
-      "sha256": "10a24ec65f8b93c2f04a5f2e60e0eda1f2e4395e55a1fdac13bc1158795fc4a3"
+      "sha256": "c2005b75cf2e6e5eed8e134439c73a675b7834186511fcb90b42c032fa95138a"
     },
     "TRADEMARK.md": {
       "class": "kit",
@@ -387,11 +383,7 @@
     },
     "docs/going-further.md": {
       "class": "kit",
-      "sha256": "35e2bcb8f7b8a4079acd870213fbb3107be9e11e0a7441441cf17e2343f3070f"
-    },
-    "docs/img/README.md": {
-      "class": "kit",
-      "sha256": "08504df5e7ab45a485038f34d20af33d892c72781f9a17e0b6fb11c9d24d3bfa"
+      "sha256": "9d7ec693fdf70fcd520409cdde139d0972857352f085ce51421cb59a3afa3e2f"
     },
     "docs/integrations/.gitkeep": {
       "class": "kit",
@@ -404,6 +396,10 @@
     "docs/integrations/first-integration.md": {
       "class": "kit",
       "sha256": "9301b340f1b9fec099e231471eff43a704eb48ef5d25f98e39d145ef78c18eba"
+    },
+    "docs/keeping-current.md": {
+      "class": "kit",
+      "sha256": "9f820a50721e54269497f22e5b29f5d42768287ac0cf40111ccdce5162e66ef9"
     },
     "docs/methodology.md": {
       "class": "kit",
@@ -432,6 +428,10 @@
     "docs/principles/what-may-leave.md": {
       "class": "kit",
       "sha256": "be7bc3372b83c3981ceb2c960b5410d8af3a4a318972daeffacec8e472ddd08b"
+    },
+    "docs/retrofit.md": {
+      "class": "kit",
+      "sha256": "6eb7a429ecbbe2e35c10f6b30ec69d268910d62550ba2187c5da2ef79d94ab86"
     },
     "docs/start-here/00-the-system-youre-building.md": {
       "class": "kit",
@@ -472,6 +472,10 @@
     "docs/start-here/short-path.md": {
       "class": "kit",
       "sha256": "8e2dffb2c776a355cf2de0f5d45c9a69de72548708cf1674de91ba6137611cfd"
+    },
+    "docs/upgrading-from-june.md": {
+      "class": "kit",
+      "sha256": "ecd4acd53e892fcc04da88f28946ab7b128c53896c7f72750c075a5d5bb3c046"
     },
     "examples/.gitkeep": {
       "class": "kit",
@@ -922,11 +926,11 @@
     },
     "scripts/ci/audit_hook_references.py": {
       "class": "kit",
-      "sha256": "ebca6866bb36c687ec104d4218c06720834d3505a0c2ac65ee18b49ed8acbe9e"
+      "sha256": "f152e6fa4910e3b959c4cebda9896642dbb9d3ee149454797d0516e46f460105"
     },
     "scripts/ci/audit_save_paths.py": {
       "class": "kit",
-      "sha256": "2e71ff42b84b650f9c64b80fcb185bf1c98e33b6581f7997619fa255f0172068"
+      "sha256": "86cacd7875487e4b5681551b8867643c8634e5d573ec35d3975f1653d06fb734"
     },
     "scripts/ci/dash_check.py": {
       "class": "kit",
@@ -958,7 +962,7 @@
     },
     "scripts/kit.py": {
       "class": "kit",
-      "sha256": "a7b3c901e1e65075b117e1bf76f7a669b0bfe8d998d96fbf4e901fd8b83c5125"
+      "sha256": "64f102ba53dc65c854fbe376ea298e1982c7f366675404a1f663963d17194dc0"
     },
     "templates/agreement-draft.md": {
       "class": "kit",
@@ -1042,7 +1046,7 @@
     },
     "tests/kit/test_kit.py": {
       "class": "kit",
-      "sha256": "9a3ee2239a44520186bf8a764d857787d6d05bf4dbe4faab2dd0c9d425c9473f"
+      "sha256": "3bd07cc3b14055879f8399a16d766b4095bc8c5bfd8595ddbc0ff1841f5cc2b4"
     }
   }
 }
