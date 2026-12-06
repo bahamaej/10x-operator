@@ -7,7 +7,12 @@
       "Bash(git push*--force*)",
       "Bash(git push* -f*)",
       "Bash(git -C * push*--force*)",
-      "Bash(git -C * push* -f*)"
+      "Bash(git -C * push* -f*)",
+      "Edit(/scripts/**)"
+    ],
+    "deny": [
+      "Read(./.env)",
+      "Read(./.env.local)"
     ]
   },
   "statusLine": {
