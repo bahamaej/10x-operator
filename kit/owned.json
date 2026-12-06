@@ -3,27 +3,27 @@
   "files": {
     ".claude/agents/web-researcher.md": {
       "class": "kit",
-      "sha256": "767eeefea837433603f567b3e3f7598ed70c1763d03f39cbf3f567fdd1bd3d8c"
+      "sha256": "e694163e77df33744b3323fd7c632033cec36baafbc3614589ed01150ece2d9b"
     },
     ".claude/hooks/README.md": {
       "class": "kit",
-      "sha256": "efe48602413db23b2a1d3397aed36da15581cd9a35be0abd397fda08065d4b3f"
+      "sha256": "824e55a6dec4e22054a9de212fd21f7457ae7236140a3397d2155bb66eca12a6"
     },
     ".claude/hooks/context-monitor.py": {
       "class": "kit",
-      "sha256": "7c7fd2e7cdef1c62e87305542c04cd5c31248f2348ccaccc4ddb955c99424c91"
+      "sha256": "ba1574f4b447e5e35be4b703ad28c48bd485f0b24d735776a2e075271d9ed7c6"
     },
     ".claude/hooks/context-warning.py": {
       "class": "kit",
-      "sha256": "8bd929d34f1995fae2956a07a6df0899055c57ee4fc0f42841c2b3e40e94dae8"
+      "sha256": "7859b7a6bf69732e754321eb6d74590b1b88e73933889fd7662f164650c821f4"
     },
     ".claude/hooks/handoff-resume.py": {
       "class": "kit",
-      "sha256": "a8069b26ae209f5063629170e1fae102fafdb0a6bce2c9faa7d07ee0c735e471"
+      "sha256": "fff78d6fac1a52bed514290d70b8a715cd4ef60cf8918bdffba5012fdaa11474"
     },
     ".claude/hooks/hooklib.py": {
       "class": "kit",
-      "sha256": "78b75773a9d8360e79f9303bf4f6ccccf0d07e59d4874d50a311d841383bde98"
+      "sha256": "0fbf72e0e6325b7cd0f0c6567bfc366c3cb0813e621f454529e164cf86eb9f36"
     },
     ".claude/hooks/memory-redirect.py": {
       "class": "kit",
@@ -31,11 +31,11 @@
     },
     ".claude/hooks/precompact-capture.py": {
       "class": "kit",
-      "sha256": "4834b691a2e341b77e9f6a8eb07486ff33148ffd2da6bfcf37b0db6716cb6a20"
+      "sha256": "23b5b119aa5f731a325753be2e18f251ac1e955c4c2ca4ccb2e3cf543390749d"
     },
     ".claude/hooks/pretool-bash-guard.py": {
       "class": "kit",
-      "sha256": "03be6082faa2eb5927d6be1ee3961ccab898386acf073e9f1c868e3d0ed8e492"
+      "sha256": "7e1773b4430dff31451ee920ca405153edbfb953111a95905cbac3db8b51ac3b"
     },
     ".claude/hooks/run.py": {
       "class": "kit",
@@ -43,15 +43,15 @@
     },
     ".claude/hooks/session-compile.py": {
       "class": "kit",
-      "sha256": "6694a683fdf4ce7c2ab67cc66a3042d9a3d8fb660cf145b712520566e7583f80"
+      "sha256": "0df624c4123b4a845669d54abb628bf9e4fdd00d2523890ab5ab5e2afebe95de"
     },
     ".claude/hooks/session-prime.py": {
       "class": "kit",
-      "sha256": "0252b6fc01cc295b07610eb2d219f7f82bf09c2cab2bf6b7a26ae1985e4cae38"
+      "sha256": "4c08489320ecf6b1b9b96943a2acd9945f1c5b3ee077d44abe035c497fe1c140"
     },
     ".claude/hooks/status-staleness.py": {
       "class": "kit",
-      "sha256": "0107b61da8c5f3d172f504f3ec41b0b5b6d659f6fa8a31730113651d61807e43"
+      "sha256": "e5335ae758e75b2988926a04daafa35abc11d23cc4847ccfc772b7be62b30293"
     },
     ".claude/hooks/transcript-archive.py": {
       "class": "kit",
@@ -87,7 +87,7 @@
     },
     ".claude/settings.json": {
       "class": "kit",
-      "sha256": "260d6dc57eba6186bb0fa9f307d52aecde4c5b072e97d504a0dc76f6a172e968"
+      "sha256": "045ee44536d827971a8b7dacca700d8ef551c32b9910f2716df72a472b3c389b"
     },
     ".claude/skills/brand-voice/SKILL.md": {
       "class": "kit",
@@ -215,7 +215,7 @@
     },
     ".claude/skills/session-intelligence/scripts/parse_transcript.py": {
       "class": "kit",
-      "sha256": "247a2041ff71207b5598556e8342ac29b2d2f0a773210fa8980353c9a0b24943"
+      "sha256": "077769859177ea69157fb0e3c0d31be3418a108fae1e380c8ea8d7a9c7994b2f"
     },
     ".claude/skills/setup/SKILL.md": {
       "class": "kit",
@@ -255,7 +255,7 @@
     },
     ".github/workflows/ci.yml": {
       "class": "kit",
-      "sha256": "e09fedeefddde631785a1677d139f7da7808fc1312b5403ffbd16dbd92696a6e"
+      "sha256": "833dda0fcfac84305f1b06d966c910b30fc5ca819007653c45e46ac364b90e5d"
     },
     ".gitignore": {
       "class": "seed",
@@ -275,11 +275,11 @@
     },
     "CHANGELOG.md": {
       "class": "kit",
-      "sha256": "547fde43f6f41af7bad84d206d01000bf3b98a8c4d59854a9f07d69b11c05100"
+      "sha256": "f9052998ca57b98f5267c9dedd052fefec4b506656f6839d737b206684517b13"
     },
     "CLAUDE.md": {
       "class": "kit",
-      "sha256": "93770a44ac2dac8b8bd1c8bcb08c1e8fa48e01982b4cabcd6d56439f7ecb16a4"
+      "sha256": "1eeb24e7c5141538bc54bd6773ed2c8d0611eaacb3b28d355600141a62f5874a"
     },
     "CODE_OF_CONDUCT.md": {
       "class": "kit",
@@ -299,11 +299,11 @@
     },
     "README.md": {
       "class": "kit",
-      "sha256": "fe2dd3849da666e3e21d6c62bd45786cbac19f52eb12820467d385b78db438e9"
+      "sha256": "3a2e09b964fcb56198eff1605d98c7942c7f51e7b5ee52a4c3839b8c34f413e4"
     },
     "SECURITY.md": {
       "class": "kit",
-      "sha256": "17c86ce4e41435e8da32d5121fe663ed43d5347fd3c925c41875158960ca9063"
+      "sha256": "e8d82c9dfeb006033c7b53ea2e1c610a5b21bf4e0a6ba40478b9ebe1f009d7d6"
     },
     "SUPPORT.md": {
       "class": "kit",
@@ -379,7 +379,7 @@
     },
     "docs/compatibility.md": {
       "class": "kit",
-      "sha256": "0c0bcf8015cf160eeead5bac94f0cef85cf6f2c5fa3e4a5e5a36ad7ad6cadbb0"
+      "sha256": "eae6ad935e00b3d6139246eb2381f7ce0e5a9698afd8d9d2007c8acc617d5546"
     },
     "docs/going-further.md": {
       "class": "kit",
@@ -395,11 +395,11 @@
     },
     "docs/integrations/first-integration.md": {
       "class": "kit",
-      "sha256": "9301b340f1b9fec099e231471eff43a704eb48ef5d25f98e39d145ef78c18eba"
+      "sha256": "5919857c3cbbd247eb72ae475e3b1f71ce8c5173f9699fde2e2b2ae930748dc4"
     },
     "docs/keeping-current.md": {
       "class": "kit",
-      "sha256": "8735259ec8851a2e27c5c7011993075ecccf1a8c9e2dbbeb335ca1c17938cace"
+      "sha256": "411597726f0714491acba29c346202768398fd3a087271e1c9c22117fad370d2"
     },
     "docs/methodology.md": {
       "class": "kit",
@@ -431,7 +431,7 @@
     },
     "docs/retrofit.md": {
       "class": "kit",
-      "sha256": "bf0a46bfdbd46b45d5a4e23623a7e4c2de22f5f4bb83fb1dbf3c645b1afca524"
+      "sha256": "82f3e8771cd048caa06c02cb8e094052687c74c927403de57ca217f83671b46c"
     },
     "docs/start-here/00-the-system-youre-building.md": {
       "class": "kit",
@@ -455,7 +455,7 @@
     },
     "docs/start-here/05-first-session.md": {
       "class": "kit",
-      "sha256": "9042d247c28a9ade8d0dedcb90798cfe5330fa3b83ff03713e9ae6a2b8603229"
+      "sha256": "83ca46487666fa5a94caa1157d4592a6afa6262f155278f89cfa3ba12b22d515"
     },
     "docs/start-here/README.md": {
       "class": "kit",
@@ -643,7 +643,7 @@
     },
     "packs/revenue/cold-outreach/SKILL.md": {
       "class": "kit",
-      "sha256": "c553c4208ab0ceb19f3d1efa5250de144c4c8488456f52c8128c58e80fd9809f",
+      "sha256": "f9f44a44f4220939e4b23f17506ff4cd168ef939589444809873bd840770c51d",
       "pack": "revenue"
     },
     "packs/revenue/contract-drafter/SKILL.md": {
@@ -950,7 +950,7 @@
     },
     "scripts/ci/leak_check.py": {
       "class": "kit",
-      "sha256": "f0443accfd652b0b8ecd1a121f9eb1ec79e1a9809bbcfd25588c34fa6c2520f3"
+      "sha256": "e268dfe1360fa3926135d8341a861dde13f9a8e3a2613b8e86c6639d67e994d5"
     },
     "scripts/ci/reference_check.py": {
       "class": "kit",
@@ -962,7 +962,7 @@
     },
     "scripts/kit.py": {
       "class": "kit",
-      "sha256": "d95ac316172791c56456dc2d86348d15f08fddb4f4baf5e56a5d1b328fec4c53"
+      "sha256": "3c3ab4efb5af3b1a3cc01874b67955daba3468cbf10429ccaf156b9c6de9dd07"
     },
     "templates/agreement-draft.md": {
       "class": "kit",
@@ -1002,7 +1002,7 @@
     },
     "tests/hooks/test_hooks.py": {
       "class": "kit",
-      "sha256": "81c1fd4e69181d8e1a4617bf3567a739e43a25750b8e9ebb88bdba5dfbe94f8e"
+      "sha256": "dc70488de2ad9e45151836cbf5e75ce36cc19fcfff32d343b5aee6f81a3a068b"
     },
     "tests/install/README.md": {
       "class": "kit",
@@ -1046,7 +1046,7 @@
     },
     "tests/kit/test_kit.py": {
       "class": "kit",
-      "sha256": "079134e89cc16fbb1929e2202b188e82ebafdb931c62c149d2974cf9e070c21a"
+      "sha256": "edae45d1077c6617df02c909f81f0d9ca88fab6ccea1e56920c554704b18e9ed"
     }
   }
 }

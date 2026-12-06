@@ -84,7 +84,7 @@ python3 scripts/kit.py update --apply --from <the new release>
 python3 scripts/kit.py update --undo
 ```
 
-The release can be a folder, a `.zip`, a `.tar.gz` or an https link. `--plan` shows what would change and writes nothing. `--apply` backs up every file it will touch, then makes the changes. `--undo` puts the last update back. If you edited a kit file, the update leaves your version alone and tells you where that change belongs. `python3 scripts/kit.py verify` checks your copy against the kit's file list, and `kit/VERSION` holds the version you have.
+The release can be a folder, a `.zip`, a `.tar.gz` or an https link. `--plan` shows what would change and writes nothing. `--apply` backs up every file it will touch, then makes the changes. `--undo` puts the last update back. A release that names a path outside your copy or a file of yours is refused whole, with nothing changed, and the plan lists first any file that runs on its own (settings, hooks, agents, scripts). Take releases only from the kit's GitHub releases page; if a release lists a SHA-256 checksum, add `--sha256 <the checksum>` and the tool refuses an archive or link that does not match. If you edited a kit file, the update leaves your version alone and tells you where that change belongs. `python3 scripts/kit.py verify` checks your copy against the kit's file list, and `kit/VERSION` holds the version you have.
 
 ## Safety
 

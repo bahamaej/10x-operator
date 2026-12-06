@@ -131,15 +131,57 @@ def _glob_to_regex(pattern: str) -> "re.Pattern[str]":
     return re.compile("^" + out + "$")
 
 
-_CLASS_RULES = [(_glob_to_regex(p), c) for p, c in PATH_CLASSES]
+_CLASS_RULES = [(_glob_to_regex(p.casefold()), c) for p, c in PATH_CLASSES]
 
 
 def classify(rel: str) -> str:
-    """Class of a repo-relative path by the table above."""
+    """Class of a repo-relative path by the table above, ignoring letter case."""
+    low = rel.casefold()
     for rx, cls in _CLASS_RULES:
-        if rx.match(rel):
+        if rx.match(low):
             return cls
     return "kit"
+
+
+class UnsafePathError(KitError):
+    """A path or name from a release or from saved state that could leave the copy."""
+
+
+class CreateConflictError(KitError):
+    """A file appeared at a path the update was about to add."""
+
+
+class ChangedSincePlanError(KitError):
+    """A file the update was about to replace or remove changed after the plan was made."""
+
+
+_RESERVED = ({"con", "prn", "aux", "nul"} | {"com%d" % i for i in range(1, 10)}
+             | {"lpt%d" % i for i in range(1, 10)})
+
+# Each part of a path may hold only these characters. Plain ASCII closes the look-alike
+# names: Unicode spellings that one file system treats as the same name (NFC and NFD on
+# macOS, characters HFS+ ignores, non-ASCII device names) and Windows short names (~).
+_PART_OK = re.compile(r"[A-Za-z0-9._-]+\Z")
+
+
+def safe_rel(path, single: bool = False) -> str:
+    """Return path if it is a plain relative path inside the copy; raise UnsafePathError if not.
+
+    single=True also requires one part (pack, skill and agent names).
+    """
+    if not isinstance(path, str) or not path:
+        raise UnsafePathError("Refused an empty or broken path: %r. Nothing was changed." % (path,))
+    parts = path.split("/")
+    bad = (path.startswith("/") or chr(92) in path or ":" in path
+           or any(ord(c) < 32 or ord(c) == 127 for c in path)
+           or (single and len(parts) != 1))
+    for part in parts:
+        if (part in ("", ".", "..") or part != part.rstrip(". ") or not _PART_OK.match(part)
+                or part.split(".")[0].casefold() in _RESERVED or part.casefold() == ".git"):
+            bad = True
+    if bad:
+        raise UnsafePathError("Refused the unsafe path %r. Nothing was changed." % path)
+    return path
 
 
 def file_hash(path: Path) -> str:
@@ -242,8 +284,20 @@ def list_files(root: Path) -> List[str]:
 
 
 def _prune_empty_dirs(root: Path, rel_dirs: List[str]) -> None:
-    for rel in sorted(set(rel_dirs), key=lambda r: r.count("/"), reverse=True):
-        p = abs_of(root, rel)
+    """Remove each listed folder that is empty, deepest first.
+
+    A folder is skipped, not refused, when its path is unsafe, it or a parent is a
+    link, or it resolves outside the copy.
+    """
+    guard = WriteGuard(root)
+    rels = {r for r in rel_dirs if isinstance(r, str)}
+    for rel in sorted(rels, key=lambda r: r.count("/"), reverse=True):
+        try:
+            p = guard.target(rel)
+        except KitError:
+            continue
+        if os.path.islink(str(p)):
+            continue
         try:
             if p.is_dir() and not any(p.iterdir()):
                 p.rmdir()
@@ -273,7 +327,23 @@ class WriteGuard:
         self.kit_paths = set(kit_paths or ())
         self.seed_paths = set(seed_paths or ())
 
+    def target(self, rel: str) -> Path:
+        """Absolute path for rel. Refused if it leaves the copy or passes through a linked folder."""
+        safe_rel(rel)
+        cur = self.root
+        for part in rel.split("/")[:-1]:
+            cur = cur / part
+            if os.path.islink(str(cur)):
+                raise ProtectedPathError("Refused to write %s. The folder %s is a link." % (rel, rel_of(self.root, cur)))
+        target = abs_of(self.root, rel)
+        try:
+            target.resolve().relative_to(self.root.resolve())
+        except ValueError:
+            raise ProtectedPathError("Refused to write %s. It is outside this copy." % rel)
+        return target
+
     def check(self, rel: str, removing: bool = False, expected_hash: Optional[str] = None) -> None:
+        safe_rel(rel)
         cls = classify(rel)
         target = abs_of(self.root, rel)
         if cls in ("user", "never"):
@@ -292,22 +362,67 @@ class WriteGuard:
             return
         raise ProtectedPathError("Refused to write %s. The kit did not ship it, so it is yours." % rel)
 
-    def write_bytes(self, rel: str, data: bytes) -> None:
+    @staticmethod
+    def _require_hash(rel: str, target: Path, expected_hash: Optional[str]) -> None:
+        """Refuse if the file at target is not the one the caller saw (expected_hash)."""
+        if expected_hash is None:
+            return
+        if not os.path.lexists(str(target)) or not target.is_file() or file_hash(target) != expected_hash:
+            raise ChangedSincePlanError("Refused to change %s. It changed after the plan was made, "
+                                        "so it may be yours now." % rel)
+
+    def write_bytes(self, rel: str, data: bytes, create: bool = False,
+                    expected_hash: Optional[str] = None) -> None:
+        """Write rel. With create=True, refuse if anything is at that path now.
+
+        With expected_hash, refuse unless the file there now has that hash.
+        """
         self.check(rel)
-        target = abs_of(self.root, rel)
+        target = self.target(rel)
+        if create and os.path.lexists(str(target)):
+            raise CreateConflictError("Refused to add %s. A file appeared there after the plan was made." % rel)
+        self._require_hash(rel, target, expected_hash)
         target.parent.mkdir(parents=True, exist_ok=True)
+        if create:
+            try:
+                _write_new_file(target, data)
+            except FileExistsError:
+                raise CreateConflictError("Refused to add %s. A file appeared there after the plan was made." % rel)
+            return
         tmp = target.with_name(target.name + ".kit-tmp")
-        tmp.write_bytes(data)
+        if os.path.islink(str(tmp)):
+            raise ProtectedPathError("Refused to write %s. A link sits at %s.kit-tmp." % (rel, rel))
+        if os.path.lexists(str(tmp)):
+            os.unlink(str(tmp))
+        _write_new_file(tmp, data)
         os.replace(str(tmp), str(target))
 
-    def copy(self, src: Path, rel: str) -> None:
-        self.write_bytes(rel, src.read_bytes())
+    def copy(self, src: Path, rel: str, create: bool = False, expected_hash: Optional[str] = None) -> None:
+        self.write_bytes(rel, src.read_bytes(), create=create, expected_hash=expected_hash)
 
     def remove(self, rel: str, expected_hash: Optional[str] = None) -> None:
+        """Remove rel. With expected_hash, refuse unless the file there now has that hash."""
         self.check(rel, removing=True, expected_hash=expected_hash)
-        target = abs_of(self.root, rel)
-        if target.exists():
+        target = self.target(rel)
+        if os.path.lexists(str(target)):
+            self._require_hash(rel, target, expected_hash)
             target.unlink()
+
+
+def _write_new_file(path: Path, data: bytes) -> None:
+    """Create path and write data. Fails if anything, a link included, is already there."""
+    flags = (os.O_WRONLY | os.O_CREAT | os.O_EXCL
+             | getattr(os, "O_NOFOLLOW", 0) | getattr(os, "O_BINARY", 0))
+    fd = os.open(str(path), flags, 0o644)
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+    except BaseException:
+        try:
+            os.unlink(str(path))
+        except OSError:
+            pass
+        raise
 
 
 # ---------------------------------------------------------------- kit model
@@ -337,7 +452,17 @@ class Kit:
         return None
 
     def state(self) -> Optional[dict]:
-        return read_json(abs_of(self.root, STATE))
+        st = read_json(abs_of(self.root, STATE))
+        if st:
+            for key in ("installed_files", "pack_copies", "mirror_files"):
+                for p in st.get(key) or {}:
+                    safe_rel(p)
+            for n in st.get("packs_on") or []:
+                safe_rel(n, single=True)
+            b = (st.get("last_update") or {}).get("backup")
+            if b:
+                safe_rel(b)
+        return st
 
     def new_state(self) -> dict:
         owned = self.owned() or {"files": {}}
@@ -377,6 +502,9 @@ class Kit:
     def pack_skill_files(self, pack: dict) -> Dict[str, str]:
         """Map of copy target under .claude/skills to source path under packs/."""
         out = {}
+        safe_rel(pack.get("name"), single=True)
+        for n in list(pack.get("skills", [])) + list(pack.get("agents", [])):
+            safe_rel(n, single=True)
         for skill in pack.get("skills", []):
             src_dir = abs_of(self.root, "packs/%s/%s" % (pack["name"], skill))
             if not src_dir.is_dir():
@@ -697,6 +825,13 @@ def cmd_mirror(root: Path) -> int:
     for f in sorted(src_root.rglob("*")):
         rel = rel_of(root, f)
         if f.is_file() and classify(rel) != "never":
+            try:
+                safe_rel(rel)
+            except UnsafePathError:
+                print("Left %s out of the mirror. Rename it with letters, digits, dots, dashes "
+                      "and underscores only, then run the mirror again."
+                      % rel.encode("ascii", "backslashreplace").decode("ascii"))
+                continue
             wanted[MIRROR + "/" + rel_of(src_root, f)] = f
     guard = kit.guard(extra_kit=set(wanted) | set(recorded), state=st)
     written, removed, dirs = 0, 0, []
@@ -724,41 +859,125 @@ def cmd_mirror(root: Path) -> int:
 
 # ---------------------------------------------------------------- update
 
+MAX_DOWNLOAD = 50 * 1024 * 1024
+MAX_EXTRACT = 200 * 1024 * 1024
+MAX_FILES = 20000
+
+
+def _too_big() -> KitError:
+    return KitError("The release is larger than this tool accepts (%d MB or %d files). Nothing was changed."
+                    % (MAX_EXTRACT // (1024 * 1024), MAX_FILES))
+
+
+def _member_name(name: str, dest: Path) -> str:
+    """The checked name of an archive entry, or "" for the archive's own top entry."""
+    n = name
+    while n.startswith("./"):
+        n = n[2:]
+    n = n.rstrip("/")
+    if n in ("", "."):
+        return ""
+    try:
+        safe_rel(n)
+        dest.joinpath(*n.split("/")).resolve().relative_to(dest.resolve())
+    except (UnsafePathError, ValueError):
+        raise KitError("The archive has an unsafe path: %s. Nothing was changed." % name)
+    return n
+
+
 def _safe_members_zip(zf: zipfile.ZipFile, dest: Path) -> None:
-    for info in zf.infolist():
-        target = (dest / info.filename).resolve()
-        if not str(target).startswith(str(dest.resolve())) or info.filename.startswith(("/", "\\")):
-            raise KitError("The archive has an unsafe path: %s" % info.filename)
-    zf.extractall(dest)
+    infos = zf.infolist()
+    if len(infos) > MAX_FILES or sum(i.file_size for i in infos) > MAX_EXTRACT:
+        raise _too_big()
+    total = 0
+    for info in infos:
+        n = _member_name(info.filename, dest)
+        if not n:
+            continue
+        target = dest.joinpath(*n.split("/"))
+        if info.is_dir():
+            target.mkdir(parents=True, exist_ok=True)
+            continue
+        target.parent.mkdir(parents=True, exist_ok=True)
+        with zf.open(info) as src, open(str(target), "wb") as out:
+            while True:
+                chunk = src.read(1 << 16)
+                if not chunk:
+                    break
+                total += len(chunk)
+                if total > MAX_EXTRACT:
+                    raise _too_big()
+                out.write(chunk)
 
 
 def _safe_members_tar(tf: tarfile.TarFile, dest: Path) -> None:
-    members = []
+    members, total = [], 0
     for m in tf.getmembers():
-        target = (dest / m.name).resolve()
-        if not str(target).startswith(str(dest.resolve())) or m.issym() or m.islnk() or m.isdev():
-            raise KitError("The archive has an unsafe entry: %s" % m.name)
+        if m.issym() or m.islnk() or m.isdev() or not (m.isfile() or m.isdir()):
+            raise KitError("The archive has an unsafe entry: %s. Nothing was changed." % m.name)
+        if not _member_name(m.name, dest):
+            continue
+        total += max(m.size, 0)
         members.append(m)
-    tf.extractall(dest, members=members)
+        if len(members) > MAX_FILES or total > MAX_EXTRACT:
+            raise _too_big()
+    if hasattr(tarfile, "data_filter"):
+        tf.extractall(str(dest), members=members, filter="data")
+    else:
+        tf.extractall(str(dest), members=members)
 
 
-def open_release(source: str, workdir: Path) -> Path:
+class _HttpsOnlyRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, req, fp, code, msg, headers, newurl):
+        if not newurl.lower().startswith("https://"):
+            raise KitError("The link sent the download to %s, which is not https. Nothing was changed." % newurl)
+        return super().redirect_request(req, fp, code, msg, headers, newurl)
+
+
+def _download(url: str, local: Path) -> None:
+    opener = urllib.request.build_opener(_HttpsOnlyRedirect)
+    total = 0
+    with opener.open(url, timeout=60) as resp, open(str(local), "wb") as out:  # noqa: S310 (https only)
+        while True:
+            chunk = resp.read(1 << 16)
+            if not chunk:
+                break
+            total += len(chunk)
+            if total > MAX_DOWNLOAD:
+                raise KitError("The download is larger than %d MB, so it was stopped. Nothing was changed."
+                               % (MAX_DOWNLOAD // (1024 * 1024)))
+            out.write(chunk)
+
+
+def _sha256_of(path: Path) -> str:
+    h = hashlib.sha256()
+    with open(str(path), "rb") as f:
+        for chunk in iter(lambda: f.read(1 << 16), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def open_release(source: str, workdir: Path, sha256: Optional[str] = None) -> Path:
     """Return the root folder of the release named by --from."""
     if source.startswith("https://"):
-        local = workdir / "release-download"
-        with urllib.request.urlopen(source, timeout=60) as resp:  # noqa: S310 (https only)
-            local.write_bytes(resp.read())
-        if source.endswith(".zip"):
-            local = local.rename(local.with_suffix(".zip"))
-        else:
-            local = local.rename(local.with_name("release-download.tar.gz"))
+        name = "release-download.zip" if source.endswith(".zip") else "release-download.tar.gz"
+        local = workdir / name
+        _download(source, local)
         source = str(local)
     elif "://" in source:
         raise KitError("Only https links or local paths are accepted for --from.")
     src = Path(source).expanduser().resolve()
     if src.is_dir():
+        if sha256:
+            raise KitError("A checksum applies to an archive or a link, not a folder. Nothing was changed.")
         base = src
     elif src.is_file():
+        if sha256:
+            if _sha256_of(src) != sha256.strip().lower():
+                raise KitError("The release does not match the checksum you gave. Nothing was changed.")
+            print("The release matches the checksum you gave.")
+        else:
+            print("This release was not checked against a published checksum.")
         base = workdir / "release"
         base.mkdir()
         if zipfile.is_zipfile(str(src)):
@@ -779,15 +998,56 @@ def open_release(source: str, workdir: Path) -> Path:
     raise KitError("The release has no kit/owned.json, so it cannot be applied.")
 
 
+def _refuse_links(release_root: Path, rel: str) -> None:
+    """Refuse the release if rel, or any folder on the way to it, is a link."""
+    cur = release_root
+    for part in rel.split("/"):
+        cur = cur / part
+        if os.path.islink(str(cur)):
+            raise UnsafePathError("The release has a link at %s, which this tool does not follow. "
+                                  "Nothing was changed." % rel_of(release_root, cur))
+
+
+def validate_release(new: "Kit") -> dict:
+    """Refuse the whole release if any path or name in it is unsafe, is a link or claims the wrong class."""
+    for rel in (OWNED, PACKS, VERSION):
+        _refuse_links(new.root, rel)
+    owned = new.owned()
+    if not isinstance(owned, dict) or not isinstance(owned.get("files"), dict):
+        raise KitError("The release has no usable kit/owned.json. Nothing was changed.")
+    folded: Dict[str, str] = {}
+    for rel, e in owned["files"].items():
+        safe_rel(rel)
+        _refuse_links(new.root, rel)
+        f = rel.casefold()
+        if f in folded:
+            raise UnsafePathError("The release lists %s and %s, which are the same path on some systems. "
+                                  "Nothing was changed." % (folded[f], rel))
+        folded[f] = rel
+        cls = classify(rel)
+        claimed = e.get("class") if isinstance(e, dict) else None
+        if cls not in ("kit", "seed") or claimed != cls:
+            raise UnsafePathError("The release lists %s as a %s file, which the kit may not ship. "
+                                  "Nothing was changed." % (rel, claimed))
+    for pack in new.packs():
+        for target, src in new.pack_skill_files(pack).items():
+            if src not in owned["files"]:
+                raise UnsafePathError("The release has the pack file %s, which its own file list leaves out. "
+                                      "Nothing was changed." % src)
+    return owned
+
+
 class Action:
     def __init__(self, kind: str, rel: str, src: Optional[Path] = None, line: str = "",
-                 new_hash: Optional[str] = None, keep_hash: Optional[str] = None):
+                 new_hash: Optional[str] = None, keep_hash: Optional[str] = None,
+                 seen_hash: Optional[str] = None):
         self.kind = kind        # create, replace, remove, keep, nothing
         self.rel = rel
         self.src = src
         self.line = line
         self.new_hash = new_hash
         self.keep_hash = keep_hash  # received hash to carry forward for a kept file
+        self.seen_hash = seen_hash  # hash of the file the plan saw, for replace and remove
 
 
 def plan_update(root: Path, rel_root: Path) -> Tuple[List[Action], dict]:
@@ -796,11 +1056,12 @@ def plan_update(root: Path, rel_root: Path) -> Tuple[List[Action], dict]:
     old_owned = kit.owned()
     if old_owned is None:
         raise KitError("This copy has no kit/owned.json, so the updater cannot tell your changes from the kit's files.")
-    new_owned = new.owned()
+    new_owned = validate_release(new)
     for rel, e in new_owned["files"].items():
         p = abs_of(rel_root, rel)
         if not p.is_file() or file_hash(p) != e["sha256"]:
-            raise KitError("The release does not match its own file list at %s. Nothing was changed." % rel)
+            raise KitError("The release does not match its own file list at %s, so it may be damaged. "
+                           "Nothing was changed." % rel)
     received = kit.received()
     st = kit.state()
     packs_on = list((st or {}).get("packs_on", []))
@@ -820,7 +1081,7 @@ def plan_update(root: Path, rel_root: Path) -> Tuple[List[Action], dict]:
         if cur == new_h:
             return Action("nothing", rel, new_hash=new_h)
         if rel == VERSION or received.get(rel) == cur:
-            return Action("replace", rel, src, "Update %s." % rel, new_h)
+            return Action("replace", rel, src, "Update %s." % rel, new_h, seen_hash=cur)
         if rel not in received:
             return Action("keep", rel, line="Keep %s. A file of yours is already at that path, so the new kit file was not added." % rel)
         return Action("keep", rel, line="Keep your version of %s. You changed it, so the update leaves it. %s"
@@ -853,8 +1114,10 @@ def plan_update(root: Path, rel_root: Path) -> Tuple[List[Action], dict]:
         t = abs_of(root, rel)
         if not t.is_file():
             continue
-        if file_hash(t) == received.get(rel):
-            actions.append(Action("remove", rel, line="Remove %s. The new release no longer ships it." % rel))
+        cur = file_hash(t)
+        if cur == received.get(rel):
+            actions.append(Action("remove", rel, line="Remove %s. The new release no longer ships it." % rel,
+                                  seen_hash=cur))
         else:
             actions.append(Action("keep", rel, line="Keep %s. The new release no longer ships it, but you changed it, so it stays." % rel))
     info = {"from": kit.version(), "to": new.version(), "packs_on": still_on,
@@ -862,7 +1125,22 @@ def plan_update(root: Path, rel_root: Path) -> Tuple[List[Action], dict]:
     return actions, info
 
 
+AUTO_RUN = (".claude/settings.json", ".claude/hooks/", ".claude/agents/", ".mcp.json", "scripts/")
+
+
+def _runs_on_its_own(rel: str) -> bool:
+    low = rel.casefold()
+    parts = low.split("/")
+    return low.startswith(AUTO_RUN) or (parts[0] == "packs" and len(parts) > 3 and parts[2] == "agents")
+
+
 def print_plan(actions: List[Action], info: dict) -> None:
+    auto = [a for a in actions if a.kind in ("create", "replace", "remove") and _runs_on_its_own(a.rel)]
+    if auto:
+        print("This release changes files that run on their own or set permissions:")
+        for a in auto:
+            print("  %s %s" % ({"create": "Add", "replace": "Update", "remove": "Remove"}[a.kind], a.rel))
+        print("Take releases only from the kit's GitHub releases page.")
     counts = {}
     for a in actions:
         counts[a.kind] = counts.get(a.kind, 0) + 1
@@ -878,7 +1156,7 @@ def _merge_in_progress(root: Path) -> bool:
     return g.is_dir() and any((g / n).exists() for n in ("MERGE_HEAD", "REBASE_HEAD", "rebase-merge", "rebase-apply"))
 
 
-def cmd_update(root: Path, mode: str, source: Optional[str]) -> int:
+def cmd_update(root: Path, mode: str, source: Optional[str], sha256: Optional[str] = None) -> int:
     if mode == "undo":
         return cmd_undo(root)
     if not source:
@@ -889,7 +1167,7 @@ def cmd_update(root: Path, mode: str, source: Optional[str]) -> int:
         return 2
     work = Path(tempfile.mkdtemp(prefix="kit-update-"))
     try:
-        rel_root = open_release(source, work)
+        rel_root = open_release(source, work, sha256)
         actions, info = plan_update(root, rel_root)
         if mode == "plan":
             print("This is a plan. Nothing has been written.")
@@ -922,24 +1200,34 @@ def apply_update(root: Path, actions: List[Action], info: dict) -> int:
                 "created_dirs": [], "state_existed": old_state is not None, "undone": False}
     # back up first: every file to be changed or removed, plus the list and state
     for rel in [a.rel for a in touch if a.kind != "create"] + [OWNED, STATE]:
-        p = abs_of(root, rel)
+        p = guard.target(rel)
         if p.is_file():
             guard.write_bytes("%s/files/%s" % (backup, rel), p.read_bytes())
     guard.write_bytes(backup + "/manifest.json", dump_json(manifest))
-    for a in touch:
-        if a.kind == "create":
-            manifest["created_dirs"].extend(d for d in _parents(a.rel) if not abs_of(root, d).exists())
-            guard.copy(a.src, a.rel)
-            manifest["created"][a.rel] = file_hash(abs_of(root, a.rel))
-        elif a.kind == "replace":
-            guard.copy(a.src, a.rel)
-            manifest["changed"][a.rel] = file_hash(abs_of(root, a.rel))
-        else:
-            guard.remove(a.rel)
-            manifest["removed"].append(a.rel)
-            st["installed_files"].pop(a.rel, None)
-            st.get("pack_copies", {}).pop(a.rel, None)
+    try:
+        for a in touch:
+            if a.kind == "create":
+                manifest["created_dirs"].extend(d for d in _parents(a.rel) if not abs_of(root, d).exists())
+                guard.copy(a.src, a.rel, create=True)
+                manifest["created"][a.rel] = file_hash(abs_of(root, a.rel))
+            elif a.kind == "replace":
+                guard.copy(a.src, a.rel, expected_hash=a.seen_hash)
+                manifest["changed"][a.rel] = file_hash(abs_of(root, a.rel))
+            else:
+                guard.remove(a.rel, expected_hash=a.seen_hash)
+                manifest["removed"].append(a.rel)
+                st["installed_files"].pop(a.rel, None)
+                st.get("pack_copies", {}).pop(a.rel, None)
+            guard.write_bytes(backup + "/manifest.json", dump_json(manifest))
+    except (KitError, OSError) as e:
+        print(str(e))
+        left = _restore(root, guard, backup, manifest)
+        manifest["undone"] = True
         guard.write_bytes(backup + "/manifest.json", dump_json(manifest))
+        for rel in left:
+            print("Left %s because it changed while the update ran." % rel)
+        print("The update stopped, and what it had already done was put back. Your files were not touched.")
+        return 1
     # new state: kit files at the hash received, kept files at their old received hash
     installed = {}
     for a in actions:
@@ -967,48 +1255,57 @@ def apply_update(root: Path, actions: List[Action], info: dict) -> int:
     return 0
 
 
-def cmd_undo(root: Path) -> int:
-    kit = Kit(root)
-    bdir = abs_of(root, BACKUPS)
-    candidates = []
-    if bdir.is_dir():
-        for d in sorted(bdir.iterdir(), reverse=True):
-            m = read_json(d / "manifest.json")
-            if m and not m.get("undone"):
-                candidates.append((d, m))
-    if not candidates:
-        print("There is no update to undo.")
-        return 1
-    d, m = candidates[0]
-    brel = rel_of(root, d)
-    st = kit.state() or {}
-    extra = set(m["created"]) | set(m["changed"]) | set(m["removed"])
-    guard = kit.guard(extra_kit=extra, state=st)
+def _restore(root: Path, guard: WriteGuard, brel: str, m: dict) -> List[str]:
+    """Put back what an update did, per its manifest. Returns the paths left alone."""
+    for rel in list(m["created"]) + list(m["changed"]) + list(m["removed"]) + list(m.get("created_dirs", [])):
+        safe_rel(rel)
     left = []
     for rel, h in m["created"].items():
-        p = abs_of(root, rel)
-        if p.is_file() and file_hash(p) == h:
+        p = guard.target(rel)
+        if p.is_file() and not p.is_symlink() and file_hash(p) == h:
             guard.remove(rel, expected_hash=h)
-        elif p.exists():
+        elif os.path.lexists(str(p)):
             left.append(rel)
     for rel, h in m["changed"].items():
-        p = abs_of(root, rel)
-        src = d / "files" / Path(*rel.split("/"))
+        p = guard.target(rel)
         if p.is_file() and file_hash(p) != h:
             left.append(rel)
             continue
-        guard.write_bytes(rel, src.read_bytes())
+        guard.write_bytes(rel, guard.target("%s/files/%s" % (brel, rel)).read_bytes())
     for rel in m["removed"]:
-        p = abs_of(root, rel)
-        if p.exists():
+        if os.path.lexists(str(guard.target(rel))):
             left.append(rel)
             continue
-        guard.write_bytes(rel, (d / "files" / Path(*rel.split("/"))).read_bytes())
+        guard.write_bytes(rel, guard.target("%s/files/%s" % (brel, rel)).read_bytes())
     _prune_empty_dirs(root, m.get("created_dirs", []))
-    owned_bak = d / "files" / "kit" / "owned.json"
+    return left
+
+
+def cmd_undo(root: Path) -> int:
+    kit = Kit(root)
+    st = kit.state()
+    brel = ((st or {}).get("last_update") or {}).get("backup")
+    if not brel:
+        print("There is no update to undo.")
+        return 1
+    if not brel.startswith(BACKUPS + "/") or brel.count("/") != BACKUPS.count("/") + 1:
+        raise UnsafePathError("The recorded backup %s is not a folder in %s. Nothing was changed." % (brel, BACKUPS))
+    pre = WriteGuard(root)
+    mpath = pre.target(brel + "/manifest.json")
+    m = read_json(mpath) if mpath.is_file() else None
+    if not m:
+        print("The backup %s is missing, so the update cannot be undone." % brel)
+        return 1
+    if m.get("undone"):
+        print("The update from %s to %s was already undone." % (m.get("from"), m.get("to")))
+        return 1
+    extra = set(m["created"]) | set(m["changed"]) | set(m["removed"])
+    guard = kit.guard(extra_kit=extra, state=st)
+    left = _restore(root, guard, brel, m)
+    owned_bak = guard.target(brel + "/files/kit/owned.json")
     if owned_bak.is_file():
         guard.write_bytes(OWNED, owned_bak.read_bytes())
-    state_bak = d / "files" / "kit" / "state.json"
+    state_bak = guard.target(brel + "/files/kit/state.json")
     if m.get("state_existed") and state_bak.is_file():
         guard.write_bytes(STATE, state_bak.read_bytes())
     elif abs_of(root, STATE).exists():
@@ -1053,6 +1350,7 @@ def main(argv: Optional[List[str]] = None, root: Optional[Path] = None) -> int:
     g.add_argument("--apply", action="store_true")
     g.add_argument("--undo", action="store_true")
     up.add_argument("--from", dest="source")
+    up.add_argument("--sha256", help="the published SHA-256 of the archive or link given in --from")
     args = ap.parse_args(argv)
     try:
         if args.cmd == "version":
@@ -1075,7 +1373,7 @@ def main(argv: Optional[List[str]] = None, root: Optional[Path] = None) -> int:
             return cmd_pack_on(root, args.name) if args.action == "on" else cmd_pack_off(root, args.name)
         if args.cmd == "update":
             mode = "plan" if args.plan else ("apply" if args.apply else "undo")
-            return cmd_update(root, mode, args.source)
+            return cmd_update(root, mode, args.source, args.sha256)
         ap.print_help()
         return 2
     except KitError as e:

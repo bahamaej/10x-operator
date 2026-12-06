@@ -21,7 +21,7 @@ This project is a collection of configuration, prompts, skills, rules, agents, h
 
 - Prompt-injection paths that let untrusted content override the system's rules or boundaries.
 - Skills, rules, hooks, or agent definitions that could cause data exfiltration, unsafe command execution, or cross-client data leakage.
-- A way for `scripts/kit.py` to write or remove a file in `business/` or `knowledge/`, or to lose a person's work during an update.
+- A way for a release given to `scripts/kit.py update` (a folder, archive or link) to write or remove a file outside the copy, a file in `business/` or `knowledge/`, or any other file the kit did not ship, or to lose a person's work during an update.
 - Instructions or examples that would lead a user to expose credentials or secrets.
 - Anything in this repository that weakens the security baseline the project documents.
 
@@ -31,6 +31,7 @@ Out of scope:
 - Vulnerabilities in third-party tools, MCP servers, or dependencies you wire in yourself. Report those to their maintainers.
 - Issues that require a user to paste in credentials or run commands the project tells them not to run.
 - Findings that depend on a system you have already fully compromised.
+- Updater findings that need someone who can already write inside the person's copy, for example by editing `kit/state.json` or a backup in `kit/backups/`, or by swapping folders while an update runs. Anyone who can do that can already change the person's files directly. The updater defends against a hostile release, not against a hostile local user.
 
 ## Response expectations
 

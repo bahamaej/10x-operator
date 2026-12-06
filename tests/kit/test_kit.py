@@ -273,5 +273,297 @@ class TestGuard(KitTestCase):
         self.assertIn("Treated as yours: .claude/skills/my-own/SKILL.md", out)
 
 
+class TestHostileRelease(KitTestCase):
+    """Releases that try to write outside the kit's own files are refused whole."""
+
+    def setUp(self):
+        super().setUp()
+        self.outside = self.tmp / "outside.txt"
+        self.outside.write_text("outside\n")
+        write_tree(self.copy, {".env": "KEY=mine\n", "business/profile.md": "Mine.\n"})
+
+    def make(self, entries=None, drop=(), packs=None):
+        r = self.tmp / "hostile"
+        if r.exists():
+            shutil.rmtree(str(r))
+        shutil.copytree(str(self.rel_b), str(r))
+        owned = json.loads((r / "kit/owned.json").read_text())
+        for rel, cls in (entries or {}).items():
+            owned["files"][rel] = {"class": cls, "sha256": "0" * 64}
+        for rel in drop:
+            owned["files"].pop(rel)
+        (r / "kit/owned.json").write_text(json.dumps(owned))
+        if packs is not None:
+            (r / "kit/packs.json").write_text(json.dumps({"packs": packs}))
+        return r
+
+    def assert_refused(self, r):
+        before = tree(self.copy)
+        for mode in ("--plan", "--apply"):
+            code, out = run(self.copy, "update", mode, "--from", str(r))
+            self.assertEqual(code, 2, out)
+            self.assertIn("Nothing was changed", out)
+        code, out = run(self.copy, "update", "--undo")
+        self.assertEqual(code, 1, out)
+        self.assertEqual(before, tree(self.copy))
+        self.assertEqual(self.outside.read_text(), "outside\n")
+        self.assertEqual(self.read(".env"), "KEY=mine\n")
+        self.assertEqual(self.read("business/profile.md"), "Mine.\n")
+
+    def test_traversal_beside_the_copy(self):
+        self.assert_refused(self.make({"newdir/../../outside.txt": "kit"}))
+
+    def test_traversal_to_env(self):
+        self.assert_refused(self.make({"newdir2/../.env": "kit"}))
+
+    def test_case_variants(self):
+        for rel in (".ENV", "Business/x.md", ".GIT/config", "KNOWLEDGE/x.md"):
+            self.assert_refused(self.make({rel: "kit"}))
+
+    def test_casefold_duplicates(self):
+        self.assert_refused(self.make({"docs/A.md": "kit", "docs/a.md": "kit"}))
+
+    def test_user_file_and_machine_path_and_wrong_class(self):
+        for entries in ({"business/secret.md": "kit"}, {"kit/backups/9999/manifest.json": "kit"},
+                        {"kit/state.json": "kit"}, {"templates/x.md": "seed"},
+                        {".claude/settings.local.json": "seed"}):
+            self.assert_refused(self.make(entries))
+
+    def test_bad_pack_skill_and_agent_names(self):
+        for p in ({"name": "../evil", "skills": [], "agents": []},
+                  {"name": "p1", "skills": ["../../x"], "agents": []},
+                  {"name": "p1", "skills": [], "agents": ["a/b"]}):
+            self.assert_refused(self.make(packs=[p]))
+
+    def test_pack_file_not_listed(self):
+        self.assert_refused(self.make(drop=["packs/p1/s2/SKILL.md"]))
+
+    def test_safe_rel(self):
+        bad = ["", "/abs", "a/../b", "./a", "a//b", "a/", "a" + chr(92) + "b", "c:x", "a" + chr(0),
+               "a" + chr(10), "dir./x", "x ", "CON", "nul.txt", "docs/Lpt1.md", "com3", ".git/config",
+               "x/.GiT/y", ".."]
+        for p in bad:
+            with self.assertRaises(kit.UnsafePathError, msg=repr(p)):
+                kit.safe_rel(p)
+        for p in ("AGENTS.md", ".env.example", "a/b.c/d", "console.md", "packs/p1/s1/SKILL.md"):
+            self.assertEqual(kit.safe_rel(p), p)
+        with self.assertRaises(kit.UnsafePathError):
+            kit.safe_rel("a/b", single=True)
+
+    def test_planted_backup_without_state(self):
+        h = kit.file_hash(self.copy / "AGENTS.md")
+        write_tree(self.copy, {"kit/backups/9999/manifest.json": json.dumps(
+            {"from": "0", "to": "1", "created": {"AGENTS.md": h}, "changed": {}, "removed": [],
+             "created_dirs": [], "state_existed": False, "undone": False})})
+        before = tree(self.copy)
+        code, out = run(self.copy, "update", "--undo")
+        self.assertEqual(code, 1)
+        self.assertIn("There is no update to undo", out)
+        self.assertEqual(before, tree(self.copy))
+
+    def test_create_appears_between_plan_and_apply(self):
+        actions, info = kit.plan_update(self.copy, self.rel_b)
+        write_tree(self.copy, {"templates/new.md": "Mine, made after the plan.\n"})
+        before = tree(self.copy)
+        out = io.StringIO()
+        with contextlib.redirect_stdout(out):
+            code = kit.apply_update(self.copy, actions, info)
+        self.assertEqual(code, 1, out.getvalue())
+        self.assertIn("put back", out.getvalue())
+        self.assertEqual(self.read("templates/new.md"), "Mine, made after the plan.\n")
+        self.assertEqual(before, tree(self.copy))
+
+    def test_undo_leaves_created_file_the_person_edited(self):
+        self.assertEqual(run(self.copy, "update", "--apply", "--from", str(self.rel_b))[0], 0)
+        write_tree(self.copy, {"templates/new.md": "I edited this.\n"})
+        code, out = run(self.copy, "update", "--undo")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.read("templates/new.md"), "I edited this.\n")
+        self.assertIn("Left templates/new.md", out)
+        code, out = run(self.copy, "update", "--undo")
+        self.assertEqual(code, 1, out)
+
+    def test_symlinked_parent_folder(self):
+        target = self.tmp / "elsewhere"
+        target.mkdir()
+        try:
+            os.symlink(str(target), str(self.copy / "linked"))
+        except (OSError, NotImplementedError):
+            self.skipTest("symlinks not available")
+        g = kit.Kit(self.copy).guard(extra_kit={"linked/x.md"})
+        with self.assertRaises(kit.ProtectedPathError):
+            g.write_bytes("linked/x.md", b"x")
+        self.assertFalse((target / "x.md").exists())
+
+    @unittest.skipIf(not hasattr(os, "symlink"), "symlinks not available")
+    def test_link_at_temp_file_is_refused(self):
+        outside = self.tmp / "victim.txt"
+        outside.write_text("victim\n")
+        try:
+            os.symlink(str(outside), str(self.copy / "AGENTS.md.kit-tmp"))
+        except (OSError, NotImplementedError):
+            self.skipTest("symlinks not available")
+        g = kit.Kit(self.copy).guard()
+        with self.assertRaises(kit.ProtectedPathError):
+            g.write_bytes("AGENTS.md", b"new\n")
+        self.assertEqual(outside.read_text(), "victim\n")
+        self.assertEqual(self.read("AGENTS.md"), "Operating guidance A.\n")
+        # a stale plain temp file is cleared and the write goes ahead
+        os.unlink(str(self.copy / "AGENTS.md.kit-tmp"))
+        (self.copy / "AGENTS.md.kit-tmp").write_text("stale\n")
+        g.write_bytes("AGENTS.md", b"new\n")
+        self.assertEqual(self.read("AGENTS.md"), "new\n")
+        self.assertFalse(os.path.lexists(str(self.copy / "AGENTS.md.kit-tmp")))
+
+    @unittest.skipIf(not hasattr(os, "symlink"), "symlinks not available")
+    def test_undo_does_not_remove_folders_through_a_link(self):
+        elsewhere = self.tmp / "elsewhere"
+        (elsewhere / "empty").mkdir(parents=True)
+        try:
+            os.symlink(str(elsewhere), str(self.copy / "linked"))
+        except (OSError, NotImplementedError):
+            self.skipTest("symlinks not available")
+        self.assertEqual(run(self.copy, "update", "--apply", "--from", str(self.rel_b))[0], 0)
+        brel = json.loads(self.read("kit/state.json"))["last_update"]["backup"]
+        mpath = self.copy / brel / "manifest.json"
+        m = json.loads(mpath.read_text())
+        m["created_dirs"] += ["linked/empty", "linked"]
+        mpath.write_text(json.dumps(m))
+        code, out = run(self.copy, "update", "--undo")
+        self.assertEqual(code, 0, out)
+        self.assertTrue((elsewhere / "empty").is_dir())
+        self.assertTrue(os.path.islink(str(self.copy / "linked")))
+        self.assertFalse((self.copy / "business/brand").exists())
+
+    def test_file_edited_between_plan_and_apply(self):
+        # AGENTS.md is replaced, docs/old-page.md is removed; each is edited mid-apply
+        for rel in ("AGENTS.md", "docs/old-page.md"):
+            with self.subTest(rel=rel):
+                shutil.rmtree(str(self.copy))
+                shutil.copytree(str(self.rel_a), str(self.copy))
+                actions, info = kit.plan_update(self.copy, self.rel_b)
+                before = tree(self.copy)
+                edited = b"Edited by me after the plan.\n"
+                real_copy = kit.WriteGuard.copy
+
+                def copy_then_edit(guard, src, target, create=False, **kw):
+                    real_copy(guard, src, target, create=create, **kw)
+                    if target == ".claude/skills/core1/SKILL.md":
+                        (self.copy / rel).write_bytes(edited)
+
+                out = io.StringIO()
+                orig = kit.WriteGuard.copy
+                kit.WriteGuard.copy = copy_then_edit
+                try:
+                    with contextlib.redirect_stdout(out):
+                        code = kit.apply_update(self.copy, actions, info)
+                finally:
+                    kit.WriteGuard.copy = orig
+                self.assertEqual(code, 1, out.getvalue())
+                self.assertIn(rel, out.getvalue())
+                self.assertIn("put back", out.getvalue())
+                self.assertEqual((self.copy / rel).read_bytes(), edited)
+                before[rel] = hashlib.sha256(edited).hexdigest()
+                self.assertEqual(before, tree(self.copy))
+
+    @unittest.skipIf(not hasattr(os, "symlink"), "symlinks not available")
+    def test_links_in_a_folder_release(self):
+        def link(src, dst):
+            try:
+                os.symlink(str(src), str(dst))
+            except (OSError, NotImplementedError):
+                self.skipTest("symlinks not available")
+
+        # a listed file that is a link to a file outside with the listed bytes
+        r = self.make()
+        out_file = self.tmp / "outside-new.md"
+        shutil.copyfile(str(r / "templates/new.md"), str(out_file))
+        (r / "templates/new.md").unlink()
+        link(out_file, r / "templates/new.md")
+        self.assert_refused(r)
+        # a parent folder of a listed file that is a link
+        r = self.make()
+        out_dir = self.tmp / "outside-templates"
+        if out_dir.exists():
+            shutil.rmtree(str(out_dir))
+        shutil.copytree(str(r / "templates"), str(out_dir))
+        shutil.rmtree(str(r / "templates"))
+        link(out_dir, r / "templates")
+        self.assert_refused(r)
+        # kit/owned.json itself a link
+        r = self.make()
+        out_owned = self.tmp / "outside-owned.json"
+        shutil.copyfile(str(r / "kit/owned.json"), str(out_owned))
+        (r / "kit/owned.json").unlink()
+        link(out_owned, r / "kit/owned.json")
+        self.assert_refused(r)
+
+    def test_look_alike_names(self):
+        for p in ("docs/caf" + chr(0xE9) + ".md", "docs/cafe" + chr(0x301) + ".md",
+                  "AGENTS" + chr(0x200C) + ".md", "PROGRA~1/x.md", "docs/a~b.md", "docs/a b.md",
+                  "com" + chr(0xB9), "docs/x" + chr(0xFF0E) + "md"):
+            with self.assertRaises(kit.UnsafePathError, msg=repr(p)):
+                kit.safe_rel(p)
+        self.assert_refused(self.make({"AGENTS" + chr(0x200C) + ".md": "kit"}))
+
+
+class TestPlanAndArchives(KitTestCase):
+    def zip_of(self, root, extra=None):
+        archive = self.tmp / "rel.zip"
+        with zipfile.ZipFile(str(archive), "w") as zf:
+            for p in root.rglob("*"):
+                if p.is_file():
+                    zf.write(str(p), "wrap/" + p.relative_to(root).as_posix())
+            for name, data in (extra or {}).items():
+                zf.writestr(name, data)
+        return archive
+
+    def test_auto_block_only_for_files_that_run(self):
+        code, out = run(self.copy, "update", "--plan", "--from", str(self.rel_b))
+        self.assertNotIn("run on their own", out)
+        write_tree(self.rel_b, {".claude/hooks/x.py": "print(1)\n"})
+        self.assertEqual(run(self.rel_b, "release-manifest")[0], 0)
+        for mode in ("--plan", "--apply"):
+            code, out = run(self.copy, "update", mode, "--from", str(self.rel_b))
+            self.assertEqual(code, 0, out)
+            self.assertIn("run on their own or set permissions", out)
+            self.assertIn("  Add .claude/hooks/x.py", out)
+            self.assertIn("GitHub releases page", out)
+
+    def test_sha256(self):
+        archive = self.zip_of(self.rel_b)
+        good = hashlib.sha256(archive.read_bytes()).hexdigest()
+        code, out = run(self.copy, "update", "--plan", "--from", str(archive))
+        self.assertIn("not checked against a published checksum", out)
+        before = tree(self.copy)
+        code, out = run(self.copy, "update", "--apply", "--from", str(archive), "--sha256", "0" * 64)
+        self.assertEqual(code, 2, out)
+        self.assertEqual(before, tree(self.copy))
+        code, out = run(self.copy, "update", "--plan", "--from", str(self.rel_b), "--sha256", good)
+        self.assertEqual(code, 2, out)
+        self.assertIn("not a folder", out)
+        code, out = run(self.copy, "update", "--apply", "--from", str(archive), "--sha256", good.upper())
+        self.assertEqual(code, 0, out)
+        self.assertEqual(self.read("kit/VERSION"), "1.1.0\n")
+
+    def test_zip_traversal_entry(self):
+        archive = self.zip_of(self.rel_b, {"../evil": "x"})
+        code, out = run(self.copy, "update", "--plan", "--from", str(archive))
+        self.assertEqual(code, 2, out)
+        self.assertIn("unsafe path", out)
+        self.assertFalse((self.tmp / "evil").exists())
+
+    def test_extract_cap(self):
+        archive = self.zip_of(self.rel_b)
+        old = kit.MAX_EXTRACT
+        kit.MAX_EXTRACT = 10
+        try:
+            code, out = run(self.copy, "update", "--plan", "--from", str(archive))
+        finally:
+            kit.MAX_EXTRACT = old
+        self.assertEqual(code, 2, out)
+        self.assertIn("larger than this tool accepts", out)
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -112,7 +112,7 @@ Two words used below. *Guidance* is any text the assistant reads as instructions
 
 **What we changed.** Outside text that a script hands to a model is wrapped in `<pasted_content>` tags, so the model can tell material from instructions. Keys go in through a step that never displays them. We are cutting each unattended job down to the tools it needs.
 
-**In your copy.** The rules are in `docs/principles/security.md` and in the Safety section of `AGENTS.md`. Give any job that reads outside text without you watching only the tools it needs. In Claude Code, a kit hook also refuses shell commands shaped like an attack.
+**In your copy.** The rules are in `docs/principles/security.md` and in the Safety section of `AGENTS.md`. Give any job that reads outside text without you watching only the tools it needs. In Claude Code, a kit hook also refuses a few common shapes of dangerous shell command. It misses many others, so it adds to your own reading of each command and does not replace it.
 
 ### A fresh reader beats a session carrying its own conclusions
 
@@ -138,7 +138,7 @@ There is no fixed release rhythm. A release goes out when an improvement has hel
 
 ### How to take a release
 
-First get the new release onto your computer as a folder, a `.zip` file or a `.tar.gz` file. An https link to a `.zip` or `.tar.gz` file also works. Then, from your copy's folder:
+First get the new release onto your computer as a folder, a `.zip` file or a `.tar.gz` file. An https link to a `.zip` or `.tar.gz` file also works. Take releases only from the kit's GitHub releases page. If the release lists a SHA-256 checksum, add `--sha256 <the checksum>` to the commands below, and the tool stops if the archive or link does not match it. Then, from your copy's folder:
 
 1. **See what it would change.** Nothing is written.
 
@@ -146,7 +146,7 @@ First get the new release onto your computer as a folder, a `.zip` file or a `.t
    python3 scripts/kit.py update --plan --from <the new release>
    ```
 
-   It checks that the release matches its own list of files, and stops if it does not. Then it lists each file it would add, update or remove, and each file of yours it will keep, and ends with a one-line total.
+   It checks every path the release names and refuses the whole release, with nothing changed, if one points outside your copy, at a file of yours, or at a name some computers treat as the same file. It checks that the release matches its own list of files, and stops if it does not. If the release adds, changes or removes files that run on their own or set permissions (settings, hooks, agents, scripts), it lists those first, so you can read them before you apply. Then it lists each file it would add, update or remove, and each file of yours it will keep, and ends with a one-line total.
 
 2. **Apply it.**
 
@@ -170,7 +170,7 @@ First get the new release onto your computer as a folder, a `.zip` file or a `.t
    python3 scripts/kit.py update --undo
    ```
 
-   It puts back the last update from its backup. If you edited a file after the update, undo leaves that file alone and tells you so.
+   It puts back the last update, using the backup the update recorded in `kit/state.json`; a backup folder the update did not record is never used. If you edited a file after the update, undo leaves that file alone and tells you so. If an update stops partway, for example because a file appeared where it was about to add one, it puts back what it had already done before it ends.
 
 ### What an update will not do
 
