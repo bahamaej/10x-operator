@@ -1,19 +1,21 @@
 ---
 name: new-agent
-description: This skill should be used when creating a new agent for your workspace. Guides through requirements gathering, configuration, agent file generation with YAML frontmatter and IWO structure, and registration in the CLAUDE.md routing table.
+description: "Creates a new agent for your workspace: first checks whether a skill would do instead, then gathers requirements, picks tools, and writes the agent file with verified frontmatter and an Inputs / Workflow / Outputs structure. Use when you want a new agent or subagent, a helper that works in its own context or with restricted tools."
+license: MIT
 argument-hint: "[agent-name]"
-user-invocable: true
 ---
 
 # New Agent
 
-Create a new agent for your workspace with proper YAML frontmatter, IWO structure (Inputs / Workflow / Outputs), and a routing entry in `CLAUDE.md`.
+Ask for it in plain words ("make me a new agent that scores leads") or run it as `/new-agent` in Claude Code.
+
+Create a new agent for your workspace with proper YAML frontmatter and an Inputs / Workflow / Outputs structure. Agents are a Claude Code feature: they live in `.claude/agents/`.
 
 ---
 
 ## Input
 
-Parse from `$ARGUMENTS` or gather via questions:
+Parse from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for) or gather via questions:
 
 1. **Agent Name** (required) - kebab-case identifier (e.g., `lead-scorer`, `content-reviewer`)
 2. **Agent Purpose** (required) - What the agent does and why
@@ -22,13 +24,22 @@ Parse from `$ARGUMENTS` or gather via questions:
    - `development` - Code, automation, integrations
    - `research` - Analysis, synthesis, investigation
    - `content` - Writing, editing, content creation
-4. **Model Override** (optional) - Default is `opus`, can specify `sonnet` or `haiku`
+4. **Model** (optional) - the person's choice. If they name one (`sonnet`, `opus`, `haiku`, or `inherit` to use the session's model), write it. If they name none, leave the line out.
 
 If any required information is missing, ask the user before proceeding.
 
 ---
 
 ## Workflow
+
+### Phase 0: Does this need an agent at all?
+
+Run this gate before anything is created. Ask plainly:
+
+- **Does the work need its own context window, or restricted tools?** An agent is for work that should run apart from the main conversation (a long read-through that would crowd it out, a gatherer that must not write files) or with a smaller set of tools than the main session has.
+- **Or is it a set of steps for one kind of work?** Then it is a skill, not an agent. A skill is a saved set of steps the assistant follows in the main conversation, run by name or by asking in plain words.
+
+If the answer is "steps for one kind of work", stop here, say so in a sentence, and offer the `build-skill` skill (`/build-skill` in Claude Code) instead. Go on to Phase 1 only when the work really needs its own context or restricted tools.
 
 ### Phase 1: Gather Requirements
 
@@ -53,13 +64,13 @@ If any required information is missing, ask the user before proceeding.
    | development (code) | cyan |
    | research | pink |
 
-2. **Set model** (default: opus, or user-specified override)
+2. **Model:** only if the person chose one. Otherwise leave the `model` line out.
 
 3. **Determine `tools`** (a comma-separated list; leaving it out makes the agent inherit every tool) based on agent needs:
    - File operations: `Read`, `Write`, `Edit`
    - Search: `Grep`, `Glob`
    - Execution: `Bash`
-   - Delegation: `Task`
+   - Delegation: `Agent` (called `Task` in older versions)
    - Web: `WebFetch`, `WebSearch` (only if needed)
 
 4. **Assess maturity level** (for documentation purposes):
@@ -77,16 +88,14 @@ If any required information is missing, ask the user before proceeding.
    name: [agent-name]
    description: [one-line description]
    tools: Read, Grep, Glob
-   model: opus
-   memory: project
    skills: [security-baseline]
    color: [assigned color]
    ---
    ```
 
-   > **Note:** Use only keys Claude Code knows: `name`, `description`, `tools`, `disallowedTools`, `model` (`sonnet`, `opus`, `haiku` or `inherit`), plus `skills`, `memory` and `color`. An unknown key, such as `allowed_tools`, is silently ignored and the agent then inherits every tool. A read-only agent must not list `Write`, `Edit` or `Bash`.
+   > **Note:** Write only these keys: `name`, `description`, `tools`, `disallowedTools`, `model`, `skills`, `memory`, `color`. `model` is optional and the person's choice (`sonnet`, `opus`, `haiku` or `inherit`); add the line only when they named one. An unknown key, such as `allowed_tools`, is silently ignored and the agent then inherits every tool. A read-only agent must not list `Write`, `Edit` or `Bash`.
 
-   > **Note:** `memory: project` gives the agent persistent memory at `.claude/agent-memory/<name>/`. The agent can read/write files there to accumulate knowledge across sessions.
+   > **Note:** `memory: project` is optional and left out by default. It gives the agent its own persistent notes at `.claude/agent-memory/<name>/`. This kit keeps what it learns in `knowledge/`, so add `memory` only when the person asks for it.
 
    > **Note:** `skills: [security-baseline]` is MANDATORY for all agents. This skill provides prompt injection defense, data handling rules, and trust boundaries. Rules files do NOT load for subagents; only skills listed in frontmatter are available. Never omit this field.
 
@@ -103,14 +112,10 @@ If any required information is missing, ask the user before proceeding.
 
    **Do NOT include a `## Security / ### Prompt Injection Defense` section.** Security is provided by the `security-baseline` skill. Adding it to the spec creates duplication.
 
-### Phase 4: Register in CLAUDE.md
+### Phase 4: Make it findable
 
-1. **Read current `CLAUDE.md`** to find the "Agents & Routing" table.
-2. **Add a routing row** for the new agent following the existing format:
-   ```markdown
-   | [Task pattern this agent handles] | `[agent-name]` | [trigger keywords] |
-   ```
-3. **Keep the routing table the single source of truth** for which agent handles which work; the main session reads it to decide delegation.
+1. **Write the `description` so it routes.** Claude Code picks an agent by its `description` line: say what the agent does and when to use it, with the words a person would use to ask for it.
+2. **Do not edit `CLAUDE.md` or `AGENTS.md`.** Those belong to the kit and are replaced by updates, and there is no routing table in them to edit. If the person wants a rule about when to use the agent, it goes in `business/profile.md` under Standing instructions, on their say-so.
 
 ### Phase 5: Confirm & Report
 
@@ -130,15 +135,12 @@ After successful execution, report:
 
 **File:** `.claude/agents/[agent-name].md`
 **Color:** [color]
-**Model:** [model]
+**Model:** [the person's choice, or "session default"]
 **Maturity Level:** [level]
 
 ### Configuration
 - **Tools:** [list]
 - **Type:** [operational/development/research/content]
-
-### CLAUDE.md Updated
-Added a routing row to the Agents & Routing table.
 
 ### Test Invocation
 ```
@@ -156,8 +158,8 @@ Use subagent [agent-name] to [example task]
 ## Reference Documents
 
 Before generating, consult:
-- `CLAUDE.md`: the routing table, existing agents, and operating conventions
-- An existing agent in `.claude/agents/`: format reference for IWO structure
+- `AGENTS.md` and `business/profile.md`: operating conventions and the business
+- An existing agent in `.claude/agents/` (for example `web-researcher`): format reference for the structure
 
 ---
 
@@ -165,18 +167,18 @@ Before generating, consult:
 
 ### Example 1: Simple Operational Agent
 ```
-/new-agent lead-scorer - Scores and prioritizes leads based on engagement signals
+new-agent lead-scorer - Scores and prioritizes leads based on engagement signals
 ```
-Creates operational agent with green color, opus model, basic workflow.
+Passes the gate only if the scoring needs its own context or restricted tools; otherwise the answer is a skill. Then creates an operational agent with green color and a basic workflow, with no model line.
 
 ### Example 2: Development Agent with Model Override
 ```
-/new-agent test-runner model:haiku - Executes test suites and reports results
+new-agent test-runner model:haiku - Executes test suites and reports results
 ```
-Creates development agent with cyan color, haiku model (for speed).
+Creates a development agent with cyan color and `model: haiku`, because the person chose it.
 
 ### Example 3: Research Agent
 ```
-/new-agent market-researcher - Researches market trends and competitive landscape
+new-agent market-researcher - Researches market trends and competitive landscape
 ```
-Creates research agent with pink color, opus model, WebFetch/WebSearch enabled.
+Creates a research agent with pink color and WebFetch/WebSearch enabled.

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Search captured lesson files in knowledge/lessons/ for relevant past solutions.
 
-Lessons are plain Markdown with YAML frontmatter, written by /capture-lesson (or
+Lessons are plain Markdown with YAML frontmatter, written by the capture-lesson skill (or
 by hand). They live in the in-repo accrual layer at knowledge/lessons/.
 
 Usage:
@@ -10,6 +10,8 @@ Usage:
     python3 search_lessons.py --tags api,webhook --limit 3
     python3 search_lessons.py --problem-type config-error --json
 """
+
+from __future__ import annotations
 
 import argparse
 import json
@@ -302,7 +304,7 @@ Examples:
         if args.json:
             print("[]")
         else:
-            print("No lessons directory found. Lessons are created by /capture-lesson.")
+            print("No lessons directory found. Lessons are created by the capture-lesson skill.")
         sys.exit(0)
 
     results = search(args, lessons_dir)

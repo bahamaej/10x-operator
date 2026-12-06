@@ -1,17 +1,19 @@
 ---
 name: positioning
 description: "Re-runnable builder that interviews you and writes a crisp positioning statement plus a few usable variants to business/positioning.md. Use when you need to nail how you describe what you do: a primary one-liner, a short 'I help X do Y' line, an elevator version, and a tagline. Triggers on positioning statement, one-liner, how to describe what you do, elevator pitch, tagline, what do you do."
+license: MIT
 argument-hint: "[skip-to: who|what|difference|write]"
-user-invocable: true
 ---
 
-# /positioning
+# Positioning
+
+Ask for it in plain words ("help me write my positioning statement") or run it as `/positioning` in Claude Code.
 
 A short, friendly interview that turns "what do you do" into a positioning statement you can actually use, plus a few variants for different moments. The output is a primary one-liner you would say out loud, a short "I help X do Y" line, a slightly longer elevator version, and a tagline-style version, all written to `business/positioning.md` and yours to edit any time.
 
 Positioning is the single line that does the most work in your whole business. It is what someone repeats when they describe you to a friend. This skill gets you a sharp first pass from a few plain questions, and it offers you candidates to pick and sharpen rather than declaring one answer as the truth.
 
-This pairs with the rest of the personalization tools. If you have built a `business/canvas.md` or a `business/customer-profile.md`, this skill reads them so it is not asking cold. Once your positioning exists, `offer-builder` can sharpen the offer that sits underneath it, and the content skills can speak from a consistent line.
+This pairs with the rest of the personalization tools. If you have built a `business/canvas.md` or a `business/customer-profile.md`, this skill reads them so it is not asking cold. Once your positioning exists, `offer-builder` (revenue pack) can sharpen the offer that sits underneath it, and the writing pack can speak from a consistent line. A pack skill works once its pack is on (`python3 scripts/kit.py pack on <name>`).
 
 On the four levels (`docs/methodology.md`), this is part of the **workspace** level: getting the one line right so everything the system writes for you points the same direction.
 
@@ -19,7 +21,7 @@ On the four levels (`docs/methodology.md`), this is part of the **workspace** le
 
 ## How to run this
 
-You (the assistant running this command) interview the operator, then write their answers into `business/positioning.md`. Follow the flow below.
+You (the assistant running this skill) interview the operator, then write their answers into `business/positioning.md`. Follow the flow below.
 
 **Tone for the whole interview:** warm, plain, unhurried. A few questions at a time, never a wall of them. After each batch, reflect back what you heard in a sentence or two, in your own words, so they can correct you before anything is written. No jargon. If a question could be read two ways, ask the simpler version.
 
@@ -32,7 +34,7 @@ You (the assistant running this command) interview the operator, then write thei
 
 If the canvas or profile already answers a question well, say so and ask them to confirm it instead of re-asking from scratch.
 
-**If `skip-to` was passed**, jump straight to that part (`who`, `what`, `difference`, or `write`) and skip the opening. Otherwise open with the short framing below, then run the three parts in order.
+**If `skip-to` was passed** (in `$ARGUMENTS`; if your tool does not fill it in, use what the person asked for), jump straight to that part (`who`, `what`, `difference`, or `write`) and skip the opening. Otherwise open with the short framing below, then run the three parts in order.
 
 ---
 
@@ -139,13 +141,15 @@ Do not declare one positioning statement as the answer. Offer choices.
    - The line is still a claim until it is tested on the people it is for. A statement that sounds right to you can still miss how a customer hears it.
 
    Then point softly, in plain language, at where it gets sharper using tools that ship in this workspace:
-   - `offer-builder` to sharpen the offer and the value that sit underneath the line.
-   - `validate-it` to test the positioning on real prospects before you commit to it everywhere.
-   - the community and the done-with-you path for the deeper version, when you want a researched, pressure-tested position rather than a first pass.
+   - `offer-builder` (revenue pack) to sharpen the offer and the value that sit underneath the line.
+   - `validate-it` (thinking pack) to test the positioning on real prospects before you commit to it everywhere.
+   - the community, through `docs/going-further.md`, for the deeper version, when you want a researched, pressure-tested position rather than a first pass.
+
+   If a pack is off, name it and turn it on only on a yes.
 
    Frame it honestly: "This is a real starting statement, and here is what makes it sharper." Never "the free one is incomplete," never a wall in front of the next step.
 
-3. **Confirm and close.** Show them what went into the file and where it is. Invite edits, remind them it is theirs, and that re-running `/positioning` refreshes it. One plain closing line: a sharp line is worth saying out loud a few times this week and adjusting from how it lands. Point them at `docs/methodology.md` for the four levels.
+3. **Confirm and close.** Show them what went into the file and where it is. Invite edits, remind them it is theirs, and that re-running the positioning skill refreshes it. One plain closing line: a sharp line is worth saying out loud a few times this week and adjusting from how it lands. Point them at `docs/methodology.md` for the four levels.
 
 ---
 
@@ -155,7 +159,7 @@ Do not declare one positioning statement as the answer. Offer choices.
 - The job is one sharp line they would actually say, plus a few variants for different moments. Resist writing a paragraph that says everything; a positioning statement that tries to cover everything covers nothing.
 - Offer candidates, never a single decree. The operator picks and sharpens; you supply the raw material and the wording, not the verdict.
 - A visibly thin spot is information. If the difference is not sharp yet, say so and mark it to revisit; inventing an edge is the one thing this skill must never do.
-- Only ever point at tools that actually ship in this workspace: `offer-builder`, `validate-it`, the content skills, and the agents under `.claude/agents/`. Do not invent tools or external services. This is Claude Code-native, with no API keys and nothing to sign up for.
+- Only ever point at tools that actually ship in this workspace: `offer-builder` (revenue pack), `validate-it` (thinking pack), the writing pack, and the agents under `.claude/agents/`. Do not invent tools or external services. It needs no API keys and nothing to sign up for.
 
 ## Inspired by
 

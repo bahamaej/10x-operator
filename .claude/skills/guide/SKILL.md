@@ -1,6 +1,7 @@
 ---
 name: guide
 description: "Explains what this operating system is and how its parts fit together, in plain language. Use when the person is new, confused, asks what something is (a skill, an agent, a pack, the memory, the four levels), or says they are stuck or do not know what to do next."
+license: MIT
 argument-hint: "[optional topic: levels | skills | agents | packs | memory | files]"
 ---
 

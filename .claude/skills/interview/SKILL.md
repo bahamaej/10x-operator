@@ -1,19 +1,29 @@
 ---
 name: interview
-description: Conduct a deep Socratic interview to enhance a document, explore a decision, or mine your authentic voice for content.
+description: "Runs a deep Socratic interview to sharpen an existing document (requirements, brief, plan), explore a decision before making it, pre-mortem a plan, or mine your own stories and voice for content. Use when someone says interview me, grill me, sharpen this doc, think this decision through, or what am I missing."
+license: MIT
 argument-hint: "[target] [--mode quick|standard|deep] [--focus technical|strategic|user|risk|content|comprehensive]"
-user-invocable: true
 ---
 
-# /interview
+# Interview
+
+Ask for it in plain words ("interview me about this plan") or run it as `/interview` in Claude Code.
 
 Conduct a deep, Socratic interview to surface hidden requirements, assumptions, risks, and opportunities, then write the result into your owned `knowledge/` layer.
+
+## Which questioning tool fits
+
+| Situation | Use |
+|---|---|
+| Sharpen an existing document, explore a decision, pre-mortem a plan, or mine stories for content | This skill |
+| A new requirements document is the goal | `new-prd` (planning pack, which must be on: `python3 scripts/kit.py pack on planning`) |
+| Two readings of the request would lead to different work | One quick clarifying question, no interview |
 
 **Philosophy:** great specifications and authentic content both come from great questions. This command interviews you in depth, asking non-obvious questions until coverage is solid, then writes the enhanced output.
 
 ## Input
 
-Parse from `$ARGUMENTS`:
+Parse from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for):
 
 1. **Target** (required): either a path to an existing document (PRD, brief, plan) to enhance, or a concept / decision / topic to explore from scratch.
 2. **Mode** (optional): interview depth.
@@ -115,7 +125,7 @@ Three modes, switched as the conversation warrants:
 
 ### Phase 2: Conduct the interview
 
-**Method:** use the `AskUserQuestion` tool throughout.
+**Method:** ask the questions through your tool's question prompt throughout (the `AskUserQuestion` tool in Claude Code), or as plain questions in the chat.
 
 **How to word questions.** Ask plainly and lead with why you are asking: the purpose, not a framework label. Use the operator's own vocabulary, not the system's. If a question can be asked in ordinary words, ask it that way: question wording leaks into answers, and then into the captured material. Do not seed terms you want the operator to adopt; let them reach for their own.
 
@@ -213,11 +223,13 @@ If the experience covers a time-bounded role, ask "what years does this cover?" 
 ## Examples
 
 ```
-/interview business/projects/new-tool/PRD.md --mode deep
-/interview "should I niche down to one industry" --mode standard --focus strategic
-/interview "why most small teams stall when they adopt AI" --focus content
-/interview "launching a paid community" --mode deep --focus risk
+interview business/projects/new-tool/PRD.md --mode deep
+interview "should I niche down to one industry" --mode standard --focus strategic
+interview "why most small teams stall when they adopt AI" --focus content
+interview "launching a paid community" --mode deep --focus risk
 ```
+
+In Claude Code, each starts with `/interview`.
 
 ## Quality Checklist
 

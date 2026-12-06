@@ -1,15 +1,16 @@
 ---
 name: learnings-researcher
-description: This skill should be used when encountering errors, failed approaches, or recurring problems to search past captured lessons in knowledge/lessons/ and surface relevant solutions from previous sessions.
+description: "Searches past captured lessons in knowledge/lessons/ and surfaces relevant solutions from earlier sessions. Use when hitting an error, a failed approach or a recurring problem, or when asked 'have we seen this before', 'any past lessons' or 'check solutions'."
+license: MIT
 ---
 
 # Learnings Researcher
 
-Search the `knowledge/lessons/` lesson archive for relevant past solutions. Companion to the `/capture-lesson` command: that command writes lessons, this skill reads them. Lessons live in the in-repo accrual layer, so they travel with the repo and surface in every session.
+Search the `knowledge/lessons/` lesson archive for relevant past solutions. Companion to the `capture-lesson` skill (`/capture-lesson` in Claude Code): that skill writes lessons, this skill reads them. Lessons live in the in-repo accrual layer, so they travel with the repo and surface in every session.
 
 ## When to Use
 
-This skill should be used when:
+Use this skill when:
 - Encountering an error, traceback, or unexpected behavior during task execution
 - A tool call or approach fails 2+ times in a row
 - Working in domains with known gotchas (integrations, browser automation, data ops, MCP tools)
@@ -29,26 +30,28 @@ Identify the most relevant search terms from the current situation:
 ### 2. Run the Search Script
 
 ```bash
-python3 .claude/skills/learnings-researcher/scripts/search_lessons.py --query "search terms here"
+python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --query "search terms here"
 ```
+
+On Windows, use `python` or `py` in place of `python3`.
 
 **Common search patterns:**
 
 ```bash
 # Full-text query (most common)
-python3 .claude/skills/learnings-researcher/scripts/search_lessons.py --query "deploy failing on a fresh clone"
+python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --query "deploy failing on a fresh clone"
 
 # Filter by category + query
-python3 .claude/skills/learnings-researcher/scripts/search_lessons.py --query "blocked request" --category browser-automation
+python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --query "blocked request" --category browser-automation
 
 # Filter by problem type
-python3 .claude/skills/learnings-researcher/scripts/search_lessons.py --problem-type config-error --severity high
+python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --problem-type config-error --severity high
 
 # Match by files involved
-python3 .claude/skills/learnings-researcher/scripts/search_lessons.py --files "setup.md"
+python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --files "setup.md"
 
 # JSON output for programmatic use
-python3 .claude/skills/learnings-researcher/scripts/search_lessons.py --query "webhook" --json
+python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --query "webhook" --json
 ```
 
 All filters are AND-combined. The `--query` flag searches title (+3 weight), tags (+2), and body (+1). Point the search at a different directory with `--lessons-dir` if needed (for testing).
@@ -76,11 +79,11 @@ Do NOT search proactively for every minor issue. Reserve auto-surfacing for prob
 ## Bundled Resources
 
 ### scripts/
-- `search_lessons.py`: Search and rank lesson files by query, category, tags, severity, problem type, root cause, or files involved. Outputs markdown or JSON. Stdlib-only, no external dependencies. Reads from `knowledge/lessons/` (resolved via `$CLAUDE_PROJECT_DIR` or by walking up to the repo root).
+- `search_lessons.py`: Search and rank lesson files by query, category, tags, severity, problem type, root cause, or files involved. Outputs markdown or JSON. Stdlib-only, no external dependencies. Reads from `knowledge/lessons/` (resolved via `$CLAUDE_PROJECT_DIR` when set, or by walking up to the folder that holds `.claude/`). Runs on Python 3.9 or newer.
 
 ## Taxonomy Reference
 
-Lessons are organized by these categories (matches `/capture-lesson`). Edit to fit your own work:
+Lessons are organized by these categories (matches the `capture-lesson` skill). Edit to fit your own work:
 
 | Category | Covers |
 |----------|--------|
@@ -99,7 +102,7 @@ Lessons are organized by these categories (matches `/capture-lesson`). Edit to f
 Situation: A config update silently dropped fields.
 
 ```bash
-python3 .claude/skills/learnings-researcher/scripts/search_lessons.py --query "config update field wipe" --category data-ops
+python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --query "config update field wipe" --category data-ops
 ```
 
 Response (concise): "Found a past lesson on this exact issue: partial updates drop unspecified fields. Reading the fix..."
@@ -107,7 +110,7 @@ Response (concise): "Found a past lesson on this exact issue: partial updates dr
 **Example 2: User asks for past browser lessons**
 
 ```bash
-python3 .claude/skills/learnings-researcher/scripts/search_lessons.py --category browser-automation --severity medium --limit 10
+python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --category browser-automation --severity medium --limit 10
 ```
 
 Show the full markdown output.
@@ -115,5 +118,5 @@ Show the full markdown output.
 **Example 3: Searching by files involved**
 
 ```bash
-python3 .claude/skills/learnings-researcher/scripts/search_lessons.py --files "setup.md"
+python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --files "setup.md"
 ```

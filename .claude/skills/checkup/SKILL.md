@@ -1,6 +1,7 @@
 ---
 name: checkup
 description: "Checks how set up this operating system is for the person's business, says where they stand on the four levels, and recommends the next best step. Use when the person asks 'what should I do next', 'is my setup done', 'what is left', or comes back after time away and wants the state of their own system."
+license: MIT
 ---
 
 # Checkup

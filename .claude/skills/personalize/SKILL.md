@@ -1,6 +1,7 @@
 ---
 name: personalize
 description: "Guided pass that runs the business builders in order (business-canvas, customer-profile, positioning, brand-voice, founder-bio), carries what each learns into the next, and offers to tighten the business profile from the result. Use to build out the business in depth after setup, to pick up where a pass stopped, or to fill in only the pieces still missing or thin."
+license: MIT
 argument-hint: "[optional step: canvas | customer | positioning | voice | founder-bio | profile]"
 ---
 
@@ -115,7 +116,7 @@ Say plainly what a guided self-serve pass cannot do:
 - It does not do financial modeling: the canvas shows the shape of the money, not a forecast.
 - It cannot give outside pressure-testing.
 
-Then point at where each gets sharper with what ships here: `validate-it` to test the riskiest assumption with evidence, `offer-builder` to pressure-test the value and packaging, `strategy-read` for an outside read on a decision, and the community for the deeper version. Frame it as "your system now knows your business, and here is how it gets sharper", never as a wall in front of the next step.
+Then point at where each gets sharper with what ships here: `validate-it` to test the riskiest assumption with evidence, `offer-builder` to pressure-test the value and packaging, `strategy-read` for an outside read on a decision, and the community (see `docs/going-further.md`) for the deeper version. Frame it as "your system now knows your business, and here is how it gets sharper", never as a wall in front of the next step.
 
 ---
 
