@@ -110,36 +110,6 @@ class LauncherTests(HookTest):
                 self.assertIsNone(deny_reason(out) if out.strip().startswith("{") else None, name)
 
 
-class MemoryRedirectTests(HookTest):
-    def call(self, path, tool="Write"):
-        return run_hook("memory-redirect", self.root, {
-            "tool_name": tool, "cwd": str(self.root),
-            "tool_input": {"file_path": str(path), "content": "x"},
-        })
-
-    def test_denies_builtin_memory_folder(self):
-        target = self.tmp / "home" / ".claude" / "projects" / "-some-project" / "memory" / "MEMORY.md"
-        for tool in ("Write", "Edit", "MultiEdit"):
-            code, out, _ = self.call(target, tool)
-            self.assertEqual(code, 0)
-            reason = deny_reason(out)
-            self.assertIsNotNone(reason, tool)
-            self.assertIn("knowledge/MEMORY.md", reason)
-            self.assertIn("business/profile.md under Standing instructions", reason)
-
-    def test_passes_normal_paths(self):
-        for target in (self.root / "knowledge" / "MEMORY.md", self.root / "business" / "notes.md",
-                       self.tmp / "home" / ".claude" / "projects" / "-x" / "abc.jsonl"):
-            code, out, _ = self.call(target)
-            self.assertEqual(code, 0)
-            self.assertEqual(out.strip(), "", str(target))
-
-    def test_ignores_other_tools(self):
-        target = self.tmp / "home" / ".claude" / "projects" / "-p" / "memory" / "x.md"
-        code, out, _ = self.call(target, tool="Read")
-        self.assertEqual((code, out.strip()), (0, ""))
-
-
 class SessionPrimeTests(HookTest):
     def test_empty_folder_exits_zero(self):
         code, out, _ = run_hook("session-prime", self.root, {"source": "startup"})

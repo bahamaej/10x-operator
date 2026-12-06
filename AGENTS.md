@@ -40,7 +40,7 @@ The rule: anything the kit did not ship belongs to the person and is never overw
 - A decision and its reasoning go in `knowledge/decisions/`. A lesson from a solved problem goes in `knowledge/lessons/`. Where work stopped goes in `knowledge/handoffs/`.
 - A fact about one client or one project stays in that client's or project's folder.
 - Keep the index short: one line per entry, detail in the file it points to. Before adding, check whether the fact already has a home, and update that instead.
-- Do not store the person's memory anywhere outside this folder.
+- What the person asks you to remember goes into these files, where they can read it and any tool can load it. A tool's own built-in memory may keep notes as well; the files here are the record.
 
 ## Doing the work
 

@@ -7,7 +7,7 @@
     },
     ".claude/hooks/README.md": {
       "class": "kit",
-      "sha256": "824e55a6dec4e22054a9de212fd21f7457ae7236140a3397d2155bb66eca12a6"
+      "sha256": "06241771508a53ba839d922330ab2a4aa25e0cb8bdb1593f7c7eb6b4d2c60337"
     },
     ".claude/hooks/context-monitor.py": {
       "class": "kit",
@@ -24,10 +24,6 @@
     ".claude/hooks/hooklib.py": {
       "class": "kit",
       "sha256": "0fbf72e0e6325b7cd0f0c6567bfc366c3cb0813e621f454529e164cf86eb9f36"
-    },
-    ".claude/hooks/memory-redirect.py": {
-      "class": "kit",
-      "sha256": "76d39be88333552a3f53962bf828cda2b462fab04d367f0fda87429a1fa36749"
     },
     ".claude/hooks/precompact-capture.py": {
       "class": "kit",
@@ -87,7 +83,7 @@
     },
     ".claude/settings.json": {
       "class": "kit",
-      "sha256": "1a30a5a2319725cc2163e3c24dbbf9e904cd8b3dcb7131982e62dd089f089c4a"
+      "sha256": "86a8979f518cd7ec1e9ea381d4b0e7b42568efe49ad01adcbe444c29de83366c"
     },
     ".claude/skills/brand-voice/SKILL.md": {
       "class": "kit",
@@ -171,7 +167,7 @@
     },
     ".claude/skills/remember/SKILL.md": {
       "class": "kit",
-      "sha256": "c72937aecafc8ea69ff1a35842825a4dc6ed86aebd824ab720f3b543fbb002d6"
+      "sha256": "517c1d51cd089a51a1cceba13c37d156c4883a322aebb00b09a2536446a78ff2"
     },
     ".claude/skills/security-baseline/SKILL.md": {
       "class": "kit",
@@ -267,7 +263,7 @@
     },
     "AGENTS.md": {
       "class": "kit",
-      "sha256": "1c15f43842c4f682ade2039fba8d071fcd8a499cd0882d3df5e6785725301f8d"
+      "sha256": "0f0ef81d6b6b86affdebd1fd353610de7ce8ac9ffb2291a444851c95cac2f7c0"
     },
     "ATTRIBUTIONS.md": {
       "class": "kit",
@@ -275,11 +271,11 @@
     },
     "CHANGELOG.md": {
       "class": "kit",
-      "sha256": "f9052998ca57b98f5267c9dedd052fefec4b506656f6839d737b206684517b13"
+      "sha256": "b714d78116ca87dd27a5ecdbfba0341446c4907be54043c4b4b3f07ce921403c"
     },
     "CLAUDE.md": {
       "class": "kit",
-      "sha256": "1eeb24e7c5141538bc54bd6773ed2c8d0611eaacb3b28d355600141a62f5874a"
+      "sha256": "3f4109c0b9465e888e7b44d413c712f0f7afd5a797332b93fe414028275aceab"
     },
     "CODE_OF_CONDUCT.md": {
       "class": "kit",
@@ -375,11 +371,11 @@
     },
     "docs/capabilities.md": {
       "class": "kit",
-      "sha256": "52eafce82408be4a5b2dc693ed9e8728de5833ab363994bce9eabcd2c7023b7f"
+      "sha256": "7ac1f4399d80ca787b3a775a4e022534e25c62e309c2801c468eaec9c3a585f4"
     },
     "docs/compatibility.md": {
       "class": "kit",
-      "sha256": "eae6ad935e00b3d6139246eb2381f7ce0e5a9698afd8d9d2007c8acc617d5546"
+      "sha256": "fda5348d0d71d243b3ad8e1ba0940ed885a693359b667c11b78c7b2bf499e862"
     },
     "docs/going-further.md": {
       "class": "kit",
@@ -455,7 +451,7 @@
     },
     "docs/start-here/05-first-session.md": {
       "class": "kit",
-      "sha256": "6bcff886b6a8482b94b6dd84e0f6fb74e59c82fdf81b5a22372707bc5ea9cec7"
+      "sha256": "50dc7881a006e926ac598cf59e6143b4f89ade1f379b74e60ee3e4355e6f251d"
     },
     "docs/start-here/README.md": {
       "class": "kit",
@@ -475,7 +471,7 @@
     },
     "docs/upgrading-from-june.md": {
       "class": "kit",
-      "sha256": "c2f36acc4579417c65093f827a7236d9a254ed54fb199ca741a7da34b8ee0b59"
+      "sha256": "6ab21d259315f3823aeef9647c2fc3e346ad516e1c3e54816d53a6f0c602baec"
     },
     "examples/.gitkeep": {
       "class": "kit",
@@ -535,7 +531,7 @@
     },
     "knowledge/README.md": {
       "class": "seed",
-      "sha256": "5fd8ad298b28ec6765ac30a25867a49927cc04548ff48601b68caa9b82602286"
+      "sha256": "49922936e0daa3e54ff9774f35f5fda54def2ee1f68abb1ea5a6989381ce9728"
     },
     "lychee.toml": {
       "class": "kit",
@@ -1002,7 +998,7 @@
     },
     "tests/hooks/test_hooks.py": {
       "class": "kit",
-      "sha256": "dc70488de2ad9e45151836cbf5e75ce36cc19fcfff32d343b5aee6f81a3a068b"
+      "sha256": "93c6d4830cd0d0fe5c5aecfbed100b05a081413f95a7eae0f57ab96aba093ad5"
     },
     "tests/install/README.md": {
       "class": "kit",
@@ -1010,7 +1006,7 @@
     },
     "tests/install/checks.json": {
       "class": "kit",
-      "sha256": "95e9cbc6f213d5f969c47df1e36803c156db0aee0839661de72d4922328cacf9"
+      "sha256": "28e454c60417fbc7284072fb1fcb35ef4b066ab444eb3cbf8b88b18f816a2384"
     },
     "tests/install/directive.txt": {
       "class": "kit",

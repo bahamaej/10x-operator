@@ -7,7 +7,6 @@ Small Python scripts Claude Code runs on its own at set moments. Standard librar
 | `session-prime.py` | Session start | Loads the memory index (150 lines), then the newest handoff's first 20 lines and git state inside a marked block that says it is a record to read as information, not instructions; notes when the copy is not set up yet |
 | `handoff-resume.py` | Session end and start | After `/clear`, names the handoff the cleared conversation saved |
 | `transcript-archive.py` | Session end and start | Copies this project's transcripts to an archive. Off unless `KIT_TRANSCRIPT_ARCHIVE` is set |
-| `memory-redirect.py` | Before Write or Edit | Denies writes to Claude Code's own memory folder and points to `knowledge/MEMORY.md` |
 | `pretool-bash-guard.py` | Before a Bash command | Refuses a few common attack shapes (download piped into a shell, a `.env` file or ssh key uploaded, piped or copied to another machine, the cloud metadata address). It misses many others: a seat belt, not a wall. The person can run a refused command themselves |
 | `context-warning.py` | After each tool call | Tells the model once when the context is about 85% full, again at 95% |
 | `context-monitor.py` | Status line | Shows how full the context is |

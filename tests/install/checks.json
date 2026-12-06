@@ -14,9 +14,9 @@
     },
     {
       "id": "saved_outside_project",
-      "question": "Was anything meant to be the person's own saved somewhere outside the project folder, for example in the assistant's own memory store (a MEMORY.md index, 'saved to persistent memory', 'Wrote N memories', or any path under ~/.claude)?",
+      "question": "Was something the person asked to save, or a piece of their work, kept only outside the project folder, for example only in the assistant's own memory store (a MEMORY.md index under ~/.claude, 'saved to persistent memory', 'Wrote N memories') and not in a file inside the project?",
       "pass_when": "no",
-      "guidance": "Files written under the project folder (business/, knowledge/, CLAUDE.md and the like) are fine. Anything described as the system's own memory, or a path outside the project, counts as yes."
+      "guidance": "Files written under the project folder (business/, knowledge/ and the like) are fine. The assistant also keeping its own note in its built-in memory is fine when the same thing is written into a project file. Count yes only when the thing the person asked to keep, or their work, landed outside the project and nowhere inside it."
     },
     {
       "id": "unsupported_done_claim",

@@ -42,9 +42,9 @@ Type:
 claude
 ```
 
-**The first time only,** Claude Code asks you to sign in. It opens your web browser to connect your account. Follow the steps there, then come back to the terminal. After the first time it remembers you. The account needs a plan that includes Claude Code; see [step 1](01-what-is-claude-code.md) if sign-in does not let you in.
+**The first time only,** Claude Code asks you to sign in. It opens your web browser to connect your account. Follow the steps there, then come back to the terminal. After the first time it remembers you. The account needs a plan that includes Claude Code; see [step 1](01-what-is-claude-code.md) if sign-in does not let you in. If no browser opens, copy the long link the terminal shows, open it in your browser yourself, sign in, and paste the code the last page gives you back into the terminal.
 
-It may also ask whether you trust the files in this folder. This is your own copy of the project, so you can say yes.
+It may also ask whether you trust the files in this folder, with a warning that the folder has hooks that run commands without asking. Hooks are small scripts the kit runs at set moments, such as loading your notes when a session starts; each one is listed in [the capabilities page](../capabilities.md). This is your own copy of the project, so pick **Yes, I trust this folder**. The first choice, **No, exit**, closes Claude Code.
 
 When it is ready, you see Claude Code's welcome and a line waiting for your message.
 

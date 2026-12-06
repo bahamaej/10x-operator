@@ -17,9 +17,9 @@ Read this first, so the steps make sense.
 
 - **Your business details have one home.** In June, setup wrote your name, mission, offer and customers into `CLAUDE.md`. In 1.0 they go in `business/profile.md`, a page that is yours and that no update writes. `CLAUDE.md` and `AGENTS.md` now belong to the kit, and every update replaces them.
 - **`AGENTS.md` is a real file.** In June it was a link to `CLAUDE.md`. Now it holds the operating guidance for any AI tool, and `CLAUDE.md` loads it and your profile into Claude Code.
-- **Memory stays in your folder.** In June, Claude Code's own memory was switched on, and the June guidance told the assistant to keep light preferences there. In 1.0 it is off, and everything the system learns goes into `knowledge/` and your profile. The new remember skill writes each fact in the one place it belongs.
+- **Memory you ask for goes in your folder.** In June, the guidance told the assistant to keep light preferences in Claude Code's own memory. In 1.0, "remember that..." runs the new remember skill, which writes the fact into `knowledge/` or your profile, in the one place it belongs. Claude Code's own memory stays on, as Claude Code ships it.
 - **Optional skills moved into packs.** A pack is a group of skills that stays off until you turn it on. Step 6 lists which of your June skills went where.
-- **More hooks.** A hook is a small script Claude Code runs on its own at a set moment. June's hooks loaded the memory index at the start and wrote a digest at the end. Release 1.0 adds hooks that refuse shell commands shaped like an attack, keep memory in your folder, show how full the conversation is, and save where work stood before a long conversation is compacted. `.claude/hooks/README.md` lists them all.
+- **More hooks.** A hook is a small script Claude Code runs on its own at a set moment. June's hooks loaded the memory index at the start and wrote a digest at the end. Release 1.0 adds hooks that refuse shell commands shaped like an attack, show how full the conversation is, and save where work stood before a long conversation is compacted. `.claude/hooks/README.md` lists them all.
 - **The four levels.** The method name the June copy used is retired; the four levels (chatbot, assistant, workspace, operating system) in `docs/methodology.md` replace it.
 
 These parts of the June copy were removed. Each row says what does the job now.
@@ -69,7 +69,7 @@ Two files need a little care:
 
 If your old top folder has the summary setup wrote in June, copy it into `knowledge/` with a name of its own, such as `setup-summary-june.md`, so it does not clash with the one 1.0 setup writes.
 
-**Claude Code's own memory.** In June it was on, so a few preferences may live there and nowhere in your files. That memory loads into sessions in the old folder. Open Claude Code in the old folder and ask: "List everything in your built-in memory for this project." For each item worth keeping, decide its home: a rule about the business goes in step 4 with your other standing instructions; a rule about how you work goes into `knowledge/MEMORY.md` as one dated line.
+**Claude Code's own memory.** A few preferences may live there and nowhere in your files. Claude Code ties that memory to a folder's path, so it loads in sessions in the old folder, not the new one. Open Claude Code in the old folder and ask: "List everything in your built-in memory for this project." For each item worth keeping, decide its home: a rule about the business goes in step 4 with your other standing instructions; a rule about how you work goes into `knowledge/MEMORY.md` as one dated line.
 
 ### 3. Copy your `business/` folder across
 

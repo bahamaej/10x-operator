@@ -5,7 +5,7 @@ description: Saves something the person wants kept into this project's own files
 
 # Remember
 
-Write what the person wants kept into their own files, once, in the place it belongs. This project keeps memory only in its own folder. Never write memory outside the project, and never into Claude Code's built-in memory folder.
+Write what the person wants kept into their own files, once, in the place it belongs. When they ask you to remember something, it goes in this project's files, where they can read it and any tool can load it, not only in a tool's built-in memory.
 
 ## Step 1: Check whether it already has a home
 

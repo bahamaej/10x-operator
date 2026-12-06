@@ -119,7 +119,7 @@ An agent does focused work in its own context. These ship with the kit and need 
 |---|---|
 | `web-researcher` | Reads and summarizes the public web, read-only. |
 
-## Hooks (12)
+## Hooks (11)
 
 A hook is a small script Claude Code runs on its own at a set moment. These are registered in `.claude/settings.json`. Each fails open: if it cannot run, the session carries on without it.
 
@@ -129,7 +129,6 @@ A hook is a small script Claude Code runs on its own at a set moment. These are 
 | SessionStart | `session-prime` | SessionStart hook: load the lean baseline at the top of each session. |
 | SessionStart | `handoff-resume` | SessionEnd and SessionStart hook: carry a handoff across /clear. |
 | SessionStart | `transcript-archive` | SessionEnd and SessionStart hook: keep a copy of this project's transcripts. |
-| PreToolUse | `memory-redirect` | PreToolUse hook (Write, Edit, MultiEdit): keep memory inside this project. |
 | PreToolUse | `pretool-bash-guard` | PreToolUse hook (Bash): refuse commands shaped like an attack. |
 | PostToolUse | `context-warning` | PostToolUse hook: tell the model once when the context is nearly full. |
 | PreCompact | `precompact-capture` | PreCompact hook: save a stub handoff before the context is compacted. |

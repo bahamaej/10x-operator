@@ -1,6 +1,6 @@
 # knowledge/
 
-What this system learns, kept in plain files you own. This folder and `business/profile.md` are the only record: nothing is remembered anywhere else.
+What this system learns, kept in plain files you own. This folder and `business/profile.md` are the record of your business. Claude Code also keeps a short memory of its own outside this folder, as it does in any project.
 
 | File or folder | What goes here |
 |---|---|
