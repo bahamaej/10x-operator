@@ -6,7 +6,7 @@ One folder per project. A project is a piece of work big enough to earn its own 
 
 A folder named for the project (kebab-case), holding the tracking artifacts the work warrants:
 
-- `PRD.md`: the requirements and the task checklist, started from `templates/prd.md` via `/new-prd`.
+- `PRD.md`: the requirements and the task checklist, written by the new-prd skill (planning pack: `python3 scripts/kit.py pack on planning`).
 - `STATUS.md`: the current-state snapshot that `status-reporting` reads.
 - `progress.md`: an append-only log of what actually got done.
 - `deliverables/`: the finished output of the project.
