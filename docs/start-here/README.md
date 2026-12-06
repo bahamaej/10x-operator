@@ -23,9 +23,11 @@ The guided path takes most people about an hour, plus the time setup takes. You 
 - Each page ends with "If something went wrong", a short list of the usual problems.
 - Where a step depends on someone else's product (installing Claude Code, installing Python), the page sends you to that product's official page. Those pages are kept current; a copy here would go stale.
 
-## Two companion pages
+## Companion pages
 
 Not steps; read them when you want them.
+
+- **[Connect your browser](connect-your-browser.md).** Let your AI tool read pages you are signed in to, such as your LinkedIn profile.
 
 - **[Ways to run this](how-to-run.md).** A plain terminal, VS Code, or another app. Same system, different window.
 - **[Choosing your model](choosing-your-model.md).** How to pick which Claude model does the work, and change it any time.

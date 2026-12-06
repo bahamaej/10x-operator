@@ -215,7 +215,7 @@
     },
     ".claude/skills/setup/SKILL.md": {
       "class": "kit",
-      "sha256": "a5318baaa66e7dbeef3250bb27c0de5e6c3fbc793f2fa963433fa42e061525d5"
+      "sha256": "0de5e123ac593f2b2bdbcba94ca37cea56c88653a76239807fb65930d6da704d"
     },
     ".claude/skills/technical-research/SKILL.md": {
       "class": "kit",
@@ -455,11 +455,15 @@
     },
     "docs/start-here/README.md": {
       "class": "kit",
-      "sha256": "6e6af5b11be244acdc896908cc15528ccaa684df47098cf865064d2588437ddd"
+      "sha256": "3b6546ec291543ca2adc7b7f74ecfb863ce704df1f62ba88074746881e3efb19"
     },
     "docs/start-here/choosing-your-model.md": {
       "class": "kit",
       "sha256": "e472a76257a09c2ee68aa6787d6de24949afc294ec0df26597b5f1f9ffa06742"
+    },
+    "docs/start-here/connect-your-browser.md": {
+      "class": "kit",
+      "sha256": "eff035471a6256199478c9d02a51ff6befad12f08ad25c6adb4b4dc9cf5ff19b"
     },
     "docs/start-here/how-to-run.md": {
       "class": "kit",
