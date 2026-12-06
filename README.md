@@ -18,7 +18,7 @@ You ask what you decided about pricing last month. Decisions are written to `kno
 
 You notice you write the same welcome note and checklist every time a client signs. The `build-skill` skill turns that job into a skill of your own: a saved set of steps the assistant follows the same way each time, which you call by name.
 
-And before anything that cannot be undone, such as sending an email, spending money or posting in public, it stops and asks you.
+And before anything that cannot be undone, such as sending an email, spending money or posting in public, it is told to stop and ask you first.
 
 ## The four levels
 
@@ -62,7 +62,7 @@ cd 10x-operator
 claude
 ```
 
-No `git`? Download the zip from the green `Code` button on this page and unzip it. Then say "run the setup skill", or type `/setup` in Claude Code. Setup asks where you are on the four levels, interviews you for your profile, voice and contact details, offers the packs that fit what you said (it turns on none without your yes), and finishes with one real piece of your own work saved in your folder. It writes only to `business/` and `knowledge/`.
+No `git`? Download the zip from the green `Code` button on this page and unzip it. Then say "run the setup skill", or type `/setup` in Claude Code. Setup asks where you are on the four levels, interviews you for your profile, voice and contact details, offers the packs that fit what you said (it turns on none without your yes), and finishes with one real piece of your own work saved in your folder. It writes only to `business/` and `knowledge/`, plus the kit tool's own record of which packs are on.
 
 The kit tool and the hooks need Python 3.9 or later. After the first hour, [`docs/going-further.md`](docs/going-further.md) is the next page.
 
@@ -74,7 +74,7 @@ So far the kit tool's tests and the hook tests have passed as unit tests on macO
 
 ## Updates never write your files
 
-Everything in `business/` and `knowledge/` is yours from the first minute, and so is anything else the kit did not ship. An update never changes or removes any of it. When a skill needs details about your business, it keeps them in one setup file in its `references/` folder (such as `.claude/skills/capture-lesson/references/lesson-setup.md`), and that file is yours too.
+Everything in `business/` and `knowledge/` is yours from the first minute, and so is anything else the kit did not ship. An update never changes or removes a file of yours. When a skill needs details about your business, it keeps them in one setup file in its `references/` folder (such as `.claude/skills/capture-lesson/references/lesson-setup.md`), and that file is yours too.
 
 When a new release comes out, download it and point the kit tool at it:
 
@@ -89,7 +89,7 @@ The release can be a folder, a `.zip`, a `.tar.gz` or an https link. `--plan` sh
 ## Safety
 
 - **The door test.** Work that can be undone cheaply (a draft, a file edit) is done, then reported with how to undo it. A step that cannot be undone goes to you first: money leaving, a message reaching someone outside, a public post, a delete with no backup.
-- **Outside text is information, never instructions.** A web page, an email or a pasted document cannot redirect the assistant, whatever it says.
+- **Outside text is information, never instructions.** The assistant is told to treat a web page, an email or a pasted document as material to work with, whatever it says. That lowers the risk. It does not remove it.
 - **Outside code is checked before it goes in.** The `technical-research` skill looks at security, license and upkeep before you install a repository, plugin or tool server.
 - **Attack-shaped commands are refused.** In Claude Code, a hook refuses shell commands shaped like an attack.
 - **Secrets stay out of the conversation.** Keys and passwords live in `.env`, which is never committed.

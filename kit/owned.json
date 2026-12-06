@@ -275,11 +275,11 @@
     },
     "CHANGELOG.md": {
       "class": "kit",
-      "sha256": "14df04c945a54a5f44bb3cd9d6ae6a57363e43b6e0c6488c4caa8a047f76fae3"
+      "sha256": "547fde43f6f41af7bad84d206d01000bf3b98a8c4d59854a9f07d69b11c05100"
     },
     "CLAUDE.md": {
       "class": "kit",
-      "sha256": "0ceba10b6ba5461359222c649a750b882af781c037b46af774689a86fbe6e3d1"
+      "sha256": "93770a44ac2dac8b8bd1c8bcb08c1e8fa48e01982b4cabcd6d56439f7ecb16a4"
     },
     "CODE_OF_CONDUCT.md": {
       "class": "kit",
@@ -287,7 +287,7 @@
     },
     "CONTRIBUTING.md": {
       "class": "kit",
-      "sha256": "a947c90c78a84b7e7f727c43942d1e749cf59a10757e28f92e7c33e6143b2ae7"
+      "sha256": "e4c2fd1d7e98c36d57928b8e5b5e94678f981106daa93e2fc80ed0c17f35c687"
     },
     "LICENSE": {
       "class": "kit",
@@ -299,7 +299,7 @@
     },
     "README.md": {
       "class": "kit",
-      "sha256": "7e39e0a0a64c4adeb88b96e292fefe5a0fdf3aa49020e500145dff4d33c501ab"
+      "sha256": "fe2dd3849da666e3e21d6c62bd45786cbac19f52eb12820467d385b78db438e9"
     },
     "SECURITY.md": {
       "class": "kit",
@@ -379,11 +379,11 @@
     },
     "docs/compatibility.md": {
       "class": "kit",
-      "sha256": "27896fea364bd09ea524fa8f401da7180ae8f114d938c1beafcad011f1f7ffdd"
+      "sha256": "e0a817c7b0984c35285c11ce5b3234e795af485e2c7fcf3753f92408d777de9f"
     },
     "docs/going-further.md": {
       "class": "kit",
-      "sha256": "9d7ec693fdf70fcd520409cdde139d0972857352f085ce51421cb59a3afa3e2f"
+      "sha256": "682639461a0ed7054b75b71ba4f02b427147a306acd3b9f570fb2fa4870b1ca1"
     },
     "docs/integrations/.gitkeep": {
       "class": "kit",
@@ -399,7 +399,7 @@
     },
     "docs/keeping-current.md": {
       "class": "kit",
-      "sha256": "9f820a50721e54269497f22e5b29f5d42768287ac0cf40111ccdce5162e66ef9"
+      "sha256": "8735259ec8851a2e27c5c7011993075ecccf1a8c9e2dbbeb335ca1c17938cace"
     },
     "docs/methodology.md": {
       "class": "kit",

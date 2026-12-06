@@ -17,7 +17,7 @@ Start by asking "where do I stand?" or running the `checkup` skill. It reads you
 - Notice the work you do the same way each time, and make it a skill (see below).
 - When a problem takes several tries to solve, say "capture this as a lesson". The `capture-lesson` skill writes it to `knowledge/lessons/`, and the `learnings-researcher` skill finds it the next time the problem comes up.
 - When you make a real decision, ask for it to be written to `knowledge/decisions/` with the reasoning. Next month, "what did we decide about this?" has an answer.
-- At the end of a session, ask for a handoff. The `session-handoff` skill writes where the work stopped to `knowledge/handoffs/`, so the next session picks up there. In Claude Code, hooks save one on their own before the context is compacted or cleared.
+- At the end of a session, ask for a handoff. The `session-handoff` skill writes where the work stopped to `knowledge/handoffs/`, so the next session picks up there. In Claude Code, a hook saves a short one on its own before the context is compacted. After a `/clear`, another hook points the new conversation at the handoff the old one saved.
 
 ## Turn on a pack when the work calls for it
 
@@ -64,7 +64,7 @@ This backs up every file it will touch, then makes the changes. If anything look
 
 ## What comes later
 
-Later releases add more packs, each one taken from the working system after it has held up in real use.
+Later releases are planned to add more packs, each one taken from the working system after it has held up in real use.
 
 ## Ask or report
 

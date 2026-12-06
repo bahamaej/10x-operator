@@ -1,6 +1,6 @@
 # How we keep it current
 
-This kit is a copy of a system we use every day. Eric Lopez runs his own businesses on it at Live Your Hobby, and each part of the kit went through that daily use before it reached you.
+This kit is a copy of a system we use every day. Eric Lopez runs his own businesses on it at Live Your Hobby, and most of what is in the kit went through that daily use before it reached you. The parts that are new in a release are named in `CHANGELOG.md`.
 
 This page has two parts. Part one is what keeping that system healthy has taught us, written so you can do the same on your own copy. Part two is how new releases of the kit reach you, and what an update will and will not touch.
 
@@ -176,7 +176,7 @@ First get the new release onto your computer as a folder, a `.zip` file or a `.t
 
 - **Touch what is yours.** Anything the kit did not ship is yours, and the updater refuses to write it. `business/` and `knowledge/` are yours from the first minute, and an update never changes or removes a file of yours there. The only things it does in those two folders are put back a starter file that has gone missing, and keep current the short guidance files the kit ships for your client and project folders. The setup file a skill keeps for your business details is yours too, and so are your `.env` and your local Claude Code settings.
 - **Overwrite a kit file you edited.** If you changed a kit file, the update leaves your version in place and says so in the plan, with a pointer to where that kind of change belongs: your profile, the skill's setup file, or a skill of your own with a new name. A kit file that a new release drops is removed only if you never changed it. If a file of yours already sits where a new kit file would go, yours stays.
-- **Put the kit behind a gate.** Taking and running what is in this repo never requires joining anything or paying for anything. It is MIT licensed.
+- **Ask you to join or pay to take one.** Nothing in this repo requires joining or paying for anything. It is MIT licensed.
 
 ### When something is wrong
 

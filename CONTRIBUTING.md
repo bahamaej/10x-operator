@@ -18,7 +18,7 @@ A pull request against this repo would change the published copy and not the sou
 
 1. Open an issue that says what is wrong.
 2. If you have one, include the patch or the corrected text in the issue. A diff, a replacement paragraph or a fixed line all work.
-3. We apply it at the source, publish it in the next release, and credit you in `CHANGELOG.md`.
+3. We apply it at the source, publish it in a later release, and credit you in `CHANGELOG.md`.
 
 You do not need a fix to open an issue. A clear report is enough.
 
@@ -43,7 +43,7 @@ A security problem goes through the private route in `SECURITY.md`, not an issue
 
 A skill you built for your own business is yours. You do not need to send it anywhere.
 
-If you want to share one, open an issue describing it: what it does, when you use it, and what it needs from the person's business. A strong one can be adopted into a pack, and you are credited in the changelog and in `ATTRIBUTIONS.md`.
+If you want to share one, open an issue describing it: what it does, when you use it, and what it needs from the person's business. A strong one can be adopted into a pack, and you are credited in the changelog.
 
 ## The checks every change must pass
 
