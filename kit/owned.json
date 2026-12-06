@@ -954,7 +954,7 @@
     },
     "scripts/ci/reference_check.py": {
       "class": "kit",
-      "sha256": "32dc2102784807fe9ff202d1e3751dead5cffad3d8398ca606766e874caa6fa7"
+      "sha256": "9d68a8a17dc3bcd6f4cdbd4c27e596d7251856ee3cf33a24fc2bc480612585fa"
     },
     "scripts/ci/test_ci_checks.py": {
       "class": "kit",

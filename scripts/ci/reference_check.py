@@ -29,6 +29,8 @@ import _common as C  # noqa: E402
 
 PREFIXES = (".claude/", "packs/", "docs/", "scripts/", "kit/", "templates/", "examples/", "tests/")
 TICKS = re.compile(r"`([^`\n]+)`")
+# Files a person creates in their own copy. They are never in the kit, so they are not missing.
+PERSON_FILES = (".claude/settings.local.json", "kit/state.json")
 SKIP_CHARS = ("<", "{", "[", "*", "$", "...", "…")
 
 
@@ -41,6 +43,8 @@ def candidate(token: str) -> str:
 
 
 def exists(root: Path, path: str) -> bool:
+    if path in PERSON_FILES or path.startswith("kit/backups"):
+        return True
     if (root / path).exists():
         return True
     parts = path.split("/")
