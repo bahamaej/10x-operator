@@ -18,7 +18,7 @@ A few honest notes up front:
 - **Weighted decision matrices** come from multi-criteria decision analysis, a long-standing practice in decision science.
 - **One-way and two-way door decisions** (the reversible-versus-irreversible distinction): Jeff Bezos, in Amazon shareholder letters.
 - **The Eisenhower matrix** (urgent versus important): attributed to Dwight D. Eisenhower, popularized by Stephen R. Covey in "The 7 Habits of Highly Effective People."
-- **The premortem**: Gary Klein, "Performing a Project Premortem," Harvard Business Review, 2007.
+- **The premortem**: Gary Klein, "Performing a Project Premortem," Harvard Business Review, 2007. The same technique appears as a risk step in `packs/planning/new-prd/`, `packs/planning/strategy-read/` and `.claude/skills/interview/`.
 - **The Pareto principle** (the "vital few," often phrased as 80/20): Vilfredo Pareto, developed into a management tool by Joseph M. Juran.
 
 ## Business canvas (`.claude/skills/business-canvas/`)
@@ -34,9 +34,17 @@ The skill is named generically and describes both formats in its own words; it r
 
 The skill is named generically and describes the idea in its own words; it claims authorship of neither the concept nor their text.
 
-## Library skills (`.claude/skills/`)
+## Customer profile (`.claude/skills/customer-profile/`)
 
-Each library skill credits the frameworks it draws on in its own "Inspired by" section; this is the consolidated list. None of these frameworks are original to this project. Each skill describes them in original wording and never claims authorship of an idea it did not originate.
+- This skill draws on Jobs To Be Done and on customer personas. Both are credited under offer-builder below, so it adds no new source.
+
+## Brand voice (`.claude/skills/brand-voice/`)
+
+- A brand voice guide, also called a tone-of-voice guide, is standard practice in content strategy. It has no single owner and no source is credited.
+
+## Library skills (`packs/thinking/` and `packs/revenue/`)
+
+Each library skill credits the frameworks it draws on in its own "Inspired by" section; this is the consolidated list. The thinking skills live in `packs/thinking/` and the revenue skills in `packs/revenue/`. None of these frameworks are original to this project. Each skill describes them in original wording and never claims authorship of an idea it did not originate.
 
 ### problem-solver
 
@@ -57,6 +65,8 @@ Each library skill credits the frameworks it draws on in its own "Inspired by" s
 - The features-versus-benefits distinction in selling (long-standing).
 - The value-equation way of thinking about offers, and the "grand slam offer" idea (Alex Hormozi, "$100M Offers").
 - The 4Ps of the marketing mix (E. Jerome McCarthy).
+
+The value-equation lever names in shape-offer are a close echo of Hormozi's. Read his book for the original.
 
 ### validate-it
 
@@ -124,6 +134,15 @@ Each library skill credits the frameworks it draws on in its own "Inspired by" s
 - Consultative-selling discovery practice (Mack Hanan, "Consultative Selling").
 - Question-led discovery (Neil Rackham, "SPIN Selling"). Listing a source does not imply endorsement.
 
+### lead-qualification
+
+- Speed-to-lead, the practice of answering inbound leads quickly (common in sales operations).
+- Giving value before asking, a long-standing relationship-selling practice.
+
+### pipeline-review
+
+- Routine CRM hygiene checks (stale deals, missing next steps, stage progress). These are common sales-operations practice, not a single named framework.
+
 ### proposal-builder
 
 - Diagnosis-before-prescription, from consultative and solution-selling practice.
@@ -132,6 +151,18 @@ Each library skill credits the frameworks it draws on in its own "Inspired by" s
 ### contract-drafter
 
 - The standard professional-services engagement-letter and statement-of-work structure (parties, scope, timeline, fees, payment, intellectual property, confidentiality, termination). No legal authority is claimed and the skill is not a substitute for an attorney.
+
+## Not shipped in 1.0
+
+These third-party sources were used or studied in the system this kit grew out of. No file from them is in this release, so none is credited above as a source of shipped text.
+
+- **agent-browser**, the command-line browser tool from Vercel Labs (Apache-2.0). Its skill is not in 1.0. If it ships later, the tool will be credited and not bundled.
+- **taste-skill**, a published catalogue of design tells (MIT-licensed). Not installed and not shipped. Some design checks in the source system were written after reading it.
+- **impeccable**, a visual lint detector (Apache-2.0). Not shipped. A future design pack would credit it.
+- **Remotion**, a video library with its own license terms. Not shipped.
+- **codex-plugin-cc**, OpenAI's Codex plugin for Claude Code. Not shipped. A cross-model review skill is not in 1.0.
+- **The `/last30days` research plugin.** Not shipped.
+- **Published coaching methods** behind the source system's business-coaching skill. Not shipped.
 
 ## How to read this
 
