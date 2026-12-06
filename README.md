@@ -2,7 +2,7 @@
 
 A business operating system in plain files. Your business lives in folders on your own computer, and an AI assistant works from those files. Each session starts already knowing your business, and the work it does is saved where you can find it again.
 
-This is the open-source copy of the system Eric Lopez runs his own businesses on at Live Your Hobby, with the details of his own businesses taken out. It is free and MIT licensed.
+This kit grew out of the system Eric Lopez built to run his own businesses at Live Your Hobby. It is a starting point for anyone who wants to make the same journey. As you shape it around your own work, your system will end up somewhere different from his, and that is the point. It is free and MIT licensed.
 
 ## What the name means
 
@@ -98,7 +98,7 @@ To report a security problem, use the private route in [`SECURITY.md`](SECURITY.
 
 ## Who is behind it
 
-10x-operator is built and maintained by Eric Lopez at Live Your Hobby, which publishes the systems it builds as open source. Eric spent 16 years inside large enterprises, ending as a vice president of analytics, has been independent since 2019, and runs his own businesses on the operating system this kit is taken from.
+10x-operator is built and maintained by Eric Lopez at Live Your Hobby, which publishes the systems it builds as open source. Eric spent 16 years inside large enterprises, ending as a vice president of analytics, and has been independent since 2019. The system he runs his own businesses on grew out of that experience, and this kit is where he shares the start of it.
 
 ## Report a problem or share a fix
 

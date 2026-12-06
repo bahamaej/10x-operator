@@ -10,7 +10,7 @@ Thanks for wanting to help. This page explains how a change gets into the kit, w
 
 ## Why pull requests are for collaborators only
 
-This kit is taken from a private working system: the one Eric Lopez runs his own businesses on at Live Your Hobby. Changes to the core are made there first, tried in real work, and then published here with the business's own details taken out.
+This kit grows out of a private working system: the one Eric Lopez runs his own businesses on at Live Your Hobby. Improvements to the core are tried there in real work first, then published here as general versions anyone can shape to their own business.
 
 A pull request against this repo would change the published copy and not the source, and the next release would write over it. So the fix has to go in at the source. That is why pull requests are limited to collaborators, and why an issue is the way in for everyone else.
 

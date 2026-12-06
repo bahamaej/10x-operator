@@ -287,7 +287,7 @@
     },
     "CONTRIBUTING.md": {
       "class": "kit",
-      "sha256": "e4c2fd1d7e98c36d57928b8e5b5e94678f981106daa93e2fc80ed0c17f35c687"
+      "sha256": "ce611a2a03de6ded72077b635c77a67b184a0488a724db9e6163bd85b367316e"
     },
     "LICENSE": {
       "class": "kit",
@@ -299,7 +299,7 @@
     },
     "README.md": {
       "class": "kit",
-      "sha256": "3a2e09b964fcb56198eff1605d98c7942c7f51e7b5ee52a4c3839b8c34f413e4"
+      "sha256": "f9b9c0f871a6ab703d746438ba4e037d1343505f507d43b5e92a9284c4a4f7a5"
     },
     "SECURITY.md": {
       "class": "kit",
