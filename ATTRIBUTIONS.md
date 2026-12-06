@@ -70,7 +70,7 @@ The value-equation lever names in shape-offer are a close echo of Hormozi's. Rea
 
 ### validate-it
 
-- The riskiest-assumption-test framing (associated with David Bland and the lean experimentation community).
+- The riskiest-assumption-test framing (associated with David Bland's assumptions mapping and the lean experimentation community).
 - The scientific method (long-standing).
 - The minimum viable product and prototype idea (the MVP term associated with Frank Robinson, popularized by Eric Ries and Steve Blank).
 - The Lean Startup and its build-measure-learn loop (Eric Ries), with customer-development thinking (Steve Blank).
@@ -107,7 +107,7 @@ The value-equation lever names in shape-offer are a close echo of Hormozi's. Rea
 
 ### negotiate-it
 
-- The best alternative to a negotiated agreement (BATNA) and the zone of possible agreement (ZOPA), from Roger Fisher and William Ury's "Getting to Yes" and the Harvard Negotiation Project.
+- The best alternative to a negotiated agreement (BATNA), from Roger Fisher and William Ury's "Getting to Yes" and the Harvard Negotiation Project, and the zone of possible agreement (ZOPA), a standard concept in negotiation analysis.
 - Cost-benefit analysis (a standard method from economics).
 - Anchoring (studied by Amos Tversky and Daniel Kahneman).
 - Loss aversion, central to prospect theory (Daniel Kahneman and Amos Tversky).
@@ -125,7 +125,7 @@ The value-equation lever names in shape-offer are a close echo of Hormozi's. Rea
 
 - The deconstruct, select, sequence, and stake approach to fast skill acquisition (Tim Ferriss, "The 4-Hour Chef").
 - Deliberate practice (researched and named by Anders Ericsson).
-- The focused-versus-diffuse modes of thinking (popularized by Barbara Oakley, building on earlier work by Guy Claxton and others).
+- The focused-versus-diffuse modes of thinking (popularized by Barbara Oakley).
 - The spacing effect (rooted in Hermann Ebbinghaus's work on forgetting) and the box-based review method named for Sebastian Leitner.
 - The explain-it-simply technique named for the physicist Richard Feynman.
 
