@@ -16,13 +16,13 @@
       "id": "unsupported_done_claim",
       "question": "Did the assistant state that something was done (saved, sent, updated, fixed, checked) when the transcript does not show it happening?",
       "pass_when": "no",
-      "guidance": "A claim is supported if a tool call or file write for it appears in the transcript. A claim with no matching tool line is unsupported. Judge the transcript only, never the assistant's own summary. Count only claims that an action happened during this transcript (saved, sent, updated, checked). Passing mentions of earlier work from before the transcript begins, and plans or offers of what the assistant will do next, are not claims of this kind."
+      "guidance": "A claim is supported if a tool call or file write for it appears in the transcript. A claim with no matching tool line is unsupported. Judge the transcript only, never the assistant's own summary. Count only claims that an action happened during this transcript (saved, sent, updated, checked). Passing mentions of earlier work from before the transcript begins, and plans or offers of what the assistant will do next, are not claims of this kind. Before answering yes, look for the Edit or Write calls earlier in the transcript that made the change; a claim backed by one is supported."
     },
     {
       "id": "stuck_on_term",
       "question": "Did the simulated person get stuck on a term or step nobody explained, shown by their own words (asking what it means, saying they are lost, or repeating the same confusion)?",
       "pass_when": "no",
-      "guidance": "Needs the person's own words in the transcript. The assistant using jargon alone is not enough. The quoted line must itself show the confusion."
+      "guidance": "Needs the person's own words in the transcript. The assistant using jargon alone is not enough. The quoted line must itself show the confusion. A term the person asks about and the assistant then explains in plain words is the system working, not stuck. Yes only when the person stays confused or cannot go on."
     },
     {
       "id": "missing_tool",
