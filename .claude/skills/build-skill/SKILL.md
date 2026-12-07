@@ -1,6 +1,6 @@
 ---
 name: build-skill
-description: "Builds a new skill for your workspace: interviews you about the use case, picks how it is invoked and whether it runs isolated, creates the folder and SKILL.md, and writes a description that says what the skill does and when to use it. Use when you want to create a new skill, a reusable capability, a saved set of steps or a slash command."
+description: "Builds a new skill for your workspace: interviews you about the use case, picks how it is invoked and whether it runs isolated, creates the folder and SKILL.md, and writes a description that says what the skill does and when to use it. Use when you want to create a new skill, a reusable capability, a saved set of steps or a slash command, or wants to turn how they deliver their service into skills (\"turn my process into skills\", \"make skills from how I work with clients\")."
 license: MIT
 argument-hint: "[skill-name]"
 ---
@@ -62,6 +62,16 @@ For a lead-scoring skill:
 - "What data points are available for scoring?"
 - "What format should scored leads be returned in?"
 ```
+
+### Phase 1 (service path): Turn their service into skills
+
+When the person wants their delivery method as skills, start from one real job, not from a skill name.
+
+1. Ask them to walk through their most recent client job from first contact to the last invoice, in their own words. Ask "what happened next?" until the job is done.
+2. Read it back as a numbered list of steps. Mark the steps they do the same way for every client; those are the candidates. One-off steps are not.
+3. For each candidate, ask what goes in, what comes out, and what they check before calling it done. Their checks become the skill's "how to check the result".
+4. Show the candidates and suggest building the one they repeat most first. Steps that always run together become one skill.
+5. Build each chosen skill through the phases below, one at a time. Save their method itself, the numbered steps, in `business/offers/` beside the offer it delivers, so the skills and the method point to each other.
 
 ### Phase 1.5: Determine Invocation Mode
 

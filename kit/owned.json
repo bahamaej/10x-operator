@@ -87,7 +87,7 @@
     },
     ".claude/skills/build-skill/SKILL.md": {
       "class": "kit",
-      "sha256": "e910975ae3bb81c925ffa3a1bd647a47968adf02fbe5edf79c1e52fbcc38648a"
+      "sha256": "c953d5516bfa4e098a0c5103598050a1276f2522615d40942f88aea4d5d1b21a"
     },
     ".claude/skills/business-canvas/SKILL.md": {
       "class": "kit",
@@ -124,6 +124,10 @@
     ".claude/skills/founder-bio/SKILL.md": {
       "class": "kit",
       "sha256": "b32f83568c72529869e80241d376ec381592052f5b1d4436fece5e8c2d8cb43f"
+    },
+    ".claude/skills/goals/SKILL.md": {
+      "class": "kit",
+      "sha256": "41dce81ec92155e0a6328e3bcc853e63c3f38d7104701a221deafde91e4b14a4"
     },
     ".claude/skills/guide/SKILL.md": {
       "class": "kit",
@@ -267,7 +271,7 @@
     },
     "AGENTS.md": {
       "class": "kit",
-      "sha256": "32d89fa23d4c0f5f97ec74d5ee9ef39125f95220f7461cf1df5defcc50985b3f"
+      "sha256": "20b2a613f3b92767fc84b6762f04e44c657571cdc52f07469b6e6adc2dc85b36"
     },
     "ATTRIBUTIONS.md": {
       "class": "kit",
@@ -375,7 +379,7 @@
     },
     "docs/capabilities.md": {
       "class": "kit",
-      "sha256": "cfe5bce4174ae91b9a9cb46307bd9b86efd71cada30768b2119ed638f9365500"
+      "sha256": "076f9c2a1b39933b4c9499c26775061a07cd7e8874729b91cfb963561b7f2424"
     },
     "docs/compatibility.md": {
       "class": "kit",
@@ -383,7 +387,7 @@
     },
     "docs/going-further.md": {
       "class": "kit",
-      "sha256": "7377fe8e9765673bcd8d06cfedae1b2aa05d704fef1da6a5fc120ae897ec31e9"
+      "sha256": "73c88db35a2bd99748eae78e0890e57ec06ffa5a682470c27ab38b4a634d47b8"
     },
     "docs/integrations/.gitkeep": {
       "class": "kit",

@@ -15,7 +15,7 @@ You do not have to do them all this week, and you can stop any module partway an
 | 4. Deliver and bill | A folder per client with its status, meeting notes and actions, agreement draft, status reports and invoices | "capture this meeting", "draft the agreement", "write this week's status report", "make an invoice for..." | as client work comes in |
 | 5. Write for your market | Briefs, drafts and a check of each draft before it goes out (`business/content/`) | "write a brief for a post about..." (turn on `writing` first) | 20 to 40 minutes a piece |
 | 6. Keep what you learn | Decisions with their reasons, lessons from solved problems, handoffs between sessions, standing preferences (`knowledge/`) | "remember that...", "write this decision down", "capture this as a lesson", "write a handoff" | a minute at a time, every session |
-| 7. Make it yours | Skills of your own for repeat work, bigger builds planned and tracked (`business/projects/`) | "build me a skill that...", "write a plan for..." (turn on `planning` for bigger builds) | when the same job comes up a third time |
+| 7. Make it yours | Skills of your own for repeat work and for each step of your service, your goals and monthly numbers (`business/goals.md`), bigger builds planned and tracked (`business/projects/`) | "build me a skill that...", "turn how I deliver my service into skills", "set my goals", "write a plan for..." (turn on `planning` for bigger builds) | when the same job comes up a third time |
 
 Modules 3 and 4 are about real leads and real clients, so they fill in as the work arrives, not in one sitting. Module 6 is a habit, not a task.
 

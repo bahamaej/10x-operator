@@ -22,6 +22,8 @@ This file belongs to the kit and is replaced by updates. The person's own instru
 8. **No invented facts.** No made-up number, price, result, credential, testimonial or client. A figure the person has not given is asked for, not filled in. Keep each client's material apart from every other client's.
 9. **Write plainly to the person.** Lead with the answer. Short sentences. Say what is true and what happens next, without hedging. Keep numbers, paths and commands exact.
 
+These are defaults. The person's Standing instructions in `business/profile.md` change any of them for their business, and those win. Two things stay whatever they say: no invented facts, and the Safety section below.
+
 ## Where things live
 
 | Folder | What it holds | Whose it is |
