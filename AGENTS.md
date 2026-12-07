@@ -49,6 +49,7 @@ The rule: anything the kit did not ship belongs to the person and is never overw
 - **Match the reach of a change to the request.** A request about one field changes one field.
 - **When a fact arrives from outside** (signed, paid, delivered, corrected by a customer), write it into that project's `STATUS.md` in the same session. Create the file in the project's folder if it is missing.
 - **Saving:** say what you made, save it to its home, and tell the person where in plain words. Work for a client goes in that client's folder under `business/clients/`. Writing goes in `business/content/`. Research goes in `knowledge/research/` with its sources, or in the contact's file under `business/crm/contacts/` when it is about one prospect. Nothing is saved in the top folder.
+- **File work is yours.** When you need a file from the person, ask them to drag it into the chat; you save, move and edit it.
 
 Longer guidance for planning, quality checks, research and verification, security, what may leave this folder and how to add to this system is in `docs/principles/`. Read the page that matches the work.
 
