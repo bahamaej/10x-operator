@@ -6,7 +6,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## 1.0.0
 
-Not yet released.
+Released 2026-12-06.
 
 The first release with a version number. It splits the kit into a core any AI tool can read and a layer only Claude Code runs, moves optional skills into packs you turn on when you want them, and adds a tool that takes a new release without touching your own files.
 
