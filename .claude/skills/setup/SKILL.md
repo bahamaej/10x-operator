@@ -33,6 +33,8 @@ Setup never writes `AGENTS.md`, `CLAUDE.md` or `.claude/settings.json`, and neve
 
 ---
 
+**Approval boxes, once, at the start.** Before your first question, tell them in two or three plain sentences: Claude Code will show boxes asking to approve commands while setup writes their files; the ones that work inside this folder are routine; if one would send, spend, delete or reach outside the folder, read it first; and they can always pick No and ask what a command does. Point to "the approval boxes" in `docs/start-here/05-first-session.md` for more. Say it once, not before every box.
+
 ## Part 1 / Where you are on the four levels
 
 People use AI at one of four levels. Place the person in two or three questions, then tell them in one line where they are and what setup moves them to.

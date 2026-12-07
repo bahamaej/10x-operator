@@ -48,7 +48,15 @@ It may also ask whether you trust the files in this folder, with a warning that 
 
 When it is ready, you see Claude Code's welcome and a line waiting for your message.
 
-**One thing to know before you start.** The kit does not change how often Claude Code stops to ask you before it acts. That is Claude Code's own permission mode, and it stays as you have it. The kit adds a few rules of its own: Claude Code asks before it edits the kit's scripts, it does not read your `.env` file, and a hook refuses a few dangerous shapes of shell command. Every file it changes is in this folder, where you can read it, and if you use git you can see each change with `git diff`.
+**One thing to know before you start: the approval boxes.** Claude Code stops and asks before it runs a command or does something new. You will see a box with the command and a few choices. These boxes are Claude Code looking out for you, and you will see several in your first session.
+
+- **Most are routine.** Reading or writing files in this folder, or running one of the kit's own scripts, is the kit doing its job. Yes is fine.
+- **Stop and read when it would** send something, spend money, delete something, or touch files outside this folder.
+- **Not sure? Ask.** Pick No (or press Esc) and type "what does that command do?" It explains in plain words, then you decide.
+- **The middle choice** ("Yes, and don't ask again" for that kind of command) means you will not be asked about that kind again in this folder. Use it once you are comfortable with it.
+- **You set how often it asks.** Shift+Tab switches between modes, shown at the bottom of the screen. The kit leaves your mode as you have it. Ask less as you get comfortable; that is your call.
+
+The kit adds a few protections of its own: Claude Code asks before it edits the kit's scripts, it does not read your `.env` file, and a hook refuses a few dangerous shapes of shell command. Every file it changes is in this folder, where you can read it, and if you use git you can see each change with `git diff`.
 
 ## Run setup
 
