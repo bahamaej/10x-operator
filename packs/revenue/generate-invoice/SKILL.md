@@ -32,7 +32,7 @@ If no client is named, ask who this invoice is for and whether a related deal ex
 
 ## Inputs
 
-**Seller side (read, do not ask):** load `business/brand/billing.md` for the entity, address, phone, billing email, logo path, bank block, brand colors, and default VAT rate. If a needed seller field is still a `[CUSTOMIZE]` placeholder, leave a clearly-marked blank in the invoice and tell the operator which billing field to fill; never guess it.
+**Seller side (read, do not ask):** load `business/brand/billing.md` for the entity, address, phone, billing email, logo path, bank block, brand colors, and default VAT rate. If a needed seller field is still a `[CUSTOMIZE]` placeholder, ask the person for it in chat as a plain question ("What name and address should the invoice show as yours?", "Which bank account should clients pay into?"), all the missing ones in one message. Do not send them to edit the file themselves. Write what they give into `business/brand/billing.md` so the next invoice does not ask again, and tell them you did. If they do not have a detail to hand, leave a clearly-marked blank in the invoice and say which one it is. Never guess a seller detail.
 
 **Per-invoice (the operator supplies):**
 
@@ -68,6 +68,8 @@ The invoice is a one-page HTML file. Two ways to get a PDF, in order of preferen
 
 1. **Browser print (no install):** open the filled HTML in your browser, then Print and Save as PDF. In the print dialog, enable "Background graphics" and set Margins to None. This is the reliable default.
 2. **Automated (optional):** `python3 scripts/render_invoice.py <filled.html> <out.pdf>` (from this skill's own folder). It uses Playwright if installed (best fidelity for this template), then WeasyPrint, and otherwise prints the browser-print instructions above.
+
+If the script prints the browser-print instructions, stop there: no PDF tool is installed, and that is fine. Give the person those steps and the HTML file's location. Do not try another route to make the PDF or a picture of the invoice (no headless browser, no screenshot); each one asks them to approve a command they cannot judge. Check the invoice by reading the filled HTML.
 
 ---
 
