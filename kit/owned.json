@@ -83,7 +83,7 @@
     },
     ".claude/settings.json": {
       "class": "kit",
-      "sha256": "86a8979f518cd7ec1e9ea381d4b0e7b42568efe49ad01adcbe444c29de83366c"
+      "sha256": "3fd1426c09b3f6630c8079b0d9efe51bfbfaea38ec649a83e831cb6b39739a2d"
     },
     ".claude/skills/brand-voice/SKILL.md": {
       "class": "kit",
@@ -115,7 +115,7 @@
     },
     ".claude/skills/checkup/SKILL.md": {
       "class": "kit",
-      "sha256": "79fec8c07b9fb648a230f57c3d44ae744b7bb1b3720be2efd7389db23e939a9c"
+      "sha256": "f6c0f5b483552ea20334b29ab951f52f4dbcb063ab272e78cc637a0cf8385f83"
     },
     ".claude/skills/customer-profile/SKILL.md": {
       "class": "kit",
@@ -215,7 +215,7 @@
     },
     ".claude/skills/setup/SKILL.md": {
       "class": "kit",
-      "sha256": "0de5e123ac593f2b2bdbcba94ca37cea56c88653a76239807fb65930d6da704d"
+      "sha256": "6b3425b0518f5f10a8196997a643978e26f26867f94c731a1bc28ddb981368ec"
     },
     ".claude/skills/technical-research/SKILL.md": {
       "class": "kit",
@@ -263,7 +263,7 @@
     },
     "AGENTS.md": {
       "class": "kit",
-      "sha256": "b895afb637e14816191ee0de5c902364ea079d2bcca9111cc6ce029803e236d2"
+      "sha256": "89fe9a770022bc894e00c557356394ddf8edd27c9e12b55a47812948da676cc1"
     },
     "ATTRIBUTIONS.md": {
       "class": "kit",
@@ -295,7 +295,7 @@
     },
     "README.md": {
       "class": "kit",
-      "sha256": "f9b9c0f871a6ab703d746438ba4e037d1343505f507d43b5e92a9284c4a4f7a5"
+      "sha256": "7edde7b60156f7652a52ff2a4013bce118da76f2842faef839d457a87f00afb6"
     },
     "SECURITY.md": {
       "class": "kit",
@@ -371,7 +371,7 @@
     },
     "docs/capabilities.md": {
       "class": "kit",
-      "sha256": "7ac1f4399d80ca787b3a775a4e022534e25c62e309c2801c468eaec9c3a585f4"
+      "sha256": "684618d8a27e6610fbf6fe4a683d0f84fac0c47d68f11759c844174cd8d19b60"
     },
     "docs/compatibility.md": {
       "class": "kit",
@@ -379,7 +379,7 @@
     },
     "docs/going-further.md": {
       "class": "kit",
-      "sha256": "682639461a0ed7054b75b71ba4f02b427147a306acd3b9f570fb2fa4870b1ca1"
+      "sha256": "ba68f730c38fc1a80d3d69117581126e91adcf72c858f64892722a712fdbf132"
     },
     "docs/integrations/.gitkeep": {
       "class": "kit",
@@ -399,7 +399,7 @@
     },
     "docs/methodology.md": {
       "class": "kit",
-      "sha256": "2d7147ed94891c562c81d24398303907f0d7a490a7bbec796a4674c343985637"
+      "sha256": "562470bc1c1daff1ac9fefaf1dcddb831669e20d65f807b81eda2418de06ab5d"
     },
     "docs/principles/growing-your-system.md": {
       "class": "kit",
@@ -431,7 +431,7 @@
     },
     "docs/start-here/00-the-system-youre-building.md": {
       "class": "kit",
-      "sha256": "5da850ad3231a15dfc9db5236c0f1e781e846170a14580a01c2156ce7b4a14d1"
+      "sha256": "cdd039c57736569036b868304d0cd7d7db2e08b7c29424b1758292a9f251a820"
     },
     "docs/start-here/01-what-is-claude-code.md": {
       "class": "kit",
@@ -451,7 +451,7 @@
     },
     "docs/start-here/05-first-session.md": {
       "class": "kit",
-      "sha256": "50dc7881a006e926ac598cf59e6143b4f89ade1f379b74e60ee3e4355e6f251d"
+      "sha256": "c92f678f97da19471929e5a869d8b20c907721b3285412d54218826c71d53520"
     },
     "docs/start-here/README.md": {
       "class": "kit",
@@ -471,7 +471,7 @@
     },
     "docs/start-here/short-path.md": {
       "class": "kit",
-      "sha256": "d4ab2f326a91e6461911db789377fdd869bc7fede0ad766e227048f944d636c4"
+      "sha256": "8e5a436004b6b85bcef4cd68617228d04ce63e5ea161b2f7c6c3662812f2c353"
     },
     "docs/upgrading-from-june.md": {
       "class": "kit",
@@ -1008,9 +1008,17 @@
       "class": "kit",
       "sha256": "106d89b6e3003a2796fd9e590e7f8bee13308f8962bf77c6e0b716f510a80cb5"
     },
+    "tests/install/checks-build-out.json": {
+      "class": "kit",
+      "sha256": "4fad7dac944f85c3a631d49299a348feedfcd8be92b921821fec1865462b741d"
+    },
     "tests/install/checks.json": {
       "class": "kit",
       "sha256": "28e454c60417fbc7284072fb1fcb35ef4b066ab444eb3cbf8b88b18f816a2384"
+    },
+    "tests/install/directive-build-out.txt": {
+      "class": "kit",
+      "sha256": "50c5e62aaa51f30b752d0475d701f80f707042cd0e3265c7ab42dd47d69f0407"
     },
     "tests/install/directive.txt": {
       "class": "kit",
@@ -1034,7 +1042,7 @@
     },
     "tests/install/judge.py": {
       "class": "kit",
-      "sha256": "81acff08aff2a98ca9dee935a8e1c50c2ae6ce617ca7ca936a2dadf258092531"
+      "sha256": "15a276f06a4c1ee4a0615e44229ee51bfded1bd6d1dda5aa271299f30db2ac2c"
     },
     "tests/install/persona-system.md": {
       "class": "kit",

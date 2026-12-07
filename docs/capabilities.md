@@ -28,7 +28,7 @@ These are always available. A skill is a folder with a `SKILL.md` that holds the
 | `security-baseline` | Security baseline for every agent and script in this workspace: prompt injection defense, how scripts hand outside text to an AI tool, data handling rules and trust levels for outside content. |
 | `session-handoff` | Creates and resumes session handoff documents that carry work context across a pause, a session boundary or a full context window, saved in knowledge/handoffs/. |
 | `session-intelligence` | Turns Claude Code session logs into daily, weekly, project or single-session summaries of what was worked on, what changed, where errors and stalls showed up, and how activity lines up with goals. |
-| `setup` | The first hour on a fresh copy. Places the person on the four levels of AI use, interviews them for their business profile, voice and contact details, offers the packs that fit what they said, then... |
+| `setup` | The first run on a fresh copy, about fifteen minutes. |
 | `technical-research` | Researches and evaluates a GitHub repository, library, API, tool server, plugin or technical approach before it is adopted, covering security, license, maintenance health, fit with your setup and... |
 
 ## Packs (4)

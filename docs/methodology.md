@@ -2,7 +2,7 @@
 
 There are four ways to work with an AI tool. Each one keeps more of your business than the one before it. This page says what each level is, how to tell which one you are on, and what moves you up. Extensions, the packs and connections you add on top, come at the end.
 
-This kit is built to take you to levels 3 and 4. The setup skill starts by asking a few questions to place you, then moves you up in about an hour.
+This kit is built to take you to levels 3 and 4. The setup skill starts by asking a few questions to place you, then moves you up in about fifteen minutes. Modules after setup build out the rest ([`going-further.md`](going-further.md)).
 
 ---
 

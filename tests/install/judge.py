@@ -169,7 +169,12 @@ def main():
     ap.add_argument("--calibrate", action="store_true",
                     help="run on the good and bad fixtures; exit 0 only if good=PASS and bad=FAIL")
     ap.add_argument("--json", help="write the full result to this file")
+    ap.add_argument("--checks", help="checks file to use in place of checks.json "
+                    "(for example checks-build-out.json)")
     args = ap.parse_args()
+    if args.checks:
+        global CHECKS_FILE
+        CHECKS_FILE = pathlib.Path(args.checks).resolve()
 
     backend = pick_backend()
     announce(backend)

@@ -15,7 +15,7 @@ There are four ways to work with AI. Each keeps more of your business than the o
 
 On top of any level you can add **extensions**: packs of extra skills, and connections to the tools you already use.
 
-Most people start at level 1 or 2. This kit takes you to level 3 in your first hour and puts the level 4 parts in place. The full page on the levels is `docs/methodology.md`.
+Most people start at level 1 or 2. Setup takes you to level 3 in about fifteen minutes and puts the level 4 parts in place. From there the system grows as you use it, one module at a time ([`../going-further.md`](../going-further.md)). The full page on the levels is `docs/methodology.md`.
 
 ## What the system is made of
 
@@ -28,7 +28,7 @@ You do not need to remember these now. Read them once so the names are familiar 
 - **Checks.** Standing rules the system follows: it asks before anything leaves your folder or costs money, it checks facts before they reach a client, and it keeps each client's work apart.
 - **Memory.** A short index (`knowledge/MEMORY.md`) and folders for decisions, lessons and handoffs. All of it stays in your folder, in files you can open and edit.
 
-## What you'll have after the first hour
+## What you'll have after setup
 
 The guided path gets Claude Code running in the project folder. Then you say "run the setup skill", and setup:
 

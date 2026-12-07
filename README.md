@@ -64,7 +64,7 @@ claude
 
 No `git`? Download the zip from the green `Code` button on this page and unzip it. Then say "run the setup skill", or type `/setup` in Claude Code. Setup asks where you are on the four levels, interviews you for your profile, voice and contact details, offers the packs that fit what you said (it turns on none without your yes), and finishes with one real piece of your own work saved in your folder. It writes only to `business/` and `knowledge/`, plus the kit tool's own record of which packs are on.
 
-The kit tool and the hooks need Python 3.9 or later. After the first hour, [`docs/going-further.md`](docs/going-further.md) is the next page.
+The kit tool and the hooks need Python 3.9 or later. Setup takes about fifteen minutes. The system grows from there as you use it: [`docs/going-further.md`](docs/going-further.md) has the modules that build out the rest, in order, and a picture of a fully built copy.
 
 ## Other AI tools
 

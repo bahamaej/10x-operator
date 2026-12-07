@@ -1,23 +1,59 @@
-# After the first hour
+# After setup: build out your system
 
-You have a profile, a voice file and one real piece of your own work saved in your folder. This page is what to do next. None of it has to happen this week. Pick the part that matches the work in front of you.
+Setup takes about fifteen minutes. It leaves you with a profile, a first pass at your voice, your contact details and one real piece of your own work, saved in your folder. That is the seed. The system is meant to grow as you use it: each module below adds a part of your business to the folder, and every draft after it starts from more of what is true about you.
 
-## Move up from where you are
+You do not have to do them all this week, and you can stop any module partway and pick it up later. Work through them in order the first time; after that, come back to whichever one the work in front of you needs.
 
-Start by asking "where do I stand?" or running the `checkup` skill. It reads your files, says which of the four levels you are on (chatbot, assistant, workspace, operating system) and what is still thin, and ends with one next step. [`methodology.md`](methodology.md) explains the levels.
+## The modules
 
-**If you are building the workspace (level 3),** the job is to get your business into the folder and keep it there.
+| Module | What it builds | Say this to start | Rough time |
+|---|---|---|---|
+| 0. Setup | Your profile, voice, contact details and one finished piece of work | "run the setup skill" | about 15 minutes |
+| 1. Know your business | Your business on one page (`business/canvas.md`), who you serve (`customer-profile.md`), how you describe what you do (`positioning.md`), your voice in depth, your bio (`founder-bio.md`) | "run the personalize skill" | 30 to 45 minutes, in one sitting or five short ones |
+| 2. Package what you sell | Your offers and price levels (`business/offers/`) | "help me package and price my offers" (turn on `revenue` first) | 20 to 30 minutes, plus your own numbers |
+| 3. Find and win clients | A record of every lead and who you know (`business/crm/`), first messages, proposals and follow-ups | "qualify this lead", "draft outreach to...", "write a proposal for...", "review my pipeline" | 10 to 20 minutes per lead, as they come |
+| 4. Deliver and bill | A folder per client with its status, meeting notes and actions, agreement draft, status reports and invoices | "capture this meeting", "draft the agreement", "write this week's status report", "make an invoice for..." | as client work comes in |
+| 5. Write for your market | Briefs, drafts and a check of each draft before it goes out (`business/content/`) | "write a brief for a post about..." (turn on `writing` first) | 20 to 40 minutes a piece |
+| 6. Keep what you learn | Decisions with their reasons, lessons from solved problems, handoffs between sessions, standing preferences (`knowledge/`) | "remember that...", "write this decision down", "capture this as a lesson", "write a handoff" | a minute at a time, every session |
+| 7. Make it yours | Skills of your own for repeat work, bigger builds planned and tracked (`business/projects/`) | "build me a skill that...", "write a plan for..." (turn on `planning` for bigger builds) | when the same job comes up a third time |
 
-- Let work land in `business/`. Each time the assistant makes something for you, it saves it and tells you where. Client work goes in that client's folder under `business/clients/`.
-- Say "remember" when something should stick. The `remember` skill writes it in one place: a rule about the business goes in your profile under Standing instructions, and a rule about how you work goes in `knowledge/MEMORY.md` as one dated line.
-- Run the `personalize` skill. It builds your business canvas, customer profile, positioning, voice and bio in order, so every draft after it starts from more of what is true about you.
+Modules 3 and 4 are about real leads and real clients, so they fill in as the work arrives, not in one sitting. Module 6 is a habit, not a task.
 
-**If you are moving toward an operating system (level 4),** the job is to hand the repeat work to saved steps and keep what you learn.
+At any point, ask "what's next?" or run the `checkup` skill. It reads your folder, says which modules are done and which are thin, and names the one to do next. [`methodology.md`](methodology.md) explains the four levels the modules move you through: modules 0 and 1 make the folder a real workspace (level 3); modules 2 to 7 are the operating system (level 4), where saved skills run the repeat work the same way each time.
 
-- Notice the work you do the same way each time, and make it a skill (see below).
-- When a problem takes several tries to solve, say "capture this as a lesson". The `capture-lesson` skill writes it to `knowledge/lessons/`, and the `learnings-researcher` skill finds it the next time the problem comes up.
-- When you make a real decision, ask for it to be written to `knowledge/decisions/` with the reasoning. Next month, "what did we decide about this?" has an answer.
-- At the end of a session, ask for a handoff. The `session-handoff` skill writes where the work stopped to `knowledge/handoffs/`, so the next session picks up there. In Claude Code, a hook saves a short one on its own before the context is compacted. After a `/clear`, another hook points the new conversation at the handoff the old one saved.
+## What a fully built copy looks like
+
+When every module has run at least once, your folder holds:
+
+| Where | What is in it |
+|---|---|
+| `business/profile.md` | Who you are, what you sell, who you serve, how you like to work, your spending line and standing rules. Read at the start of every session |
+| `business/brand/` | Your voice, contact details and billing details |
+| `business/canvas.md`, `customer-profile.md`, `positioning.md`, `founder-bio.md` | Your business on one page, your best-fit customer, your one line and its variants, your bio at three lengths |
+| `business/offers/` | What you sell, packaged in levels with prices you set |
+| `business/crm/` | One file per contact and per deal, and a pipeline board with every open deal and its next step |
+| `business/clients/<name>/` | For each client: a status page, meeting notes and actions, the agreement draft, status reports and invoices |
+| `business/content/` | Briefs, drafts and the check file for each piece |
+| `business/projects/<name>/` | For each bigger build: what it is for, the plan and its status |
+| `knowledge/` | Decisions, lessons, handoffs, session summaries, research, and a short memory index |
+| `.claude/skills/` | The kit's skills, the packs you turned on, and skills of your own |
+
+What you can do with it: every draft starts from your canvas, customer, positioning and voice; a lead goes from first message to scored deal to proposal to follow-up in one place; a won client gets an agreement, a status rhythm and an invoice from the same files; decisions and lessons are found again instead of argued again; and the work you repeat is a saved skill.
+
+[`examples/`](../examples/) shows part of a copy in daily use, for a made-up design studio.
+
+## What the kit does not cover yet
+
+The kit runs the business around your service: knowing it, selling it, delivering it, billing it and learning from it. It does not do the service itself, and it has no skill for these: building or editing a website, scheduling and posting to social media, sending email or booking meetings from a calendar, bookkeeping and taxes for your own business, or hiring. For any of these, connect a tool you already use ([`integrations/`](integrations/README.md)) or make a skill of your own (module 7).
+
+## Habits that keep it growing
+
+- **Let work land in `business/`.** Each time the assistant makes something for you, it saves it and tells you where. Client work goes in that client's folder under `business/clients/`.
+- **Say "remember" when something should stick.** The `remember` skill writes it in one place: a rule about the business goes in your profile under Standing instructions, and a rule about how you work goes in `knowledge/MEMORY.md` as one dated line.
+- **Notice the work you do the same way each time,** and make it a skill (see below).
+- **When a problem takes several tries to solve,** say "capture this as a lesson". The `capture-lesson` skill writes it to `knowledge/lessons/`, and the `learnings-researcher` skill finds it the next time the problem comes up.
+- **When you make a real decision,** ask for it to be written to `knowledge/decisions/` with the reasoning. Next month, "what did we decide about this?" has an answer.
+- **At the end of a session, ask for a handoff.** The `session-handoff` skill writes where the work stopped to `knowledge/handoffs/`, so the next session picks up there. In Claude Code, a hook saves a short one on its own before the context is compacted. After a `/clear`, another hook points the new conversation at the handoff the old one saved.
 
 ## Turn on a pack when the work calls for it
 
@@ -64,7 +100,7 @@ This backs up every file it will touch, then makes the changes. If anything look
 
 ## What comes later
 
-Later releases are planned to add more packs, each one taken from the working system after it has held up in real use.
+Later releases are planned to add more packs, each one taken from the working system after it has held up in real use. Some of them will fill the gaps listed above.
 
 ## Ask or report
 

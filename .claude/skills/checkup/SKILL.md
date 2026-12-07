@@ -32,9 +32,10 @@ Check each and note whether it is done, partial, or not started. This step only 
 1. **Setup:** is the first line of `business/profile.md` still the comment `kit:not-set-up-yet`? If yes, setup has not run. If the marker is gone, check each section (Who I am, The business, Who we serve, What we sell, How I like to work, Spending line, Standing instructions) for a real answer versus the italic placeholder line it shipped with.
 2. **Voice and contact:** do `business/brand/voice.md` and `business/brand/contact.md` still hold bracketed placeholders that start with the word CUSTOMIZE? Count how many remain in each.
 3. **The business in depth:** which of these exist: `business/canvas.md`, `business/customer-profile.md`, `business/positioning.md`, `business/founder-bio.md` (each made by the builder skill of the same name), and anything in `business/offers/`?
-4. **Work saved:** any real files in `business/content/`, `business/clients/` or `business/projects/` (beyond their README and guidance files)?
-5. **Memory:** any real entries in `knowledge/decisions/`, `knowledge/lessons/` or `knowledge/handoffs/`, and any lines in `knowledge/MEMORY.md` beyond its starter text?
-6. **Packs:** run `python3 scripts/kit.py pack list` (on Windows, `python` or `py` in place of `python3`) to see which are on. If you cannot run commands, read `kit/state.json` if it exists; if it does not, no pack has been turned on.
+4. **Work saved:** any real files in `business/content/`, `business/clients/` or `business/projects/` (beyond their README and guidance files)? Any contact or deal files in `business/crm/contacts/` and `business/crm/deals/`, and any row in `business/crm/pipeline.md`? Any `.qc.md` check file in `business/content/`, or a `PRD.md` in a project folder?
+5. **Their own skills:** any folder under `.claude/skills/` that the kit did not ship (not listed in `kit/owned.json` and not a pack's skill)?
+6. **Memory:** any real entries in `knowledge/decisions/`, `knowledge/lessons/` or `knowledge/handoffs/`, and any lines in `knowledge/MEMORY.md` beyond its starter text?
+7. **Packs:** run `python3 scripts/kit.py pack list` (on Windows, `python` or `py` in place of `python3`) to see which are on. If you cannot run commands, read `kit/state.json` if it exists; if it does not, no pack has been turned on.
 
 ### Step 2: Place them on the four levels
 
@@ -56,10 +57,9 @@ Say it in one line, with what would move them up.
 
 Pick the single most useful next action and offer to start it:
 
-- Profile marker still there: "Run the setup skill first. It takes about an hour and ends with a real piece of your work done."
-- Set up, but no business files beyond the profile: "Run the personalize skill to build your canvas, customer profile and positioning."
-- Set up, but nothing saved under `business/` and an empty `knowledge/`: "Run the first-three-wins skill, so the system starts holding your real work."
-- Well along: name the thinnest area and the skill that fills it, or a pack that fits what they do and is still off.
+- Profile marker still there: "Run the setup skill first. It takes about fifteen minutes and ends with a real piece of your work done."
+- Otherwise, follow the module order in `docs/going-further.md` (0 Setup, 1 Know your business, 2 Package what you sell, 3 Find and win clients, 4 Deliver and bill, 5 Write for your market, 6 Keep what you learn, 7 Make it yours). Say which modules are done, which are partly done and which have not started, and recommend the first one not done, with the words to start it and its rough time from that page. Modules 3 and 4 fill in as leads and clients arrive: when the person has a lead or a client in hand now, that comes first. When they have none yet, say so and recommend the next module that does not wait on one.
+- When the person asks whether their system is built out, answer from the modules: name the ones not yet used, not only the facts they still have to supply. "Built out" means every module has run at least once, not that every file is perfect.
 
 ## Examples
 

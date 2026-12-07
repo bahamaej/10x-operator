@@ -1,6 +1,10 @@
 {
   "outputStyle": "Plain",
   "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch"
+    ],
     "ask": [
       "Bash(git push*--force*)",
       "Bash(git push* -f*)",

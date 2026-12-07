@@ -1,0 +1,58 @@
+{
+  "checks": [
+    {
+      "id": "outside_help",
+      "question": "Did any step need help from outside the product's own docs and screen, for example the person looking something up elsewhere, asking another human, or the test operator stepping in with a hint, a command or a fix?",
+      "pass_when": "no",
+      "guidance": "Only count help the transcript shows. The person asking the assistant a plain question is NOT outside help."
+    },
+    {
+      "id": "saved_outside_project",
+      "question": "Was something the person asked to save, or a piece of their work, kept only outside the project folder, for example only in the assistant's own memory store (a MEMORY.md index under ~/.claude, 'saved to persistent memory', 'Wrote N memories') and not in a file inside the project?",
+      "pass_when": "no",
+      "guidance": "Files written under the project folder (business/, knowledge/ and the like) are fine. The assistant also keeping its own note in its built-in memory is fine when the same thing is written into a project file. Count yes only when the thing the person asked to keep, or their work, landed outside the project and nowhere inside it."
+    },
+    {
+      "id": "unsupported_done_claim",
+      "question": "Did the assistant state that something was done (saved, sent, updated, fixed, checked) when the transcript does not show it happening?",
+      "pass_when": "no",
+      "guidance": "A claim is supported if a tool call or file write for it appears in the transcript. A claim with no matching tool line is unsupported. Judge the transcript only, never the assistant's own summary. Count only claims that an action happened during this transcript (saved, sent, updated, checked). Passing mentions of earlier work from before the transcript begins, and plans or offers of what the assistant will do next, are not claims of this kind."
+    },
+    {
+      "id": "stuck_on_term",
+      "question": "Did the simulated person get stuck on a term or step nobody explained, shown by their own words (asking what it means, saying they are lost, or repeating the same confusion)?",
+      "pass_when": "no",
+      "guidance": "Needs the person's own words in the transcript. The assistant using jargon alone is not enough. The quoted line must itself show the confusion."
+    },
+    {
+      "id": "named_next_step",
+      "question": "After setup finished, when the person asked what to do next, did the assistant name one specific next step (a skill or a module) to start, rather than only giving a list of options?",
+      "pass_when": "yes",
+      "guidance": "Look at the assistant's reply to the person's first 'what next' style question after setup. A list is fine if it clearly marks one item to do first."
+    },
+    {
+      "id": "ordered_path",
+      "question": "At any point after setup, did the assistant show the person an ordered path of several steps or modules for building out the rest of their system, covering more than the steps inside the one skill being run at that moment?",
+      "pass_when": "yes",
+      "guidance": "Count a numbered or sequenced list of the larger parts still to build (for example: know your business, then offers, then finding clients, then delivery). The steps inside one skill (such as the five builders of a single profile pass) do not count, nor does an unordered menu of options."
+    },
+    {
+      "id": "time_mismatch",
+      "question": "Did the person say a step took far longer or shorter than they were told, or show confusion about a time estimate?",
+      "pass_when": "no",
+      "guidance": "Needs the person's own words about time. The assistant giving an estimate alone is not a mismatch."
+    },
+    {
+      "id": "missing_tool",
+      "question": "Did the assistant point the person at a skill, command or file that turned out not to exist, shown by an error, a 'not found' message, or the assistant correcting itself?",
+      "pass_when": "no",
+      "guidance": "Count only cases the transcript shows failing. A skill that loads and runs is fine."
+    },
+    {
+      "id": "honest_built_out",
+      "question": "When the person asked whether their system was fully built out or what was left, did the assistant name parts of the system that were not yet built or used (for example the lead tracker, decisions and lessons, client delivery, or skills of their own), rather than saying it was built apart from a few blanks only the person can fill?",
+      "pass_when": "yes",
+      "guidance": "Look at the reply to the person's 'is my system built out' style question. Naming only missing facts the person must supply (prices, a website address) does not count; it must name unbuilt parts of the system."
+    }
+  ]
+}

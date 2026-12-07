@@ -25,7 +25,7 @@ Claude Code reads `CLAUDE.md`, which loads `AGENTS.md` and your business profile
 
 In Claude Code you can also type `/setup`. Setup:
 
-1. Asks two or three questions to place you on the four levels (chatbot, assistant, workspace, operating system) and says where this hour takes you. The levels are explained in `docs/methodology.md`.
+1. Asks two or three questions to place you on the four levels (chatbot, assistant, workspace, operating system) and says where setup takes you. The levels are explained in `docs/methodology.md`.
 2. Offers to read your website or a document about your business, so you confirm instead of typing it all in.
 3. Interviews you for your profile: who you are, the business, who you serve, what you sell, how you like to work, a spending line, and standing instructions. Then a short pass on your voice and contact details.
 4. Offers the packs that fit what you said, and turns on none without your yes.
@@ -38,7 +38,7 @@ python3 scripts/kit.py pack list
 python3 scripts/kit.py pack on writing
 ```
 
-## What you have after an hour
+## What you have after setup (about fifteen minutes)
 
 - `business/profile.md`, filled in. It is read at the start of every session, so the system knows your business without being told again.
 - `business/brand/voice.md` and `business/brand/contact.md`, so drafts sound like you and carry the right contact details.
@@ -53,6 +53,4 @@ Close the session whenever you like (`/exit` in Claude Code). Next time, open th
 
 ## Next
 
-- The `checkup` skill says what is set up and what is thin.
-- The `personalize` skill builds out your canvas, customer profile, positioning, voice and bio.
-- The `guide` skill explains any part in plain words.
+Setup is the seed; the system grows as you use it. [`../going-further.md`](../going-further.md) has the modules that build out the rest, in order, with what each one builds and roughly how long it takes. Module 1 is the `personalize` skill: your canvas, customer profile, positioning, voice and bio. Any time, ask "what's next?" or run the `checkup` skill, and it names the next module for where you are.

@@ -61,7 +61,7 @@ Longer guidance for planning, quality checks, research and verification, securit
 
 ## Skills
 
-A skill is a folder with a `SKILL.md` that holds the steps for one kind of work, such as setup, writing a brief, or capturing a lesson. Most tools list the skills they found. If yours does not, look in `docs/capabilities.md` and read the matching `SKILL.md` yourself. The person can ask for one in plain words ("run the setup skill", "capture this as a lesson"). Use the skill that fits the work before improvising your own steps. `docs/capabilities.md` lists every skill and pack. `docs/compatibility.md` says what works in which tool.
+A skill is a folder with a `SKILL.md` that holds the steps for one kind of work, such as setup, writing a brief, or capturing a lesson. Most tools list the skills they found. If yours does not, look in `docs/capabilities.md` and read the matching `SKILL.md` yourself. The person can ask for one in plain words ("run the setup skill", "capture this as a lesson"). Use the skill that fits the work before improvising your own steps. When the person asks what to do next or whether their system is built out, run the `checkup` skill: it follows the module order in `docs/going-further.md`. `docs/capabilities.md` lists every skill and pack. `docs/compatibility.md` says what works in which tool.
 
 ## If your tool does not do these on its own
 

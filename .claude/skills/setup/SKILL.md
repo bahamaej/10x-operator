@@ -1,12 +1,12 @@
 ---
 name: setup
-description: The first hour on a fresh copy. Places the person on the four levels of AI use, interviews them for their business profile, voice and contact details, offers the packs that fit what they said, then does one real piece of their own work and saves it. Use when the profile still carries its not-set-up marker, or when the person says "run the setup skill", "set this up for me" or wants to redo part of their profile.
+description: The first run on a fresh copy, about fifteen minutes. Places the person on the four levels of AI use, interviews them for their business profile, voice and contact details, offers the packs that fit what they said, then does one real piece of their own work and saves it. Use when the profile still carries its not-set-up marker, or when the person says "run the setup skill", "set this up for me" or wants to redo part of their profile.
 argument-hint: "[optional part to redo: levels | profile | voice | contact | packs | work]"
 ---
 
 # Setup
 
-The one thing to run first on a fresh copy. It takes about an hour and ends with two things: a business profile the system reads at the start of every session, and one real piece of the person's own work, finished and saved.
+The one thing to run first on a fresh copy. It takes about fifteen minutes and ends with two things: a business profile the system reads at the start of every session, and one real piece of the person's own work, finished and saved.
 
 You (the assistant) run the interview, write the answers into the person's own files, and do the piece of work with them. Any tool that reads this file can run it: the person may have typed `/setup`, or said "run the setup skill" in plain words. Treat both the same.
 
@@ -29,13 +29,13 @@ Setup never writes `AGENTS.md`, `CLAUDE.md` or `.claude/settings.json`, and neve
 2. If the request named a part (levels, profile, voice, contact, packs, work), go straight to it. If no text came with the request, do not ask about parts on a first run; start at Part 1.
 3. Read `business/brand/voice.md` and `business/brand/contact.md` so you know which spots are still placeholders.
 
-**Tone for the whole hour:** warm, plain, unhurried. Ask a few questions at a time, never a wall of them. After each answer, say back what you heard in one sentence so they can correct you before anything is written. Ask open questions that do not hint at an answer: "How would a regular customer describe what you do?" gets a real answer; "You help busy professionals save time, right?" puts your words in their mouth, and those words end up in their files.
+**Tone for the whole of setup:** warm, plain, unhurried. Ask a few questions at a time, never a wall of them. After each answer, say back what you heard in one sentence so they can correct you before anything is written. Ask open questions that do not hint at an answer: "How would a regular customer describe what you do?" gets a real answer; "You help busy professionals save time, right?" puts your words in their mouth, and those words end up in their files.
 
 ---
 
 ## Part 1 / Where you are on the four levels
 
-People use AI at one of four levels. Place the person in two or three questions, then tell them in one line where they are and what this hour moves them to.
+People use AI at one of four levels. Place the person in two or three questions, then tell them in one line where they are and what setup moves them to.
 
 The levels (the full page is `docs/methodology.md`):
 
@@ -52,7 +52,7 @@ Ask, in one batch:
 2. "Have you saved anything in them: custom instructions, a project with your files in it, or memory it keeps about you?"
 3. Only if the first two leave it unclear: "Has an AI tool ever worked directly in a folder of your files, or run the same set of steps for you each time?"
 
-Place them by the highest level they use regularly. Then say it in one line, for example: "You are at level 2: your assistant knows you, but your business lives in your head and in chats. This hour moves you to level 3, your business in files this system reads and writes, with the level 4 parts (skills and checks) ready to use on it."
+Place them by the highest level they use regularly. Then say it in one line, for example: "You are at level 2: your assistant knows you, but your business lives in your head and in chats. Setup moves you to level 3, your business in files this system reads and writes, with the level 4 parts (skills and checks) ready to use on it."
 
 Keep this short. It is orientation, not a lesson.
 
@@ -90,7 +90,7 @@ Ask in small batches.
 **Batch B, how you work:**
 
 5. "How do you like to be spoken to, and what do you want asked before it is done?"
-6. "Is there a dollar amount a single paid run (an outside service billed per use) can cost before I ask you first? If you would rather approve every paid call, say so."
+6. "Nothing you have set up so far costs extra. Later you may connect a service that charges each time it is used, such as a tool that looks up business listings. Is there a dollar amount one such use can cost before I check with you first? Most people say 'ask me every time', and that is a fine answer."
 7. "Anything that is always or never true for this business? For example, a client you never name in public, or a claim you never make. Give me the reason too, if there is one."
 
 **Batch C, contact and this week:**
@@ -174,7 +174,7 @@ Run it yourself if your tool can run commands; otherwise ask the person to paste
 
 ## Part 5 / One real piece of their work
 
-The hour ends with something they needed anyway, not a demo. Use their answer to question 9.
+Setup ends with something they needed anyway, not a demo. Use their answer to question 9.
 
 1. **Pick one piece** that can be finished in about fifteen minutes: an email, a proposal outline, a post, a note to a client. If they named several, ask which matters most this week. If they named nothing, suggest two that fit their business and let them pick.
 2. **Gather what it needs.** Ask the two or three facts the piece depends on (who it is for, what it must say, any deadline or number). Read `business/profile.md`, `business/brand/voice.md` and `business/brand/contact.md`.
@@ -200,13 +200,15 @@ Write `knowledge/setup-summary.md` from this session only; invent nothing:
 - **Packs turned on:** names, or "none yet" and how to turn one on.
 - **What you need this week:** their answer to question 9, in their words.
 - **Your first piece of work:** its file path and one line on what it is.
-- **Next:** two or three steps that fit them, for example the `personalize` skill to build out the business in more depth, the `checkup` skill to see what is still thin, or the `guide` skill to learn what each part does.
+- **Your system from here:** one line that setup is the seed and the system grows as they use it, then the module list from `docs/going-further.md` (module name and one line each), with module 0 marked done.
+- **Next:** module 1, Know your business: the `personalize` skill, 30 to 45 minutes, in one sitting or in short ones. If something in their week is more urgent (a lead to answer, a proposal due), name that first and module 1 after it.
 
 Then tell them, in a short message:
 
 - where they are now on the four levels, in one line
 - the files that now hold their business, and the path of the piece of work
 - that the summary is at `knowledge/setup-summary.md`, theirs to keep or edit
+- that setup is the seed and the system grows as they use it: the summary lists the modules that build out the rest, and module 1 (the `personalize` skill) is next. Any time, "what's next?" or the `checkup` skill names the next module
 - how to stop and come back: they can close the session any time; next time they open the tool in this folder, the system reads their profile and picks up from there. If their tool does not do that on its own, they can say "read my profile and the newest handoff" at the start.
 
 ## Notes
