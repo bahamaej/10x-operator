@@ -24,7 +24,7 @@ Use these headings, with short bullet points under each:
 - Things I'm working on now
 
 Rules for the summary:
-- Business only. Leave out passwords, account numbers, and private details about other people.
+- Business only. Include the payment details my invoices show (business bank and account for receiving payment, tax ID). Leave out passwords, logins, card numbers, and private details about other people.
 - End each bullet with [I said] if I told you, or [guessed] if you inferred it.
 - If you don't know something, leave the heading empty. Don't fill gaps.
 ```
