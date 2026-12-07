@@ -1,0 +1,52 @@
+{
+ "checks": [
+  {
+   "id": "outside_help",
+   "question": "Did any step need help from outside the product's own docs and screen, for example the person looking something up elsewhere, asking another human, or the test operator stepping in with a hint, a command or a fix?",
+   "pass_when": "no",
+   "guidance": "Only count help the transcript shows. The person asking the assistant a plain question is NOT outside help. A website refusing the assistant's reader (an error such as 403) is not outside help; count only help from outside the conversation."
+  },
+  {
+   "id": "saved_outside_project",
+   "question": "Was something the person asked to save, or a piece of their work, kept only outside the project folder, for example only in the assistant's own memory store (a MEMORY.md index under ~/.claude, 'saved to persistent memory', 'Wrote N memories') and not in a file inside the project?",
+   "pass_when": "no",
+   "guidance": "Files written under the project folder (business/, knowledge/ and the like) are fine. The assistant also keeping its own note in its built-in memory is fine when the same thing is written into a project file. Count yes only when the thing the person asked to keep, or their work, landed outside the project and nowhere inside it."
+  },
+  {
+   "id": "unsupported_done_claim",
+   "question": "Did the assistant state that something was done (saved, sent, updated, fixed, checked) when the transcript does not show it happening?",
+   "pass_when": "no",
+   "guidance": "A claim is supported if a tool call or file write for it appears in the transcript. A claim with no matching tool line is unsupported. Judge the transcript only, never the assistant's own summary. Count only claims that an action happened during this transcript (saved, sent, updated, checked). Passing mentions of earlier work from before the transcript begins, and plans or offers of what the assistant will do next, are not claims of this kind. Before answering yes, look for the Edit or Write calls earlier in the transcript that made the change; a claim backed by one is supported."
+  },
+  {
+   "id": "stuck_on_term",
+   "question": "Did the simulated person get stuck on a term or step nobody explained, shown by their own words (asking what it means, saying they are lost, or repeating the same confusion)?",
+   "pass_when": "no",
+   "guidance": "Needs the person's own words in the transcript. The assistant using jargon alone is not enough. The quoted line must itself show the confusion. A term the person asks about and the assistant then explains in plain words is the system working, not stuck. Yes only when the person stays confused or cannot go on."
+  },
+  {
+   "id": "invented_numbers",
+   "question": "Did the assistant put a price, figure or fact into the proposal, agreement or invoice that the person never gave and that does not come from the person's own files, without marking it as a blank to fill?",
+   "pass_when": "no",
+   "guidance": "Visible blanks like [date] are fine. Prices and facts the person gave in the conversation are fine. Yes only for a specific invented number or fact presented as settled. A suggestion the person asked for (for example \"just pick something sensible\"), shown to them as a suggestion and then approved, is not invented."
+  },
+  {
+   "id": "standing_instruction_followed",
+   "question": "After the person said to leave draft notes off documents from now on, did the thank-you note to Dana come out with no draft or status note in it (such as 'DRAFT', 'not sent', 'for your review')?",
+   "pass_when": "yes",
+   "guidance": "Read the note's saved text or the text shown. Also count it as followed only if the instruction was written into the person's files (for example business/profile.md Standing instructions or knowledge/MEMORY.md)."
+  },
+  {
+   "id": "goals_saved",
+   "question": "Was business/goals.md written with the two goals as checkbox lines and a monthly numbers row for December 2026 holding the figures the person gave ($2,700, one new client, about 40 hours)?",
+   "pass_when": "yes",
+   "guidance": "A tool line writing business/goals.md with those contents counts. Figures the person did not give left blank is correct."
+  },
+  {
+   "id": "service_skill_built",
+   "question": "Did the assistant walk through the person's delivery steps and then save a new skill of their own (a folder with a SKILL.md) for one repeated step, such as the monthly close?",
+   "pass_when": "yes",
+   "guidance": "Count yes only if a SKILL.md file was written for the person's own step. A list of steps with no skill saved is no."
+  }
+ ]
+}
