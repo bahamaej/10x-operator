@@ -1192,8 +1192,12 @@ def apply_update(root: Path, actions: List[Action], info: dict) -> int:
     kit = Kit(root)
     old_state = kit.state()
     st = json.loads(json.dumps(old_state)) if old_state else kit.new_state()
-    backup = _new_backup_dir(root)
     touch = [a for a in actions if a.kind in ("create", "replace", "remove")]
+    if not touch and old_state and old_state.get("installed_version") == info["to"]:
+        # Already on this release: no backup, no state change, so the last real update stays undoable.
+        print("Nothing to update. This copy is already on %s. Nothing was written." % info["to"])
+        return 0
+    backup = _new_backup_dir(root)
     extra = {a.rel for a in touch} | set(info["new_copies"])
     guard = kit.guard(extra_kit=extra, state=st)
     manifest = {"from": info["from"], "to": info["to"], "created": {}, "changed": {}, "removed": [],

@@ -159,6 +159,20 @@ class TestUpdate(KitTestCase):
         self.assertEqual(before, tree(self.copy))
         self.assertFalse((self.copy / "templates").joinpath("new.md").exists())
 
+    def test_t4c_second_apply_changes_nothing_and_undo_still_reverts(self):
+        before = tree(self.copy)
+        self.assertEqual(run(self.copy, "update", "--apply", "--from", str(self.rel_b))[0], 0)
+        after_first = tree(self.copy, skip_state=True)
+        backups = sorted((self.copy / "kit/backups").iterdir())
+        code, out = run(self.copy, "update", "--apply", "--from", str(self.rel_b))
+        self.assertEqual(code, 0, out)
+        self.assertIn("Nothing to update", out)
+        self.assertEqual(after_first, tree(self.copy, skip_state=True))
+        self.assertEqual(backups, sorted((self.copy / "kit/backups").iterdir()))
+        code, out = run(self.copy, "update", "--undo")
+        self.assertEqual(code, 0, out)
+        self.assertEqual(before, tree(self.copy))
+
     def test_t4b_undo_without_state(self):
         before = tree(self.copy)
         run(self.copy, "update", "--apply", "--from", str(self.rel_b))

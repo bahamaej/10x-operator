@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0-dev",
+  "version": "1.0.0",
   "files": {
     ".claude/agents/web-researcher.md": {
       "class": "kit",
@@ -519,7 +519,7 @@
     },
     "kit/VERSION": {
       "class": "kit",
-      "sha256": "9e3b8d80f5ddda660212f445712dd3f71f5b449004f53a269d987da26ae8d7db"
+      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
     },
     "kit/packs.json": {
       "class": "kit",
@@ -962,7 +962,7 @@
     },
     "scripts/kit.py": {
       "class": "kit",
-      "sha256": "3c3ab4efb5af3b1a3cc01874b67955daba3468cbf10429ccaf156b9c6de9dd07"
+      "sha256": "78a8651e55e343f4b65a08c1ff5de6fab244acce572f6ad80a3973fb8a6bfa14"
     },
     "templates/agreement-draft.md": {
       "class": "kit",
@@ -1046,7 +1046,7 @@
     },
     "tests/kit/test_kit.py": {
       "class": "kit",
-      "sha256": "edae45d1077c6617df02c909f81f0d9ca88fab6ccea1e56920c554704b18e9ed"
+      "sha256": "d78851dedfa9e66ed63b6eb4ff82bb8b76eec7f6fcf67103a1c59fcc06264ef9"
     }
   }
 }
