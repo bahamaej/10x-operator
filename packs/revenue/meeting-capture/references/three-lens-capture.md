@@ -144,23 +144,3 @@ The cost of inaction (hours, dollars, risk).
 
 **Important:** The Quantified Impact is the foundation of the ROI calculation that anchors a proposal. It is the core justification for the investment in the proposed solution.
 
----
-
-## Best Practices
-
-### During Capture
-- Use shorthand; full sentences not needed
-- Capture exact words in quotes for pain points
-- Note non-verbal cues (hesitation, enthusiasm)
-- Mark items to clarify with `[?]`
-
-### After Capture
-- Complete synthesis within 24 hours
-- Update the project record immediately
-- Use Quantified Impact for proposal ROI
-
-### Common Mistakes
-- Focusing only on the Technical lens
-- Missing the "why now" / compelling event
-- Not quantifying the impact
-- Forgetting stakeholder dynamics

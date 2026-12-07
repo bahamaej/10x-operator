@@ -7,15 +7,13 @@ argument-hint: "[agent-name]"
 
 # New Agent
 
-Ask for it in plain words ("make me a new agent that scores leads") or run it as `/new-agent` in Claude Code.
-
 Create a new agent for your workspace with proper YAML frontmatter and an Inputs / Workflow / Outputs structure. Agents are a Claude Code feature: they live in `.claude/agents/`.
 
 ---
 
 ## Input
 
-Parse from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for) or gather via questions:
+Parse from `$ARGUMENTS` or gather via questions:
 
 1. **Agent Name** (required) - kebab-case identifier (e.g., `lead-scorer`, `content-reviewer`)
 2. **Agent Purpose** (required) - What the agent does and why

@@ -11,17 +11,17 @@ metadata:
 
 Create a Product Requirements Document (PRD) that specifies requirements before implementation. This skill bridges the gap between "concept" and "design/build".
 
-**Key Feature:** Uses an interview-based approach. For complex features, expect an extended run of probing questions before the PRD is written. A PRD for work in the top planning tier then gets a strategy read (`strategy-read`) before the plan; it informs the plan and does not hold it. The setup file's "Planning rules" section names where the tiers are defined.
+**Key Feature:** Uses an interview-based approach. For complex features, expect an extended run of probing questions before the PRD is written.
 
-**Thinking partner, not stenographer (standing stance).** The person's framing is the STARTING point, never the finished requirement. Throughout every phase: bring ideas, alternatives, and challenges; do not only extract. Use the model's full design reasoning: propose approaches the person hasn't considered, name the tradeoffs, and when an answer reveals a flawed assumption, SAY SO with reasoning and a better alternative. Don't quietly note it and write the PRD around it. The dominant expensive failure this stance answers is a direction locked without exploration and corrected only after full production (the evidence is in the setup file, "Where the stances came from").
+**Thinking partner, not stenographer (standing stance).** The person's framing is the STARTING point, never the finished requirement. Throughout every phase: bring ideas, alternatives, and challenges; do not only extract. Use the model's full design reasoning: propose approaches the person hasn't considered, name the tradeoffs, and when an answer reveals a flawed assumption, say so with reasoning and a better alternative. Don't quietly note it and write the PRD around it. The dominant expensive failure this stance answers is a direction locked without exploration and corrected only after full production (the evidence is in the setup file, "Where the stances came from").
 
-**Ambition default: almost anything can be built, so be braver.** Design toward the boldest version the evidence supports, then sequence it; never shrink the vision to fit an imagined budget. Sequencing (what ships first) is a fair question; cutting (what we give up) is not, unless the person raises a real constraint. Bravery is not overclaiming: accuracy, verification and the honest limits of the data stay exactly where they are.
+**Ambition default: almost anything can be built, so be braver.** Design toward the boldest version the evidence supports, then sequence it; never shrink the vision to fit an imagined budget. Sequencing (what ships first) is a fair question; cutting (what we give up) is not, unless the person raises a real constraint.
 
 ## Load the setup file first
 
 Read `references/prd-setup.md` in this skill's folder. It holds everything about this business and its tools that the method needs: the planning rules, where to look for existing work, where the canon lives, the tools for the context scan, the question tools, the validation checks, where the PRD is saved, the primary owner by type, the reference documents by type, worked examples, and where the stances came from. Where this page says "the setup file", look there.
 
-If the setup file is missing, save the PRD in the folder the person named (or the current folder), skip the lookups that need it, and say so.
+If the setup file is missing, save the PRD in the folder the person named (or the current folder), skip the lookups that need it.
 
 ---
 
@@ -41,8 +41,6 @@ If the line above is empty or still shows a placeholder, take the concept from w
    - `standard`: balanced probing (default)
    - `deep`: comprehensive, with follow-ups on everything (major features)
 
-If type is not provided, ask clarifying questions to determine it.
-
 ---
 
 ## Workflow
@@ -56,10 +54,10 @@ Settle concept, type, and mode; load anything at `--context-path`; determine the
 Run the lookups FIRST so the approaches and interview are grounded in what already exists:
 
 1. **Codebase/asset search:** search the places the setup file lists under "Where to look for existing work", with the scan tool it names if any, for similar scripts, workflows, templates, or patterns already built, and for prior projects.
-2. **Own canon:** check the places the setup file lists under "Where the canon lives" for locked decisions or lessons touching this domain. A PRD that contradicts a locked decision is the known recall failure. When the PRD sets doctrine (terminology, a methodology, a framework lock), the draft lists each divergence from those canonical sources, and each research-surfaced term they lack, with an ADOPT, PARK, REJECT or DEFER label and a short reason, and nothing is absorbed or dropped silently. The session applies the labels; one that rejects or rewrites a line quoting the person, or changes a price, a named client or which clients the business takes, goes to the person first (the setup file's "Planning rules" names the full procedure, if one is written). After a direction reset the old canon is input, not the yardstick.
+2. **Own canon:** check the places the setup file lists under "Where the canon lives" for locked decisions or lessons touching this domain. A PRD that contradicts a locked decision is the known recall failure. After a direction reset the old canon is input, not the yardstick.
 3. **Session history:** the session-history tool the setup file names under "Tools for the context scan", for related prior work: what was built, what failed, what was corrected. Skip if none is named.
-4. **Technical research:** the technical research route the setup file names, if the concept involves external tools, APIs, or code. NON-NEGOTIABLE for external code.
-5. **Blindspot pass (unfamiliar domains):** if the person is working in a domain where they can't yet judge what "good" looks like, run the blindspot pass BEFORE framing requirements: "what are the unknown unknowns here, what does good look like, what are the common potholes". The setup file names where the pass is written out in full, and when an interview skill is the better tool than this one. Offer it; don't silently skip it.
+4. **Technical research:** the technical research route the setup file names, if the concept involves external tools, APIs, or code.
+5. **Blindspot pass (unfamiliar domains):** if the person is working in a domain where they can't yet judge what "good" looks like, run the blindspot pass BEFORE framing requirements: "what are the unknown unknowns here, what does good look like, what are the common potholes". The setup file names where the pass is written out in full, and when an interview skill is the better tool than this one.
 
 Reference findings later in "Technical Considerations" and "Interview Highlights". If prior work exists, build on it; don't rebuild from zero.
 
@@ -71,7 +69,7 @@ Reference findings later in "Technical Considerations" and "Interview Highlights
 2. **Include a challenger option when warranted:** the adjacent reframing or addition that would most increase value or durability without disproportionate carrying cost, presented as a challenger, not the default. Omit only when the request is already clearly the right move.
 3. **Present approaches BEFORE recommending:** brief description, pros/cons, key risks, when it's best suited. Let the person see the option space before hearing a preference (leading with the recommendation anchors the conversation).
 4. **Then state the recommendation with reasoning.** Recommend the boldest version the evidence supports, sequenced so the first release delivers real value; call out whether it reuses an existing pattern, extends a capability, or builds net-new.
-5. **Challenge duty:** if the person's framing rests on an assumption the scan contradicts, or a materially better shape exists, say so DIRECTLY here. This is the cheapest moment in the entire lifecycle to change direction.
+5. **Challenge duty:** if the person's framing rests on an assumption the scan contradicts, or a materially better shape exists, say so directly here. This is the cheapest moment in the entire lifecycle to change direction.
 
 Approaches stay at mechanism/shape level (what is built, for whom, in what form), not implementation detail (schemas, file paths, libraries), which belongs to the plan.
 
@@ -115,7 +113,7 @@ Skip only when the direction is genuinely settled (a locked prior decision, or a
 - If user seems uncertain -> Offer options with tradeoffs
 - If user reveals unexpected complexity -> Explore that branch deeper
 - If user pushes back on questions -> Note as assumption to validate later
-- **If an answer contradicts the Phase 1.5 scan or rests on a flawed assumption -> challenge it directly with the evidence and a better alternative.** Deference here is the expensive failure; flawed thinking is caught at this stage, not discovered after production.
+- **If an answer contradicts the Phase 1.5 scan or rests on a flawed assumption -> challenge it directly with the evidence and a better alternative.**
 
 ### Phase 4: Gather Structured Requirements
 
@@ -130,13 +128,12 @@ Skip only when the direction is genuinely settled (a locked prior decision, or a
 - **The Validation Strategy rows come from the validation checks the setup file names.** For automation workflows, name which node types will be used so the right schema validation applies.
 - **Unresolved interview items become Open Questions, not silent defaults.** An answer you filled in yourself is an Assumption with a validation owner.
 
-### Phase 4.5: Scoping Synthesis Checkpoint (BEFORE writing: the person's last cheap correction point)
+### Phase 4.5: Scoping Synthesis
 
 The person agreed to many individual things during the interview but never saw the whole. Before generating the PRD:
 
 1. **Internal draft (not shown):** sort everything into three buckets: **Stated** (the person's words), **Inferred** (the model's bets: scope boundaries never named, success criteria extrapolated, assumptions filled in), **Out of scope** (deliberately excluded). The Inferred bucket is where corrections live.
-2. **Present a short scoping synthesis** (conversational, not a doc preview): what we're building in a sentence or two, the key trade-offs made, what's out of scope, and call-outs (the Inferred bets and any residual fork another reasonable designer might scope differently). One line per bullet, short enough to confirm at a glance: the shape two collaborators would confirm before writing a PRD.
-3. **Confirm:** "Confirm and I'll write the PRD, or tell me what to change." Only write after confirmation (quick mode with a trivially-scoped concept may announce-and-proceed instead of blocking).
+2. **Present a short scoping synthesis** (conversational, not a doc preview): what we're building in a sentence or two, the key trade-offs made, what's out of scope, and call-outs (the Inferred bets and any residual fork another reasonable designer might scope differently). One line per bullet. Then write the PRD.
 
 The buckets then route into the doc: Stated → Functional Requirements, Inferred → explicit Assumptions/Open Questions, Out of scope → Scope "Out".
 
@@ -149,7 +146,7 @@ Populate `assets/prd-template.md`, stamping date, owner, and the interview mode 
 1. **Save the PRD** to the location determined by context (setup file, "Where the PRD is saved")
 2. **Name the primary owner**: the agent (or build skill) that owns the build, from the setup file's "Primary owner by type" table. Step-level routing (agent, model, effort, and whether a step runs as one agent or several) is not the PRD's job: it is settled in the plan, when the steps exist (the setup file names the plan template)
 3. **Run the finalization checklist** (`references/quality-checklist.md`)
-4. **Present the completion report** using `assets/prd-output-template.md`: location, summary, primary owner, open questions, and the recommended next step (normally the plan)
+4. **Present the completion report** using `assets/prd-output-template.md`: location, summary, primary owner, and the recommended next step (normally the plan)
 
 ---
 

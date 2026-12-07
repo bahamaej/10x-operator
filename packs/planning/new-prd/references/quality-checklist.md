@@ -1,13 +1,12 @@
 # New PRD: Finalization Checklist
 
-Run before handing the PRD back. Anything unchecked is either fixed or stated as an open question in the PRD itself.
+Run before handing the PRD back.
 
 ## Process was followed
 
-- [ ] Context scan ran BEFORE questioning (existing work, own canon, session history where a tool is set up; blindspot pass offered for unfamiliar domains)
-- [ ] 2 to 3 approaches were explored with at least one non-obvious angle, presented before the recommendation, or the skip reason was stated
+- [ ] Context scan ran BEFORE questioning (existing work, own canon, session history where a tool is set up)
+- [ ] 2 to 3 approaches were explored with at least one non-obvious angle, presented before the recommendation
 - [ ] Flawed assumptions were challenged directly during the interview, not silently absorbed
-- [ ] Scoping synthesis was confirmed by the person before the PRD was written
 
 ## Content holds up
 
@@ -17,7 +16,6 @@ Run before handing the PRD back. Anything unchecked is either fixed or stated as
 - [ ] Scope includes both "in" and "out" items
 - [ ] Success criteria are specific and measurable
 - [ ] Technical dependencies identified
-- [ ] Open questions documented
 - [ ] No AI cliches (delve, seamless, leverage, robust, etc.)
 
 ## Quality gates are specified

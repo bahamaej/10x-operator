@@ -11,7 +11,7 @@ Follow this checklist when loading a handoff document to resume work.
    - FRESH: Proceed directly
    - SLIGHTLY_STALE: Review changes, then proceed
    - STALE: Read changed files carefully before resuming
-   - VERY_STALE: Consider creating a fresh handoff instead
+   - VERY_STALE: Recommend a fresh handoff instead
 
 2. **Verify branch state**
    - Compare the handoff's `branch:` against the current `git branch --show-current`.
@@ -29,7 +29,6 @@ Follow this checklist when loading a handoff document to resume work.
 
 5. **Check blockers status**
    - Review "Blockers & Open Questions" section
-   - Ask whether any blockers have been resolved since the handoff
 
 ## Resume Protocol
 
@@ -49,4 +48,3 @@ Follow this checklist when loading a handoff document to resume work.
 If the handoff has `continues_from`, the chain provides context lineage:
 - Read the most recent handoff first (it has the current state)
 - Reference predecessors only for deep historical context
-- If the chain is 3+ deep, consider: do you still need the oldest handoff?

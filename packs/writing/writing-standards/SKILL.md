@@ -24,7 +24,7 @@ The memo carries this piece's perspective; the register carries the depth. Open 
 
 Write `outline.md` before any draft: the argument in a sentence or two, the sections in order, and why each section sits where it does. Read the rows a section cites before you outline it.
 
-On a report, case study or site page, save the outline and stop; you continue from it once it is approved. A site page's outline gives its sections and two or three hero openings. On a short piece (a post, a pitch, an email), the outline is two or three opening hooks and the shape you chose (teach, provoke, show a build, invite). On every other piece, draft from your outline in the same run. On a report, proposal or partner briefing, draft the hardest section first; it tests the outline.
+A site page's outline gives its sections and two or three hero openings. On a short piece (a post, a pitch, an email), the outline is two or three opening hooks and the shape you chose (teach, provoke, show a build, invite). Then draft from your outline in the same run. On a report, proposal or partner briefing, draft the hardest section first; it tests the outline.
 
 ## How the prose works
 

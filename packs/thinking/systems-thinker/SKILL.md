@@ -26,7 +26,7 @@ The four operations answer four different questions:
 
 This is the partner skill to the `problem-solver` skill. That one chases the root cause of a single broken thing; this one asks why the breakage keeps regenerating and what structure to change so it stops. Reach for `problem-solver` when one thing broke; reach for this when the same thing keeps breaking.
 
-**Customize freely.** Every operation ships with default prompts and lenses. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to how your business actually works. The output is yours to edit.
+The `[CUSTOMIZE]` markers below show where to tune the instrument to how your business actually works.
 
 ---
 
@@ -39,7 +39,7 @@ Parse the operation and topic from `$ARGUMENTS` (if your tool does not fill it i
 - `trace-consequences we are about to cut prices to win the deal`
 - `check-the-metric paying the sales team on calls booked`
 
-If no operation is named, ask which of the four fits, using the question-it-answers column above. If the topic is missing, ask one or two questions to get it, then proceed. Do not over-interview; these are fast instruments, not a full audit.
+If no operation is named, ask which of the four fits, using the question-it-answers column above. If the topic is missing, ask one or two questions to get it, then proceed.
 
 ---
 
@@ -51,7 +51,7 @@ Operationalizes systems-over-goals thinking and the stock-flow-feedback model: a
 
 ### Method
 
-1. **State the recurring result.** Name the thing that keeps happening, in plain terms, with how often. If it has only happened once, this is the wrong instrument; use `problem-solver` instead and say so.
+1. **State the recurring result.** Name the thing that keeps happening, in plain terms, with how often.
 2. **Find the stocks.** Stocks are the things that accumulate or drain: a backlog, a cash balance, a reputation, a list of unhappy customers, team energy. Name the one or two stocks this problem revolves around.
 3. **Find the flows.** What raises each stock and what lowers it? A backlog rises with incoming requests and falls with completed ones. Naming both sides shows whether the problem is too much inflow or too little outflow.
 4. **Find the feedback loops.** Trace at least one loop and label its type:
@@ -87,10 +87,10 @@ Operationalizes systems-over-goals thinking and the stock-flow-feedback model: a
 [This keeps happening because ...]
 
 ## Where to push next
-[the part of the structure to change; mark as a guess if untested]
+[the part of the structure to change]
 ```
 
-Offer to save the map to `knowledge/decisions/YYYY-MM-DD_<slug>.md` so the next recurrence starts from the map, not from scratch.
+Save the map to `knowledge/decisions/YYYY-MM-DD_<slug>.md` so the next recurrence starts from the map, and say where it went.
 
 ---
 
@@ -127,7 +127,7 @@ Operationalizes the idea of leverage points (some places in a system return far 
 | [change] | L/M/H | L/M/H | [depth] |
 
 ## The lever to pull
-**[the change]**, because [high reach for the cost]. Strongest objection: [what could go wrong].
+**[the change]**, because [high reach for the cost].
 
 ## The compounding input to start
 **[the small consistent input]**: pays back slowly, then steeply, because [it accrues / it is reused].
@@ -172,13 +172,13 @@ Operationalizes second-order thinking: the first effect is rarely the whole stor
 - [Customers / competitors / team / future-you]: [their response, and which order it sits at]
 
 ## Reversibility cliff
-[any downstream effect that is hard to undo once it lands, or "none spotted"]
+[any downstream effect that is hard to undo once it lands]
 
 ## Recommendation
 [Proceed / Proceed with a guardrail / Rethink]: driven by [the downstream effect that mattered most].
 ```
 
-Offer to save to `knowledge/decisions/` if the action is a real commitment worth a record.
+If the action is a real commitment, save the trace to `knowledge/decisions/` and say where it went.
 
 ---
 
@@ -231,24 +231,18 @@ Operationalizes the warning that a measure stops being a good measure once it be
 Before showing the output, check:
 
 - [ ] The output ends in an action or a recommendation, not just analysis.
-- [ ] Where a cause, effect, or rating is a guess, it is marked as a guess.
 - [ ] The operation targets the structure that produces the problem, not just the latest instance.
-- [ ] Default prompts, lenses, and depth rankings were treated as editable, not as the right answer.
 - [ ] No AI clichés in the prose (delve, tapestry, realm, unleash, seamless, robust).
 
 ## Notes
 
-- These are fast instruments. If an operation is taking more than a handful of questions to set up, simplify it rather than deepen it.
 - `map-the-system` and `find-leverage` chain naturally: map first, then find the lever on the map. `check-the-metric` is worth running on any metric before it goes into a comp plan, a dashboard, or a team goal.
-- The defaults are deliberately generic. The first time an operation feels slightly wrong for how your business works, that is the signal to edit its prompts or lenses here.
 
 ## Inspired by
-
-These operations operationalize well-established thinking tools into repeatable worksheets. The ideas are not original to this project; the contribution is turning them into instruments you can run in seconds. Credit where it is due:
 
 - **map-the-system** draws on systems thinking and the stocks, flows, and feedback-loop model laid out by Donella Meadows in "Thinking in Systems," with the systems-over-goals framing popularized by Scott Adams.
 - **find-leverage** draws on Donella Meadows' notion of leverage points (places to intervene in a system) and on compounding as a general principle: small consistent inputs that grow on themselves over time.
 - **trace-consequences** draws on second-order thinking, a long-standing idea popularized in investing and decision-making by Howard Marks and Ray Dalio: ask what happens after the first effect.
 - **check-the-metric** draws on Goodhart's Law (Charles Goodhart), sharpened by Marilyn Strathern into the form that a measure stops being a good measure once it becomes a target.
 
-For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.
+For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root.

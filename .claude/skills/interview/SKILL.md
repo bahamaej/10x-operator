@@ -7,8 +7,6 @@ argument-hint: "[target] [--mode quick|standard|deep] [--focus technical|strateg
 
 # Interview
 
-Ask for it in plain words ("interview me about this plan") or run it as `/interview` in Claude Code.
-
 Conduct a deep, Socratic interview to surface hidden requirements, assumptions, risks, and opportunities, then write the result into your owned `knowledge/` layer.
 
 ## Which questioning tool fits
@@ -23,7 +21,7 @@ Conduct a deep, Socratic interview to surface hidden requirements, assumptions, 
 
 ## Input
 
-Parse from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for):
+Parse from `$ARGUMENTS`:
 
 1. **Target** (required): either a path to an existing document (PRD, brief, plan) to enhance, or a concept / decision / topic to explore from scratch.
 2. **Mode** (optional): interview depth.

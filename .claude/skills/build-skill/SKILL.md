@@ -7,8 +7,6 @@ argument-hint: "[skill-name]"
 
 # Build skill
 
-Ask for it in plain words ("build me a skill that...") or run it as `/build-skill` in Claude Code.
-
 Create a new skill for your workspace. A skill is a folder with a `SKILL.md` page of instructions that the assistant loads when the work matches. It is not an agent (though in Claude Code a skill can run as an isolated subagent with `context: fork`). The format is the open Agent Skills format, so the same folder works in any tool that reads it.
 
 ---
@@ -29,7 +27,7 @@ Create a new skill for your workspace. A skill is a folder with a `SKILL.md` pag
 
 ## Input
 
-Parse from the argument (`$ARGUMENTS` in Claude Code; if your tool does not fill it in, use what the person asked for) or gather via questions:
+Parse from the argument (`$ARGUMENTS` in Claude Code) or gather via questions:
 
 1. **Skill Name** (required) - kebab-case identifier (e.g., `lead-scoring`, `pdf-editor`)
 2. **Purpose** (required) - What capability does this skill provide?
@@ -266,7 +264,7 @@ This skill should be used when:
 3. **Instructions are imperative and minimal.** Claude is already smart; tell it WHAT to do, not HOW to think. Omit obvious steps.
 4. **Progressive disclosure.** Core instructions in SKILL.md. Detailed schemas, policies, edge cases in `references/`. If SKILL.md approaches 400 lines, extract.
 5. **Scripts over generation.** If the skill would make Claude write the same code each time, put it in `scripts/` and reference via `${CLAUDE_SKILL_DIR}/scripts/`.
-6. **Use `$ARGUMENTS` for input.** If the skill always takes an argument, reference it: "Analyze the target: $ARGUMENTS", and add a fallback: "If your tool does not fill this in, use what the person asked for."
+6. **Use `$ARGUMENTS` for input.** If the skill always takes an argument, reference it: "Analyze the target: $ARGUMENTS".
 7. **Plain invocation.** Write "run the x skill (`/x` in Claude Code)", never only "run `/x`", and title the page with the skill's plain name. Remove em dashes and spaced double hyphens.
 8. **No AI cliches** in generated content (delve, tapestry, realm, unleash, leverage, harness, robust, seamless).
 9. **Populate `## Gotchas` from the interview.** Use the edge cases surfaced in Phase 2 step 3. If genuinely none exist, omit the section rather than padding it with generic filler.

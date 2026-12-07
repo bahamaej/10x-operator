@@ -23,7 +23,7 @@ The three operations answer three different questions:
 
 This is the ongoing-design counterpart to the `focus-audit` operation in the `decision-toolkit` skill. That operation is a one-shot triage: it tells you, right now, whether your time is going where it should. This skill is for what you build afterward: the standing structures, habits, and guardrails that keep your attention pointed at the right work week after week. Run `focus-audit` to find the gap; run these operations to close it.
 
-**Customize freely.** Every operation ships with defaults: block lengths, interval timings, friction tactics. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to how you actually work. The output is yours to edit.
+The `[CUSTOMIZE]` markers below show where to tune the instrument to how you actually work.
 
 ---
 
@@ -35,7 +35,7 @@ Parse the operation and topic from `$ARGUMENTS` (if your tool does not fill it i
 - `build-a-habit review the pipeline every morning before email`
 - `kill-a-distraction checking social media during work blocks`
 
-If no operation is named, ask which of the three fits, using the question-it-answers column above. If the topic is missing, ask one or two questions to get it, then proceed. Do not over-interview; these are fast instruments, not a planning marathon.
+If no operation is named, ask which of the three fits, using the question-it-answers column above. If the topic is missing, ask one or two questions to get it, then proceed.
 
 ---
 
@@ -47,7 +47,7 @@ This operation operationalizes three ideas: deep work (protecting uninterrupted 
 
 ### Method
 
-1. **Name the work and why it is deep.** What is the task, and what makes it cognitively demanding rather than shallow? If it is shallow work that just feels heavy, say so; it may not need a protected block at all.
+1. **Name the work and why it is deep.** What is the task, and what makes it cognitively demanding rather than shallow?
 2. **Set a tight box, on purpose.** Ask how long it would take if it had all the time in the world, then deliberately set a shorter ceiling. Work stretches to fill the time available, so a tight deadline concentrates the effort. State the box explicitly: "This gets [N] hours, not an open-ended afternoon."
 3. **Choose the rhythm inside the box.** Default is timed intervals: roughly 25 minutes of single-task focus, then a 5-minute break, repeating; a longer break after about four rounds. Adjust the interval length to the work and to how you concentrate. `[CUSTOMIZE]` your own interval (some people run 50/10 for writing).
 4. **Pick the slot and protect it.** When in the day does your focus actually hold? Put the block there, not in the dregs. Name what gets shut off for the duration: notifications, inbox, phone, the door.
@@ -163,24 +163,18 @@ This operation operationalizes two ideas: a pre-commitment device (binding your 
 Before showing the output, check:
 
 - [ ] The output ends in a concrete setup you can act on today, not just analysis.
-- [ ] Where a timing, count, or estimate is a guess, it is marked as a guess.
 - [ ] The most likely failure point is named and pre-handled, not ignored.
-- [ ] Block lengths, intervals, cues, and friction tactics were treated as editable, not as the right answer.
 - [ ] No AI clichés in the prose (delve, tapestry, realm, unleash, seamless, robust).
 
 ## Notes
 
-- These are fast instruments. If an operation is taking more than a handful of questions to set up, simplify it rather than deepen it.
 - These design standing structures; to first find where your attention is actually leaking, run the `focus-audit` operation in the `decision-toolkit` skill, then close the gap here.
-- The defaults are deliberately generic. The first time an interval, cue, or friction tactic feels slightly wrong for how you work, that is the signal to edit it here.
-- Offer to save a finished setup to `knowledge/lessons/` or a project folder if it is something you will want to reuse or revisit.
+- Save a finished setup to `knowledge/lessons/` or the project folder and say where it went.
 
 ## Inspired by
-
-These operations operationalize well-established thinking tools into repeatable worksheets. The ideas are not original to this project; the contribution is turning them into instruments you can run in seconds. Credit where it is due:
 
 - **design-deep-work** draws on the idea of deep work (Cal Newport), the practice of working in fixed timed intervals known as the Pomodoro Technique (Francesco Cirillo), and Parkinson's Law, that work expands to fill the time available (Cyril Northcote Parkinson).
 - **build-a-habit** draws on the habit loop of cue, routine, and reward (Charles Duhigg, "The Power of Habit," with related habit work by James Clear and BJ Fogg), lowering the activation energy needed to start a behavior (popularized by Shawn Achor), and temptation bundling, pairing a want with a should (Katherine Milkman).
 - **kill-a-distraction** draws on the pre-commitment device, also called a Ulysses pact, a long-standing idea named for Ulysses (Odysseus) binding himself to the mast, and on raising the activation energy of an unwanted behavior, the inverse of the habit-formation idea above.
 
-For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.
+For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root.

@@ -1,6 +1,6 @@
 ---
 name: offer-builder
-description: "Turns what you do into an offer people actually want to buy: sharpens who an offer is for, uncovers the real job a customer is hiring you for, translates features into benefits, pressure-tests the value and packaging of an offer, or packages one offer as a three-tier Good / Better / Best ladder. Five operations (define-customer, find-the-job, shape-offer, package-and-position, package-tiers), each producing a structured, editable draft. Focuses on value over features. Use for \"shape my offer\", \"who is this for\", \"package this service\", or \"set up tiers\"."
+description: "Turns what you do into an offer people actually want to buy: sharpens who an offer is for, uncovers the real job a customer is hiring you for, translates features into benefits, pressure-tests the value and packaging of an offer, or packages one offer as a three-tier Good / Better / Best ladder. Five operations (define-customer, find-the-job, shape-offer, package-and-position, package-tiers). Focuses on value over features. Use for \"shape my offer\", \"who is this for\", \"package this service\", or \"set up tiers\"."
 argument-hint: "[define-customer|find-the-job|shape-offer|package-and-position|package-tiers] [topic]"
 license: MIT
 metadata:
@@ -25,11 +25,9 @@ The five operations answer five different questions:
 | **package-and-position** | "Does the whole thing hang together?" | You have an offer and need a fast coherence check before launch. |
 | **package-tiers** | "How do I offer it as a choice of levels?" | You want one offer as a Good / Better / Best ladder the buyer picks from. |
 
-This is the structured, repeatable set of instruments for shaping an offer. For a live back-and-forth on a hard call, use `strategy-read` (planning pack, which must be on); reach for this skill when you want a worksheet. Everything it produces is a draft for you to edit. It helps you set your own prices; it never sets them, and nothing is sent anywhere.
+This is the structured, repeatable set of instruments for shaping an offer. For a live back-and-forth on a hard call, use `strategy-read` (planning pack, which must be on); reach for this skill when you want a worksheet.
 
 **Imported notes.** If `knowledge/imports/` holds a file with a `## For later modules` section (left by `import-from-ai`), read any offers, packages or prices in it and use them as the starting draft to confirm.
-
-**Customize freely.** Every operation ships with default prompts and lenses. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to your market. The output is yours to edit.
 
 ---
 
@@ -43,7 +41,7 @@ Parse the operation and topic from `$ARGUMENTS` (if your tool does not fill it i
 - `package-and-position the paid community before launch`
 - `package-tiers a three-tier ladder for the website offer`
 
-If no operation is named, ask which of the five fits, using the question-it-answers column above. The operations also chain: a sharp `define-customer` feeds `find-the-job`, which feeds `shape-offer`, which `package-and-position` stress-tests. Run them in that order for a cold offer, or jump straight to the one you are stuck on. If the topic is missing, ask one or two questions to get it, then proceed. Do not over-interview; these are fast instruments.
+If no operation is named, ask which of the five fits, using the question-it-answers column above. The operations also chain: a sharp `define-customer` feeds `find-the-job`, which feeds `shape-offer`, which `package-and-position` stress-tests. Run them in that order for a cold offer, or jump straight to the one you are stuck on. If the topic is missing, ask one or two questions to get it, then proceed.
 
 ---
 
@@ -61,8 +59,7 @@ If no operation is named, ask which of the five fits, using the question-it-answ
    - **Think and feel:** what worries them, what they want, what they would not admit publicly.
    - **Hear:** who and what influences them (peers, sources, voices they trust).
 4. **Surface pains and gains.** From the map, pull the two or three sharpest pains (frustrations, risks, things that block them) and the two or three gains they most want (outcomes, wins, things that would make them look good).
-5. **Mark guesses as guesses.** Anything you are inferring rather than know is a hypothesis to test, not a fact. Flag it so you go check it later.
-6. **End with one thing to validate.** Name the single assumption most worth confirming with a real conversation before you build around it.
+5. **End with one thing to validate.** Name the single assumption most worth confirming with a real conversation before you build around it.
 
 ### Structured output
 
@@ -86,10 +83,10 @@ If no operation is named, ask which of the five fits, using the question-it-answ
 | **Hear** | [who and what influences them] |
 
 ## Sharpest pains
-- [pain] [(guess) if inferred]
+- [pain]
 
 ## Most-wanted gains
-- [gain] [(guess) if inferred]
+- [gain]
 
 ## The one thing to validate
 **[The single assumption to confirm with a real conversation before building on it.]**
@@ -197,7 +194,7 @@ If no operation is named, ask which of the five fits, using the question-it-answ
 **Weakest lever still to fix:** [the gap and what would close it].
 ```
 
-Offer to save a strong result to `business/content/YYYY-MM-DD_offer_<slug>.md` (or, if the offer is tied to a specific project, to `business/projects/<project>/offer.md`) so you can build copy from it.
+Save the result to `business/content/YYYY-MM-DD_offer_<slug>.md` (or, if the offer is tied to a specific project, to `business/projects/<project>/offer.md`) so you can build copy from it, and say where it went.
 
 ---
 
@@ -210,7 +207,7 @@ Offer to save a strong result to `business/content/YYYY-MM-DD_offer_<slug>.md` (
 1. **Pull the offer forward.** Bring in the shaped offer and its buyer. This operation tests coherence, so it needs something concrete to test.
 2. **Lay out the four levers.** Walk product, price, place, and promotion. The goal is not depth on each; it is catching a mismatch between them.
    - **Product:** what they actually get, and the promise it makes.
-   - **Price:** the number and the model (one-off, retainer, tiered), and whether it signals what the product claims. Mark any external or competitor price as a guess until verified against a live source.
+   - **Price:** the number and the model (one-off, retainer, tiered), and whether it signals what the product claims.
    - **Place:** where and how they buy it, and whether that channel fits where this buyer already looks (from the empathy map's "see" and "hear").
    - **Promotion:** the core message and where it runs, and whether it speaks the buyer's job back to them.
 3. **Hunt for contradictions.** This is the point of the operation. A premium product at a budget price, sold where the buyer never looks, promoted on features instead of the job: each is a coherence break. Name every one you find.
@@ -229,7 +226,7 @@ Offer to save a strong result to `business/content/YYYY-MM-DD_offer_<slug>.md` (
 | Lever | Current choice | Fits the buyer & the offer? |
 |---|---|---|
 | **Product** | [what they get + the promise] | [yes / mismatch: ...] |
-| **Price** | [number + model] [(guess) if external] | [yes / mismatch: ...] |
+| **Price** | [number + model] | [yes / mismatch: ...] |
 | **Place** | [where they buy] | [yes / mismatch: ...] |
 | **Promotion** | [core message + channel] | [yes / mismatch: ...] |
 
@@ -258,7 +255,7 @@ Offer to save a strong result to `business/content/YYYY-MM-DD_offer_<slug>.md` (
    - **Top:** the full engagement, scoped bespoke (often gated on extra discovery), with full recurring. The "we run and grow this with you" tier.
 3. **Scale flexibility with the tier.** None at entry (simplicity is the product), a few curated dials in the middle, fully bespoke at the top. This gives real choice where it helps without a nine-option menu.
 4. **Decide recurring per tier.** None at entry, some in the middle (maintenance plus a monthly or quarterly analysis-and-recommendations cadence, so it earns its fee), full at the top. Recurring should carry an analysis component, never bare upkeep.
-5. **Hold prices as the operator's to set.** Anchor the entry tier if the operator has a number; leave the middle and top as figures the operator confirms. NEVER invent a price or a band for the operator's real offer. If an example is needed to show the shape, use an invented business (for instance a made-up bakery) and amounts that are plainly made up, never numbers that look like a real firm's price list.
+5. **Use the operator's prices.** A tier price the operator has set goes in; ask for the ones they have not.
 6. **Set the guarantee posture and the anchor.** A "we deliver the work and the clarity; you execute" posture fits a consultative offer. Present to anchor on the middle tier: the entry is the approachable floor, the top is the premium anchor that makes the middle feel right.
 
 ### Structured output
@@ -275,10 +272,10 @@ Offer to save a strong result to `business/content/YYYY-MM-DD_offer_<slug>.md` (
 | **Shape** | one fixed bundle, static | core + 2-3 dials | bespoke (discovery-gated) |
 | **Includes** | [the minimum worth doing] | [entry + core builds + a wow element] | [everything + marquee builds] |
 | **Recurring** | none | some (maintenance + analysis) | full (reporting + optimization) |
-| **Price** | [CUSTOMIZE: anchor, if set] | [CUSTOMIZE: operator confirms] | [CUSTOMIZE: operator confirms] |
+| **Price** | [CUSTOMIZE: operator's price] | [CUSTOMIZE: operator's price] | [CUSTOMIZE: operator's price] |
 ```
 
-Offer to save to `business/offers/tiers.md`, which `proposal-builder` reads to build the proposal's Tier options. Keep one standing ladder per offer line, refined over time.
+Save to `business/offers/tiers.md` and say where it went; it is the file `proposal-builder` reads to build the proposal's Tier options. Keep one standing ladder per offer line, refined over time.
 
 ---
 
@@ -288,25 +285,19 @@ Before showing the output, check:
 
 - [ ] The output ends in an action or a recommendation, not just analysis.
 - [ ] Features were translated into benefits in the buyer's terms, never left as raw features (shape-offer).
-- [ ] Anything inferred about the buyer or an external price is marked as a guess.
 - [ ] The output speaks from the buyer's point of view, not the seller's.
-- [ ] Default lenses and prompts were treated as editable, not as the right answer.
 - [ ] No AI clichés in the prose (delve, tapestry, realm, unleash, seamless, robust).
 
 ## Notes
 
-- These are fast instruments. If an operation is taking more than a handful of questions to set up, simplify it rather than deepen it.
 - The operations chain, but each stands alone. If you only have ten minutes, `define-customer` or `find-the-job` alone will sharpen most offers.
-- The four levers in `shape-offer` are a lens for spotting the weakest part of an offer, not a scoreboard. A "3" you can raise is worth more than a "5" you cannot explain.
-- Any price you quote for a competitor or platform is dynamic data. Verify it against a live source before it reaches a buyer; do not trust a number from memory or an old note.
+- Any price you quote for a competitor or platform is dynamic data. Verify it against a live source before it reaches a buyer.
 
 ## Inspired by
-
-These operations operationalize well-established thinking tools into repeatable worksheets. The ideas are not original to this project; the contribution is turning them into instruments you can run in seconds. Credit where it is due:
 
 - **define-customer** draws on customer personas (a long-standing marketing and UX practice) and the Empathy Map (Dave Gray / XPLANE).
 - **find-the-job** draws on Jobs To Be Done, the theory that people hire products to make progress, associated with Clayton Christensen and with Tony Ulwick's outcome-driven work.
 - **shape-offer** draws on the Value Proposition Canvas (Alexander Osterwalder / Strategyzer) for the pains-and-gains mapping (the canvas calls the offer's side "pain relievers" and "gain creators"), the long-standing features-versus-benefits distinction in selling, and Alex Hormozi's "$100M Offers," whose value equation names the four levers (the dream outcome, perceived likelihood of success, time delay, and effort and sacrifice). This skill describes those levers in its own words in the steps and tables.
 - **package-and-position** draws on the 4Ps of the marketing mix (E. Jerome McCarthy).
 
-For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.
+For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root.

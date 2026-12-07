@@ -24,7 +24,7 @@ The four operations answer four different questions:
 
 This is the learning partner to the skills that do the work. Reach for it the moment you adopt a new tool, language, or AI workflow and want to compress the ramp from months to weeks.
 
-**Customize freely.** Every operation ships with default counts, intervals, and prompts. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to how you actually learn. The output is yours to edit.
+The `[CUSTOMIZE]` markers below show where to tune the instrument to how you actually learn.
 
 ---
 
@@ -37,7 +37,7 @@ Parse the operation and subject from `$ARGUMENTS` (if your tool does not fill it
 - `retain the keyboard shortcuts for my new IDE`
 - `test-understanding how database indexes work`
 
-If no operation is named, ask which of the four fits, using the question-it-answers column above. If the subject is missing, ask one question to get it, then proceed. Do not over-interview; these are fast instruments, not a course syllabus.
+If no operation is named, ask which of the four fits, using the question-it-answers column above. If the subject is missing, ask one question to get it, then proceed.
 
 ---
 
@@ -80,7 +80,7 @@ This follows a four-part route to fast skill acquisition credited to Tim Ferriss
 **[The single first thing to do]** for [time box]. Done looks like: [concrete result].
 ```
 
-Offer to save the plan to `knowledge/` so you can check progress against it later.
+Save the plan to `knowledge/` and say where it went.
 
 ---
 
@@ -171,7 +171,7 @@ This operationalizes spaced retrieval: actively recalling material (not rereadin
 [Date], about [N] items due.
 ```
 
-Offer to save the item list to `knowledge/` so the boxes persist between sessions.
+Save the item list to `knowledge/` so the boxes persist between sessions, and say where it went.
 
 ---
 
@@ -188,7 +188,7 @@ This operationalizes the explain-it-simply technique: teach the idea as if to a 
 3. **Mark every stumble.** Flag each place you got vague, leaned on a term you could not unpack, hand-waved a step, or lost the thread. Each flag is a gap; do not smooth over it.
 4. **Go back to the source on the gaps.** For each flagged spot, return to the material (or a primary source) and fill the hole. The point of the exercise is to send you back exactly where you are weak, not everywhere.
 5. **Re-explain, simpler.** Redo the explanation, now shorter and plainer, with the gaps filled. Replace any remaining jargon with a plain phrase or a concrete example. If it got simpler and you stopped stumbling, the understanding is real.
-6. **State what is still shaky.** Honestly mark anything you still could not explain cleanly. Guesses get marked as guesses. Knowing the edge of your understanding is itself a result.
+6. **State what is still shaky.** Name anything you still could not explain cleanly. Knowing the edge of your understanding is itself a result.
 
 ### Structured output
 
@@ -209,8 +209,8 @@ This operationalizes the explain-it-simply technique: teach the idea as if to a 
 ## Re-explained, simpler
 [The shorter, plainer version after filling the gaps.]
 
-## Still shaky (marked honestly)
-- [anything I still cannot explain cleanly, flagged as a guess where it is one]
+## Still shaky
+- [anything I still cannot explain cleanly]
 ```
 
 ---
@@ -220,27 +220,21 @@ This operationalizes the explain-it-simply technique: teach the idea as if to a 
 Before showing the output, check:
 
 - [ ] The output ends in an action, a schedule, or a next step, not just analysis.
-- [ ] Where a count, interval, or judgment is a guess, it is marked as a guess.
 - [ ] The plan targets a narrow piece, not the whole skill at once (break-it-down, practice).
 - [ ] Review is recall, not rereading; intervals widen (retain).
 - [ ] Gaps are named, not smoothed over (test-understanding).
-- [ ] Counts, intervals, and prompts were treated as editable, not as the right answer.
 - [ ] No AI clichés in the prose (delve, tapestry, realm, unleash, seamless, robust).
 
 ## Notes
 
-- These are fast instruments. If setting one up takes more than a handful of questions, simplify it rather than deepen it.
 - The operations chain: break-it-down picks the pieces, practice builds them, retain keeps them, test-understanding checks them. You rarely need all four in one sitting.
-- The defaults are deliberately generic. The first time an interval or block length feels wrong for how you learn, that is the signal to edit it here.
-- Spacing and retrieval beat cramming for anything you need past tomorrow. If the goal is a one-time exam and then forget it, that is the one case where this skill is overkill.
+- Spacing and retrieval beat cramming for anything you need past tomorrow.
 
 ## Inspired by
-
-These operations operationalize well-established thinking tools into repeatable worksheets. The ideas are not original to this project; the contribution is turning them into instruments you can run in seconds. Credit where it is due:
 
 - **break-it-down** draws on the deconstruct, select, sequence, and stake approach to fast skill acquisition that Tim Ferriss laid out in "The 4-Hour Chef."
 - **practice** draws on deliberate practice (researched and named by Anders Ericsson) and the focused-versus-diffuse modes of thinking (popularized by Barbara Oakley, building on work by Guy Claxton and others on the value of stepping away).
 - **retain** draws on the spacing effect (rooted in Hermann Ebbinghaus's work on forgetting) and the box-based review method named for Sebastian Leitner.
 - **test-understanding** draws on the explain-it-simply technique named for the physicist Richard Feynman, who held that if you cannot explain something plainly, you do not yet understand it.
 
-For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.
+For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root.

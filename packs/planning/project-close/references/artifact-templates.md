@@ -1,6 +1,6 @@
 # Project Close: Artifact Templates
 
-The three fixed-shape artifacts the close-out produces. Fill and present, do not improvise the structure.
+The three fixed-shape artifacts the close-out produces.
 
 ## COMPLETION.md
 

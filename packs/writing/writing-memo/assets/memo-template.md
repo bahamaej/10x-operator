@@ -37,9 +37,3 @@ The rest of the register is in sources.writer.md. Rows most likely to serve each
 - The section on how the work was done: the method rows [M-0xx, M-0xx]. Method rows serve that section and no other.
 
 Sources the writer may open by path when a row is not enough: [transcripts, inventories, research extracts, data with its query, the shared-facts files in our-setup, the current page on a redesign].
-
-## Approvals
-
-- Memo: [the operator, on a flagship (site, report, case study); otherwise the brief-builder after the memo check]
-- Outline: [the operator, on a flagship (site page, report, case study); otherwise the writer drafts from it in the same run]
-- Final: the operator, before anything is sent, published or submitted

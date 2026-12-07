@@ -10,13 +10,13 @@ The cost was never the point. The person's corrections landed on a one-page docu
 
 ## The order of work
 
-1. **Decisions on one page.** Whatever the work is, the judgment gets settled in a short document before anyone builds: what each part is for, what it shows, what it leaves out. For a webpage this is a block contract. For a visual build it is the art direction as line items. For a data change it is the schema, the rule and the done test. The person reads it for look, words and page builds; for a data change the session settles it itself under the door test (the setup file, "Calls that stay the person's").
+1. **Decisions on one page.** Whatever the work is, the judgment gets settled in a short document before anyone builds: what each part is for, what it shows, what it leaves out. For a webpage this is a block contract. For a visual build it is the art direction as line items. For a data change it is the schema, the rule and the done test. The person reads it for look, words and page builds; for a data change the session settles it itself.
 2. **The resolved spec.** The same decisions with no judgment left in them: the exact strings with a worked example of the whole thing, the exact sizes and tokens, the exact columns. For look, words and page builds the person reads it, so generate their review file and the builder's input from one source, and what was read is what gets built.
 3. **A packet per delegated step**, written by the orchestrating session.
 4. **The builder builds, runs its done test once, and reports.**
 5. **An independent check**, by a checker agent working from a check packet, sized to the stakes (see Verification). The orchestrating session reads its short report.
 6. **The person looks.**
-7. **One judgment review, after the person's look**, on what changed. A cross-model review follows on large builds, where the setup file names one.
+7. **One judgment review, after the person's look**, on what changed.
 
 Decisions, contracts, strings and packets are written in the orchestrating session. A builder that is asked to decide content or design will decide it, and the person meets that decision for the first time in a finished build.
 
@@ -49,7 +49,7 @@ A builder's "build passes" is a report, not evidence, so someone other than the 
 
 - **A check packet** is a packet with no change in it: the commands to run, the pages and widths to capture, the values to measure, what each should show, and a report of observed outputs. The checker reports what it saw and does not fix anything. `packet-builder` runs check packets; it starts light and has the tools a check needs.
 - **Batch checks at a milestone**, after the steps that make one thing work, not after every step. A check per step pays an agent's starting load each time to confirm what the builder's own done test already showed.
-- **Size the check to the stakes, and name it in the plan** the way model tiers are named. A mechanical change with a done test needs the batch check and nothing more. A surface an audience will see gets a judgment check against the contract and the resolved spec on a mid tier. A flagship, outward-facing or irreversible change gets the top-tier review and the cross-model pass, where one is set up. Judgment checks run once the person has looked, so they judge what the person has already steered.
+- **Size the check to the stakes, and name it in the plan** the way model tiers are named. A mechanical change with a done test needs the batch check and nothing more. A surface an audience will see gets a judgment check against the contract and the resolved spec on a mid tier. A flagship, outward-facing or irreversible change gets the top-tier review. Judgment checks run once the person has looked, so they judge what the person has already steered.
 - **A rendered surface has to be looked at.** A build gate and a headless browser cannot see one: a map once passed every gate while drawing a blank frame. The check packet for anything visual, and anything drawn on a canvas, says to open it in a visible browser at the widths that matter, save the screenshots, and report measured values (sizes, column widths, element heights) against the spec and against the sibling surface it should match. The orchestrator opens the saved screenshots only when the report or the person raises something.
 - Checks against a shared live store read only. Never submit a form or re-run a write to check one.
 - The orchestrating session still checks directly when the check needs what only it holds: the conversation with the person, or a one-line confirmation cheaper than writing a packet.

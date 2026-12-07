@@ -3,7 +3,7 @@
   "files": {
     ".claude/agents/web-researcher.md": {
       "class": "kit",
-      "sha256": "e694163e77df33744b3323fd7c632033cec36baafbc3614589ed01150ece2d9b"
+      "sha256": "373c708e24be78dd67c1c5c67a7096df0be2a263d81deee96159bdc379db414f"
     },
     ".claude/hooks/README.md": {
       "class": "kit",
@@ -57,25 +57,21 @@
       "class": "kit",
       "sha256": "64579ccfcf2959d7edce7f4c4d1a83cccee28c16fcf38bf23e857f5b93515e3c"
     },
-    ".claude/rules/growing-your-system.md": {
-      "class": "kit",
-      "sha256": "5acdc0e5c1e5689c44da3d5447f1e86e839a0023e2d600be2b3ad3304ea2b358"
-    },
     ".claude/rules/planning.md": {
       "class": "kit",
-      "sha256": "53a4fdc097f9f1a8899c6fbc5680fe2eba7cff3223118c177b4daf278ad26190"
+      "sha256": "58bca72e4b208ab74d152bad93b0a7bad7db9b0abc8229cf1f3dc3c6fb315f75"
     },
     ".claude/rules/quality-checks.md": {
       "class": "kit",
-      "sha256": "9e07512c401e51ccedfd226a9ba5a3af1b8fe19a964d19c3a3c182a193b94700"
+      "sha256": "713b8c7cbc3e8c518d2091dad9014915ecca9fbb6a413fe51a819b0173881c2a"
     },
     ".claude/rules/research-and-verification.md": {
       "class": "kit",
-      "sha256": "24384468dd442cc996bdbd27b1e03e32298d83d47cfd3adc356ab30550a55803"
+      "sha256": "1d19fd30e60b3df5f20a8fd3312fbe22f954337bf548e3c5f6d8acf623d51a76"
     },
     ".claude/rules/security.md": {
       "class": "kit",
-      "sha256": "009a621356afc16f394d247c0bbacada21aef2ce31c9bd23220185efc1650539"
+      "sha256": "0cc67d0cb5a153f4835c50bd188936be440b752f5007fd5c802cd00efc5fcb4e"
     },
     ".claude/rules/what-may-leave.md": {
       "class": "kit",
@@ -87,15 +83,15 @@
     },
     ".claude/skills/brand-voice/SKILL.md": {
       "class": "kit",
-      "sha256": "cd83b7b218af8ff26c0b1e8243838836ef2bbf989fe5d32f736c00642655941f"
+      "sha256": "ca4e52b0c972e5612d9e6eb77e064c8abc8fa4fc451bea901925287936a92800"
     },
     ".claude/skills/build-skill/SKILL.md": {
       "class": "kit",
-      "sha256": "76c268a841f3e19e32fbd458268a648b6e19519f2e68e106a2f58e93c201a3cf"
+      "sha256": "e910975ae3bb81c925ffa3a1bd647a47968adf02fbe5edf79c1e52fbcc38648a"
     },
     ".claude/skills/business-canvas/SKILL.md": {
       "class": "kit",
-      "sha256": "0a2480779ecd4532ee1f2012a17d4ebe6ee0188b26842a484d9a7d9e8443a24a"
+      "sha256": "77dd4cf31273f712d43393d52db01a63cfeca5b36f2814762797a9e5ee3c792b"
     },
     ".claude/skills/capture-lesson/SKILL.md": {
       "class": "kit",
@@ -111,63 +107,63 @@
     },
     ".claude/skills/capture-lesson/references/lesson-setup.md": {
       "class": "seed",
-      "sha256": "71438a0084796566b352006a1232e6c34da319fcff5e6e9a4423b26887e67a11"
+      "sha256": "b05c579aa448eb7082b310ff23b41c71e97b8f618207ca234d6055a488ef94b3"
     },
     ".claude/skills/checkup/SKILL.md": {
       "class": "kit",
-      "sha256": "f6c0f5b483552ea20334b29ab951f52f4dbcb063ab272e78cc637a0cf8385f83"
+      "sha256": "0a046941e6acd85c61ffecdd5228ff0391fac855cb7721d22da3813b6e501bf2"
     },
     ".claude/skills/customer-profile/SKILL.md": {
       "class": "kit",
-      "sha256": "9849c1e45819380257c5ca5abc6730162c9666ad6b6303bf44165192d514380e"
+      "sha256": "d322b0cbd6ced4c351fc09b55f9e46648c01027ff76de841bba95dc8074b8011"
     },
     ".claude/skills/first-three-wins/SKILL.md": {
       "class": "kit",
-      "sha256": "091c1a291122b1526caf4765ca4c0f636c4fed41dc68bf43c4a16d84f9604414"
+      "sha256": "37946c8b036abdfcb36bee201c453825e0d9a3a60f779ceb974812c2301e31da"
     },
     ".claude/skills/founder-bio/SKILL.md": {
       "class": "kit",
-      "sha256": "1db160cbaa0774ea0a9d08da86222cebadb85ef0d2a9f5f10f70143171d56680"
+      "sha256": "b32f83568c72529869e80241d376ec381592052f5b1d4436fece5e8c2d8cb43f"
     },
     ".claude/skills/guide/SKILL.md": {
       "class": "kit",
-      "sha256": "44970fbc81bee17429346dbb1a44884bdf33331adb1c25edbc5cacb5eb3d5087"
+      "sha256": "8fcc2df4c300df0054f1b03237c4140d89bffffe789694d683a8a37e7fd7f177"
     },
     ".claude/skills/import-from-ai/SKILL.md": {
       "class": "kit",
-      "sha256": "5826397b94554193695ecfc3947f0d8633b79363cda2a0f538acaa9702368607"
+      "sha256": "18aca0be773acf2a858a015dff2bee13a00cd2f20762374c986d7d9946c0d680"
     },
     ".claude/skills/import-from-ai/references/prompts.md": {
       "class": "kit",
-      "sha256": "347263c054bd6a8636d41f3d9731f0be0c250fdf9d18d58a53e8704a39015a6f"
+      "sha256": "497d9552cc1189203d363747cde2a4a2bc0f868a1ed0accdb449aa1688037825"
     },
     ".claude/skills/interview/SKILL.md": {
       "class": "kit",
-      "sha256": "5c53affd39b0afec2a815946a562f28b8123da9913942e8a4a340aa8241af848"
+      "sha256": "9d06642f8c6761d2b8b044c01363dc2bfc0611238f9fdc2f1290c17c4bd0590f"
     },
     ".claude/skills/learnings-researcher/SKILL.md": {
       "class": "kit",
-      "sha256": "ef7799b455481a7494a92cf97797586160aead5aed09a6634edfe7b46d47039b"
+      "sha256": "acedf0b636d67da930f43079fa9792ec31392bcf667df051dbf7e194df4c1a60"
     },
     ".claude/skills/learnings-researcher/scripts/search_lessons.py": {
       "class": "kit",
-      "sha256": "0fdf8c42e4917c05eb55cb717c815e85f2ae6a014b028a3ca03e1ec524084844"
+      "sha256": "a8534c46ff787ab20754b01f4a6f099736878a55791e9daf586433a52548d965"
     },
     ".claude/skills/new-agent/SKILL.md": {
       "class": "kit",
-      "sha256": "51569a550430d76126dc8f15f9dd021eb4c266761bfb9e5043d0afb16e474e23"
+      "sha256": "2eca9441d754a56396c4e082b72de55f2db8582c30f14085da55da5ddb6bb39a"
     },
     ".claude/skills/personalize/SKILL.md": {
       "class": "kit",
-      "sha256": "c2b9d3bce8eb4cc03369dbdfdec6b87b8a430b115395c11c8e6e56b453538b0d"
+      "sha256": "6544f9f37b14192e21396f54d38e11b34bf1ba98976128942c254325b4e2e7c4"
     },
     ".claude/skills/positioning/SKILL.md": {
       "class": "kit",
-      "sha256": "53478e9cd786b2df9fff9ed99e7dc1ec27bf2f96ea830ed8d057120fc1cd2960"
+      "sha256": "8a2ca64cb48c2cf34d0ee644d924484df3ec26378b844d1b8736813305672bb1"
     },
     ".claude/skills/prime/SKILL.md": {
       "class": "kit",
-      "sha256": "9cf0505bbc8637125fa4e301f5feb2a0af3d1b597652c6a42d41b210d49b5096"
+      "sha256": "558dad86a35131c6abdef6dc88b68da3b4e7002afcb7963f34b13db0fcd0eacf"
     },
     ".claude/skills/prime/references/focus-profiles.md": {
       "class": "kit",
@@ -179,19 +175,19 @@
     },
     ".claude/skills/security-baseline/SKILL.md": {
       "class": "kit",
-      "sha256": "9e53bad9b6a27abbc961a8aaed280498cd694482365ac73768eae7270ba27a9b"
+      "sha256": "93a7818eb9ec8b4e248dd25d78ff14b7398748f8ae3ed4be80a1a510f63550eb"
     },
     ".claude/skills/session-handoff/SKILL.md": {
       "class": "kit",
-      "sha256": "05a5b0c7ab80ce198036482437c610f6c1c702001a3743b1dc2e818de57c3036"
+      "sha256": "3f2de393212e8442ffc9d04513d6d2f8dc2fcb3b12cefcdddbaf7786b0567323"
     },
     ".claude/skills/session-handoff/references/handoff-template.md": {
       "class": "kit",
-      "sha256": "09bcbeb3fa68a2d4a639d32d77ed5d9b396f72d2b8f1ea70ec93789fea342d98"
+      "sha256": "dce5c03ecf30ac842bf3a7efda7e47f97a41bbea85f5b3ede205c12c53af9c7b"
     },
     ".claude/skills/session-handoff/references/resume-checklist.md": {
       "class": "kit",
-      "sha256": "5f0a5ab95f32731ba29b63fb0ca946e5b8d995873a7dbc6bd4ff52aa0cc827a9"
+      "sha256": "635e9dfc14d39ba835e7947d6ebb0798f53cade54aad6e6d65f838a29eb3c8c8"
     },
     ".claude/skills/session-handoff/scripts/check_staleness.py": {
       "class": "kit",
@@ -203,7 +199,7 @@
     },
     ".claude/skills/session-intelligence/SKILL.md": {
       "class": "kit",
-      "sha256": "5317c40add2b0bdc518da6bcbaf92766c25671dec692014ba022cf3eedbedbf8"
+      "sha256": "edb1fb842aa1f81b155d5d80fc86bb346f66870963dd3cc4a6ea3b534dc36cac"
     },
     ".claude/skills/session-intelligence/references/goals-integration.md": {
       "class": "kit",
@@ -223,11 +219,11 @@
     },
     ".claude/skills/setup/SKILL.md": {
       "class": "kit",
-      "sha256": "b921bfe95fa68f26940216a95f014d68f4bed9948a7d3099bf0a5e518c4a04fa"
+      "sha256": "ce645c31927e5b17d75180e4076d6ef34d43c6064d909270f1756d98992120f5"
     },
     ".claude/skills/technical-research/SKILL.md": {
       "class": "kit",
-      "sha256": "2230f7c121a4f8461990299745ebaeab2d3833842b1d61e7cfacfb7129ea4c67"
+      "sha256": "7ac7c0e638d4b2b4a8b00414eca79bf8cd389910a534ea74df8ee6d629206d20"
     },
     ".claude/skills/technical-research/references/agent-facing-code.md": {
       "class": "kit",
@@ -235,11 +231,11 @@
     },
     ".claude/skills/technical-research/references/evaluation-criteria.md": {
       "class": "kit",
-      "sha256": "04606671679559cdede0c74b6be61c232242399e49e3161c53f0abf886cdd187"
+      "sha256": "c4a34806561d31ddfd36ad6e129099b1e4daf95a6d3cc2471c9d4343ce07afe7"
     },
     ".claude/skills/technical-research/references/license-guide.md": {
       "class": "kit",
-      "sha256": "68ebc9844d0f7ab1615deb9a59dd562e2a43a22eb99a411e5c13c96ae964736b"
+      "sha256": "6eceae33d49fcf23d005cad997cf8bbfaedf9043be54fa0550723c3a3458e5d4"
     },
     ".claude/skills/technical-research/scripts/github_analyzer.py": {
       "class": "kit",
@@ -247,7 +243,7 @@
     },
     ".claude/skills/technical-research/templates/tech-evaluation-report.md": {
       "class": "kit",
-      "sha256": "98a292c1b60ff6768f2c09bb0a69494aae551226615b15641d6f27f3cb15a025"
+      "sha256": "3251aba7b88e38ffffa83bacf1ccdf1fda0131c105e6823e3b0febdada533c98"
     },
     ".github/ISSUE_TEMPLATE/bug_report.yml": {
       "class": "kit",
@@ -271,7 +267,7 @@
     },
     "AGENTS.md": {
       "class": "kit",
-      "sha256": "58e16366034ceadc1a51500af0ee8529c7ef7e03471e9b798c46cbdcfb990e83"
+      "sha256": "1f28b761375a1886255bfaf0814dfcc4c4757714d5377c7a35883ab3f8f8ab95"
     },
     "ATTRIBUTIONS.md": {
       "class": "kit",
@@ -283,7 +279,7 @@
     },
     "CLAUDE.md": {
       "class": "kit",
-      "sha256": "3f4109c0b9465e888e7b44d413c712f0f7afd5a797332b93fe414028275aceab"
+      "sha256": "e0b3a7bf3c2e58f3ae3b879319ef177bea3e3e3be66ec79d1e323aaf18f10a77"
     },
     "CODE_OF_CONDUCT.md": {
       "class": "kit",
@@ -379,11 +375,11 @@
     },
     "docs/capabilities.md": {
       "class": "kit",
-      "sha256": "f6718e23fc0ba32aba07a656cb76f1d1dcea04b3d2f4ac72962eb67f7c541f28"
+      "sha256": "cfe5bce4174ae91b9a9cb46307bd9b86efd71cada30768b2119ed638f9365500"
     },
     "docs/compatibility.md": {
       "class": "kit",
-      "sha256": "242f2dc5c737e3f8da90855b1a4b93e7c88f394bae7e6e4b5cec140423f32590"
+      "sha256": "38ac274b9ffcd04879a3dabce89e3e1f0c52d333844e59a7990b6c1ee891f04f"
     },
     "docs/going-further.md": {
       "class": "kit",
@@ -403,7 +399,7 @@
     },
     "docs/keeping-current.md": {
       "class": "kit",
-      "sha256": "411597726f0714491acba29c346202768398fd3a087271e1c9c22117fad370d2"
+      "sha256": "30bff0f9ad57437bdc8103ee8c5b82d684087ffcac50e5ec9857eb3001e64ede"
     },
     "docs/methodology.md": {
       "class": "kit",
@@ -415,27 +411,27 @@
     },
     "docs/principles/planning.md": {
       "class": "kit",
-      "sha256": "b9b3ba12fdfcee596bd9e559c4d90aafe19b412a6a463b9f3a4a927d5fcf3d20"
+      "sha256": "d67c07458832d5005553b738bf755d86be25c29264a4a8b6432d586189b71b5b"
     },
     "docs/principles/quality-checks.md": {
       "class": "kit",
-      "sha256": "872bc2535b986c2a1761eeef596761c12e63547bfa04c2030363a211c51997fa"
+      "sha256": "9abcee178df51401c1a25df7fea9a2b4cc4079b6c189ab9419d24bc981fd792f"
     },
     "docs/principles/research-and-verification.md": {
       "class": "kit",
-      "sha256": "8d5f50ec7a7f27def91c7a94e199ab73404b951bf345999c6310d80fa5ea8058"
+      "sha256": "069d4d55ba3a87fa838d68e2918292e67a1415b4455d4c2b0b3f3d8b7420a6f2"
     },
     "docs/principles/security.md": {
       "class": "kit",
-      "sha256": "2021626af738200c27202dca07f28a7cf152406dce5b38f3d871d7fb730f8054"
+      "sha256": "7c7636500b0c4197aa511c89cf0b5755a9be5141e9ccd2911ce46edd68beea98"
     },
     "docs/principles/what-may-leave.md": {
       "class": "kit",
-      "sha256": "be7bc3372b83c3981ceb2c960b5410d8af3a4a318972daeffacec8e472ddd08b"
+      "sha256": "570c7ce46e56df4b173388cee493732933756ab6cedbf2f8e43aa956f8a4183e"
     },
     "docs/retrofit.md": {
       "class": "kit",
-      "sha256": "82f3e8771cd048caa06c02cb8e094052687c74c927403de57ca217f83671b46c"
+      "sha256": "7d19961f99fbef24fc43bd90001ebaf136be8894c7c6955715928418f2f4b472"
     },
     "docs/start-here/00-the-system-youre-building.md": {
       "class": "kit",
@@ -443,7 +439,7 @@
     },
     "docs/start-here/01-what-is-claude-code.md": {
       "class": "kit",
-      "sha256": "6e1834c08d7b4a916d7883a4a3b790806e22b85079f8c3e89869c0d1d823f9c0"
+      "sha256": "0b22829d82398a030d2a82d52f5304037e04c587720d124dbd459ff0e3a10d2d"
     },
     "docs/start-here/02-install.md": {
       "class": "kit",
@@ -459,19 +455,19 @@
     },
     "docs/start-here/05-first-session.md": {
       "class": "kit",
-      "sha256": "c92f678f97da19471929e5a869d8b20c907721b3285412d54218826c71d53520"
+      "sha256": "58744b44eab470b13f65937af22370474e6523f98be275ad2862828ead0828a6"
     },
     "docs/start-here/README.md": {
       "class": "kit",
-      "sha256": "3b6546ec291543ca2adc7b7f74ecfb863ce704df1f62ba88074746881e3efb19"
+      "sha256": "94893cd1d77c3a2d518052f7ca65ad0e2102a514c73b1b9a3b0796b2380c3713"
     },
     "docs/start-here/choosing-your-model.md": {
       "class": "kit",
-      "sha256": "e472a76257a09c2ee68aa6787d6de24949afc294ec0df26597b5f1f9ffa06742"
+      "sha256": "e7336fe60ef0c0dd3e881d18848bc2e504d6c428e2152a1578ec2e8605a0119b"
     },
     "docs/start-here/connect-your-browser.md": {
       "class": "kit",
-      "sha256": "eff035471a6256199478c9d02a51ff6befad12f08ad25c6adb4b4dc9cf5ff19b"
+      "sha256": "1b4359b61a99b30f3e2ea02a25154b0af74b9dadfa48bc68cc6a227bfd9b02b5"
     },
     "docs/start-here/how-to-run.md": {
       "class": "kit",
@@ -480,6 +476,10 @@
     "docs/start-here/short-path.md": {
       "class": "kit",
       "sha256": "8e5a436004b6b85bcef4cd68617228d04ce63e5ea161b2f7c6c3662812f2c353"
+    },
+    "docs/start-here/things-you-will-meet.md": {
+      "class": "kit",
+      "sha256": "74cbe8f2a506483f5bb2f0250259d1ec2288d3b2f811965e046a80d117b24189"
     },
     "docs/upgrading-from-june.md": {
       "class": "kit",
@@ -551,122 +551,122 @@
     },
     "packs/planning/agents/packet-builder.md": {
       "class": "kit",
-      "sha256": "7f92a8906447f4473d1292a8fded0e22fa46ea110995b3c0a0a86674c7759123",
+      "sha256": "a62c5ada83a3a18ef15a8064fcbda651232be7f3adc5c3d019bfb715ab0865c5",
       "pack": "planning"
     },
     "packs/planning/execute-plan/SKILL.md": {
       "class": "kit",
-      "sha256": "610cd87f09c25bf0ff060287acc9fee223ecf128030fc579903ad09a8836d769",
+      "sha256": "71f150524eb52cb1a872768859509aa80d99aa3b1b95a62a1b17178c1ff9280a",
       "pack": "planning"
     },
     "packs/planning/execute-plan/assets/plan-template.md": {
       "class": "kit",
-      "sha256": "4a4ab3a05e0114f3b8ea251b03d66176034a343030cef39b62a19c6e0e944c7f",
+      "sha256": "f59fdde359fd0e3f8b4be38d58d2aa76298272d46d8812e94cb983cb9d61b6ec",
       "pack": "planning"
     },
     "packs/planning/execute-plan/references/lifecycle-handoffs.md": {
       "class": "kit",
-      "sha256": "bd2ae1a1840ce8a14633b6effcc47e7db2b431e22fa38db6345ab3ad678cb996",
+      "sha256": "d262a12da7cd4bbe2a8e28725ea20eb2269365a21693329b8394ad24eca696d8",
       "pack": "planning"
     },
     "packs/planning/execute-plan/references/packet-standard.md": {
       "class": "kit",
-      "sha256": "2773d0f2be520f66915504a9ba0ca637f91bf8c6230080065e9ff1196fd64ff9",
+      "sha256": "9afd47e94593293268697ab8a2d715e067f97584e3aeb8a50b6f587224287f91",
       "pack": "planning"
     },
     "packs/planning/execute-plan/references/plan-setup.md": {
       "class": "seed",
-      "sha256": "9b632cff9e02ba442311eea9d01c8545d80cc1db89c0bc02dbd61f478531f05f",
+      "sha256": "4be52ed60910a4e1e17fcf6d4fa429dff6a334e9f5b1f06bc015a5c25bd87887",
       "pack": "planning"
     },
     "packs/planning/new-prd/SKILL.md": {
       "class": "kit",
-      "sha256": "96749e4eb0fac4098e498786c6bbbe3391e645b2fde20906477be55c6d8c7c64",
+      "sha256": "6f991457d04bbce96e34cf454ac14164a19548e14cf6d21827f81cfb2c389031",
       "pack": "planning"
     },
     "packs/planning/new-prd/assets/prd-output-template.md": {
       "class": "kit",
-      "sha256": "5a40d189b77a685ba456d7f72ac46bf79d368ae6c74ad183a10c13325f31f552",
+      "sha256": "e4b20dd7ab05a7bb6c7e8c6bb395fa79860b665fbfb93c949159463bc457a3fb",
       "pack": "planning"
     },
     "packs/planning/new-prd/assets/prd-template.md": {
       "class": "kit",
-      "sha256": "1dff5b8652210e14eda6d10c80d9ad558dcbecd4e49be0867dbd5ac747b15803",
+      "sha256": "b2365a9d2d7ef03d9ec44fb3613b04a509731690adc7fcec0a1703779026f94b",
       "pack": "planning"
     },
     "packs/planning/new-prd/references/prd-setup.md": {
       "class": "seed",
-      "sha256": "c723d07be3d4053b287ede0722d2490f15f33932bb5a2c81c4f7a7d5228da37e",
+      "sha256": "9dde33ea9df8d57ef3ff0aae4f2fdadbf924568ff22999f72df417b41043a352",
       "pack": "planning"
     },
     "packs/planning/new-prd/references/quality-checklist.md": {
       "class": "kit",
-      "sha256": "6bf44019a8df03835b2f0daf0f04cd0404040ee01b5f132ba38795a34da1b2dc",
+      "sha256": "2ca8579eee0f337abe6f4ba3a5a7771acd6a2dd2ddc01091e05a9a5553663f9e",
       "pack": "planning"
     },
     "packs/planning/project-close/SKILL.md": {
       "class": "kit",
-      "sha256": "ac63efd7342f07865ecf65fda7fed3060a0752eb191a2e80d1bad0f6e50384c2",
+      "sha256": "f40c03a545ff2261cfd5a663a76c9d020190ce39425c6e37e566c9c9ab524430",
       "pack": "planning"
     },
     "packs/planning/project-close/references/artifact-templates.md": {
       "class": "kit",
-      "sha256": "75febf48ff251b34f94029cc1981be7c21540bff3b3b18235dbe446197c4cdfc",
+      "sha256": "26c786522a9bc95de8183bce0836eda9aeef0c455ed496c7d5bc408d83e09d5b",
       "pack": "planning"
     },
     "packs/planning/project-close/references/close-setup.md": {
       "class": "seed",
-      "sha256": "ed01c6e5079b67c2d7ae830ff7cac3cc84c2c079c0bb563e3fa302a12dfded44",
+      "sha256": "62c1bb1e73a358fc886f48755b7ad37bd681057f5a7eb15fdba72552adad45b7",
       "pack": "planning"
     },
     "packs/planning/settled-sweep/SKILL.md": {
       "class": "kit",
-      "sha256": "d12b2a3755aa48a898285576fbbd70048b8ec366b2e1d68f9ac4475f40503762",
+      "sha256": "974e048614c6a77b42de62f2fb0c47ecdb23eeb9fe71807dbcb320a3e5a82664",
       "pack": "planning"
     },
     "packs/planning/settled-sweep/assets/settled-page-template.md": {
       "class": "kit",
-      "sha256": "23c32de886ad9c49723b4a0450077cd8948acd5adf1b19af2c8dc15183ca9959",
+      "sha256": "dc89252940f4a2677fd3a2202716d813dd74f7ad4edda1e229df9d2897669a66",
       "pack": "planning"
     },
     "packs/planning/settled-sweep/references/sweep-setup.md": {
       "class": "seed",
-      "sha256": "be063ce8f4ffced92c75ad3e0d34c1c064cfe1fabd4e8acad65ee323ba1e0f32",
+      "sha256": "37ea273315e9d3fd09aa1054fd41fbefc195123a77ffa9f16ee4fe043ccd94f8",
       "pack": "planning"
     },
     "packs/planning/strategy-read/SKILL.md": {
       "class": "kit",
-      "sha256": "e0ca59e91884c5cc3ef238176b6201eae959b12fa996b48c0c405beedca92915",
+      "sha256": "d1247be08643c9ee0125ec68f1bbcf8e3e31a28bbdc4d533932602f30a357c58",
       "pack": "planning"
     },
     "packs/planning/strategy-read/references/record-setup.md": {
       "class": "seed",
-      "sha256": "71dd51005fb8ecf10733a39710c8397703cf370da9fd684474d97821ceeb676f",
+      "sha256": "01d994e1ed82fd6694b70171e93e0890228a5db06d8f2d3d0446f29938f86efb",
       "pack": "planning"
     },
     "packs/revenue/call-feedback/SKILL.md": {
       "class": "kit",
-      "sha256": "17b0b25f70eb9ca554efbe6aa9c0e3a7d8f5e9e579aba29810ee2be2b5385542",
+      "sha256": "9f66131f04fa08777c5704cdc13bab127ba50e8ab6dd385e4f28db462e6006e7",
       "pack": "revenue"
     },
     "packs/revenue/cold-outreach/SKILL.md": {
       "class": "kit",
-      "sha256": "f9f44a44f4220939e4b23f17506ff4cd168ef939589444809873bd840770c51d",
+      "sha256": "0c1bab4237ab21131e1dfa3badf715b517ad14469663e98460b966346070fffb",
       "pack": "revenue"
     },
     "packs/revenue/contract-drafter/SKILL.md": {
       "class": "kit",
-      "sha256": "fa9bb5d5029cbdc7f6185cf66c12cb32f10442253f91b17c2e41da9afd944e10",
+      "sha256": "39f03acbba787957509f7e175fe3e7af557ff7dfeb826dd0caaf4630cce02a2f",
       "pack": "revenue"
     },
     "packs/revenue/follow-up-writer/SKILL.md": {
       "class": "kit",
-      "sha256": "ebe04a73e905b9593c75d6ea5a3a837ebd6556371fc8a0bfbdf42ab9a3a17c05",
+      "sha256": "2b2e7d1548f7e402bde648cba805cc6c9e779592c1e2947cb47e100d0a968c2c",
       "pack": "revenue"
     },
     "packs/revenue/generate-invoice/SKILL.md": {
       "class": "kit",
-      "sha256": "dad514c40586629e960e688d973550254c37e8d685db0e639c65b8a94fd23823",
+      "sha256": "b6793a7ec2e62b3581ce69550ceb064ba19bcd929a2eb8bd34d822dc3f54c838",
       "pack": "revenue"
     },
     "packs/revenue/generate-invoice/scripts/embed_logo.py": {
@@ -681,102 +681,102 @@
     },
     "packs/revenue/lead-qualification/SKILL.md": {
       "class": "kit",
-      "sha256": "611cc1e28de819a3a4731d145a4d47aaf536bc3b30556c8e9a0b76914380bcf2",
+      "sha256": "4119a1b663ee4d047b143f6833328ad5a684dc627630b2642e42401f8f2d4fab",
       "pack": "revenue"
     },
     "packs/revenue/lead-scoring/SKILL.md": {
       "class": "kit",
-      "sha256": "7005da5f0507444767a607bdede27784981018613ba7c1a5b08cba94cf56bc8f",
+      "sha256": "efa3a6d3c33d8ede5f87a615cc6c7cb7724e5d5fab7a177b5c0baeea1a772533",
       "pack": "revenue"
     },
     "packs/revenue/meeting-actions/SKILL.md": {
       "class": "kit",
-      "sha256": "dffc29a0144500c5fbedeb5760d533b717cbb2d6130de7cd82716b1dc084c363",
+      "sha256": "3d331b8785f4733c3bcd8fdbeabd288cfb8af3937e373d11beed3c97014c7326",
       "pack": "revenue"
     },
     "packs/revenue/meeting-capture/SKILL.md": {
       "class": "kit",
-      "sha256": "b52b34d5da133a4b8c379280b870d309cce3b7933982363e443ed12e0d59651e",
+      "sha256": "e93cc1421e41fc62a5a9588f92f7b7ebbe8f85b41dc3aaf9cb0350694c695c38",
       "pack": "revenue"
     },
     "packs/revenue/meeting-capture/references/three-lens-capture.md": {
       "class": "kit",
-      "sha256": "901f52d29081dc01b5f4d1ab023742f097a540e27e5f9fc20c10f8e6b2aaf1bf",
+      "sha256": "b7c7a0b2322426c6877c8130f8c1387bf3df9c4005f4b3228f04e88e7a4dea34",
       "pack": "revenue"
     },
     "packs/revenue/offer-builder/SKILL.md": {
       "class": "kit",
-      "sha256": "a8ea720de53c22d67d01b605e6714f56855f48d8916cbfc1c04cf5406fc18cf1",
+      "sha256": "4020abf29e30b1580b43fb3dd17a0cfb7a7dab0453ba170f56ab7f583c2cd6ce",
       "pack": "revenue"
     },
     "packs/revenue/pipeline-review/SKILL.md": {
       "class": "kit",
-      "sha256": "a4da187505889e4027ff8d673943c009874a1608998f559de03eeca445c5978b",
+      "sha256": "a69ce52d5ad1e14cd54bb2c632b0f520e45939834f579127011e913d77473c48",
       "pack": "revenue"
     },
     "packs/revenue/proposal-builder/SKILL.md": {
       "class": "kit",
-      "sha256": "d48d6da16c167ae0d73804fad2834bce56b2d83a862c832a6209dbb12802ff71",
+      "sha256": "7f41764f25a62749c7498ad81784ce216840a4a422aa36ba83e06e8c0a67a20c",
       "pack": "revenue"
     },
     "packs/revenue/status-reporting/SKILL.md": {
       "class": "kit",
-      "sha256": "dcb4adc3a7b287cd29f0c453a72acb464e14fa496b586c8e72a7c67182573eac",
+      "sha256": "6476ff8b01bb8336062e3ebd43eb3ee52e493132169e51da7d68ec1cd043457b",
       "pack": "revenue"
     },
     "packs/thinking/bias-check/SKILL.md": {
       "class": "kit",
-      "sha256": "866b978245b2bc19403df238c585af4c4ff84e24ce7cb4050d9aa86fa24edc62",
+      "sha256": "2f8b6adb9fe0fb5d05bc919e87966cc595c4e95a211c9a776fc114f6a7512a12",
       "pack": "thinking"
     },
     "packs/thinking/decision-toolkit/SKILL.md": {
       "class": "kit",
-      "sha256": "351a969aacaefcbd70d6dd64b64e4a2f37d0dcb1733bfabd9adb9a56b812604c",
+      "sha256": "54e756a6e9cf8dfb7891212c4bd17707d4971f02648203c44c961c1d3b6aea12",
       "pack": "thinking"
     },
     "packs/thinking/focus-system/SKILL.md": {
       "class": "kit",
-      "sha256": "bd58cde002e2f1bd9dc77b5e8cbfc18d2f10ee38d49ca23eae4ec0d87482ab2f",
+      "sha256": "a736919fc8c5744fc6fa7d8d752e4036f38e7a2d5534f4aaf194273fa63578a8",
       "pack": "thinking"
     },
     "packs/thinking/learn-it/SKILL.md": {
       "class": "kit",
-      "sha256": "d186602e2748bfb3ca9ec02e6530a3e5de8dc085443ba7c8b776de410e5a42cc",
+      "sha256": "46db15d1f2969d2e74c298bf6b26cf102a780f10510ff8b9e81b36667e2db0b6",
       "pack": "thinking"
     },
     "packs/thinking/negotiate-it/SKILL.md": {
       "class": "kit",
-      "sha256": "c67042ffa7fd3aa3ca5f67da9dd1c88b92006ef49702e51ae11a962b88eda0f7",
+      "sha256": "d581ed2ac50a5ca3e6d64de096b7dffd534465ff4ae9cb3e01f77e4d52797468",
       "pack": "thinking"
     },
     "packs/thinking/persuade-it/SKILL.md": {
       "class": "kit",
-      "sha256": "fdbf51ce8b2e3c97d2bbb80a36b4a779337d3c903658268bb6f1603a262e316c",
+      "sha256": "aee2c088ab06a13256166903ebb7ae15c21a8e0ffde6e3c1e75b4789904c3516",
       "pack": "thinking"
     },
     "packs/thinking/problem-solver/SKILL.md": {
       "class": "kit",
-      "sha256": "fc98425845bbea04cd673b00c953d561ed3a78159efe1335f39190beddbeff60",
+      "sha256": "64c6a80d663cf168523292e5ad2d46447657fcfecbda9fcb39a45891b018bd58",
       "pack": "thinking"
     },
     "packs/thinking/systems-thinker/SKILL.md": {
       "class": "kit",
-      "sha256": "bd550988904105ba3cd2ade8bccdf9b156a8f138d373f01c5de7073cda86fc00",
+      "sha256": "a21dba3db5c71d224811487c313665431400df4ead83a5117d0af79400a9b38b",
       "pack": "thinking"
     },
     "packs/thinking/validate-it/SKILL.md": {
       "class": "kit",
-      "sha256": "345a1f5a0c50bbc2cd33c2c807e681804b7f8cff45c84cb8778f67d78d483588",
+      "sha256": "7fb28cf4a10f52489d95d7e7a93ba9fe4eb63c5811641793ed0b2df2fd5a166d",
       "pack": "thinking"
     },
     "packs/writing/content-authenticity/SKILL.md": {
       "class": "kit",
-      "sha256": "a19cad07562824d19bacde8b92269f4d00d4347c15a605cb157a63f2b22cacbb",
+      "sha256": "6df2ed59bcfbbe22cae10057fa92601f9a1eee04bb75727cd50d6b308ff8322b",
       "pack": "writing"
     },
     "packs/writing/content-authenticity/references/check-setup.md": {
       "class": "seed",
-      "sha256": "9646ec7fc79daba791b8fc507ae0bfbfb80e5a187ba131c8930c6d7dd04a42b5",
+      "sha256": "a3e68a7db6e2f211ff9e18558171035fd7e31d796eec405014b1c41cb0773c70",
       "pack": "writing"
     },
     "packs/writing/content-authenticity/scripts/dash_scan.py": {
@@ -821,17 +821,17 @@
     },
     "packs/writing/writing-memo/SKILL.md": {
       "class": "kit",
-      "sha256": "df5ddb4b6f4669f3f27b9e4ba5abe33685620839bc94ae29ea741dca7a4978fb",
+      "sha256": "e418be5f6f7bf6365767e2ee7d4f5264d49ac21687c406e21011aa42563d37de",
       "pack": "writing"
     },
     "packs/writing/writing-memo/assets/memo-template.md": {
       "class": "kit",
-      "sha256": "47a79be7520a32663ef9d137809ef1fb8fd49c723e945a1e03bff807ce191f6c",
+      "sha256": "e9e2416b55b40d717339a3bf1598da0594e0d44f678ce8784c8b06c32391f345",
       "pack": "writing"
     },
     "packs/writing/writing-memo/assets/page-memo-template.md": {
       "class": "kit",
-      "sha256": "d34702ae6cc5e2906ea496c6a72862cde464357f50504474804b72d03968c6d1",
+      "sha256": "81ce5edf79b11a714b85e9f37ab30260104151ee91618802d5fa97316f5d9491",
       "pack": "writing"
     },
     "packs/writing/writing-memo/assets/print-standard-template.md": {
@@ -841,7 +841,7 @@
     },
     "packs/writing/writing-memo/assets/site-memo-template.md": {
       "class": "kit",
-      "sha256": "2b955a689d11b605384e2818c5469f9fc9c82eae53106de3f8f03ca9f21f78dc",
+      "sha256": "24813a6ad8bd10d6a91b390cdb0d72e3bdb267ed8d6e105ed8c4dc746ebda85a",
       "pack": "writing"
     },
     "packs/writing/writing-memo/references/changes-format.md": {
@@ -851,12 +851,12 @@
     },
     "packs/writing/writing-memo/references/our-setup.md": {
       "class": "seed",
-      "sha256": "8f994bbb29c88bf671c350688ab5a53b10d91250d147b1a5451c4923e2cd7b0e",
+      "sha256": "e7530aacd4dc18626f922e60b79f9b4f3478a65d475e0c486e65dc8a8089be44",
       "pack": "writing"
     },
     "packs/writing/writing-memo/references/platform-formats.md": {
       "class": "kit",
-      "sha256": "7cc72617238608293da370715e13004b56e9a010cf2e2611fb0292f7a559c872",
+      "sha256": "790e4326bde4b5965bf936a8bc136e996ba000fe7c3566430cc1dcb7a9c964cd",
       "pack": "writing"
     },
     "packs/writing/writing-memo/references/register-format.md": {
@@ -921,7 +921,7 @@
     },
     "packs/writing/writing-standards/SKILL.md": {
       "class": "kit",
-      "sha256": "6936f3e0288390a86cb007b3e7703a36c296ed21acd61704fd93f469d1596ff1",
+      "sha256": "fa14e0fd84fff7220d4bf1ee34710d919988984ecfe429750d87635ecf7fbde5",
       "pack": "writing"
     },
     "scripts/capabilities.py": {
@@ -974,11 +974,11 @@
     },
     "templates/agreement-draft.md": {
       "class": "kit",
-      "sha256": "f095ac5a4fcf5167211ee0d30a855f9d16549641ff7da6db6e20e85f7fc53af6"
+      "sha256": "4b3f3f5715412bf0152f946209c44db5b8232e0cd3af256ccb6123ed5daa14c4"
     },
     "templates/content-brief.md": {
       "class": "kit",
-      "sha256": "f01e97101aef73a20481ba4b820765497a6422f28a8aa6d4856e31d16fc81b3e"
+      "sha256": "604e43837b49b4dadc46453235759d007f90531aaf2960cf443c4a2ec331d85f"
     },
     "templates/crm-contact.md": {
       "class": "kit",
@@ -986,7 +986,7 @@
     },
     "templates/crm-deal.md": {
       "class": "kit",
-      "sha256": "7e611f3000e2d051421b7677c1509da6fd975d87798025cbdd9202349a539a4c"
+      "sha256": "b10751711ee376df5528213e5f92b9c7888314310cae3a74d6a1a06bf401eb7a"
     },
     "templates/invoice-template.html": {
       "class": "kit",
@@ -994,11 +994,11 @@
     },
     "templates/meeting-agenda.md": {
       "class": "kit",
-      "sha256": "1406e63f7a8848d6b118f6089510013c95271614e569b00c03527a780b573a21"
+      "sha256": "64072b437ab20b2cd3a8e8019ae7220725e9ec9c7dfe2b9d8b081c564438096e"
     },
     "templates/proposal.md": {
       "class": "kit",
-      "sha256": "82b523b16159c813abefce58d48cc5a000463b4c8c0365d0b2dd98666a8455bf"
+      "sha256": "46e4b3248485b3dd9c72f5e520c9056b45263362152b4ca8df86dc9bb75ec61e"
     },
     "templates/status-report.md": {
       "class": "kit",
@@ -1006,7 +1006,7 @@
     },
     "templates/terms-and-release.md": {
       "class": "kit",
-      "sha256": "09ef8c782a671b596b212a3d780a48d6a523729bb91fa62fb6b726cc36dcaad3"
+      "sha256": "86bf72374978321de94d95f8dcf98260db51e75ac83cd54c7f33e1bcf661d036"
     },
     "tests/hooks/test_hooks.py": {
       "class": "kit",
@@ -1026,11 +1026,11 @@
     },
     "tests/install/checks-import.json": {
       "class": "kit",
-      "sha256": "8325d40288d6c3ad0ac7e3078bd19bf74b09c0e12f811fef55f2398bbe140699"
+      "sha256": "8c004accdc1f0b08ca585bfdb468dbc6aa202833e2158fd477ba9bf8002e34cb"
     },
     "tests/install/checks-modules-3-4.json": {
       "class": "kit",
-      "sha256": "60f2c97a0182514123f007e9ae1cd074d77f2d211886eb8eb4f15c50636fdd24"
+      "sha256": "0cd24b5f4a39e873fd7fd749fbb91e603c041fa8e812ba0631111801e1248fc0"
     },
     "tests/install/checks.json": {
       "class": "kit",

@@ -109,7 +109,7 @@ PolyForm Noncommercial, CC-NC, etc. prohibit commercial use. Consulting work is 
 Code without a license defaults to "all rights reserved." Cannot safely use.
 
 ### 🚩 Custom/Unusual Licenses
-If you don't recognize the license, read it carefully or seek legal advice.
+If you don't recognize the license, read it.
 
 ---
 
@@ -144,7 +144,7 @@ Is there a license?
     ├── LGPL/MPL → ⚠️ OK but watch modifications
     ├── GPL → ⚠️ OK for internal, careful with distribution
     ├── AGPL → ❌ Avoid for SaaS/network services
-    └── Other/Unknown → 📋 Read carefully, consult if needed
+    └── Other/Unknown → 📋 Read it
 ```
 
 ---

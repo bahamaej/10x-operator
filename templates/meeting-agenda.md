@@ -59,8 +59,6 @@ Share a relevant perspective, then go deeper on the highest-value workflow.
 - "What systems does it touch, and do they have APIs?"
 - "Who would be involved in a project like this, and how do you decide on new tools?"
 
-When presenting options, show 2-3 approaches with tradeoffs rather than a single recommendation.
-
 | Option | Pros | Cons | Recommended? |
 |--------|------|------|--------------|
 | Option A | | | |

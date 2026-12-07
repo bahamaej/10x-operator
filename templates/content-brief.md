@@ -35,8 +35,6 @@ A single starting point for briefing any piece of content. The writing pack's `w
 
 ## SEO parking lot (optional, parked for the drafter to decide)
 
-> **Reminder: Authenticity > SEO.** These are opportunities, not requirements.
-
 - **Primary keyword:** [main term]
 - **Secondary keywords:** [related terms]
 - **Decision:** to be reviewed during drafting

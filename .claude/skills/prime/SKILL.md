@@ -9,8 +9,6 @@ agent: Explore
 
 # Prime
 
-Ask for it in plain words ("prime me for client work") or run it as `/prime` in Claude Code.
-
 Gather the context for the work at hand and return a short brief. The baseline is the same set of files the session-start hook loads, so a tool without hooks gets the same starting point. A focus adds the sources that matter for that kind of work.
 
 ## When to use
@@ -24,7 +22,7 @@ Not for writing a handoff (use the session-handoff skill) or summarising a finis
 
 ## Step 1: Pick the focus
 
-Read the focus from `$ARGUMENTS` (if your tool does not fill it in, use what the person asked for).
+Read the focus from `$ARGUMENTS`.
 
 | Input | Focus profile |
 |-------|---------------|
@@ -33,7 +31,7 @@ Read the focus from `$ARGUMENTS` (if your tool does not fill it in, use what the
 | `client <name>` | One client |
 | `projects` | Internal project work |
 
-An input that matches no profile is a keyword: look for project or client folders and `STATUS.md` files that mention it. Profiles live in `${CLAUDE_SKILL_DIR}/references/focus-profiles.md` (this skill's own folder, if your tool does not fill it in); the person can add their own there.
+An input that matches no profile is a keyword: look for project or client folders and `STATUS.md` files that mention it. Profiles live in `${CLAUDE_SKILL_DIR}/references/focus-profiles.md` (this skill's own folder); the person can add their own there.
 
 ## Step 2: Read the baseline
 

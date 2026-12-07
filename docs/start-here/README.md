@@ -27,6 +27,7 @@ The guided path takes most people about an hour, plus the time setup takes. You 
 
 Not steps; read them when you want them.
 
+- **[Things you will meet in the terminal](things-you-will-meet.md).** One line each on approval boxes, file paths, long conversations and the tools that make it easier.
 - **[Connect your browser](connect-your-browser.md).** Let your AI tool read pages you are signed in to, such as your LinkedIn profile.
 
 - **[Ways to run this](how-to-run.md).** A plain terminal, VS Code, or another app. Same system, different window.

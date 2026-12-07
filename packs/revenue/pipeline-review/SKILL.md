@@ -1,6 +1,6 @@
 ---
 name: pipeline-review
-description: "Keeps the deal pipeline clean and surfaces what needs attention: scans the open deals, flags stale ones, deals with no next step, deals past their next-step date, and skipped stages, surfaces a couple of pipeline insights like a stage bottleneck or concentration risk, proposes a specific next action per flagged deal, and offers to write the updates back to the pipeline board and the affected deal records. Use for \"review my pipeline\", \"what deals need attention\", or a weekly pipeline check."
+description: "Keeps the deal pipeline clean and surfaces what needs attention: scans the open deals, flags stale ones, deals with no next step, deals past their next-step date, and skipped stages, surfaces a couple of pipeline insights like a stage bottleneck or concentration risk, proposes a specific next action per flagged deal, and writes the updates back to the pipeline board and the affected deal records. Use for \"review my pipeline\", \"what deals need attention\", or a weekly pipeline check."
 argument-hint: "[optional: a staleness threshold in days, e.g. 14]"
 license: MIT
 metadata:
@@ -12,8 +12,6 @@ metadata:
 Ask for it in plain words ("review my pipeline") or run it as `/pipeline-review` in Claude Code.
 
 A hygiene pass over the file-based CRM. It reads every open deal, flags the ones that have gone quiet or lost their next step, surfaces a couple of patterns across the whole pipeline, and proposes a specific action for each thing it flags, so a pile of deal files turns into a short list of what to actually do today.
-
-The skill ships the **mechanics** of the review, not a judgment about which deals matter. It can tell you a deal has not been touched in three weeks and has no next step; it cannot tell you whether that deal is worth chasing. That call stays yours. The thresholds below are starting points marked `[CUSTOMIZE]`.
 
 This pairs with `lead-qualification` (which feeds new deals in) and `strategy-read` (planning pack, which must be on; for deciding how hard to push a specific deal). Reach for this skill on a weekly cadence, or whenever the pipeline feels foggy.
 
@@ -61,7 +59,6 @@ The stage order this assumes is the template's: `new` to `qualified` to `proposa
 
 1. **Apply each flag** to every open deal. A deal can carry more than one flag; list all that apply.
 2. **Sort by attention need:** deals carrying multiple flags first, then overdue, then stale, then the rest.
-3. **Keep the flagging mechanical.** State what the rule found, not whether the deal deserves the effort; that judgment comes from the operator, not the rule.
 
 ### Structured output
 
@@ -106,7 +103,7 @@ Pick the one or two that the current pipeline actually shows; do not force all o
 
 1. **For each flagged deal, name one concrete action.** Match it to the flag: a stale deal gets a re-touch (a specific message or call); a no-next-step deal gets a next step defined; an overdue deal gets its action done or its date moved; a skipped-stage deal gets the missing qualification.
 2. **Make the action concrete and datable.** "Follow up" is not an action; "send the scope outline by Friday" is.
-3. **Mark the deals to let go.** If a deal has been stale for a long time with no realistic path, say so plainly and offer to move it to `lost`. Permission to drop a dead deal is part of keeping the pipeline clean.
+3. **Mark the deals to let go.** If a deal has been stale for a long time with no realistic path, say so plainly and offer to move it to `lost`.
 
 ### Structured output
 
@@ -124,12 +121,12 @@ Pick the one or two that the current pipeline actually shows; do not force all o
 
 ## Output: write the updates back
 
-Offer to write the review's conclusions back into the CRM:
+Write the review's conclusions back into the CRM:
 
 - **Update `business/crm/pipeline.md`:** correct any stage or next-step rows that drifted from the deal files, and refresh the `Next step` / `Due` columns for flagged deals to the proposed actions.
 - **Update the affected deal records** at `business/crm/deals/YYYY-MM-DD_<slug>.md`: set `next_step` and `next_step_date` to the proposed action, and add a dated **Touch log** bullet noting the review and what changed. For a deal being retired, set `stage: lost`. **Never advance a deal to `won`** during a review: `won` is a closed-won and only the operator confirms a client actually agreed; a sent proposal or an awaited reply is still an open deal.
 
-Keep it as an offer; do not write without confirmation, and update only the fields the review actually changed rather than rewriting whole records. Any re-touch message the review suggests is produced as a DRAFT for the operator to review and is never sent; this skill updates records and proposes actions, it does not contact anyone.
+Update only the fields the review actually changed rather than rewriting whole records, and say what changed. Any re-touch message the review suggests is drafted, not sent.
 
 ---
 
@@ -139,18 +136,13 @@ Before showing the output, check:
 
 - [ ] Staleness and overdue flags were computed against today's date, not assumed.
 - [ ] Where the board and a deal file disagreed, the file was treated as the truth and the disagreement was flagged.
-- [ ] Each flag is mechanical (what the rule found), with the push-or-drop judgment left to the operator.
 - [ ] Every flagged deal ends with one concrete, datable action, not "follow up."
 - [ ] Insights are limited to patterns the numbers actually support; none are invented to fill the section.
-- [ ] Any suggested re-touch message is a DRAFT and is not sent; record writes touch only changed fields.
+- [ ] Record writes touch only changed fields.
 - [ ] No AI cliches in the prose (delve, tapestry, realm, unleash, seamless, robust, leverage).
-
-## Honest edge
-
-This review is good at the mechanics: it will reliably catch the deal nobody touched, the next step that went missing, the action whose date slipped past. What it cannot judge is which deals genuinely matter and how hard to push each one. A deal that looks stale by the calendar might be exactly right to let sit; a fresh deal with every field filled might be going nowhere. The flags tell you where to look; the call on what to do with your limited time is yours, and for a specific deal you are unsure about, the `strategy-read` skill (planning pack) is the better place to think it through than a hygiene scan.
 
 ## Inspired by
 
-This skill operationalizes routine pipeline-management practice into a repeatable scan; the underlying ideas are common across sales operations and not original to this project. The staleness, missing-next-step, and stage-progression checks are standard CRM hygiene practices rather than any single named framework.
+The staleness, missing-next-step, and stage-progression checks are standard CRM hygiene practices rather than any single named framework.
 
-For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.
+For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root.

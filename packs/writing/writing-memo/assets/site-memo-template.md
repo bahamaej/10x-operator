@@ -52,8 +52,3 @@ The rest of the site register in sources.writer.md: [rows by theme, such as serv
 Method rows (M-0xx) serve a page that explains how a figure was measured and no other place on the site.
 
 Sources the writer may open by path: [discovery transcript, quote inventory, the current site on a redesign, the direction ruling].
-
-## Approvals
-
-- Site memo: the operator, before the first page memo is written
-- Each page: its page memo's approvals

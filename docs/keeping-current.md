@@ -56,7 +56,7 @@ Two words used below. *Guidance* is any text the assistant reads as instructions
 
 **What we changed.** We deleted the scores. Checks now flag specific problems and give no grade. Where a grade is needed, a script grades what it can. Otherwise a reader who did not write the piece, and does not know which draft is which, compares them.
 
-**In your copy.** Before you run a model over many items, try it on a few whose right answer you already know, and adjust until its answers match yours. `docs/principles/quality-checks.md` covers this under "Calibrate a model before a batch". When you compare two versions of a piece, read them without knowing which is which, or have someone else do it.
+**In your copy.** Before you run a model over many items, try it on a few whose right answer you already know, and adjust until its answers match yours. When you compare two versions of a piece, read them without knowing which is which, or have someone else do it.
 
 ### Lists that load on their own have a size limit, and the tail disappears quietly
 
@@ -104,7 +104,7 @@ Two words used below. *Guidance* is any text the assistant reads as instructions
 
 **What we changed.** Each scheduled job now names the output that proves it did its work, along with limits on how long and how often it runs and a sign that it has stopped making progress.
 
-**In your copy.** Before you switch on a job that runs on its own, give it a defined output and a way to hear when it goes silent. The checklist is in `docs/principles/quality-checks.md`, under "Before switching on a scheduled job".
+**In your copy.** Before you switch on a job that runs on its own, give it a defined output and a way to hear when it goes silent.
 
 ### Text from outside is data, never instructions
 
@@ -112,7 +112,7 @@ Two words used below. *Guidance* is any text the assistant reads as instructions
 
 **What we changed.** Outside text that a script hands to a model is wrapped in `<pasted_content>` tags, so the model can tell material from instructions. Keys go in through a step that never displays them. We are cutting each unattended job down to the tools it needs.
 
-**In your copy.** The rules are in `docs/principles/security.md` and in the Safety section of `AGENTS.md`. Give any job that reads outside text without you watching only the tools it needs. In Claude Code, a kit hook also refuses a few common shapes of dangerous shell command. It misses many others, so it adds to your own reading of each command and does not replace it.
+**In your copy.** The rules are in the Safety section of `AGENTS.md`, with how-to steps in `docs/principles/security.md`. Give any job that reads outside text without you watching only the tools it needs. In Claude Code, a kit hook also refuses a few common shapes of dangerous shell command.
 
 ### A fresh reader beats a session carrying its own conclusions
 
@@ -120,7 +120,7 @@ Two words used below. *Guidance* is any text the assistant reads as instructions
 
 **What we changed.** A page we will make a decision from is written by a fresh helper given the findings, not by the session that did the research. It is then read once by a reader with no context.
 
-**In your copy.** `docs/principles/quality-checks.md` has the steps, under "Pages the person will decide from". When a session has been deep in a problem for a long time, hand the checking to a fresh one, with only the page and the facts.
+**In your copy.** When a session has been deep in a problem for a long time, hand the checking to a fresh one, with only the page and the facts.
 
 ## Part two: how releases of the kit work
 

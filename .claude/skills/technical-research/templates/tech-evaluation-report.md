@@ -1,8 +1,6 @@
 # Technical Research Report: [SUBJECT]
 
 > **Research Date:** YYYY-MM-DD
-> **Researcher:** Claude (technical-research skill)
-> **Status:** [Draft / Final]
 
 ---
 
@@ -10,7 +8,7 @@
 
 [2-3 sentence recommendation with confidence level. State the verdict upfront.]
 
-**Verdict:** [Recommended / Acceptable with Caveats / Avoid]
+**Verdict:** [Recommended / Acceptable / Avoid]
 **Confidence:** [High / Medium / Low]
 
 ---

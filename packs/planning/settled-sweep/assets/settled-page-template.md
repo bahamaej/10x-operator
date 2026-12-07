@@ -27,9 +27,9 @@
 
 ## 3. The sweep: checking something already built against what is settled
 
-Use this when pages, pieces or a process were built before this page existed, or before an item here changed. It reports. It changes nothing.
+Use this when pages, pieces or a process were built before this page existed, or before an item here changed.
 
-**Who runs it.** The session that already holds that work's context. One sweep per site or batch, inside its own folder. A client's or partner's sweep stays in that folder and reads nothing from another.
+**Who runs it.** The session that already holds that work's context. One sweep per site or batch, inside its own folder.
 
 **What it reads.** This page. [The current position or profile page.] [Any other source the questions need, for example a file of buyers' own words.] The built pages as rendered, not the source alone.
 
@@ -46,5 +46,3 @@ Use this when pages, pieces or a process were built before this page existed, or
 **What it hands back.** One change list per site or batch: the page, the current words or element, what would change and why, and which question it answers. Each row is marked "can change now" or "waits on" something named in section 2. A page with nothing to change is listed as "keep".
 
 **What can be swept when.** [Which questions can run now, and which give useful answers only after something in section 2 is settled.]
-
-**What the sweep is not.** It is not a design review, a copy rewrite or a fact check. It asks only whether what was built matches what is settled.

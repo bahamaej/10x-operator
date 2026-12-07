@@ -2,7 +2,7 @@
 
 Claude Code can run on different Claude *models*. A model is the "brain" doing the work. They trade off the same three things every time, so once you understand the trade you can pick for yourself, and change your mind whenever you want.
 
-This page does not tell you which one to use. It teaches you enough to choose, because the right answer depends on your plan, your budget and what you are doing that day. Model names change over time (new ones come out, old ones retire), so this page talks about *kinds* of models, not specific names. To see the exact models available to you right now, type `/model` in a session. It lists what you can pick from today.
+Model names change over time (new ones come out, old ones retire), so this page talks about *kinds* of models, not specific names. To see the exact models available to you right now, type `/model` in a session. It lists what you can pick from today.
 
 ## The one trade-off
 
@@ -32,7 +32,7 @@ A big job has different kinds of work inside it, and they do not all need the sa
 
 - **Gathering and reading** (finding files, collecting facts, summarizing what a document says) goes to a cheaper model. It needs care, not deep judgment.
 - **Judging and deciding** (choosing between options, writing the final version, deciding whether something is good enough) goes to the strongest model you have.
-- **Name the model when you start a helper.** The assistant can start a helper, a second assistant that does one part of the job in its own space and reports back. When the quality of that part matters, say which model the helper should use. Otherwise it may run on a lighter model than the work needs.
+- **Name the model when you start a helper.** The assistant can start a helper, a second assistant that does one part of the job in its own space and reports back. When the quality of that part matters, say which model the helper should use.
 - **Redo a weak result once, a step up.** If a result from a cheaper model falls short, run that part again on a stronger model. Do it once. If the stronger model also falls short, the problem is usually the instructions or the inputs, not the model, so fix those instead of climbing further.
 - **A second opinion from a different family.** When you have access to a model from another company, it makes a good second reviewer on important work, because it tends to miss different things. This is optional. Everything else on this page works with one subscription.
 
@@ -56,7 +56,7 @@ Either way, the instinct is the same: **don't spend the heavy model on easy work
 - **If you are on a smaller plan or paying per use:** start on the **balanced** model. Reach for the heavy one only when a task is clearly hard and worth it. This keeps your costs predictable while you learn what each one feels like.
 - **If you are on a larger plan with room to spare:** default to the **most capable** model so your everyday work gets the best thinking, and drop to a lighter one when you want speed on something simple.
 
-There is no wrong answer here, and nothing is permanent. Try one, do some real work, and switch if it feels too slow or too shallow. You will develop a feel for it within a day.
+Try one, do some real work, and switch if it feels too slow or too shallow. You will develop a feel for it within a day.
 
 ## If something went wrong
 

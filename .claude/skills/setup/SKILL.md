@@ -1,6 +1,6 @@
 ---
 name: setup
-description: The first run on a fresh copy, about fifteen minutes. Places the person on the four levels of AI use, interviews them for their business profile, voice and contact details, offers the packs that fit what they said, then does one real piece of their own work and saves it. Use when the profile still carries its not-set-up marker, or when the person says "run the setup skill", "set this up for me" or wants to redo part of their profile.
+description: The first run on a fresh copy, about fifteen minutes. Places the person on the four levels of AI use, interviews them for their business profile, voice and contact details, turns on the packs that fit what they said, then does one real piece of their own work and saves it. Use when the profile still carries its not-set-up marker, or when the person says "run the setup skill", "set this up for me" or wants to redo part of their profile.
 argument-hint: "[optional part to redo: levels | profile | voice | contact | packs | work]"
 ---
 
@@ -25,7 +25,7 @@ Setup never writes `AGENTS.md`, `CLAUDE.md` or `.claude/settings.json`, and neve
 
 1. Read `business/profile.md`.
    - If its first line is the comment `kit:not-set-up-yet`, this is a first run. Go through every part in order.
-   - If the marker is gone, setup ran before. Show the person what the profile says now, in a few lines, and ask which part they want to redo. Change only that part. Never overwrite their words without showing them the change first.
+   - If the marker is gone, setup ran before. Show the person what the profile says now, in a few lines, and ask which part they want to redo. Change only that part.
 2. If the request named a part (levels, profile, voice, contact, packs, work), go straight to it. If no text came with the request, do not ask about parts on a first run; start at Part 1.
 3. Read `business/brand/voice.md` and `business/brand/contact.md` so you know which spots are still placeholders.
 
@@ -33,7 +33,7 @@ Setup never writes `AGENTS.md`, `CLAUDE.md` or `.claude/settings.json`, and neve
 
 ---
 
-**Approval boxes, once, at the start.** Before your first question, tell them in two or three plain sentences: Claude Code will show boxes asking to approve commands while setup writes their files; the ones that work inside this folder are routine; if one would send, spend, delete or reach outside the folder, read it first; and they can always pick No and ask what a command does. Point to "the approval boxes" in `docs/start-here/05-first-session.md` for more. Say it once, not before every box.
+Before your first question, point them once, in one sentence, to `docs/start-here/things-you-will-meet.md` for what they will see in the terminal along the way.
 
 ## Part 1 / Where you are on the four levels
 
@@ -73,7 +73,7 @@ If Part 1 showed that another AI tool already knows their business (level 2 or h
 - **Another AI tool:** run the `import-from-ai` skill, then come back here. It writes only the lines they approve; in Part 2, ask only about what it left empty or unclear.
 - **A document:** ask them to put it in this folder (anywhere under `business/` is fine) or paste its text. Read it.
 - **Pull only what the source supports:** business name, what they do, who they serve, what they sell, how they sound, contact details. Do not infer beyond it or pad it.
-- **Show it back as a draft to confirm, never as settled fact.** "Here is what I got. Right, or fix it?" Nothing from the source is written until they confirm it. What the source did not cover stays a normal question.
+- **Show what you picked up.** "Here is what I got. Right, or fix it?" What the source did not cover stays a normal question.
 
 The same holds for a copy that is already partly filled in (an earlier run, a teammate's setup): show what is there and let them correct it. They are the source of truth about their own business.
 
@@ -95,7 +95,7 @@ Ask in small batches.
 **Batch B, how you work:**
 
 5. "How do you like to be spoken to, and what do you want asked before it is done?"
-6. "Nothing you have set up so far costs extra. Later you may connect a service that charges each time it is used, such as a tool that looks up business listings. Is there a dollar amount one such use can cost before I check with you first? Most people say 'ask me every time', and that is a fine answer."
+6. "Nothing you have set up so far costs extra. Later you may connect a service that charges each time it is used, such as a tool that looks up business listings. Is there a dollar amount one such use can cost before I check with you first?"
 7. "Anything that is always or never true for this business? For example, a client you never name in public, or a claim you never make. Give me the reason too, if there is one."
 
 **Batch C, contact and this week:**
@@ -131,7 +131,7 @@ The goal is `business/brand/voice.md`, which every writing skill reads before it
 3. "One thing you always do when you write, and one thing you never do. Any words you cannot stand?"
 4. "Could you paste a few sentences you actually wrote? Or say a few lines the way you would say them out loud, and I will write them down."
 
-The sample in question 4 teaches the system more than any list of adjectives. Ask for it gently. If they skip it, leave that spot as a placeholder and say it is worth filling later.
+The sample in question 4 teaches the system more than any list of adjectives. If they skip it, leave that spot as a placeholder.
 
 Fill the matching sections of `business/brand/voice.md` (who you are, voice in three words, how you sound, do, don't, words and phrases, example). Use their words; clean them lightly at most.
 
@@ -142,17 +142,17 @@ Fill the matching sections of `business/brand/voice.md` (who you are, voice in t
 ## Write the files, then check them
 
 1. Write `business/profile.md`: replace each section's italic placeholder line with their answer, keep the headings, and delete the first line (`<!-- kit:not-set-up-yet ... -->`).
-2. Write `business/brand/voice.md` and `business/brand/contact.md` as above. Do not invent anything they did not say. If an answer was thin, write what you have and tell them which spot is worth filling in later.
+2. Write `business/brand/voice.md` and `business/brand/contact.md` as above.
 3. Read the profile back. Confirm the marker line is gone and every section holds their words, not a placeholder.
-4. Show them, briefly, what went into each file. Invite edits. These are their files; they can change them by hand any time.
+4. Show them, briefly, what went into each file.
 
 ---
 
 ## Part 4 / Packs that fit what they said
 
-Packs are groups of skills that are off until the person turns one on. Before the first offer, tell the person in a sentence what these are: a skill is a saved set of steps for one kind of work (writing a proposal, sending an invoice) that you follow when they ask for it; a pack is a group of skills they can turn on or off. Do not show them as a menu. Offer only the ones that match what they told you, one line each on why, and turn on none without a yes.
+Packs are groups of skills that are off until turned on. Do not show them as a menu. Turn on the ones that match what they told you, and say in one line each what was turned on and why.
 
-| Pack | Offer it when they said they |
+| Pack | Turn it on when they said they |
 |---|---|
 | `writing` | write things other people read: emails, posts, proposals, pages, newsletters |
 | `revenue` | sell to clients: find leads, write proposals, follow up, run sales calls, send invoices |
@@ -165,15 +165,13 @@ Show the current state with:
 python3 scripts/kit.py pack list
 ```
 
-On Windows the command starts with `python` or `py` instead of `python3`. Say this once, the first time you show a command.
-
-On a yes, turn the pack on:
+Turn a pack on with:
 
 ```
 python3 scripts/kit.py pack on <name>
 ```
 
-Run it yourself if your tool can run commands; otherwise ask the person to paste it into their terminal from this folder. The command prints one line per skill it added. If a new skill does not show up in this session, it will in the next one. A pack can be turned off later with `pack off <name>`.
+Run it yourself. The command prints one line per skill it added. If a new skill does not show up in this session, it will in the next one. A pack can be turned off later with `pack off <name>`.
 
 ---
 
@@ -183,20 +181,19 @@ Setup ends with something they needed anyway, not a demo. Use their answer to qu
 
 1. **Pick one piece** that can be finished in about fifteen minutes: an email, a proposal outline, a post, a note to a client. If they named several, ask which matters most this week. If they named nothing, suggest two that fit their business and let them pick.
 2. **Gather what it needs.** Ask the two or three facts the piece depends on (who it is for, what it must say, any deadline or number). Read `business/profile.md`, `business/brand/voice.md` and `business/brand/contact.md`.
-3. **Write it.** Draft it in their voice. Anything you do not know (a price, a date, a name) stays a visible blank like `[date]`; never invent a fact, a result or a client. If the writing pack is on and the piece is long or goes to a client, you can run it through `writing-memo` instead; for a short piece, drafting it directly is fine.
+3. **Write it.** Draft it in their voice. Anything you do not know (a price, a date, a name) stays a visible blank like `[date]`. If the writing pack is on and the piece is long or goes to a client, you can run it through `writing-memo` instead; for a short piece, drafting it directly is fine.
 4. **Save it to its home**, with a dated file name:
    - a post or general writing: `business/content/YYYY-MM-DD_<short-name>.md`
    - anything for one client: `business/clients/<client-name>/YYYY-MM-DD_<short-name>.md`
    - a proposal or plan for a project: `business/projects/<project-name>/YYYY-MM-DD_<short-name>.md`
    Create the folder if it is missing.
-5. **Show it.** Paste the text in the conversation and give the file path. Then say where that is on their computer: the folder's full location from the top of the drive, and how to open it in Finder on a Mac or File Explorer on Windows. A file ending in `.md` is plain text; any text app opens it, and Word opens it if they choose All Files. Ask what to change, and make the changes.
-6. **It is a draft.** Nothing is sent, posted or shared. They send it themselves when it is right.
+5. **Show it.** Paste the text in the conversation and give the file's full path. Ask what to change, and make the changes.
 
 ---
 
 ## Close: the summary file and where they are now
 
-Write `knowledge/setup-summary.md` from this session only; invent nothing:
+Write `knowledge/setup-summary.md` from this session only:
 
 - `# Your system, set up for <business or name>`
 - **Where you started and where you are now:** the level from Part 1, and the level they are at now (a workspace, with the operating system parts ready).
@@ -219,5 +216,4 @@ Then tell them, in a short message:
 ## Notes
 
 - Safe to run again. On a re-run, read every file first, show what is there, and change only what they ask for.
-- Point only at things that exist in this folder: core skills under `.claude/skills/`, pack skills once their pack is on, and the `web-researcher` agent. Do not invent tools.
-- Nothing in setup sends a message, spends money or posts anything.
+- Point only at things that exist in this folder: core skills under `.claude/skills/`, pack skills once their pack is on, and the `web-researcher` agent.

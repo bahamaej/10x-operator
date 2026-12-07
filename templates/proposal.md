@@ -2,7 +2,6 @@
 
 **Prepared for:** [Prospect]
 **Date:** YYYY-MM-DD
-**Status:** Draft, for your review
 
 > A proposal earns the right to propose a solution by first proving it understands the problem. Lead with their situation, not with you. Built by the `proposal-builder` skill, or fill it in by hand.
 
@@ -53,7 +52,7 @@ The path from here to done, in phases a non-expert can follow.
 
 **[CUSTOMIZE: your price and terms go here. If using tiers above, name the recommended tier and its terms here.]**
 
-Leave every number, range, and payment schedule as a placeholder until you set it yourself. If a deal record carries a value estimate, treat it as your working figure to confirm, never as a fixed quote.
+Leave every number, range, and payment schedule as a placeholder until you set it yourself. If a deal record carries a value estimate, treat it as your working figure to confirm.
 
 ---
 

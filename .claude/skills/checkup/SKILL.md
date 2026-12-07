@@ -35,7 +35,7 @@ Check each and note whether it is done, partial, or not started. This step only 
 4. **Work saved:** any real files in `business/content/`, `business/clients/` or `business/projects/` (beyond their README and guidance files)? Any contact or deal files in `business/crm/contacts/` and `business/crm/deals/`, and any row in `business/crm/pipeline.md`? Any `.qc.md` check file in `business/content/`, or a `PRD.md` in a project folder?
 5. **Their own skills:** any folder under `.claude/skills/` that the kit did not ship (not listed in `kit/owned.json` and not a pack's skill)?
 6. **Memory:** any real entries in `knowledge/decisions/`, `knowledge/lessons/` or `knowledge/handoffs/`, and any lines in `knowledge/MEMORY.md` beyond its starter text?
-7. **Packs:** run `python3 scripts/kit.py pack list` (on Windows, `python` or `py` in place of `python3`) to see which are on. If you cannot run commands, read `kit/state.json` if it exists; if it does not, no pack has been turned on.
+7. **Packs:** run `python3 scripts/kit.py pack list` to see which are on. If you cannot run commands, read `kit/state.json` if it exists; if it does not, no pack has been turned on.
 
 ### Step 2: Place them on the four levels
 

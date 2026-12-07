@@ -8,7 +8,7 @@ Everything about your business and your tools that `execute-plan` needs. The met
 
 - In the project's own folder, next to its PRD: `business/projects/<project>/`. Work for a client lives in that client's folder under `business/clients/<client>/`.
 - Name a plan `plan.md`, or `YYYY-MM-DD_<short-name>-plan.md` when a project has more than one.
-- The default plan is the newest approved plan file in the project's folder. If no project is named and more than one has an approved plan, ask which.
+- The default plan is the newest approved plan file in the project's folder.
 - Start a new plan from `assets/plan-template.md` in this skill's folder.
 - Cost or token estimates, if you keep any, go in the plan for your own read only, never into a packet.
 
@@ -39,25 +39,17 @@ If your tool cannot choose a model per subagent, every step runs on the session'
 
 ## Checks before outside writes
 
-`docs/principles/quality-checks.md`, "What runs without the person" and "Before overwriting an identifier". The door test in `AGENTS.md`, principle 4: a step that sends, spends, posts, deletes without a backup or makes a promise waits for you, whatever the plan says.
+`docs/principles/quality-checks.md`, "What runs without the person". A step that sends, spends, posts, deletes without a backup or makes a promise waits for you, whatever the plan says.
 
-QA checks by stage: the test plan comes from the PRD's Test Cases and Quality Gates tables. The checks before anything goes live are in `docs/principles/quality-checks.md`; for AI output, "Calibrate a model before a batch".
+QA checks by stage: the test plan comes from the PRD's Test Cases and Quality Gates tables. The checks before anything goes live are in `docs/principles/quality-checks.md`.
 
 ## Commits
 
-If this folder is kept in git: stage only the files the step changed (never everything at once), one commit per logical unit, and commit only when the person has asked for commits.
-
-## Calls that stay the person's
-
-`AGENTS.md`, principles 4 and 5: anything that cannot be undone cheaply, a change to approved words, looks or prices, and any line that limits which customers or work you take. Look, words and page builds keep the steps where you give your own input.
+If this folder is kept in git: stage only the files the step changed (never everything at once), one commit per logical unit.
 
 ## Routes that bring their own checks
 
 `writing-memo` (writing pack), if it is turned on. A step that runs it takes that route's checks in place of a milestone reviewer.
-
-## Cross-model pass
-
-None by default. A second model from a different maker, if you have one, can review a flagship, outward-facing or irreversible change after you have looked: give it the contract, the resolved spec and the changed files, read-only, and do not give it your conclusion.
 
 ## Tool for large fan-outs
 
@@ -73,7 +65,7 @@ Claude Code's task list, if your version has one. Otherwise the plan's own check
 
 ## Related pages
 
-- `docs/principles/planning.md`: sizes of work, the tracking files, the deviations log.
+- `docs/principles/planning.md`: sizes of work and the tracking files.
 - `docs/principles/quality-checks.md`: the graduated checks.
 - The `session-handoff` skill: the handoff between sessions.
 - `assets/plan-template.md` in this skill: the plan standard.

@@ -22,7 +22,7 @@ If the line above is empty or still shows a placeholder, take the project from w
 
 ## Load the setup file first
 
-`references/close-setup.md` holds everything about this business and its tools that the close needs: where projects live, where closed projects go, the tier by project type, when to ask first, removing files, session history, lesson search, where decisions go, the project index, the orphaned-reference scan, and worked examples. Where this page says "the setup file", look there. If it is missing, close in place (COMPLETION.md and STATUS.md only, no move) and say so.
+`references/close-setup.md` holds everything about this business and its tools that the close needs: where projects live, where closed projects go, the tier by project type, removing files, session history, lesson search, where decisions go, the project index, the orphaned-reference scan, and worked examples. Where this page says "the setup file", look there. If it is missing, close in place (COMPLETION.md and STATUS.md only, no move).
 
 ## Tier model
 
@@ -44,7 +44,7 @@ Which project types map to which tier: the setup file, "Tier by project type".
 | 3 | Main session | Move project, update STATUS.md and the project index |
 | 4 | The orphaned-reference scan the setup file names | Post-close orphaned-reference scan |
 
-**The close runs without a confirmation step:** the session closes, writes COMPLETION.md, moves the folder and reports after, since a move keeps every file and one revert undoes it. It asks first only in the cases the setup file lists under "When to ask first": always when the folder holds another session's uncommitted work, sits in a client's or partner's folder, or has open items in STATUS.md. A file that would be deleted rather than moved follows the setup file's "Removing files".
+**The close runs without a confirmation step:** the session closes, writes COMPLETION.md, moves the folder and reports after, since a move keeps every file and one revert undoes it. A file that would be deleted rather than moved follows the setup file's "Removing files".
 
 Artifact shapes (COMPLETION.md, ADR entry, final report) live in `references/artifact-templates.md`. Read it before writing anything in Phases 1 through 4.
 
@@ -55,7 +55,7 @@ Artifact shapes (COMPLETION.md, ADR entry, final report) live in `references/art
 1. **Resolve the project path.** Try in order: the exact path if one was provided; then a search of the folders the setup file lists under "Where projects live" for a folder matching the name argument. If multiple match, ask the person to disambiguate.
 2. **Read STATUS.md** if it exists. Extract the YAML frontmatter fields `status`, `brand`, `type`, `lifecycle`, and `last_active` (whichever it has).
 3. **Auto-detect the tier** using the setup file's "Tier by project type". If a `tier` argument was provided, use that instead.
-4. **State the close and carry on:** one line naming the project, its path, the tier (and the type and lifecycle it was detected from) and the destination from the setup file's "Where closed projects go". Ask instead only when one of the cases above applies.
+4. **State the close and carry on:** one line naming the project, its path, the tier (and the type and lifecycle it was detected from) and the destination from the setup file's "Where closed projects go".
 
 ### Phase 1: Generate COMPLETION.md
 
@@ -80,9 +80,9 @@ Skip this phase entirely when the tier is Lightweight.
 
 If there are results, present them as "These lessons were captured during this project's lifetime" with titles and file paths. They get referenced in the COMPLETION.md Lessons Learned section.
 
-**2b. Capture new lessons** (Standard tier). Ask the person: "Are there additional lessons worth capturing? If yes, describe the key insight." If they provide input, invoke the `capture-lesson` skill with `{project-name}: {lesson as the person described it}`. If they say no, skip.
+**2b. Capture new lessons** (Standard tier). For each lesson the project's artifacts and history show that is not already captured, invoke the `capture-lesson` skill with `{project-name}: {lesson}`.
 
-**2c. ADR entries** (Full tier, in addition to 2a and 2b). Ask the person: "Were there architectural decisions made during this project that should be recorded as ADRs?" For each decision they name, write an ADR file to the decisions folder the setup file names under "Where decisions go", as `YYYY-MM-DD_{decision-slug}.md`, using the ADR format in `references/artifact-templates.md`.
+**2c. ADR entries** (Full tier, in addition to 2a and 2b). For each architectural decision the project made, write an ADR file to the decisions folder the setup file names under "Where decisions go", as `YYYY-MM-DD_{decision-slug}.md`, using the ADR format in `references/artifact-templates.md`.
 
 ### Phase 3: Move and update
 
@@ -108,21 +108,21 @@ Search these locations for stale references:
 Report: number of stale references found, files affected, and suggested fixes.
 ```
 
-Present the findings. If orphaned references were found, fix them or flag them for the person. Then display the final report from `references/artifact-templates.md`.
+Present the findings. If orphaned references were found, fix them. Then display the final report from `references/artifact-templates.md`.
 
 ## Error handling
 
 | Phase | Failure mode | Recovery |
 |---|---|---|
 | 0 | Project path not found | List available projects, ask the person to pick |
-| 0 | No STATUS.md found | Default to Lightweight tier, warn the person |
+| 0 | No STATUS.md found | Default to Lightweight tier |
 | 0 | Project already in the closed-projects folder | Report already closed, abort |
 | 1 | Session history command fails or returns no data | Continue with file-based context only (git log plus artifacts) |
 | 1 | No artifacts to derive COMPLETION.md from | Ask the person to describe the project outcome |
 | 2 | Lesson search returns no results | Normal, since not all projects generate captured lessons |
 | 2 | `capture-lesson` fails | Log the failure, continue with Phase 3; lesson capture is optional |
 | 3 | Destination directory already exists | Ask the person to resolve by rename, merge, or abort |
-| 3 | Project index not found | Skip the index update, warn the person |
+| 3 | Project index not found | Skip the index update |
 | 4 | The orphaned-reference scan fails or times out | Report that the scan was skipped, suggest a manual text search |
 
 ## Examples

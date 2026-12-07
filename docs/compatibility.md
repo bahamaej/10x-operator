@@ -14,7 +14,7 @@ This kit is plain files. Any AI tool that reads a file called `AGENTS.md` can us
 ## What Claude Code adds
 
 - **Skills by slash name.** You type `/setup` instead of asking in words.
-- **Hooks that run on their own.** A hook is a small script that runs at a set moment. They load the memory index at the start of a session, refuse a few common shapes of dangerous shell command (and miss many others), show how full the context is, and save where work stood before the context is compacted, and name the saved handoff after a `/clear`.
+- **Hooks that run on their own.** A hook is a small script that runs at a set moment. They load the memory index at the start of a session, refuse a few common shapes of dangerous shell command, show how full the context is, and save where work stood before the context is compacted, and name the saved handoff after a `/clear`.
 - **Agents.** Helpers that do focused work in their own context.
 - **The plain output style.**
 - **The short checks in `.claude/rules/`.** They load without being asked.

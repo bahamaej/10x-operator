@@ -7,11 +7,9 @@ argument-hint: "[skip-to: who|what|difference|write]"
 
 # Positioning
 
-Ask for it in plain words ("help me write my positioning statement") or run it as `/positioning` in Claude Code.
+A short, friendly interview that turns "what do you do" into a positioning statement you can actually use, plus a few variants for different moments. The output is a primary one-liner you would say out loud, a short "I help X do Y" line, a slightly longer elevator version, and a tagline-style version, all written to `business/positioning.md`.
 
-A short, friendly interview that turns "what do you do" into a positioning statement you can actually use, plus a few variants for different moments. The output is a primary one-liner you would say out loud, a short "I help X do Y" line, a slightly longer elevator version, and a tagline-style version, all written to `business/positioning.md` and yours to edit any time.
-
-Positioning is the single line that does the most work in your whole business. It is what someone repeats when they describe you to a friend. This skill gets you a sharp first pass from a few plain questions, and it offers you candidates to pick and sharpen rather than declaring one answer as the truth.
+Positioning is the single line that does the most work in your whole business. It is what someone repeats when they describe you to a friend. This skill gets you a sharp line from a few plain questions, and it offers you candidates to pick and sharpen rather than declaring one answer as the truth.
 
 This pairs with the rest of the personalization tools. If you have built a `business/canvas.md` or a `business/customer-profile.md`, this skill reads them so it is not asking cold. Once your positioning exists, `offer-builder` (revenue pack) can sharpen the offer that sits underneath it, and the writing pack can speak from a consistent line. A pack skill works once its pack is on (`python3 scripts/kit.py pack on <name>`).
 
@@ -28,13 +26,13 @@ You (the assistant running this skill) interview the operator, then write their 
 **Question design matters.** Ask open questions that do not hint at the answer you expect. "Who do you help?" gets a real answer. "You help busy founders, right?" puts words in their mouth that then leak into the statement. Keep every question neutral, and write the positioning in your own clean words, never lifted from a framework or padded with their exact phrasing where a sharper line serves them better.
 
 **First, read what already exists.** Before the opening, check three files:
-1. If `business/positioning.md` already exists, read it. This is a refresh, not a blank start. Acknowledge what is there, carry forward any hand-written line the interview does not touch, and confirm before you overwrite.
+1. If `business/positioning.md` already exists, read it. This is a refresh, not a blank start. Acknowledge what is there, and carry forward any hand-written line the interview does not touch.
 2. If `business/canvas.md` exists, read it. The Customer Segments, Unique Value Proposition, and Unfair Advantage boxes already hold most of what you are about to ask. Pull them in as a starting draft and ask the operator to confirm or sharpen, rather than asking cold.
 3. If `business/customer-profile.md` exists, read it for who the work is for, and use it the same way.
 
 If the canvas or profile already answers a question well, say so and ask them to confirm it instead of re-asking from scratch.
 
-**If `skip-to` was passed** (in `$ARGUMENTS`; if your tool does not fill it in, use what the person asked for), jump straight to that part (`who`, `what`, `difference`, or `write`) and skip the opening. Otherwise open with the short framing below, then run the three parts in order.
+**If `skip-to` was passed** (in `$ARGUMENTS`), jump straight to that part (`who`, `what`, `difference`, or `write`) and skip the opening. Otherwise open with the short framing below, then run the three parts in order.
 
 ---
 
@@ -44,7 +42,6 @@ Before the first question, give the operator a brief, plain picture of what a po
 
 - Positioning is how you land in someone's head: who you are for, what you do for them, and why you and not the next option.
 - The aim here is a line you would actually say out loud, not a paragraph that sounds impressive and means little.
-- This is a first pass from a short conversation. It will be honest about what one pass can settle and what it cannot. Wherever an answer is thin, the statement marks the spot to revisit rather than inventing a detail.
 
 Close the framing with a plain transition: three short questions, then a few candidate lines to pick from, then a file they own. Then begin Part 1.
 
@@ -85,7 +82,7 @@ Ask, in one batch:
 1. "What makes your way of doing this different from the obvious alternatives? It might be your method, your focus, who you say no to, or something you believe that others in your field do not."
 2. (Optional, only if it fits) "Is there a proof point that backs it up: a track record, a body of work, a result you keep getting?"
 
-This is the box people most often cannot fill cleanly, and an honest "still figuring this out" beats a manufactured claim. If they have nothing sharp yet, capture what is true and mark it as something to sharpen, do not invent an edge. Reflect back the difference you heard.
+If they have nothing sharp yet, capture what is true and mark it as something to sharpen. Reflect back the difference you heard.
 
 ---
 
@@ -106,15 +103,14 @@ Do not declare one positioning statement as the answer. Offer choices.
 
 ---
 
-## Part 5 / Write the file, then the honest edge
+## Part 5 / Write the file
 
-1. **Write `business/positioning.md`.** Create the `business/` folder if it is missing. Populate it from their answers and the line they chose, in your own clean wording. Where an answer was thin, write what you have and add a short `> Worth revisiting:` note in that section saying what would sharpen it; never invent detail to fill a line. If this was a refresh, carry forward any hand-written line the interview did not touch. Use this structure:
+1. **Write `business/positioning.md`.** Create the `business/` folder if it is missing. Populate it from their answers and the line they chose, in your own clean wording. If this was a refresh, carry forward any hand-written line the interview did not touch. Use this structure:
 
 ```markdown
 # Positioning: [their business or brand name]
 
 **Last built:** YYYY-MM-DD
-*A first-pass positioning statement, built from a short interview. Yours to edit by hand any time.*
 
 ## Primary one-liner
 [the line they chose and sharpened, the one they would say out loud]
@@ -131,36 +127,25 @@ Do not declare one positioning statement as the answer. Offer choices.
 - **Who it is for:** [the who, from Part 1]
 - **The change:** [what they do or become, from Part 2]
 - **Why you:** [the difference, from Part 3]
-
-## What makes this sharper
-[written per step 2 below]
 ```
 
-2. **Write the honest edge into the file and say it plainly.** End the file with a short **"What makes this sharper"** section, and say the same thing out loud to them. Name, without false completeness, what a single pass cannot settle:
-   - Deep market and competitive positioning is a bigger exercise than one interview. This statement captures how *you* see your place; it is not a researched map of where you sit against real competitors and what space is actually open.
-   - The line is still a claim until it is tested on the people it is for. A statement that sounds right to you can still miss how a customer hears it.
-
-   Then point softly, in plain language, at where it gets sharper using tools that ship in this workspace:
+2. **Point at what comes next**, using tools that ship in this workspace:
    - `offer-builder` (revenue pack) to sharpen the offer and the value that sit underneath the line.
    - `validate-it` (thinking pack) to test the positioning on real prospects before you commit to it everywhere.
-   - the community, through `docs/going-further.md`, for the deeper version, when you want a researched, pressure-tested position rather than a first pass.
+   - the community, through `docs/going-further.md`, for the deeper version.
 
-   If a pack is off, name it and turn it on only on a yes.
+   If a pack is off, turn it on with `python3 scripts/kit.py pack on <name>` and say so.
 
-   Frame it honestly: "This is a real starting statement, and here is what makes it sharper." Never "the free one is incomplete," never a wall in front of the next step.
-
-3. **Confirm and close.** Show them what went into the file and where it is. Invite edits, remind them it is theirs, and that re-running the positioning skill refreshes it. One plain closing line: a sharp line is worth saying out loud a few times this week and adjusting from how it lands. Point them at `docs/methodology.md` for the four levels.
+3. **Report and close.** Say what went into the file and where it is. One plain closing line: a sharp line is worth saying out loud a few times this week and adjusting from how it lands. Point them at `docs/methodology.md` for the four levels.
 
 ---
 
 ## Notes
 
-- This is safe to run as many times as they like. Re-running refreshes the statement; always read the existing `business/positioning.md` first and confirm before overwriting, so hand edits are not lost.
+- This is safe to run as many times as they like. Re-running refreshes the statement.
 - The job is one sharp line they would actually say, plus a few variants for different moments. Resist writing a paragraph that says everything; a positioning statement that tries to cover everything covers nothing.
-- Offer candidates, never a single decree. The operator picks and sharpens; you supply the raw material and the wording, not the verdict.
-- A visibly thin spot is information. If the difference is not sharp yet, say so and mark it to revisit; inventing an edge is the one thing this skill must never do.
-- Only ever point at tools that actually ship in this workspace: `offer-builder` (revenue pack), `validate-it` (thinking pack), the writing pack, and the agents under `.claude/agents/`. Do not invent tools or external services. It needs no API keys and nothing to sign up for.
+- Only ever point at tools that actually ship in this workspace: `offer-builder` (revenue pack), `validate-it` (thinking pack), the writing pack, and the agents under `.claude/agents/`. It needs no API keys and nothing to sign up for.
 
 ## Inspired by
 
-This skill turns the general idea of positioning into a repeatable interview you can run inside your own system. The discipline of positioning, the idea that you win by owning a clear place in your customer's mind rather than by being better at everything, was popularized by Al Ries and Jack Trout in their book "Positioning: The Battle for Your Mind." This project claims authorship of neither the idea nor their text; it describes the concept in its own words and points you at the original if you want to go deep. For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.
+This skill turns the general idea of positioning into a repeatable interview you can run inside your own system. The discipline of positioning, the idea that you win by owning a clear place in your customer's mind rather than by being better at everything, was popularized by Al Ries and Jack Trout in their book "Positioning: The Battle for Your Mind." For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root.

@@ -45,9 +45,3 @@ The rest of the site register in sources.writer.md: [rows by theme that this pag
 Method rows (M-0xx) serve a page or section that explains how a figure was measured and no other place on the page.
 
 Sources the writer may open by path: [the site memo, the discovery transcript, the quote inventory, the current page on a redesign].
-
-## Approvals
-
-- Page memo: the operator (a site is a flagship)
-- Outline: the operator; the writer saves outline.md with the sections, why each sits where it does, and two or three hero openings, then pauses
-- The composed page: the operator's look, then their walk, through the site route in our-setup § Output and rendering

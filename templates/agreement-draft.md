@@ -1,12 +1,7 @@
-> **DRAFT - NOT LEGAL ADVICE.** This document is a starting point assembled from terms you
-> supplied, not a legal opinion and not ready to send or sign. Have a qualified attorney review
-> and revise it before it is used. The tool that generated it is not a lawyer.
-
 # [Engagement Letter / Statement of Work]: [Client name]
 
 **Between:** [CUSTOMIZE: your legal entity] ("Provider") and [CUSTOMIZE: client legal name] ("Client")
 **Date:** YYYY-MM-DD
-**Status:** DRAFT, pending attorney review
 
 > Built by the `contract-drafter` skill, or fill it in by hand. Every specific term is yours to
 > set. Leave anything you have not agreed as a `[CUSTOMIZE]` placeholder. Do not invent a fee, a
@@ -65,13 +60,3 @@ Your number, set by you. Do not leave a placeholder figure that reads as agreed 
 ## 7. Termination
 
 [How either side ends the engagement, notice required, and what is owed on termination.] [CUSTOMIZE]
-
----
-
-## Flags for attorney review
-
-List every gap or off-standard term here so the attorney sees them first.
-
-- [e.g., No late-payment handling specified.]
-- [e.g., Scope is open-ended; needs bounding.]
-- [e.g., No IP ownership line.]

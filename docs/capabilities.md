@@ -22,7 +22,7 @@ These are always available. A skill is a folder with a `SKILL.md` that holds the
 | `interview` | Runs a deep Socratic interview to sharpen an existing document (requirements, brief, plan), explore a decision before making it, pre-mortem a plan, or mine your own stories and voice for content. |
 | `learnings-researcher` | Searches past captured lessons in knowledge/lessons/ and surfaces relevant solutions from earlier sessions. |
 | `new-agent` | Creates a new agent for your workspace: first checks whether a skill would do instead, then gathers requirements, picks tools, and writes the agent file with verified frontmatter and an Inputs /... |
-| `personalize` | Guided pass that runs the business builders in order (business-canvas, customer-profile, positioning, brand-voice, founder-bio), carries what each learns into the next, and offers to tighten the... |
+| `personalize` | Guided pass that runs the business builders in order (business-canvas, customer-profile, positioning, brand-voice, founder-bio), carries what each learns into the next, and tightens the business... |
 | `positioning` | Re-runnable builder that interviews you and writes a crisp positioning statement plus a few usable variants to business/positioning.md. |
 | `prime` | Loads working context at the start of a session or when switching focus, reading the same files the session-start hook reads (profile, memory index, newest handoff, git state) plus focus-specific... |
 | `remember` | Saves something the person wants kept into this project's own files, in the one place it belongs, and says exactly what was written where. |
@@ -68,7 +68,7 @@ Find, qualify and win customers, then deliver and bill: offers, lead scoring, pr
 |---|---|
 | `call-feedback` | Turns a sales, discovery or scoping call transcript or notes into honest coaching: a per-criterion read of how the call went, the questions and signals that got missed, the objection that got fumbled... |
 | `cold-outreach` | Drafts a first cold email, a Facebook or WhatsApp message, or a short multi-touch sequence for a prospect who does not know you yet, in your voice, anchored on something real about them, with a soft... |
-| `contract-drafter` | Turns agreed terms into a draft engagement letter or simple statement of work, drafts a one-sided access-release or handover-terms document, and flags what is missing before a lawyer sees it. |
+| `contract-drafter` | Turns agreed terms into a draft engagement letter or simple statement of work, drafts a one-sided access-release or handover-terms document, and flags what is missing. |
 | `follow-up-writer` | Drafts a short follow-up sequence for a deal that has gone quiet, where each touch adds something (a resource, an insight, a specific question, an honest deadline) instead of just checking in. |
 | `generate-invoice` | Turns an agreed engagement into a clean, branded sales or VAT invoice: bills a deposit or an installment, fills your invoice template from your billing details and the figures you supply, computes... |
 | `lead-qualification` | Qualifies an inbound lead fast and routes it: organizes what is known from the message, scores fit with the lead-scoring matrix, then drafts either a short value-add reply with a booking prompt (if... |
@@ -138,13 +138,12 @@ A hook is a small script Claude Code runs on its own at a set moment. These are 
 | SessionEnd | `handoff-resume` | SessionEnd and SessionStart hook: carry a handoff across /clear. |
 | SessionEnd | `transcript-archive` | SessionEnd and SessionStart hook: keep a copy of this project's transcripts. |
 
-## Checks (6)
+## Checks (5)
 
 Short rules in `.claude/rules/` that load on their own. They are the short form of the principle pages below.
 
 | File | Heading |
 |---|---|
-| `.claude/rules/growing-your-system.md` | Growing your system |
 | `.claude/rules/planning.md` | Planning |
 | `.claude/rules/quality-checks.md` | Quality checks |
 | `.claude/rules/research-and-verification.md` | Research and verification |

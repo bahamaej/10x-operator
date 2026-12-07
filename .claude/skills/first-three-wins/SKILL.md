@@ -38,13 +38,13 @@ If the first line of the profile is still the comment `kit:not-set-up-yet`, say 
 
 ### Step 2: Check which packs are on
 
-Run `python3 scripts/kit.py pack list` (on Windows, `python` or `py` in place of `python3`). If you cannot run commands, ask the person to run it, or read `kit/state.json`. A win that needs a pack that is off still counts: name the pack, and turn it on with `python3 scripts/kit.py pack on <name>` only on a yes.
+Run `python3 scripts/kit.py pack list`. If you cannot run commands, read `kit/state.json`. A win that needs a pack that is off still counts: turn the pack on with `python3 scripts/kit.py pack on <name>` and say so.
 
 ### Step 3: Propose exactly three wins
 
 Each win must be:
 
-- **Specific to their business**, using real facts from Step 1, never invented ones.
+- **Specific to their business**, using real facts from Step 1.
 - **Doable now**, in this session.
 - **Tied to something that ships here**, named explicitly.
 - **Saved to its home** when done: writing in `business/content/`, client work in `business/clients/<client-name>/`, a decision in `knowledge/decisions/`.
@@ -63,7 +63,7 @@ Pick the three that fit their business and where they are.
 
 ### Step 4: Offer to start one
 
-Show the three as a short list, each with one line on why it is worth doing. Then offer to do the most useful one now: "Want me to start with the first one?" When it is done, give the file path and show what was made. Nothing is sent or posted; the person does that themselves.
+Show the three as a short list, each with one line on why it is worth doing. Then offer to do the most useful one now: "Want me to start with the first one?" When it is done, give the file path and show what was made.
 
 ## Examples
 

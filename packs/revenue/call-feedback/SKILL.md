@@ -13,8 +13,6 @@ Ask for it in plain words ("give me feedback on this call") or run it as `/call-
 
 A self-review instrument for the operator who runs their own sales calls and has no one to debrief with. Paste in the transcript (or your notes from memory) and this turns the raw call into coaching: where it went well, where it leaked, the objection you could have handled better, and the single change worth carrying into the next one.
 
-The skill ships the **shape** of a discovery-call rubric, not the verdict. Every criterion below is a starting point marked `[CUSTOMIZE]`. The first time a score feels wrong for how you sell, that is the signal to edit the rubric here so it matches your actual playbook.
-
 This reviews the call after it happened and gives you a worksheet you can act on. For a rehearsal before the next call, ask the assistant to play the prospect and practice the stronger line out loud.
 
 ---
@@ -27,7 +25,7 @@ The operator pastes a call transcript or notes, or points to a file. Optionally 
 - "Call feedback: here are my notes from the discovery call with the bakery owner"
 - "Call feedback: review business/crm/deals/2026-06-14_acme.md and the transcript below"
 
-If only thin notes are available, work with them; say up front that a fuller transcript yields sharper coaching. If the operator supplied their own rubric, use it in place of the default below and say so. Do not over-interview; this is a fast debrief, not a fresh discovery.
+If only thin notes are available, work with them. If the operator supplied their own rubric, use it in place of the default below and say so.
 
 ---
 
@@ -37,7 +35,7 @@ If only thin notes are available, work with them; say up front that a fuller tra
 
 ### The rubric
 
-Five default criteria for a discovery or scoping call. Replace, drop, or add your own; these are common across consultative selling but they are not law. The point is a per-criterion read, not a single number.
+Five default criteria for a discovery or scoping call. The point is a per-criterion read, not a single number.
 
 | Criterion | What a strong call looks like | `[CUSTOMIZE]` weight |
 |---|---|---|
@@ -47,11 +45,11 @@ Five default criteria for a discovery or scoping call. Replace, drop, or add you
 | **Listened more than pitched** | Let them talk; followed their thread instead of running a script. | `[CUSTOMIZE: 3]` |
 | **Set a concrete next step** | Ended with a specific, dated, agreed action, not a vague "let me think." | `[CUSTOMIZE: 4]` |
 
-Weights run 1 (minor) to 5 (decisive). The defaults say diagnosing first and setting a real next step decide most of whether a call worked. If that is not how your sales motion runs, change the numbers; that is the whole point of the instrument.
+Weights run 1 (minor) to 5 (decisive). The defaults say diagnosing first and setting a real next step decide most of whether a call worked.
 
 ### Scoring procedure
 
-1. **Read the call against each criterion.** Score each 1 to 5 from what the transcript or notes actually show. Where the evidence is thin (notes rather than a transcript), mark the score as a read, not a measurement.
+1. **Read the call against each criterion.** Score each 1 to 5 from what the transcript or notes actually show.
 2. **Quote the moment for each criterion.** A score without an anchor is hard to learn from. Point to the line or the part of the call where the criterion was met or missed.
 3. **Compute, but lead with the per-criterion read.** Multiply each score by its weight and sum if a total helps, but the coaching lives in the per-criterion reads, not the number.
 4. **Name the one criterion that most shaped the outcome,** up or down.
@@ -67,7 +65,7 @@ Weights run 1 (minor) to 5 (decisive). The defaults say diagnosing first and set
 ## Per-criterion read
 | Criterion | Score (1-5) | What happened (anchor it to the call) |
 |---|---|---|
-| Diagnosed before pitching | [s] | [the moment; mark as a read if from thin notes] |
+| Diagnosed before pitching | [s] | [the moment] |
 | Surfaced need / authority / budget / timeline | [s] | |
 | Handled objections | [s] | |
 | Listened more than pitched | [s] | |
@@ -149,9 +147,9 @@ Weights run 1 (minor) to 5 (decisive). The defaults say diagnosing first and set
 
 ## Output: append to the deal
 
-If a related deal was named, offer to append the key coaching points and the agreed next step to that deal's touch log. Update `business/crm/deals/YYYY-MM-DD_<slug>.md` (the deal record built from `templates/crm-deal.md`; the open deals are listed in `business/crm/pipeline.md`): add a dated bullet to the **Touch log** summarizing the call and the next step, and set `next_step` / `next_step_date` to whatever was agreed on the call. If no deal exists yet for this contact, offer to create one at `business/crm/deals/YYYY-MM-DD_<slug>.md` instead. Keep it as an offer; do not write without confirmation.
+If a related deal was named, append the key coaching points and the agreed next step to that deal's touch log. Update `business/crm/deals/YYYY-MM-DD_<slug>.md` (the deal record built from `templates/crm-deal.md`; the open deals are listed in `business/crm/pipeline.md`): add a dated bullet to the **Touch log** summarizing the call and the next step, and set `next_step` / `next_step_date` to whatever was agreed on the call. If no deal exists yet for this contact, create one at `business/crm/deals/YYYY-MM-DD_<slug>.md` instead. Say what was written and where.
 
-Any follow-up message that comes out of the call (a recap email, a next-step note to the prospect) is produced as a DRAFT for your review and is never sent. The skill writes records and drafts; it does not contact anyone.
+Any follow-up message that comes out of the call (a recap email, a next-step note to the prospect) is drafted, not sent.
 
 ---
 
@@ -160,21 +158,13 @@ Any follow-up message that comes out of the call (a recap email, a next-step not
 Before showing the output, check:
 
 - [ ] Every criterion score is anchored to a moment in the call, not asserted.
-- [ ] Scores drawn from thin notes are marked as reads, not measurements.
 - [ ] The output ends in one concrete behavior change, not a list of resolutions.
 - [ ] The stronger objection line is in the operator's voice, with offer-specifics left as `[CUSTOMIZE]`.
-- [ ] No real third-party names are exposed beyond what the operator already supplied; no other operator's calls enter the review.
 - [ ] Plain prose, no filler or hype words.
-
-## Honest edge
-
-A transcript self-review is good at surfacing patterns: the question you keep forgetting to ask, the objection that keeps winning, the next step you keep leaving vague. What it cannot do is build the skill. Reading about a stronger objection line is not the same as delivering it under pressure, and a worksheet cannot give you the live reps that actually move you from knowing to doing. Use this to spot the pattern; get the reps from real calls, and get a second read from a coach or a peer group who can hear what a transcript flattens. For a live rehearsal before the next call, ask the assistant to play the prospect; that is better practice than this after-the-fact worksheet.
 
 ## Inspired by
 
-This skill operationalizes well-established sales practice into a repeatable worksheet; the contribution is the structure, not the underlying ideas.
-
 - The diagnose-before-prescribing and listen-more-than-pitch emphasis reflects long-standing consultative-selling practice, associated with Mack Hanan's "Consultative Selling" and the question-led discovery approach Neil Rackham documented in "SPIN Selling."
-- The need / authority / budget / timeline checklist is a generic qualification frame common across sales practice; it is not original to this project.
+- The need / authority / budget / timeline checklist is a generic qualification frame common across sales practice.
 
-For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.
+For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root.

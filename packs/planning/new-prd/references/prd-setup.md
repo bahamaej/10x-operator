@@ -6,16 +6,14 @@ Everything about your business and your tools that `new-prd` needs. The method l
 
 ## Planning rules
 
-- Size tiers and how much planning each gets: `docs/principles/planning.md` (Small, Simple, Medium, Large). The top tier is Large: a PRD for Large work gets a strategy read (the `strategy-read` skill in this pack) before the plan.
+- Size tiers and how much planning each gets: `docs/principles/planning.md` (Small, Simple, Medium, Large).
 - Plans live in the project's own folder, next to the PRD. They start from the `execute-plan` skill's `assets/plan-template.md` (in this pack). Step routing (who builds each step, on which model) is settled in the plan.
 - The graduated-execution pattern (define correct, run small, check real output, then scale): `docs/principles/quality-checks.md`.
-- Doctrine divergence labels: no separate procedure page. The steps in `SKILL.md` Phase 1.5 are the whole procedure. The calls that go to you first are in `AGENTS.md`, principles 4 and 5.
-- After you reset a direction, earlier decisions are inputs, not locks: `docs/principles/research-and-verification.md`, "When the person resets a direction".
 
 ## Where to look for existing work
 
 - `business/projects/`: earlier projects and their PRDs.
-- `business/clients/<client>/`: only when the PRD is for that client. Never read across clients.
+- `business/clients/<client>/`: only when the PRD is for that client.
 - `templates/` and `docs/`.
 - `.claude/skills/` and `.claude/agents/`: what your setup can already do.
 
@@ -41,7 +39,7 @@ No scan skill ships with the kit. Use your tool's file search.
 
 ## Validation checks
 
-No validation skill ships with the kit. Fill the template's Validation Strategy table by judgment, using `docs/principles/quality-checks.md`: "Calibrate a model before a batch" for AI output, "Before overwriting an identifier" for data changes, and "Before switching on a scheduled job" for automations.
+No validation skill ships with the kit. Fill the template's Validation Strategy table by judgment, using `docs/principles/quality-checks.md`.
 
 ## Where the PRD is saved
 
@@ -60,8 +58,6 @@ Else if you are working inside a project folder (business/projects/{name}/):
 Else:
   -> create business/projects/{concept}/ and save as business/projects/{concept}/PRD.md
 ```
-
-A client's PRD stays inside that client's folder and never points into another client's folder.
 
 ## Primary owner by type
 

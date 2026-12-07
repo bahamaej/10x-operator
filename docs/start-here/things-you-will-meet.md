@@ -15,6 +15,11 @@ A short list of what new terminal users run into, with one line on each. None of
 - **Files ending in `.md`.** Plain text with light formatting (`#` for headings, `-` for lists). Any text editor opens them; VS Code shows them formatted.
 - **You do not have to edit files yourself.** Ask for the change in plain words and Claude makes it.
 
+## Words the kit uses
+
+- **A skill** is a set of steps for one kind of job, such as a proposal or an invoice. Ask for the job in plain words and the right skill runs.
+- **A pack** is a group of skills for one area (revenue, writing, planning, thinking). Setup turns on the ones that fit your business.
+
 ## Long conversations
 
 - **The conversation gets long.** Claude Code summarizes the earlier part on its own and keeps going.

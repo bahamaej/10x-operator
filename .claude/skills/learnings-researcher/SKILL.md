@@ -33,8 +33,6 @@ Identify the most relevant search terms from the current situation:
 python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --query "search terms here"
 ```
 
-On Windows, use `python` or `py` in place of `python3`.
-
 **Common search patterns:**
 
 ```bash

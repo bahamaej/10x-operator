@@ -24,7 +24,7 @@ The four operations answer four different questions:
 
 This skill is a set of tools you work through yourself in the session, as a worksheet. For an outside read on one decision from a fresh context, use `strategy-read` (planning pack, must be on).
 
-**Customize freely.** Every operation ships with default criteria and weights. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to how you actually think. The output is yours to edit.
+The `[CUSTOMIZE]` markers below show where to tune the instrument to how you actually think.
 
 ---
 
@@ -37,7 +37,7 @@ Parse the operation and topic from `$ARGUMENTS` (if your tool does not fill it i
 - `premortem launching the paid community next month`
 - `focus-audit` (then describe last week, or paste your calendar)
 
-If no operation is named, ask which of the four fits, using the question-it-answers column above. If the topic is missing, ask one or two questions to get it, then proceed. Do not over-interview; these are fast instruments, not a full requirements gathering.
+If no operation is named, ask which of the four fits, using the question-it-answers column above. If the topic is missing, ask one or two questions to get it, then proceed.
 
 ---
 
@@ -56,8 +56,8 @@ If no operation is named, ask which of the four fits, using the question-it-answ
    - `[CUSTOMIZE]` Reversibility (how cheaply can I undo it?)
    - `[CUSTOMIZE]` Fit (does it match who I am and where I am going?)
 4. **Weight the criteria.** Assign each a weight from 1 (minor) to 5 (decisive). Most people skip this and let a loud-but-minor criterion dominate. Naming the weights stops that.
-5. **Score each option** against each criterion, 1 to 5. Be honest where you have no data; mark a guess as a guess.
-6. **Compute and read.** Multiply score by weight, sum per option. The highest total is the suggestion, not the verdict.
+5. **Score each option** against each criterion, 1 to 5.
+6. **Compute and read.** Multiply score by weight, sum per option.
 7. **Run the gut check.** Ask yourself: if the math points at an option you do not want, why? That reluctance is data the table missed. Surface it before locking the call.
 8. **Recommend with reasoning.** State the pick, the one or two criteria that drove it, and the strongest case against it.
 
@@ -85,7 +85,7 @@ If no operation is named, ask which of the four fits, using the question-it-answ
 ## Recommendation
 **[Option X]**, driven mainly by [criterion]. 
 
-**The honest case against it:** [the strongest reason this could be wrong].
+**The case against it:** [the strongest reason this could be wrong].
 
 **Gut check:** [does the math match the gut? if not, what is the gut catching?]
 
@@ -93,7 +93,7 @@ If no operation is named, ask which of the four fits, using the question-it-answ
 [The one new fact that would flip the recommendation, so you know what to watch for.]
 ```
 
-Offer to save the result to `knowledge/decisions/YYYY-MM-DD_<slug>.md` so future-you does not re-litigate it.
+Save the result to `knowledge/decisions/YYYY-MM-DD_<slug>.md` and say where it went.
 
 ---
 
@@ -182,7 +182,7 @@ Offer to save the result to `knowledge/decisions/YYYY-MM-DD_<slug>.md` so future
 [Proceed as-is / Proceed with the safeguards above / Do not proceed]: [one line why].
 ```
 
-Offer to save to `knowledge/decisions/` if the plan is a real commitment worth a record.
+If the plan is a real commitment, save it to `knowledge/decisions/` and say where it went.
 
 ---
 
@@ -226,24 +226,14 @@ Offer to save to `knowledge/decisions/` if the plan is a real commitment worth a
 Before showing the output, check:
 
 - [ ] The output ends in an action or a recommendation, not just analysis.
-- [ ] Where a number or score is a guess, it is marked as a guess.
 - [ ] The strongest counter-case is stated, not hidden (decide, premortem).
-- [ ] Criteria, weights, and lenses were treated as editable, not as the right answer.
 - [ ] No AI clichés in the prose (delve, tapestry, realm, unleash, seamless, robust).
 
-## Notes
-
-- These are fast instruments. If an operation is taking more than a handful of questions to set up, simplify it rather than deepen it.
-- For a live back-and-forth on decide or premortem, just talk it through with your assistant. For an outside read from a fresh context, use `strategy-read` (planning pack, must be on). This skill is for when you want the worksheet.
-- The defaults are deliberately generic. The first time an operation feels slightly wrong for how you think, that is the signal to edit its criteria or lens here.
-
 ## Inspired by
-
-These operations operationalize well-established thinking tools into repeatable worksheets. The ideas are not original to this project; the contribution is turning them into instruments you can run in seconds. Credit where it is due:
 
 - **decide** draws on multi-criteria decision analysis (weighted-criteria scoring, a staple of decision science) and the reversible-versus-irreversible distinction Jeff Bezos popularized as "one-way and two-way door" decisions.
 - **prioritize** draws on value-versus-effort prioritization (common in product practice) and the urgent-versus-important grid known as the Eisenhower matrix (attributed to Dwight D. Eisenhower, popularized by Stephen Covey).
 - **premortem** is Gary Klein's technique, introduced in the Harvard Business Review in 2007: imagine the plan has already failed, then work backward to the causes.
 - **focus-audit** rests on the Pareto principle (Vilfredo Pareto, with the "vital few" framing developed by Joseph Juran): a small share of the work produces most of the result.
 
-For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.
+For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root.

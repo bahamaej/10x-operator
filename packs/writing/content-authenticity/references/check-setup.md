@@ -44,7 +44,3 @@ No reader-sequence questions ship with the kit; the cold read of a page runs on 
 ## Routes that call this skill
 
 `writing-memo` calls it in memo mode once before drafting and in draft mode once on the finished draft. You can also run it directly on a file as a spot check before anything leaves your folder.
-
-## Past misses
-
-None yet. Add a line when a check misses something, so the reason for a rule stays findable.

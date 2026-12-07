@@ -191,7 +191,7 @@ Only relevant if you already run your own tools. List them here (for example a d
 | Security | License | Maintenance | Decision |
 |----------|---------|-------------|----------|
 | ❌ | Any | Any | AVOID |
-| ✅ | ❌ | Any | AVOID (or legal review) |
+| ✅ | ❌ | Any | AVOID |
 | ✅ | ✅ | ❌ | CAUTION (fork or find alternative) |
 | ✅ | ✅ | ⚠️ | ACCEPTABLE (monitor) |
 | ✅ | ✅ | ✅ | RECOMMENDED |

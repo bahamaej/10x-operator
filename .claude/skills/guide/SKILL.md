@@ -33,7 +33,7 @@ Before explaining, look at what is actually here:
 - `AGENTS.md`, the section "Where things live", for the folder map.
 - Skills: list `.claude/skills/`. If you cannot list folders, read `docs/capabilities.md`.
 - Agents: list `.claude/agents/` and read each one's description line.
-- Packs: run `python3 scripts/kit.py pack list` (on Windows, `python` or `py` in place of `python3`), or read `kit/packs.json`.
+- Packs: run `python3 scripts/kit.py pack list`, or read `kit/packs.json`.
 - The four levels: `docs/methodology.md`.
 - Whether setup has run: the first line of `business/profile.md`. If it is still the comment `kit:not-set-up-yet`, setup has not run.
 

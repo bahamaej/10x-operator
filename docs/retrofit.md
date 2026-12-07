@@ -100,7 +100,7 @@ Every hook, and when it runs, is listed in `.claude/hooks/README.md`.
 
 ## The short checks in `.claude/rules/`
 
-**Claude Code only, but the long form carries over.** Claude Code loads the short checks on its own: planning, quality checks, research and verification, security, what may leave your folder, and growing your system. Each one is the summary of a full page in `docs/principles/`, and any tool can read those pages. `AGENTS.md` already tells the assistant to read the page that matches the work. To make sure, name the page when the work starts: "This is a batch job. Read `docs/principles/quality-checks.md` first."
+**Claude Code only, but the long form carries over.** Claude Code loads the short checks on its own: planning, quality checks, research and verification, security, and what may leave your folder. Each one is the summary of a full page in `docs/principles/`, and any tool can read those pages. `AGENTS.md` already tells the assistant to read the page that matches the work. To make sure, name the page when the work starts: "This is a batch job. Read `docs/principles/quality-checks.md` first."
 
 ## The plain output style
 

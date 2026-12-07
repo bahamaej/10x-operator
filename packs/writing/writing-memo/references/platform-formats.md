@@ -4,13 +4,11 @@ The facts a memo states about the medium a post, email or blog page goes out on:
 
 Platforms change their limits. This page gives the shape of each medium and no figures. When a piece depends on a limit, look it up on the platform that day and put the figure in the memo's register with where it came from.
 
-Platforms change their limits and how they treat links. Before a piece goes out where reach matters, check each fact the memo relies on against the platform itself, and correct this page when it has moved.
-
 ## LinkedIn post
 
 | Fact | What holds |
 |---|---|
-| Length cap | A text post has a character cap. Check the platform's current figure before the memo states it |
+| Length cap | A text post has a character cap |
 | What shows first | The opening line or two, before "see more" |
 | Formatting | Plain text. No bold, italics or headings in the post itself; line breaks show |
 | Links | A link in the post body tends to get less reach; many people put it in the first comment |
@@ -21,7 +19,7 @@ Platforms change their limits and how they treat links. Before a piece goes out 
 
 | Fact | What holds |
 |---|---|
-| Length cap | A standard account has a short cap and longer posts need a paid account. Check the current figure before the memo states it |
+| Length cap | A standard account has a short cap and longer posts need a paid account |
 | What shows first | The whole post on a standard account; a long post is cut with "show more" |
 | Formatting | Plain text; line breaks show |
 | Links | A link in the main post tends to get less reach; many people put it in a reply |
@@ -31,7 +29,7 @@ Platforms change their limits and how they treat links. Before a piece goes out 
 
 | Fact | What holds |
 |---|---|
-| Caption cap | A caption has a character cap. Check the platform's current figure before the memo states it |
+| Caption cap | A caption has a character cap |
 | What shows first | The first line or two of the caption, before "more" |
 | Links | Links in a caption do not click; they go in the profile or a story |
 | Alt text | Each image can carry its own alt text |

@@ -26,4 +26,4 @@ The official page: [https://learn.chatgpt.com/docs/chrome-extension](https://lea
 
 ## Before you connect it
 
-A connected browser acts as you, on every site you are signed in to. The same rule as everywhere in this system applies: the assistant reads freely, and anything that sends, posts, buys or deletes waits for your yes. Watch the first few tasks, and allow a site only when you mean to.
+A connected browser acts as you, on every site you are signed in to. The same rule as everywhere in this system applies: the assistant reads freely, and anything that sends, posts, buys or deletes waits for your yes.

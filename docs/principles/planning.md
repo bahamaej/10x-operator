@@ -9,7 +9,7 @@ Planning exists to stop costly mistakes, not to make paperwork. Match it to the 
 | Small | One file, well understood, an obvious approach | Just do it |
 | Simple | A few files, a clear approach | A short written plan in the project's folder, then build. No sign-off stop |
 | Medium | Many files or steps, some unknowns | A short PRD, then a plan, then build |
-| Large | A new capability, several sessions, or a change that reaches across the whole business | A full PRD, a plan broken into tasks, then build. When the call is hard to undo, get an outside read first (the strategy-read skill). It informs the plan; it does not decide it |
+| Large | A new capability, several sessions, or a change that reaches across the whole business | A full PRD, a plan broken into tasks, then build. The strategy-read skill gives an outside read on a call that is hard to undo |
 
 Work that needs no planning: reading, research and analysis; a fix whose cause and cure are both obvious; tidying files; answering questions about the system.
 
@@ -31,23 +31,10 @@ After a milestone, update whichever of the three the project has: the PRD's stat
 
 Some facts are settled outside your sessions: a contract is signed, an invoice is paid, work is delivered, a customer corrects something. Write each one into the project's `STATUS.md` in the session that learns it. A fact left in the conversation is lost to every later session.
 
-STATUS records what is true in the business, not a diary of the work. Until it catches up, the source records (the signed agreement, the payment, the email) are what count. Before building on a fact that matters, check it against the most direct record you have. When the records contradict STATUS, for example payments arriving on a deal marked unsigned, stop and reconcile before going on.
+STATUS records what is true in the business, not a diary of the work. Until it catches up, the source records (the signed agreement, the payment, the email) are what count. Before building on a fact that matters, check it against the most direct record you have.
 
 ## When a customer comments on the work
 
 When a customer answers, corrects or comments on the work, read their own words first: what they wrote or said, not a summary of it and not just which of your options they picked. Ask what those words say about what they want. Then list every file the comment touches (drafts, plans, samples, material already sent) with what changes in each. Update them in the same session, or record why one waits.
 
 A pick among your options shows which of your wordings they prefer. What they wrote themselves shows what they mean.
-
-## When the work leaves the plan
-
-Plans meet surprises. When the work has to depart from the plan, take the careful option, write down what changed, why, and what was done instead, and keep going. Write it as it happens, under a `## Deviations` heading in `progress.md`. A change that lives only in the conversation cannot be recovered later.
-
-These count as departures too, and are logged the same way:
-
-- Skipping or replacing a step of a skill, or giving a helper an input the skill does not name. When the skipped step was one where the person gives their own input (a choice, an approval), say so in the message that shows them the result.
-- Starting a side investigation. When it reports, write one line on what it changes for the main work, then return to where you were.
-
-## Settings changes
-
-A change to settings files, hooks, environment values or the model in use is logged with what changed and why, even when the plan called for it. A settings change nobody can explain later breaks the person's trust in the system.

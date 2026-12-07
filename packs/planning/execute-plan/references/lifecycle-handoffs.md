@@ -2,7 +2,7 @@
 
 How work moves between the lifecycle stages: PRD to Plan, Plan to Tasks, Plan to Execute, Plan and PRD to QA. Plus the two cadence rules that decide when a stage gets its own session, and the task-list conventions for in-session execution.
 
-The planning rules (the setup file names them) keep the lifecycle core: the size tiers, the tracking files, the deviations log, and the statement that this skill is the default execute route for the larger tiers. This page holds the mechanics.
+The planning rules (the setup file names them) keep the lifecycle core: the size tiers, the tracking files, and the statement that this skill is the default execute route for the larger tiers. This page holds the mechanics.
 
 Read this when a stage is about to hand off to the next one, when planning a large install, or when deciding whether a run needs task-list mirroring.
 
@@ -20,8 +20,8 @@ Read this when a stage is about to hand off to the next one, when planning a lar
 - **When execution runs through `execute-plan`, the plan's U-ID checkboxes are the authoritative step state.** Task-list mirroring is optional (session-level visibility only), never a second source of truth.
 
 ### Plan to Execute (the default execution route)
-- **Plans are authored to the zero-context-executor standard** (`assets/plan-template.md`): stable step IDs (U1, U2, ...), exact file targets, an observable READ-ONLY verify criterion per step. A plan a fresh subagent cannot execute from its text alone is under-specified.
-- **Larger-tier execution runs through this skill by default.** The loop itself (gate-check, decisions settled first, a fresh builder per delegated step working from a packet, an independent check by a light checker agent at each milestone, one judgment review after the person's look, orchestrator-owned state writes, deviations logged) is specified in `SKILL.md` §1 and §2, not restated here.
+- **Plans are authored to the zero-context-executor standard** (`assets/plan-template.md`): stable step IDs (U1, U2, ...), exact file targets, an observable verify criterion per step. A plan a fresh subagent cannot execute from its text alone is under-specified.
+- **Larger-tier execution runs through this skill by default.** The loop itself (gate-check, decisions settled first, a fresh builder per delegated step working from a packet, an independent check by a light checker agent at each milestone, one judgment review after the person's look, orchestrator-owned state writes) is specified in `SKILL.md` §1 and §2, not restated here.
 - Smaller tiers execute in-session; keep the per-step verify discipline.
 - The two patterns this route keeps are the zero-context plan standard and the subagent-per-task loop. Where they came from: the setup file, "Where the rules came from".
 
@@ -35,13 +35,13 @@ Read this when a stage is about to hand off to the next one, when planning a lar
 
 ## Session Cadence for Large Installs
 
-For **the largest installs** that are high-blast-radius, multi-agent-validated, or large migrations, split the lifecycle across **separate sessions with a handoff between each**. Do NOT plan-and-execute in one session:
+For **the largest installs** that are high-blast-radius, multi-agent-validated, or large migrations, split the lifecycle across **separate sessions with a handoff between each**:
 
 1. **PRD + Plan** (session 1): lock requirements, then the file-level plan.
 2. **Execute** (session 2, fresh): run the build or migration, often through the fan-out tool for graduated execution.
 3. **Validate** (session 3, fresh): verify against the plan's success criteria and quality gates.
 
-Each session stays focused and bounded; the plan gets a fresh-context review before execution; checkpoints are clean. Variation is fine when work is very large: PRD and Plan may themselves split across two sessions. **The invariant: a large migration's plan and its execution live in different sessions.**
+Each session stays focused and bounded; the plan gets a fresh-context review before execution; checkpoints are clean. Variation is fine when work is very large: PRD and Plan may themselves split across two sessions.
 
 Carry the state between sessions with the handoff skill the setup file names, which owns the handoff document format and the resume path.
 
@@ -65,8 +65,6 @@ Task conventions:
 - Mark a task in progress when starting, completed when done.
 - Record dependency ordering.
 - The setup file names a worked example of a task-based workflow, if one exists.
-
-Reminder: when this skill drives execution, plan checkboxes are the authoritative state and the task list is optional visibility only.
 
 ## Related
 

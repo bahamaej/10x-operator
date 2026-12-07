@@ -32,12 +32,12 @@ Claude Code is **not free.** Using it costs money, the same way running any prof
 
 Which one is cheaper depends entirely on how much you use it.
 
-**This guide does not list prices, plan names, or dollar figures on purpose.** Anthropic updates pricing and plans regularly, and a number printed here would go stale and mislead you. A wrong price is worse than no price. So instead of trusting this page, check the current numbers yourself at the official sources:
+Prices and plans change, so the current ones are on the official pages:
 
 - **Claude Code documentation:** [https://code.claude.com/docs/en/setup](https://code.claude.com/docs/en/setup)
 - **Pricing and plans:** [https://claude.com/pricing](https://claude.com/pricing)
 
-Open those, read the current terms, and pick the option that fits how much you expect to use it. If a link has moved, search the web for "Claude Code pricing" and use the result on Anthropic's own site (`anthropic.com` or `claude.com`), not a third-party blog.
+Pick the option that fits how much you expect to use it.
 
 ## What to take away
 

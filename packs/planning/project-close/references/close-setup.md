@@ -28,10 +28,6 @@ Read the `type` field of STATUS.md, or the Type row of the PRD if STATUS.md has 
 | **Standard** | anything else: client work, an offer, content, an internal build |
 | **Full** | a project that changed how the business or its system works (type `system`), or a manual override |
 
-## When to ask first
-
-Ask before closing only when the folder holds uncommitted work from another session, sits in a client's folder under `business/clients/`, or has open items in STATUS.md.
-
 ## Removing files
 
 Nothing is deleted outright. A file git tracks is removed with git, so it can be restored. A file git does not track goes to the system Trash (macOS) or Recycle Bin (Windows), never a permanent delete.

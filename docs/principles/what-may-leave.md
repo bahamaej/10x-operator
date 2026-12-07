@@ -4,15 +4,13 @@ This page covers anything that leaves the folder: posts, web pages, proposals, d
 
 ## The hard lines
 
-- Never invent a client, a testimonial, a result, a credential or a figure, and never present a made-up number as measured.
+- No invented facts (principle 8 in `AGENTS.md`).
 - Never claim what current technology cannot do.
 - Never promise beyond your terms.
 
 ## Naming customers
 
 Keep a list of the customers who agreed to be named, in `business/clients/README.md`. Check it before naming anyone. A customer who already names you in their own published material counts as agreed. Describe anyone not on the list without the name: "a regional accounting firm I worked with".
-
-Keep each customer's material apart from every other customer's. Nothing from one client folder goes into work for another.
 
 ## Current work
 

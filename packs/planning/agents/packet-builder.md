@@ -16,7 +16,7 @@ The caller names the model when it starts you. This file pins none, because a pe
 
 1. Read the whole packet, then read the files it names before changing anything.
 2. Make only the changes the packet describes. Touch no other file.
-3. Make no design decisions. If the packet leaves a choice open, or conflicts with what you find in the files, stop. Do not guess.
+3. Make no design decisions. If the packet leaves a choice open, or conflicts with what you find in the files, stop.
 4. Run the checks the packet names. Open at least one real output and judge it against the goal. "No errors" is not proof.
 5. If a check fails, fix it once if the fix is plainly inside the packet. Otherwise stop and report.
 

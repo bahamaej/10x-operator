@@ -11,7 +11,7 @@ Write 2-3 sentences answering: "If someone asked what's happening right now, wha
 - Whether it's blocked, flowing, or at a decision point
 
 ### Session Activity (Auto-Captured)
-This section is pre-filled by the script when a session journal is present. Review for accuracy. Add context where the raw data is ambiguous. (On a fresh clone with no journal substrate, this section is omitted and you fill the narrative from conversation context + git state.)
+This section is pre-filled by the script when a session journal is present. (On a fresh clone with no journal substrate, this section is omitted and you fill the narrative from conversation context + git state.)
 
 ### Memory Snapshots
 Auto-captured from the session memory log, when one exists. These show what was preserved during the session, useful for recovering context that may have been lost to compaction.
@@ -25,7 +25,7 @@ Auto-filled and **session-scoped**. Shows:
 Review to confirm the session/pre-existing split is accurate.
 
 ### Important Context
-The most critical section. Write what the next agent MUST know:
+Write what the next session needs to know:
 - Decisions made with rationale (not just outcomes)
 - Constraints discovered during the session
 - Patterns or conventions established

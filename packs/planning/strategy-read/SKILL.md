@@ -25,9 +25,9 @@ If the line above is empty or still shows a placeholder, the question is the dec
 
 ## Load the record file first
 
-Read `references/record-setup.md` in this skill's own folder (normally `.claude/skills/strategy-read/references/record-setup.md`). It holds everything about this business that the method needs: where the record lives and what to read for which kind of question, what to leave out, where the person's own words live, the live sources, the second read, where the read is saved and in what register, the calls that stay the person's, and past misses. Where this page says "the record file says", look there.
+Read `references/record-setup.md` in this skill's own folder (normally `.claude/skills/strategy-read/references/record-setup.md`). It holds everything about this business that the method needs: where the record lives and what to read for which kind of question, what to leave out, where the person's own words live, the live sources, the second read, where the read is saved and in what register, and past misses. Where this page says "the record file says", look there.
 
-If the record file is missing, read only the files the caller named, say that the record file was missing, and carry on.
+If the record file is missing, read only the files the caller named and carry on.
 
 ## Read the record as it stands
 
@@ -43,13 +43,13 @@ Leave out what the record file lists as history, archived, replaced or "do not u
 
 A folder that belongs to one client or one partner is read only when the question is about that engagement, and never across engagements.
 
-Judge whether something is running from live evidence, never from a date in a status file. The record file lists the live sources. A stale status file beside a running job means the file is behind, not the work. If no live source can be reached, say the state is unknown rather than call it dormant.
+Judge whether something is running from live evidence, never from a date in a status file. The record file lists the live sources. A stale status file beside a running job means the file is behind, not the work.
 
 ## The read
 
 Shape the answer to the question. Where the caller sets a format or a length, the caller's wins.
 
-- State the decision and what is known, each fact with where it came from. A gap becomes a named assumption.
+- State the decision and what is known, each fact with where it came from.
 - Give the real rival options, including at least one the caller is not leaning toward. Each rival has to answer the question that was asked.
 - Make the strongest case against the leading option, whichever option that is.
 - Say what would change the answer, as facts someone can check.
@@ -65,17 +65,13 @@ Use the second read the record file names. Skip it when none is named, when its 
 
 When you use it:
 
-- Give it the question, the facts with their sources, and the person's words. Do not give it your conclusion, so that its read is its own.
-- It works read-only. Its working folder holds only files that are safe to share. Never point it at client material or a do-not-open folder.
-- Report where the two reads agree and where they part, naming the model each came from. Never reconcile them quietly.
-
-Say in the read which path was taken: "fresh context only", or "fresh context plus a second read from" the named tool. When the second read was skipped, say why in one line.
+- Give it the question, the facts with their sources, and the person's words, without your conclusion.
+- It works read-only. Its working folder holds only files that are safe to share.
+- Report where the two reads agree and where they part, naming the model each came from.
 
 ## What comes back
 
-The read is the final message, with the recommendation first. Write it in the register the record file names. Save it where the record file says. Write nothing else: no memory entries, no instruction files, no settings, no commits, no sends.
-
-The read informs a decision. It does not make one. The record file lists the calls that always stay the person's.
+The read is the final message, with the recommendation first. Write it in the register the record file names. Save it where the record file says. Write nothing else.
 
 ## Gotchas
 

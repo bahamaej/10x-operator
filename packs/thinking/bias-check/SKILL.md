@@ -21,9 +21,7 @@ The three operations answer three different questions:
 | **slow-it-down** | "Is this a snap call that deserves slow scrutiny?" | Something feels obvious and fast, and the stakes are high enough that fast might be wrong. |
 | **check-the-map** | "Does my model match reality, and am I learning from failure?" | Your plan rests on a mental model, or something went wrong and you want the lesson, not an excuse. |
 
-This is a checklist you run on your OWN thinking before you commit. When you want a live argument instead, ask your assistant to take the other side and push back in conversation; reach for this skill when you want a quiet self-audit you can run in seconds.
-
-**Customize freely.** Each operation ships with default prompts and correctives. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to the traps you personally fall into most. The output is yours to edit.
+The `[CUSTOMIZE]` markers below show where to tune the instrument to the traps you personally fall into most.
 
 ---
 
@@ -35,7 +33,7 @@ Parse the operation and topic from `$ARGUMENTS` (if your tool does not fill it i
 - `slow-it-down hiring this candidate, they remind me of my best past hire`
 - `check-the-map the launch flopped and I think I know why`
 
-If no operation is named, ask which of the three fits, using the question-it-answers column above. If the topic is missing, ask one or two questions to get it, then proceed. Do not over-interview; these are fast instruments for catching your own blind spots, not a full investigation.
+If no operation is named, ask which of the three fits, using the question-it-answers column above. If the topic is missing, ask one or two questions to get it, then proceed.
 
 ---
 
@@ -48,14 +46,14 @@ This operationalizes five well-documented biases into a single pass: confirmatio
 ### Method
 
 1. **State the call.** Get the decision or belief in one sentence, plus the lean: which way are you currently inclined? Naming the lean is what makes the rest of the checklist bite.
-2. **Walk each trap.** For each row, ask the prompt out loud and answer honestly. A "maybe" counts as a yes; the point is to surface, not to acquit.
+2. **Walk each trap.** For each row, ask the prompt and answer it. A "maybe" counts as a yes.
    - **Confirmation bias** (only seeing evidence that fits): "What evidence have I gone looking for, and what have I avoided looking for?" Corrective: name the single strongest fact that would prove you wrong, and go check whether it is true.
    - **Sunk cost** (continuing because of past spend): "If I were starting fresh today, knowing what I now know, would I still choose this?" Corrective: decide on the future payoff only; the money, time, and effort already spent are gone either way.
    - **Availability** (overweighting a vivid recent case): "Is one memorable story doing the work that a base rate should do?" Corrective: ask how often this actually happens across many cases, not how easily one case comes to mind.
    - **Anchoring** (an early number stuck in your head): "Is the first figure I heard quietly setting my range?" Corrective: estimate the number from scratch, ignoring the anchor, then compare.
    - **Halo effect** (one strong trait coloring the whole): "Is one impressive quality making me assume the rest is good too?" Corrective: score the thing on each dimension separately, so one bright spot cannot carry the dim ones.
    - `[CUSTOMIZE]` **Your own recurring trap:** the bias you know you fall into. Add its prompt and corrective.
-3. **Mark the live ones.** Flag which traps you are actually caught in (a clear yes), versus checked-and-clear. Be honest; a checklist that clears every row is a checklist you did not run.
+3. **Mark the live ones.** Flag which traps you are actually caught in (a clear yes), versus checked-and-clear.
 4. **Apply the correctives.** For each live trap, do the corrective or note why you are accepting the risk.
 5. **Restate the call.** After the correctives, does the lean hold, flip, or need one more fact first? Say which.
 
@@ -71,7 +69,7 @@ This operationalizes five well-documented biases into a single pass: confirmatio
 |---|---|---|---|
 | Confirmation bias | [what you sought / avoided] | [yes / clear] | [the disproving fact you checked] |
 | Sunk cost | [start-fresh answer] | [yes / clear] | [the future-only decision] |
-| Availability | [the vivid case vs base rate] | [yes / clear] | [the base rate, or "guess: ..."] |
+| Availability | [the vivid case vs base rate] | [yes / clear] | [the base rate] |
 | Anchoring | [the early number] | [yes / clear] | [the from-scratch estimate] |
 | Halo effect | [the one trait] | [yes / clear] | [the per-dimension scores] |
 
@@ -82,7 +80,7 @@ This operationalizes five well-documented biases into a single pass: confirmatio
 [Lean holds / lean flips / need this one fact first]: [one line why].
 ```
 
-Offer to save the result to `knowledge/decisions/YYYY-MM-DD_<slug>.md` if the call is a real commitment.
+If the call is a real commitment, save the result to `knowledge/decisions/YYYY-MM-DD_<slug>.md` and say where it went.
 
 ---
 
@@ -179,7 +177,7 @@ This operationalizes two ideas: the map is not the territory (your model of a si
 [The one assumption to test / the one model change to make]: [one line why].
 ```
 
-Offer to save to `knowledge/lessons/` if a failure produced a lesson worth keeping.
+If a failure produced a lesson worth keeping, save it to `knowledge/lessons/` and say where it went.
 
 ---
 
@@ -188,24 +186,17 @@ Offer to save to `knowledge/lessons/` if a failure produced a lesson worth keepi
 Before showing the output, check:
 
 - [ ] The output ends in an action or a recommendation, not just a list of biases named.
-- [ ] Where a base rate, number, or likelihood is a guess, it is marked as a guess.
-- [ ] At least one trap or assumption is marked as live; a check that clears everything was not run honestly.
 - [ ] The corrective or test is concrete and doable, not "be more objective."
 - [ ] No AI clichés in the prose (delve, tapestry, realm, unleash, seamless, robust).
 
 ## Notes
 
-- These are fast self-audits. If an operation is taking more than a handful of questions to set up, simplify it rather than deepen it.
 - The instrument works on your own thinking. For a live opponent who argues back, ask your assistant to take the other side; this skill is the checklist you run alone before you commit.
-- The hardest part is honesty, not method. The point of writing the lean and the easy story down is to make self-deception harder, not impossible. Treat a row that always clears as a sign to sharpen its prompt.
-- The defaults are deliberately generic. The first time a prompt feels slightly wrong for how you think, that is the signal to edit it or add your own recurring trap here.
 
 ## Inspired by
-
-These operations operationalize well-established thinking tools into repeatable worksheets. The ideas are not original to this project; the contribution is turning them into instruments you can run in seconds. Credit where it is due:
 
 - **run-the-checklist** draws on confirmation bias, the availability heuristic, and anchoring (documented in the judgment-under-uncertainty work of Amos Tversky and Daniel Kahneman), the sunk-cost fallacy (a well-established finding in behavioral economics), and the halo effect (first described by the psychologist Edward Thorndike).
 - **slow-it-down** draws on the two-system, fast-and-slow account of judgment associated with Daniel Kahneman's "Thinking, Fast and Slow."
 - **check-the-map** draws on "the map is not the territory" (Alfred Korzybski) and black-box thinking (Matthew Syed): examine a failure rather than hide it or explain it away.
 
-For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.
+For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root.

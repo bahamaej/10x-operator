@@ -18,8 +18,4 @@ Displayed after the PRD file is saved (Phase 6). Fill every bracket; drop a sect
 ### Recommended Next Step
 
 [Normally the plan. Name it, or the agent handoff.]
-
-### Open Questions
-
-[List any unresolved questions that need attention]
 ```

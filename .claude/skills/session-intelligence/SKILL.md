@@ -8,9 +8,7 @@ argument-hint: "[--daily | --weekly | --session <id>] [--stdout]"
 
 # Session Intelligence
 
-Ask for it in plain words ("what did I work on yesterday?") or run it as `/session-intelligence` in Claude Code.
-
-**Needs Claude Code.** The summary script reads session journals in `logs/sessions/`. Nothing in this kit writes that folder yet, so until something does, the script reports "No sessions found". Claude Code's own transcripts are turned into a daily digest by the session-end hook (`.claude/hooks/session-compile.py`), which writes `knowledge/summaries/daily/YYYY-MM-DD.md`; when the script finds nothing, read those files instead.
+**Needs Claude Code.** The summary script looks for session journals, which nothing in this kit writes yet, so it reports "No sessions found". Read the daily digests in `knowledge/summaries/daily/YYYY-MM-DD.md` instead; the session-end hook (`.claude/hooks/session-compile.py`) writes one from Claude Code's own transcripts.
 
 Everything here is **deterministic and stdlib-only**: no API calls, no model dependency, no network. The scripts parse the local event stream and render markdown.
 
@@ -76,7 +74,7 @@ python3 .claude/skills/session-intelligence/scripts/generate-summary.py --daily
 
 Watch for:
 - **Too many projects:** > 4 projects/day = context switching tax
-- **"other/other" category:** Untracked work - consider better file organization
+- **"other/other" category:** Untracked work
 
 ### Agent Activity
 
@@ -84,7 +82,6 @@ Watch for:
 |---------|----------------|
 | High launch, low complete | Tasks timing out or being abandoned |
 | Unknown agent | Data capture issue |
-| Single agent dominates | May be appropriate or over-reliance |
 | 0 duration | Completion logged but timing not captured |
 
 ### Content Mining
@@ -126,7 +123,7 @@ Then interpret the Quick Signal and highlight key completions.
 ```bash
 python3 .claude/skills/session-intelligence/scripts/generate-summary.py --weekly --stdout
 ```
-If `business/goals.md` exists, check the Strategic Alignment section and surface any goals with "No direct activity." If it does not, say so, give the activity summary, and offer to set up a goals file (it is optional).
+If `business/goals.md` exists, check the Strategic Alignment section and surface any goals with "No direct activity." If it does not, say so and give the activity summary.
 
 **User:** "What's the status of the acme project?"
 ```bash

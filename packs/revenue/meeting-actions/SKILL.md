@@ -30,7 +30,7 @@ Use this skill when:
 
 1. **A meeting source:** a capture file (for example `business/clients/<client>/YYYY-MM-DD_meeting-capture.md`), or a transcript or notes file you provide (or paste in). The kit does not record calls or fetch transcripts from a recording service; the text comes from you.
 
-If the source is missing, ask for it. Do not invent commitments that were not in the conversation.
+If the source is missing, ask for it.
 
 ---
 
@@ -58,7 +58,7 @@ If an action does not clearly fit any of these, list it under "Unrouted" for you
 
 ### 3. Route each action to its record
 
-Propose the write-back for each classified action (these are proposals; nothing is written until you confirm in Operation/Output):
+Write back each classified action:
 
 - **Deal actions** append to the matching deal at `business/crm/deals/<slug>.md` (a dated line in the touch log), and update that deal's `next_step` and `next_step_date` to the nearest upcoming action.
 - **Project actions** append to the relevant project record under `business/projects/<project>/` (the `progress.md` log, or the `PRD.md` checklist where the action is a requirement).
@@ -74,7 +74,7 @@ Pull every action into a single list for you, sorted by due date, with owner and
 
 ## Output
 
-Present the consolidated list, then offer the routed updates:
+Present the consolidated list and the routed updates:
 
 ```markdown
 ## Meeting actions: [meeting name / date]
@@ -90,16 +90,11 @@ Present the consolidated list, then offer the routed updates:
 ### Flagged gaps
 - [action with no owner or no date, and what to confirm]
 
-### Proposed write-backs (offered, not yet written)
+### Write-backs
 - **Deal `<slug>`:** append touch-log line; set next_step / next_step_date
 - **Project `<name>`:** append to progress.md (or PRD checklist)
 - **Client `<name>`:** append to the engagement record
 ```
 
-Then **offer to write the routed updates** back to the relevant records, one offer per destination, and confirm before writing each. Where a meeting yields a stand-alone capture worth keeping, you may also offer to save the consolidated list to `business/clients/<client>/YYYY-MM-DD_meeting-actions.md` (for a client) or alongside the deal record. Do not write without confirmation.
+Write the routed updates back to the relevant records and say what went where. Where a meeting yields a stand-alone capture worth keeping, also save the consolidated list to `business/clients/<client>/YYYY-MM-DD_meeting-actions.md` (for a client) or alongside the deal record.
 
----
-
-## Honest edge
-
-This skill extracts what was said and decides where it belongs. It cannot make the commitment real. Whether the owner actually does the thing, whether the due date holds, whether the unowned item finds an owner, that is follow-through, and follow-through is yours. The system gets the action out of the conversation and onto the right record so it is visible; turning visible into done is the part no extraction pass can do for you.

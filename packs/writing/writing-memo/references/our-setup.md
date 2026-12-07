@@ -4,7 +4,7 @@ Everything in the writing route that is true only of your business. The method i
 
 ## The operator
 
-The operator is the person named in `business/profile.md`. They approve memos and outlines on flagships, confirm `reported` rows (base: their name and the date), and do every send, publish and submit.
+The operator is the person named in `business/profile.md`. They confirm `reported` rows (base: their name and the date), and do every send, publish and submit.
 
 ## Voice files
 
@@ -47,7 +47,7 @@ The operator's record of views: `business/profile.md` and any notes the operator
 - The composition step (how each section is laid out: prose, a table, a figure): done by hand or by your design tool, from the reader's reading need in the memo.
 - Visuals for documents, decks and images: your design tool, or by hand.
 - Website sites and pages (the site route): the page copy goes to whoever builds the site. The composed page and the operator's walk happen there.
-- Give-first diagnostic and pitch or expert-network answers: filled by hand from the draft. Halt before any submit.
+- Give-first diagnostic and pitch or expert-network answers: filled by hand from the draft.
 
 ## Routes that call this skill
 
@@ -57,7 +57,6 @@ None ship with the kit yet. Any skill that produces a written piece may call thi
 
 - The writer: the strongest model you have, with more thinking effort on reports, proposals and partner briefings.
 - The cold reader on a report: the strongest model you have.
-- A second model family (another vendor's model reading the same draft) is an upgrade for the draft check or the cold read, never a requirement. Leave this line as it is when you have one model.
 
 ## Older vocabularies
 

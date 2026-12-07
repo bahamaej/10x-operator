@@ -24,7 +24,7 @@ The four operations answer four different questions:
 
 This is the partner skill to the `decision-toolkit` skill. That skill helps you choose between options you already understand; this one helps you find out whether an idea is true at all before you bet on it. Reach for this skill when the honest answer is "I do not actually know yet, and building it the long way to find out would be expensive."
 
-**Customize freely.** Every operation ships with default prompts and thresholds. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to your situation. The output is yours to edit.
+The `[CUSTOMIZE]` markers below show where to tune the instrument to your situation.
 
 ---
 
@@ -37,7 +37,7 @@ Parse the operation and topic from `$ARGUMENTS` (if your tool does not fill it i
 - `run-it landing page test with two headline variants`
 - `read-the-result 4 percent signup, target was 10 percent`
 
-If no operation is named, ask which of the four fits, using the question-it-answers column above. If the topic is missing, ask one or two questions to get it, then proceed. These are fast instruments; do not turn the setup into a full interview.
+If no operation is named, ask which of the four fits, using the question-it-answers column above. If the topic is missing, ask one or two questions to get it, then proceed.
 
 The natural path is to run them in order: find-the-risk, then design-the-test, then run-it, then read-the-result. You can also enter at any point if you already know the earlier answers.
 
@@ -51,7 +51,7 @@ Operationalizes the riskiest-assumption-test framing: every idea rests on a stac
 
 ### Method
 
-1. **State the idea in one plain sentence.** "I want to [do X] so that [Y happens]." If you cannot say it plainly, that fuzziness is itself a risk; sharpen it first.
+1. **State the idea in one plain sentence.** "I want to [do X] so that [Y happens]."
 2. **List the assumptions it rests on.** Force out every belief that has to be true for the idea to work. Push past the obvious ones. Cover at least:
    - **Demand:** that people actually want this.
    - **Willingness to pay or act:** that they will pay, sign up, or change behavior, not just say they like it.
@@ -147,7 +147,7 @@ Operationalizes the build-measure-learn loop and split (A/B) testing: build the 
    - **Single test:** one version against the pass/fail threshold. Use when you are testing whether a thing works at all.
    - **Split / A/B test:** two versions (A and B) shown to comparable groups at the same time, differing in one thing, judged on one metric. Use when you are choosing between two specific options. Change only one variable, or you will not know what caused the difference.
 3. **Build the minimum and launch.** Ship the smallest version. Note the launch date and the audience it went to.
-4. **Measure against the signal, not your feelings.** Record the actual numbers or behaviors. For a split test, record both A and B on the same metric. Watch the sample size: a result from a handful of people is a hint, not proof; mark it as a hint if so.
+4. **Measure against the signal, not your feelings.** Record the actual numbers or behaviors. For a split test, record both A and B on the same metric. Record the sample size.
 5. **Capture the one clear learning.** Each loop should leave you knowing one thing you did not know before. Write it as a plain sentence.
 
 ### Structured output
@@ -168,8 +168,6 @@ Operationalizes the build-measure-learn loop and split (A/B) testing: build the 
 | A (or "the test") | [metric] | [number / behavior] |
 | B (split tests only) | [metric] | [number / behavior] |
 
-**Sample-size honesty:** [enough to trust / a hint only, too few to conclude]
-
 ## The one thing I learned this loop
 [One plain sentence.]
 ```
@@ -178,19 +176,19 @@ Operationalizes the build-measure-learn loop and split (A/B) testing: build the 
 
 ## Operation 4: read-the-result
 
-**Goal:** interpret the signal honestly against the threshold you set, and decide to keep going, change direction, or stop.
+**Goal:** interpret the signal against the threshold you set, and decide to keep going, change direction, or stop.
 
 Closes the loop: a result is only useful if it changes what you do next, so every test ends in a call to keep going, change direction, or stop.
 
 ### Method
 
-1. **Lay the result against the pre-set threshold.** Compare what happened to the pass/fail you committed to before running. Resist re-reading a fail as a pass; the value of the test is gone the moment you negotiate with the number.
-2. **Check the result is real, not noise.** Ask: was the sample big enough? Could something other than the thing you tested explain it (timing, audience, a fluke)? If the result is thin, the honest call may be "test again, bigger," not a verdict.
+1. **Lay the result against the pre-set threshold.** Compare what happened to the pass/fail you committed to before running.
+2. **Check the result is real, not noise.** Ask: was the sample big enough? Could something other than the thing you tested explain it (timing, audience, a fluke)? If the result is thin, the call is "test again, bigger," not a verdict.
 3. **Read what the signal is actually telling you.** A fail is not just "no"; it usually points somewhere. Was it the wrong audience, the wrong price, the wrong message, or genuinely the wrong idea? Name the most likely reason.
 4. **Make the call.** Pick one and say why:
    - **Keep going:** the signal passed or is trending toward pass; keep building on this path.
    - **Change direction:** the core idea has life but this version missed; change one major thing (audience, price, format) and test again.
-   - **Stop:** the riskiest assumption failed and there is no cheap reshape that saves it. Stopping here is a win, not a loss; you spent little to avoid spending a lot.
+   - **Stop:** the riskiest assumption failed and there is no cheap reshape that saves it.
 5. **Name the next test or the next move.** Keeping going and changing direction both lead to a new riskiest assumption; loop back to find-the-risk. Stopping leads to freed-up time and money; say where they go.
 
 ### Structured output
@@ -218,7 +216,7 @@ Closes the loop: a result is only useful if it changes what you do next, so ever
 [Keep going or change direction: the next riskiest assumption to test. Stop: where the freed time and money go.]
 ```
 
-Offer to save a real keep-going, change-direction or stop call to `knowledge/decisions/YYYY-MM-DD_<slug>.md` so the result is on record and you do not re-litigate it.
+Save a real keep-going, change-direction or stop call to `knowledge/decisions/YYYY-MM-DD_<slug>.md` and say where it went.
 
 ---
 
@@ -228,25 +226,19 @@ Before showing the output, check:
 
 - [ ] The output ends in an action or a recommendation, not just analysis.
 - [ ] The success signal was set BEFORE the result was known, and the result is read against that line, not a renegotiated one.
-- [ ] Where a number or read is a guess or a thin sample, it is marked as a guess or a hint.
 - [ ] The test is the cheapest thing that still answers the question; nothing was built that the question did not need.
 - [ ] A split test changed only one variable.
 - [ ] No AI clichés in the prose (delve, tapestry, realm, unleash, seamless, robust).
 
 ## Notes
 
-- These are fast instruments. If designing a test is taking longer than running a small version would, the test is too big; shrink it.
 - The strongest demand signal is money or a real commitment, not praise. "I love this" is cheap; a pre-order is not. Weight the test toward action over opinion.
-- A failed test that cost you a weekend and saved you a six-month build is the best outcome this skill produces. Treat a clean stop as a success.
-- The defaults are deliberately generic. The first time an instrument or threshold feels wrong for your situation, that is the signal to edit it here.
 
 ## Inspired by
-
-These operations operationalize well-established thinking tools into repeatable worksheets. The ideas are not original to this project; the contribution is turning them into instruments you can run in seconds. Credit where it is due:
 
 - **find-the-risk** draws on the riskiest-assumption-test framing associated with David Bland and the lean experimentation community: test the most load-bearing, least proven belief first.
 - **design-the-test** draws on the scientific method (a long-standing practice of forming a falsifiable hypothesis) and the minimum-viable-product and prototype idea (the MVP term is associated with Frank Robinson and was popularized by Eric Ries and Steve Blank): build the smallest thing that produces a real signal.
 - **run-it** draws on the build-measure-learn loop from Eric Ries's the Lean Startup, with customer-development thinking from Steve Blank, and on A/B (split) testing as a standard experimentation practice.
 - **read-the-result** draws on the build-measure-learn decision point in the Lean Startup tradition (Eric Ries): each loop ends in a persevere, pivot, or kill call (the source's own terms; the steps above use plain labels for the same three calls).
 
-For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root. Listing a source here does not imply its author endorses this project.
+For the full list of what this project builds on, see `ATTRIBUTIONS.md` at the repo root.
