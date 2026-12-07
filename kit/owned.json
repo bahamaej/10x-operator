@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.0.1",
   "files": {
     ".claude/agents/web-researcher.md": {
       "class": "kit",
@@ -271,7 +271,7 @@
     },
     "CHANGELOG.md": {
       "class": "kit",
-      "sha256": "59d1ff869a08d80087ad42c7ebeaa07d00467f77793cae615eded5b82ce7e768"
+      "sha256": "9c783a96e72cfdd4188fe8a35bf595bea8d166c44a50754c0904d2c261709fd6"
     },
     "CLAUDE.md": {
       "class": "kit",
@@ -519,7 +519,7 @@
     },
     "kit/VERSION": {
       "class": "kit",
-      "sha256": "59854984853104df5c353e2f681a15fc7924742f9a2e468c29af248dce45ce03"
+      "sha256": "44e161e4495cac2cf7858043e9e6418e9579f0ddcfae826f9a372622968ce066"
     },
     "kit/packs.json": {
       "class": "kit",
@@ -1006,7 +1006,11 @@
     },
     "tests/install/README.md": {
       "class": "kit",
-      "sha256": "106d89b6e3003a2796fd9e590e7f8bee13308f8962bf77c6e0b716f510a80cb5"
+      "sha256": "9d7cf3e1d9439b6e25765bad743d57dbbe25f9d6f45603f72ee79435eb777b1b"
+    },
+    "tests/install/buildout_audit.py": {
+      "class": "kit",
+      "sha256": "9d97a66f573e0a06877d0e2b542db1e3f9d3565b2e921b079d494eeeb7eb527e"
     },
     "tests/install/checks-build-out.json": {
       "class": "kit",
@@ -1043,6 +1047,10 @@
     "tests/install/judge.py": {
       "class": "kit",
       "sha256": "15a276f06a4c1ee4a0615e44229ee51bfded1bd6d1dda5aa271299f30db2ac2c"
+    },
+    "tests/install/log_transcript.py": {
+      "class": "kit",
+      "sha256": "2a43aaf3c8851a854cd676088f161b448e2878701ecc4086cd0ef821e57f5c82"
     },
     "tests/install/persona-system.md": {
       "class": "kit",

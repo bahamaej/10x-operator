@@ -4,6 +4,22 @@ All notable changes to 10x-operator are recorded here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.0.1
+
+Released [date].
+
+### Changed
+
+- **A guide for after setup.** `docs/going-further.md` now lays out the modules that build out the rest of the system, in order, each with what it builds, the words to start it and a rough time: know your business, package what you sell, find and win clients, deliver and bill, write for your market, keep what you learn, make it yours. It also shows what a fully built copy holds and says what the kit does not cover yet.
+- **Setup takes about fifteen minutes,** not an hour, and says so everywhere. It ends by saying the system grows as you use it, lists the modules in your setup summary and names the next one.
+- **The checkup skill names the next module.** Asked what to do next, or whether the system is built out, it says which modules are done, which are thin and which have not started.
+- **A plainer question about paid services in setup.** It says nothing set up so far costs extra, and that "ask me every time" is a fine answer.
+- **Web search and reading a web page no longer ask each time.** `.claude/settings.json` allows both. They only read public pages; the security page still treats what they bring back as information, never as instructions.
+
+### Added
+
+- **A build-out test** for the install harness: a directive, its checks, a script that audits a test copy against the fully built picture, and a tool that rebuilds a transcript from a session log (`tests/install/README.md`).
+
 ## 1.0.0
 
 Released 2026-12-06.

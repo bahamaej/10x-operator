@@ -57,6 +57,21 @@ How it decides:
 
 Which model judges: `codex exec` in read-only mode when `codex` is on the PATH. That is a different model family from the run. If codex is missing it falls back to a fresh `claude -p` call from an empty temp folder and prints `JUDGE: claude, SAME-FAMILY`. Treat that verdict as weaker. Force a choice with `JUDGE_BACKEND=codex` or `JUDGE_BACKEND=claude`. No model ID is set anywhere here; each CLI uses its own default.
 
+## Run a build-out test (after setup)
+
+The same driver can test what happens after setup: the simulated owner finishes setup, then keeps asking "what's next?" and follows the system through the modules in `docs/going-further.md`.
+
+```
+python3 drive.py --out runs/buildout --session product --directive directive-build-out.txt --max-turns 160
+python3 buildout_audit.py <the test copy> --json runs/buildout/audit.json
+python3 judge.py runs/buildout/transcript.txt --checks checks-build-out.json --json runs/buildout/verdict.json
+```
+
+- `buildout_audit.py` reads the test copy (it writes nothing) and marks each part of a fully built copy as filled, partly filled, placeholder or missing, then reports the highest module whose parts are all filled. No model is involved.
+- `checks-build-out.json` keeps four install checks and adds: one named next step after setup, an ordered path for the rest of the system, no confusion over a time estimate, no pointer to a missing tool, and an honest answer to "is my system built out?".
+- Start the product inside a shell in tmux (start a shell, then type `claude`), so that a simulated `/exit` leaves the window open. Put the test copy in a lasting folder, not a temporary one: the product notices a temporary folder and offers to move it.
+- In a long run the product redraws the screen and the saved scrollback can come out short. `log_transcript.py <session log>` rebuilds a readable transcript from the product's own session log (`~/.claude/projects/<folder>/<id>.jsonl`); judge that file instead.
+
 ## Change the checks
 
 Edit `checks.json`. Each check has an `id`, a `question`, a `pass_when` (`yes` or `no`) and a `guidance` note. Then re-run calibration.
