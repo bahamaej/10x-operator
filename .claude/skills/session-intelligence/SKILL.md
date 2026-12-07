@@ -10,9 +10,7 @@ argument-hint: "[--daily | --weekly | --session <id>] [--stdout]"
 
 Ask for it in plain words ("what did I work on yesterday?") or run it as `/session-intelligence` in Claude Code.
 
-**Needs Claude Code.** This skill reads Claude Code's own session transcripts (the `.jsonl` files Claude Code keeps under `~/.claude/projects/`) and the optional journal files in `logs/sessions/`. In any other AI tool there is nothing for it to read, and it does nothing useful there.
-
-Extract insights from session logs to support operational awareness and content generation. Reads the optional in-repo session-journal substrate at `logs/sessions/`; when that substrate is absent, the script reports no sessions and exits cleanly.
+**Needs Claude Code.** The summary script reads session journals in `logs/sessions/`. Nothing in this kit writes that folder yet, so until something does, the script reports "No sessions found". Claude Code's own transcripts are turned into a daily digest by the session-end hook (`.claude/hooks/session-compile.py`), which writes `knowledge/summaries/daily/YYYY-MM-DD.md`; when the script finds nothing, read those files instead.
 
 Everything here is **deterministic and stdlib-only**: no API calls, no model dependency, no network. The scripts parse the local event stream and render markdown.
 

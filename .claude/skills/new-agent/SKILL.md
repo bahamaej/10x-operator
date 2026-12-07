@@ -73,11 +73,6 @@ If the answer is "steps for one kind of work", stop here, say so in a sentence, 
    - Delegation: `Agent` (called `Task` in older versions)
    - Web: `WebFetch`, `WebSearch` (only if needed)
 
-4. **Assess maturity level** (for documentation purposes):
-   - **Level 3-4**: Single-purpose, straightforward workflow
-   - **Level 5**: Multi-step with conditionals
-   - **Level 6**: Requires delegation to other agents
-
 ### Phase 3: Generate Agent File
 
 1. **Create file** at `.claude/agents/[agent-name].md`
@@ -136,7 +131,6 @@ After successful execution, report:
 **File:** `.claude/agents/[agent-name].md`
 **Color:** [color]
 **Model:** [the person's choice, or "session default"]
-**Maturity Level:** [level]
 
 ### Configuration
 - **Tools:** [list]

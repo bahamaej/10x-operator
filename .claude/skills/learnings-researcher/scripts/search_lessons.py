@@ -6,7 +6,7 @@ by hand). They live in the in-repo accrual layer at knowledge/lessons/.
 
 Usage:
     python3 search_lessons.py --query "deploy failing on a fresh clone"
-    python3 search_lessons.py --category system-config --severity high
+    python3 search_lessons.py --category system --severity high
     python3 search_lessons.py --tags api,webhook --limit 3
     python3 search_lessons.py --problem-type config-error --json
 """
@@ -266,7 +266,7 @@ def main():
         epilog="""
 Examples:
   %(prog)s --query "deploy failing on a fresh clone"
-  %(prog)s --category system-config --severity high
+  %(prog)s --category system --severity high
   %(prog)s --tags api,webhook --limit 3
   %(prog)s --problem-type config-error --json
   %(prog)s --files "setup.md" --root-cause documentation-gap

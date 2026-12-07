@@ -17,7 +17,7 @@ Relative Markdown links to other files in `knowledge/`, for example `[the pricin
 
 ## Index pointer
 
-When a lesson is `critical` or `high`, add one line to `knowledge/MEMORY.md` under "Decisions, lessons, and where you left off": the date, the title and the file path. Lower severities are found by search and need no pointer, which keeps the index short.
+When a lesson is `critical` or `high`, add one line to `knowledge/MEMORY.md` under "Decisions, lessons and pointers": the date, the title and the file path. Lower severities are found by search and need no pointer, which keeps the index short.
 
 ## Category list
 

@@ -13,7 +13,7 @@ Search the `knowledge/lessons/` lesson archive for relevant past solutions. Comp
 Use this skill when:
 - Encountering an error, traceback, or unexpected behavior during task execution
 - A tool call or approach fails 2+ times in a row
-- Working in domains with known gotchas (integrations, browser automation, data ops, MCP tools)
+- Working with a tool, integration or setting that has caused trouble before
 - User asks "have we seen this before?", "any past lessons?", "check solutions"
 - Starting work on a system that has previously caused problems
 
@@ -42,7 +42,7 @@ On Windows, use `python` or `py` in place of `python3`.
 python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --query "deploy failing on a fresh clone"
 
 # Filter by category + query
-python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --query "blocked request" --category browser-automation
+python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --query "blocked request" --category tooling
 
 # Filter by problem type
 python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --problem-type config-error --severity high
@@ -81,19 +81,11 @@ Do NOT search proactively for every minor issue. Reserve auto-surfacing for prob
 ### scripts/
 - `search_lessons.py`: Search and rank lesson files by query, category, tags, severity, problem type, root cause, or files involved. Outputs markdown or JSON. Stdlib-only, no external dependencies. Reads from `knowledge/lessons/` (resolved via `$CLAUDE_PROJECT_DIR` when set, or by walking up to the folder that holds `.claude/`). Runs on Python 3.9 or newer.
 
-## Taxonomy Reference
+## Categories
 
-Lessons are organized by these categories (matches the `capture-lesson` skill). Edit to fit your own work:
-
-| Category | Covers |
-|----------|--------|
-| `integrations` | External API changes, auth failures, rate limits |
-| `browser-automation` | Browser/scraping issues, bot detection |
-| `data-ops` | Schema drift, migration failures, query issues |
-| `mcp-tools` | MCP server bugs, tool routing, permission gaps |
-| `prompt-engineering` | Prompt failures, calibration, model quirks |
-| `client-delivery` | Process lessons, communication, scope issues |
-| `system-config` | Hook issues, settings conflicts, environment problems |
+The category names live in one place: the Category list in
+`.claude/skills/capture-lesson/references/lesson-setup.md`. `--category` matches
+those names exactly, so read that list before filtering by category.
 
 ## Examples
 
@@ -102,15 +94,15 @@ Lessons are organized by these categories (matches the `capture-lesson` skill). 
 Situation: A config update silently dropped fields.
 
 ```bash
-python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --query "config update field wipe" --category data-ops
+python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --query "config update field wipe" --category tooling
 ```
 
 Response (concise): "Found a past lesson on this exact issue: partial updates drop unspecified fields. Reading the fix..."
 
-**Example 2: User asks for past browser lessons**
+**Example 2: User asks for past tooling lessons**
 
 ```bash
-python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --category browser-automation --severity medium --limit 10
+python3 -B .claude/skills/learnings-researcher/scripts/search_lessons.py --category tooling --severity medium --limit 10
 ```
 
 Show the full markdown output.

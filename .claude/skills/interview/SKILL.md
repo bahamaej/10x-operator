@@ -116,7 +116,7 @@ Three modes, switched as the conversation warrants:
    | `content` | `knowledge/voice/YYYY-MM-DD_{topic}.md` |
    | `strategic` | `knowledge/decisions/YYYY-MM-DD_{topic}.md` |
    | `risk` | `knowledge/decisions/YYYY-MM-DD_{topic}.md` |
-   | `technical` | `knowledge/lessons/YYYY-MM-DD_{topic}.md` |
+   | `technical` | `knowledge/decisions/YYYY-MM-DD_{topic}.md` |
    | `comprehensive` | `knowledge/decisions/YYYY-MM-DD_{topic}.md` |
 
    Create the directory if needed. Add simple YAML frontmatter (`date`, `focus`, `topic`).

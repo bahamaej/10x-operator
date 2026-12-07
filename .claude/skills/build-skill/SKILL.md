@@ -214,11 +214,7 @@ Available: `$ARGUMENTS`, `$1`/`$2`/etc., `${CLAUDE_SESSION_ID}`, `${CLAUDE_EFFOR
 
 ### Phase 4: Generate Skill Content
 
-**Decision Point:** Does the skill require complex instruction engineering (multi-step workflows, nuanced decision logic, specialized domain knowledge)?
-
-**If YES:** Draft the SKILL.md with extra care, using the structure and quality rules below.
-
-**If NO:** Generate the SKILL.md directly using the structure and quality rules below.
+Write the SKILL.md using the structure and quality rules below.
 
 **SKILL.md Body Structure (strict section order):**
 
@@ -235,9 +231,9 @@ This skill should be used when:
 ## When NOT to Use                      <- Include if confusion with other skills is likely
 - [Anti-trigger: what this skill does NOT handle]
 
-## Instructions                         <- REQUIRED: imperative, step-by-step
+## Instructions                         <- REQUIRED: imperative; the outcome, the constraints, how to check the result
 [Core workflow. "Do X" not "You should do X".]
-[If multi-step, use numbered lists.]
+[Numbered steps only where the order matters.]
 [If branching logic, use decision tables.]
 
 ## Bundled Resources                    <- Include only if skill has scripts/references/assets
