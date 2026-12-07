@@ -64,8 +64,11 @@ Before the interview, offer a shortcut:
 
 > "If you have a website, an About page, a LinkedIn profile, or a document that describes your business (a proposal, a one-pager, a pitch), I can read it first and then just confirm what I picked up, instead of asking you everything cold. Optional. We can also just talk it through."
 
+If Part 1 showed that another AI tool already knows their business (level 2 or higher, or they say they have talked to one about the business a lot), add: "Or, since <their tool> already knows your business, I can give you one prompt to run there and you paste the answer back."
+
 - **A web page:** read it with whatever web-reading tool you have. Read only the page they gave, and an obvious About or Services page linked from it. If it needs a login, will not load, or you have no web tool, say so and ask them to paste the text instead.
 - **A LinkedIn profile, or any page they sign in to:** a plain web fetch gets little, because it is not signed in as them. If your tool has their own signed-in browser connected (Claude in Chrome in Claude Code, the browser extension in the ChatGPT app for Codex), open the page there and read it. If not, offer the page `docs/start-here/connect-your-browser.md` for later, and for now ask them to paste their headline, About section and the experience lines that describe this business. Only read; do nothing else on their accounts.
+- **Another AI tool:** run the `import-from-ai` skill, then come back here. It writes only the lines they approve; in Part 2, ask only about what it left empty or unclear.
 - **A document:** ask them to put it in this folder (anywhere under `business/` is fine) or paste its text. Read it.
 - **Pull only what the source supports:** business name, what they do, who they serve, what they sell, how they sound, contact details. Do not infer beyond it or pad it.
 - **Show it back as a draft to confirm, never as settled fact.** "Here is what I got. Right, or fix it?" Nothing from the source is written until they confirm it. What the source did not cover stays a normal question.

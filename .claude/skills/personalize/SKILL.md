@@ -35,6 +35,8 @@ Give a short picture, in your own words:
 - If its first line is still the comment `kit:not-set-up-yet`, setup has not run. Say so plainly and offer two paths: run the setup skill first and come back, or answer three basics here (what the business is called, their name and role, who it serves in a line) so the builders have something to stand on. Do not run the full setup interview here.
 - If the profile holds real answers, do not re-ask any of it. Use it as the starting context for the builders.
 
+**Imported notes.** If `knowledge/imports/` holds a file with a `## For later modules` section (left by `import-from-ai`), read it and hand those lines to the builders as a draft to confirm, never as settled fact.
+
 **Optional head start.** If they have a website or a document about the business, offer to read it first. Read only what they gave, with whatever web-reading tool you have; if it will not load or needs a login, ask them to paste the text. Pull only what the source supports and hand it to the builders as a draft to confirm, never as settled fact.
 
 ---

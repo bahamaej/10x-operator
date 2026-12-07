@@ -8,10 +8,10 @@ You do not have to do them all this week, and you can stop any module partway an
 
 | Module | What it builds | Say this to start | Rough time |
 |---|---|---|---|
-| 0. Setup | Your profile, voice, contact details and one finished piece of work | "run the setup skill" | about 15 minutes |
+| 0. Setup | Your profile, voice, contact details and one finished piece of work. If another AI tool already knows your business, setup can bring that in first | "run the setup skill" (or, any time: "bring in what ChatGPT knows about my business") | about 15 minutes |
 | 1. Know your business | Your business on one page (`business/canvas.md`), who you serve (`customer-profile.md`), how you describe what you do (`positioning.md`), your voice in depth, your bio (`founder-bio.md`) | "run the personalize skill" | 30 to 45 minutes, in one sitting or five short ones |
 | 2. Package what you sell | Your offers and price levels (`business/offers/`) | "help me package and price my offers" (turn on `revenue` first) | 20 to 30 minutes, plus your own numbers |
-| 3. Find and win clients | A record of every lead and who you know (`business/crm/`), first messages, proposals and follow-ups | "qualify this lead", "draft outreach to...", "write a proposal for...", "review my pipeline" | 10 to 20 minutes per lead, as they come |
+| 3. Find and win clients | A record of every lead and who you know (`business/crm/`), a quick public look-up of each prospect, first messages, proposals and follow-ups | "qualify this lead", "look up <business> before I reply", "draft outreach to...", "write a proposal for...", "review my pipeline" | 10 to 20 minutes per lead, as they come |
 | 4. Deliver and bill | A folder per client with its status, meeting notes and actions, agreement draft, status reports and invoices | "capture this meeting", "draft the agreement", "write this week's status report", "make an invoice for..." | as client work comes in |
 | 5. Write for your market | Briefs, drafts and a check of each draft before it goes out (`business/content/`) | "write a brief for a post about..." (turn on `writing` first) | 20 to 40 minutes a piece |
 | 6. Keep what you learn | Decisions with their reasons, lessons from solved problems, handoffs between sessions, standing preferences (`knowledge/`) | "remember that...", "write this decision down", "capture this as a lesson", "write a handoff" | a minute at a time, every session |
@@ -20,6 +20,12 @@ You do not have to do them all this week, and you can stop any module partway an
 Modules 3 and 4 are about real leads and real clients, so they fill in as the work arrives, not in one sitting. Module 6 is a habit, not a task.
 
 At any point, ask "what's next?" or run the `checkup` skill. It reads your folder, says which modules are done and which are thin, and names the one to do next. [`methodology.md`](methodology.md) explains the four levels the modules move you through: modules 0 and 1 make the folder a real workspace (level 3); modules 2 to 7 are the operating system (level 4), where saved skills run the repeat work the same way each time.
+
+## Two things to start early: research and your email
+
+**Your first research.** Before you reply to a lead or write a proposal, ask the assistant to look the business up: "look up <the business> in <their town> before I reply". It reads public web pages only, gives a source for each finding, says when it cannot tell whether a page is about the right business, and saves what it found in that contact's file under `business/crm/contacts/`. For a topic rather than a business ("what do owners like my customers complain about most?"), it saves the answer with its sources in `knowledge/research/`. It never contacts anyone or signs in anywhere to look.
+
+**Your email.** Until you connect your email, the assistant drafts every message and you send it yourself. When you are ready for it to read your inbox and help you sort it, say "help me connect my email, and research the connector first". [`integrations/first-integration.md`](integrations/first-integration.md) walks through it with Gmail in about 20 minutes: the connector is checked before anything is installed, and you approve the sign-in on the email provider's own page. Start with reading only. Connect one tool, use it for a while, then add the next.
 
 ## What a fully built copy looks like
 

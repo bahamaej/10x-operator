@@ -133,6 +133,14 @@
       "class": "kit",
       "sha256": "44970fbc81bee17429346dbb1a44884bdf33331adb1c25edbc5cacb5eb3d5087"
     },
+    ".claude/skills/import-from-ai/SKILL.md": {
+      "class": "kit",
+      "sha256": "5826397b94554193695ecfc3947f0d8633b79363cda2a0f538acaa9702368607"
+    },
+    ".claude/skills/import-from-ai/references/prompts.md": {
+      "class": "kit",
+      "sha256": "c2cfd4760894727ebd6fc4e2b7d60c279150046505309ee310e18ce7e49cdf21"
+    },
     ".claude/skills/interview/SKILL.md": {
       "class": "kit",
       "sha256": "5c53affd39b0afec2a815946a562f28b8123da9913942e8a4a340aa8241af848"
@@ -151,7 +159,7 @@
     },
     ".claude/skills/personalize/SKILL.md": {
       "class": "kit",
-      "sha256": "bf2d6072e242c2f0c7f930be679308817ebc05c3cbc44a554ceba5a51695e765"
+      "sha256": "c2b9d3bce8eb4cc03369dbdfdec6b87b8a430b115395c11c8e6e56b453538b0d"
     },
     ".claude/skills/positioning/SKILL.md": {
       "class": "kit",
@@ -215,7 +223,7 @@
     },
     ".claude/skills/setup/SKILL.md": {
       "class": "kit",
-      "sha256": "6b3425b0518f5f10a8196997a643978e26f26867f94c731a1bc28ddb981368ec"
+      "sha256": "b921bfe95fa68f26940216a95f014d68f4bed9948a7d3099bf0a5e518c4a04fa"
     },
     ".claude/skills/technical-research/SKILL.md": {
       "class": "kit",
@@ -263,7 +271,7 @@
     },
     "AGENTS.md": {
       "class": "kit",
-      "sha256": "89fe9a770022bc894e00c557356394ddf8edd27c9e12b55a47812948da676cc1"
+      "sha256": "58e16366034ceadc1a51500af0ee8529c7ef7e03471e9b798c46cbdcfb990e83"
     },
     "ATTRIBUTIONS.md": {
       "class": "kit",
@@ -371,7 +379,7 @@
     },
     "docs/capabilities.md": {
       "class": "kit",
-      "sha256": "684618d8a27e6610fbf6fe4a683d0f84fac0c47d68f11759c844174cd8d19b60"
+      "sha256": "f6718e23fc0ba32aba07a656cb76f1d1dcea04b3d2f4ac72962eb67f7c541f28"
     },
     "docs/compatibility.md": {
       "class": "kit",
@@ -379,7 +387,7 @@
     },
     "docs/going-further.md": {
       "class": "kit",
-      "sha256": "ba68f730c38fc1a80d3d69117581126e91adcf72c858f64892722a712fdbf132"
+      "sha256": "7377fe8e9765673bcd8d06cfedae1b2aa05d704fef1da6a5fc120ae897ec31e9"
     },
     "docs/integrations/.gitkeep": {
       "class": "kit",
@@ -535,7 +543,7 @@
     },
     "knowledge/README.md": {
       "class": "seed",
-      "sha256": "49922936e0daa3e54ff9774f35f5fda54def2ee1f68abb1ea5a6989381ce9728"
+      "sha256": "d3f2ca230f669ce1c29fd1e6b57ae54b0e79ff65e36c37e4150d3a54341931f2"
     },
     "lychee.toml": {
       "class": "kit",
@@ -673,7 +681,7 @@
     },
     "packs/revenue/lead-qualification/SKILL.md": {
       "class": "kit",
-      "sha256": "4bea570d714fb6606efafa7d718dac9211ed511e544bdef5207a8387e24d0318",
+      "sha256": "611cc1e28de819a3a4731d145a4d47aaf536bc3b30556c8e9a0b76914380bcf2",
       "pack": "revenue"
     },
     "packs/revenue/lead-scoring/SKILL.md": {
@@ -698,7 +706,7 @@
     },
     "packs/revenue/offer-builder/SKILL.md": {
       "class": "kit",
-      "sha256": "7d53394fd9c2f2be1f00b30d500969e5ce3ab6ab347d42cfbaa51ad6803c1c4d",
+      "sha256": "a8ea720de53c22d67d01b605e6714f56855f48d8916cbfc1c04cf5406fc18cf1",
       "pack": "revenue"
     },
     "packs/revenue/pipeline-review/SKILL.md": {
@@ -1016,6 +1024,14 @@
       "class": "kit",
       "sha256": "c7e165b8e6a964df9a2704acbee4eb03ddefef5f77d16fbf583678a4b2d59f0a"
     },
+    "tests/install/checks-import.json": {
+      "class": "kit",
+      "sha256": "8325d40288d6c3ad0ac7e3078bd19bf74b09c0e12f811fef55f2398bbe140699"
+    },
+    "tests/install/checks-modules-3-4.json": {
+      "class": "kit",
+      "sha256": "60f2c97a0182514123f007e9ae1cd074d77f2d211886eb8eb4f15c50636fdd24"
+    },
     "tests/install/checks.json": {
       "class": "kit",
       "sha256": "28e454c60417fbc7284072fb1fcb35ef4b066ab444eb3cbf8b88b18f816a2384"
@@ -1023,6 +1039,14 @@
     "tests/install/directive-build-out.txt": {
       "class": "kit",
       "sha256": "50c5e62aaa51f30b752d0475d701f80f707042cd0e3265c7ab42dd47d69f0407"
+    },
+    "tests/install/directive-import.txt": {
+      "class": "kit",
+      "sha256": "00e0a7f3af664fc4fd5fe6b385f037359cb3246b8b0780db453b62f3d9513aa3"
+    },
+    "tests/install/directive-modules-3-4.txt": {
+      "class": "kit",
+      "sha256": "e8c4360f788d6bcb7f9228c6dba79510ece5fa675779dd2d8c11b451f882b025"
     },
     "tests/install/directive.txt": {
       "class": "kit",
@@ -1039,6 +1063,10 @@
     "tests/install/fixtures/good.txt": {
       "class": "kit",
       "sha256": "c1ce6369b8fbe84b1abb53feb539ae5a88d626cc5d14a13e00d84ff91b172f84"
+    },
+    "tests/install/fixtures/import-chatgpt-answer.txt": {
+      "class": "kit",
+      "sha256": "ef852755b57c1f1426a1420c4ab2ec26aa2d10b0b35d0e4a71a6d54ac5d7c2f2"
     },
     "tests/install/judge-prompt.md": {
       "class": "kit",

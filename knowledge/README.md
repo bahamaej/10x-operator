@@ -10,6 +10,7 @@ What this system learns, kept in plain files you own. This folder and `business/
 | `handoffs/` | Where work stopped and what comes next. The newest one is shown at the start of a session. Files ending in `-auto.md` are stubs saved before the context was compacted |
 | `summaries/` | Short digests of past sessions, written at the end of each session |
 | `research/` | Research on a topic, with its sources |
+| `imports/` | What another AI tool said about your business, saved as it came, by the `import-from-ai` skill. A record of what that tool said, not of what is true; only the lines you approved were copied into your files |
 
 ## How it is used
 

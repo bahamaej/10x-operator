@@ -27,6 +27,8 @@ The five operations answer five different questions:
 
 This is the structured, repeatable set of instruments for shaping an offer. For a live back-and-forth on a hard call, use `strategy-read` (planning pack, which must be on); reach for this skill when you want a worksheet. Everything it produces is a draft for you to edit. It helps you set your own prices; it never sets them, and nothing is sent anywhere.
 
+**Imported notes.** If `knowledge/imports/` holds a file with a `## For later modules` section (left by `import-from-ai`), read any offers, packages or prices in it and use them as the starting draft to confirm.
+
 **Customize freely.** Every operation ships with default prompts and lenses. They are starting points, not law. The `[CUSTOMIZE]` markers below show where to tune the instrument to your market. The output is yours to edit.
 
 ---
