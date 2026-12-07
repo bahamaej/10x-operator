@@ -1032,6 +1032,10 @@
       "class": "kit",
       "sha256": "8c004accdc1f0b08ca585bfdb468dbc6aa202833e2158fd477ba9bf8002e34cb"
     },
+    "tests/install/checks-module-7.json": {
+      "class": "kit",
+      "sha256": "dcbc689bd417b343f30b795f30ce2a6dc0e4c17310110b8b38c961520038ccb5"
+    },
     "tests/install/checks-modules-3-4.json": {
       "class": "kit",
       "sha256": "0cd24b5f4a39e873fd7fd749fbb91e603c041fa8e812ba0631111801e1248fc0"
@@ -1047,6 +1051,10 @@
     "tests/install/directive-import.txt": {
       "class": "kit",
       "sha256": "00e0a7f3af664fc4fd5fe6b385f037359cb3246b8b0780db453b62f3d9513aa3"
+    },
+    "tests/install/directive-module-7.txt": {
+      "class": "kit",
+      "sha256": "c818874637e88e9dc59c14066a67bf8d0badf6691d6ecd86a25734bb2a18edaf"
     },
     "tests/install/directive-modules-3-4.txt": {
       "class": "kit",
