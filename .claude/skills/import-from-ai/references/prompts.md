@@ -4,7 +4,9 @@ Copy the one that fits, paste it into the tool that knows your business, and bri
 
 ## For a chat tool, or a tool with memory (levels 1 and 2)
 
-Run it in the chat where you talked most about your business. If your tool remembers past chats or keeps a memory of you, a new chat works too.
+If your tool keeps a memory of you or can search past chats, run it in a new chat: a long chat can misremember what was said early on. If it has no memory, run it in the chat where you talked most about your business.
+
+If you use a project or a custom assistant, also run it inside that project or assistant, so the answer includes what it knows from its files and instructions.
 
 ```
 I'm moving my business notes into a new system. From everything you know about me and my business (this chat, your memory of me, and any instructions I gave you), write a summary I can carry over.
