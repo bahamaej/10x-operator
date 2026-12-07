@@ -251,7 +251,7 @@
     },
     ".github/workflows/ci.yml": {
       "class": "kit",
-      "sha256": "833dda0fcfac84305f1b06d966c910b30fc5ca819007653c45e46ac364b90e5d"
+      "sha256": "80378d2440fa100af3876e7c12d60c57fc6dfc48e8aeb636566a74cf0ad1f6b6"
     },
     ".gitignore": {
       "class": "seed",
@@ -553,7 +553,7 @@
     },
     "packs/planning/execute-plan/assets/plan-template.md": {
       "class": "kit",
-      "sha256": "8db290e689b2514df61355f76b375a31dca646141af5e27f53f67cd356930aaf",
+      "sha256": "4a4ab3a05e0114f3b8ea251b03d66176034a343030cef39b62a19c6e0e944c7f",
       "pack": "planning"
     },
     "packs/planning/execute-plan/references/lifecycle-handoffs.md": {

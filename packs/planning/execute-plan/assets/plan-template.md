@@ -33,7 +33,7 @@ Each step carries a stable ID (`U1`, `U2`, ...) so execution, review, and deviat
 
 ## Risks & Mitigations
 
-- [Risk]: [Mitigation]
+- Risk: [what could go wrong]. Mitigation: [what we do about it].
 
 ## Dependencies
 
