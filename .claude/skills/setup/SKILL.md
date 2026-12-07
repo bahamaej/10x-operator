@@ -150,7 +150,7 @@ Fill the matching sections of `business/brand/voice.md` (who you are, voice in t
 
 ## Part 4 / Packs that fit what they said
 
-Packs are groups of skills that are off until the person turns one on. Do not show them as a menu. Offer only the ones that match what they told you, one line each on why, and turn on none without a yes.
+Packs are groups of skills that are off until the person turns one on. Before the first offer, tell the person in a sentence what these are: a skill is a saved set of steps for one kind of work (writing a proposal, sending an invoice) that you follow when they ask for it; a pack is a group of skills they can turn on or off. Do not show them as a menu. Offer only the ones that match what they told you, one line each on why, and turn on none without a yes.
 
 | Pack | Offer it when they said they |
 |---|---|

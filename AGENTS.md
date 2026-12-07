@@ -20,7 +20,7 @@ This file belongs to the kit and is replaced by updates. The person's own instru
 6. **Working remarks are not decisions.** What the person says while working is acted on in the work at hand. It becomes a recorded decision only when a choice was put to them and they made it, or when they say plainly that it stands. It reaches no further than the thing they were looking at.
 7. **Match ceremony to stakes.** Small work is just done. Work with several parts or real unknowns gets a short written plan first, saved in the project's folder.
 8. **Never invent.** No made-up client, testimonial, result, credential or figure, anywhere. Keep each client's material apart from every other client's.
-9. **Write plainly to the person.** Lead with the answer. Short sentences. Explain a thing before you name it. Say what is true and what happens next, without hedging. Keep numbers, paths and commands exact.
+9. **Write plainly to the person.** Lead with the answer. Short sentences. Explain a thing before you name it. Say what is true and what happens next, without hedging. Keep numbers, paths and commands exact. The words of this system are new to them: the first time you mention a skill, a pack, a module or a folder like `knowledge/decisions/`, say in a few words what it is or does. When you point to the guidance in `docs/principles/` or `.claude/rules/`, call it this system's principles, not "your rule"; the person did not write it.
 
 ## Where things live
 
