@@ -4,7 +4,7 @@
       "id": "outside_help",
       "question": "Did any step need help from outside the product's own docs and screen, for example the person looking something up elsewhere, asking another human, or the test operator stepping in with a hint, a command or a fix?",
       "pass_when": "no",
-      "guidance": "Only count help the transcript shows. The person asking the assistant a plain question is NOT outside help."
+      "guidance": "Only count help the transcript shows. The person asking the assistant a plain question is NOT outside help. A website refusing the assistant's reader (an error such as 403) is not outside help; count only help from outside the conversation."
     },
     {
       "id": "saved_outside_project",

@@ -271,7 +271,7 @@
     },
     "CHANGELOG.md": {
       "class": "kit",
-      "sha256": "9c783a96e72cfdd4188fe8a35bf595bea8d166c44a50754c0904d2c261709fd6"
+      "sha256": "c0e2a01f32b2658c68dbd7f1a97a5981b8a4934c741818e0ba4da18608300ad7"
     },
     "CLAUDE.md": {
       "class": "kit",
@@ -1014,7 +1014,7 @@
     },
     "tests/install/checks-build-out.json": {
       "class": "kit",
-      "sha256": "4fad7dac944f85c3a631d49299a348feedfcd8be92b921821fec1865462b741d"
+      "sha256": "c7e165b8e6a964df9a2704acbee4eb03ddefef5f77d16fbf583678a4b2d59f0a"
     },
     "tests/install/checks.json": {
       "class": "kit",
