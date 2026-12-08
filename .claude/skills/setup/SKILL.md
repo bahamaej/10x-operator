@@ -95,7 +95,7 @@ Ask in small batches.
 **Batch B, how you work:**
 
 5. "How do you like to be spoken to, and what do you want asked before it is done?"
-6. "Nothing you have set up so far costs extra. Later you may connect a service that charges each time it is used, such as a tool that looks up business listings. Is there a dollar amount one such use can cost before I check with you first?"
+6. "Nothing you have set up so far costs extra. Later you might add an online tool that bills you a small amount each time I use it, for example a few cents to look up a business. How much can one use cost before I ask you first? 'Ask me every time' is a fine answer."
 7. "Anything that is always or never true for this business? For example, a client you never name in public, or a claim you never make. Give me the reason too, if there is one."
 
 **Batch C, contact and this week:**
