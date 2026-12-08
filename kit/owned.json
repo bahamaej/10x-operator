@@ -303,7 +303,7 @@
     },
     "README.md": {
       "class": "kit",
-      "sha256": "a71909730d9682aebf0a1f9cb34f66444b4389e1998277cf24b65b15ef6fa08d"
+      "sha256": "e503f3754cf9b4eca33bcfbaf2d5b4e3f41885da4275d9551975e09dbd88b3c2"
     },
     "SECURITY.md": {
       "class": "kit",
@@ -479,7 +479,7 @@
     },
     "docs/start-here/short-path.md": {
       "class": "kit",
-      "sha256": "8e5a436004b6b85bcef4cd68617228d04ce63e5ea161b2f7c6c3662812f2c353"
+      "sha256": "4d4009835d46d436a12be09e01d95b831becddc6782862be95f49c12f76a0317"
     },
     "docs/start-here/things-you-will-meet.md": {
       "class": "kit",
