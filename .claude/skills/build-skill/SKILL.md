@@ -72,6 +72,7 @@ When the person wants their delivery method as skills, start from one real job, 
 3. For each candidate, ask what goes in, what comes out, and what they check before calling it done. Their checks become the skill's "how to check the result".
 4. Show the candidates and suggest building the one they repeat most first. Steps that always run together become one skill.
 5. Build each chosen skill through the phases below, one at a time. Save their method itself, the numbered steps, in `business/offers/` beside the offer it delivers, so the skills and the method point to each other.
+6. These skills run when the person asks for the job in plain words, so leave `disable-model-invocation` off. When done, tell them the words that start each skill, not the folder it sits in.
 
 ### Phase 1.5: Determine Invocation Mode
 
