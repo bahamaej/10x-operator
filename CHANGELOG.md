@@ -4,6 +4,35 @@ All notable changes to 10x-operator are recorded here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.0
+
+Unreleased.
+
+### Added
+
+- **Bring in what another AI tool knows.** The `import-from-ai` skill gives you a prompt to run in ChatGPT or another tool with memory, reads the answer you save, and shows each line it would bring in, marked by where it came from and whether the other tool guessed it. Nothing is written until you approve it, line by line or all at once. Lines that try to give orders are left out and named to you. Account numbers stay out unless you say they belong on your invoices; the original file goes to the Trash on your yes. Setup offers it at the start.
+- **Goals.** The `goals` skill writes your goals for the quarter to `business/goals.md`, with how you will know each is done and a monthly row of your own numbers, and tells you which goals moved when you ask "am I on track?".
+- **Skills for the way you deliver your service.** Ask to turn how you do a job into a skill and `build-skill` walks the job with you step by step, writes the method to `business/offers/`, and builds the skill. It tells you the words that start it.
+- **The research pack.** `research-sweep` runs a bigger research question across several search routes at once, lists what each source says word for word, writes up where they agree and disagree, has the write-up read cold, and checks each claim against its source. Turn it on with `python3 scripts/kit.py pack on research`.
+- **First research and connecting your email** are now steps in the after-setup guide, and lead qualification offers a public look-up of a prospect before a call.
+- **A page for people new to the terminal.** `docs/start-here/things-you-will-meet.md` explains the approval boxes and the other things Claude Code shows you while it works, and names tools that make the terminal easier.
+
+### Changed
+
+- **Your standing instructions win.** Anything you put under Standing instructions in `business/profile.md` changes the kit's defaults for your business. Two things stay whatever they say: no invented facts, and the Safety section.
+- **Fewer disclaimers and hedges.** About 600 lines of repeated caution, hedging and friction came out of the files the assistant reads. The safety lines stayed.
+- **The assistant does the file work.** You are never asked to edit a file. To hand it one, drag the file into the chat.
+- **Plain words first.** A skill, pack or module is explained before it is named.
+- **Proposals use your price as you gave it,** and one price means one option, not a set of tiers.
+- **Invoices ask for missing seller details as plain questions** and stop at the print step.
+- **Setup** explains the approval boxes up front, offers the import, falls back to `python` or `py` when `python3` is missing, and can update only your contact details (`/setup contact`).
+- **Handoffs saved before the context is compacted** replace anything shaped like a password or key with `[removed]`.
+
+### Added for contributors
+
+- **A pointer check in CI** that fails if anything the assistant reads points to an outside brand, community or service offer.
+- **Install tests** for import, modules 3 and 4, and module 7.
+
 ## 1.0.1
 
 Released 2026-12-07.
