@@ -219,6 +219,7 @@ def load_goals() -> List[Dict[str, Any]]:
     with open(GOALS_FILE, 'r') as f:
         in_goals_section = False
         current_category = ""
+        seen_quarter = False
 
         for line in f:
             line = line.strip()
@@ -229,6 +230,10 @@ def load_goals() -> List[Dict[str, Any]]:
                 in_goals_section = True
                 continue
             if line.startswith("## Q") and "Goals" in line:
+                # The newest quarter sits on top; older quarters are history.
+                if seen_quarter:
+                    break
+                seen_quarter = True
                 in_goals_section = True
                 continue
             if in_goals_section and line.startswith("## ") and "Goals" not in line:

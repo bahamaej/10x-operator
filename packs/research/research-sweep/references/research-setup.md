@@ -77,7 +77,8 @@ Optional, and only when the synthesis feeds a decision that is hard to undo. It 
 
 ## Rules and canonical documents
 
-- `docs/principles/research-and-verification.md`: "Quoting prices, plans and specs" is the price-and-spec rule; "When the person resets a direction" is the direction-reset rule; "Fixed or changing?" sorts what to check live.
+- `docs/principles/research-and-verification.md`: "Quoting prices" is the price rule; a plan or spec is checked the same way, on the vendor's own page with every tab and toggle opened. "Fixed or changing?" sorts what to check live.
+- When the person resets a direction, earlier decisions on that work are inputs, not locks: the synthesis lists the ones it touches, each with a recommendation to keep, revisit or drop, and the person decides.
 - `docs/principles/what-may-leave.md`, before anything from a sweep goes outside the folder.
 - `references/prompt-patterns.md` and `references/alignment.md` in this skill.
 - Your canonical sources for a sweep that feeds doctrine: `business/profile.md`, `business/brand/voice.md`, `business/offers/tiers.md`, and any requirements page under `business/projects/`.

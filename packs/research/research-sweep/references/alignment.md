@@ -24,7 +24,7 @@ Applies before a synthesis that integrates or summarizes a domain against existi
 
    | Label | Meaning | When to use it |
    |---|---|---|
-   | ADOPT | Update the canonical documents; carry the new term everywhere | The new insight is clearly better: a clearer name, a finer distinction, or it resolves a known ambiguity |
+   | ADOPT | Update the canonical documents; carry the new term everywhere. Words or a look marked approved change only on the person's yes | The new insight is clearly better: a clearer name, a finer distinction, or it resolves a known ambiguity |
    | PARK | Valid but out of current scope; captured as future work | The insight is real but does not affect current deliverables |
    | REJECT | Conflicts with a deliberate choice; note why and move on | The insight contradicts an architectural choice the person made on purpose. The canonical source wins |
    | DEFER | Needs more data; tracked as an open question | Plausible but underdetermined. Flag it for the next research wave |

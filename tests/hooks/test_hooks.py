@@ -442,6 +442,18 @@ class RecordFramingTests(HookTest):
         self.assertLess(len(excerpt), 2600)
         self.assertIn("more not copied", excerpt)
 
+    def test_precompact_removes_pasted_secrets(self):
+        self.with_parser()
+        t = self.transcript([], prompts=[
+            "my password is hunter2-blue and the key is sk-ant-api03-AbCdEf1234567890xyz",
+            "write the proposal for Dana at $900 a month",
+        ])
+        run_hook("precompact-capture", self.root, {"session_id": self.sid, "transcript_path": str(t)})
+        stub = next((self.root / "knowledge" / "handoffs").glob("*-auto.md")).read_text(encoding="utf-8")
+        self.assertNotIn("hunter2-blue", stub)
+        self.assertNotIn("sk-ant-api03", stub)
+        self.assertIn("$900 a month", stub)
+
 
 class StateDirTests(HookTest):
     def setUp(self):

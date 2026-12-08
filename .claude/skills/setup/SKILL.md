@@ -19,14 +19,14 @@ Setup writes only the person's own files:
 - new files under `business/` and `knowledge/`, including the piece of work and `knowledge/setup-summary.md`
 - `kit/state.json`, only through `scripts/kit.py` when a pack is turned on
 
-Setup never writes `AGENTS.md`, `CLAUDE.md` or `.claude/settings.json`, and never edits anything under `.claude/`, `docs/`, `templates/`, `packs/` or `scripts/`. Those belong to the kit and are replaced by updates. Everything about the person goes in their profile.
+Setup never writes `AGENTS.md`, `CLAUDE.md` or `.claude/settings.json`, and never edits anything under `.claude/`, `docs/`, `templates/`, `packs/` or `scripts/`. The one exception is what `scripts/kit.py pack on` copies into `.claude/` when a pack is turned on. Those belong to the kit and are replaced by updates. Everything about the person goes in their profile.
 
 ## Before you start
 
 1. Read `business/profile.md`.
    - If its first line is the comment `kit:not-set-up-yet`, this is a first run. Go through every part in order.
    - If the marker is gone, setup ran before. Show the person what the profile says now, in a few lines, and ask which part they want to redo. Change only that part.
-2. If the request named a part (levels, profile, voice, contact, packs, work), go straight to it. If no text came with the request, do not ask about parts on a first run; start at Part 1.
+2. If the request named a part (levels, profile, voice, contact, packs, work), go straight to it. `contact` is question 8 of Part 2 on its own: ask it, write `business/brand/contact.md`, show the person what changed, and stop. If no text came with the request, do not ask about parts on a first run; start at Part 1.
 3. Read `business/brand/voice.md` and `business/brand/contact.md` so you know which spots are still placeholders.
 
 **Tone for the whole of setup:** warm, plain, unhurried. Ask a few questions at a time, never a wall of them. After each answer, say back what you heard in one sentence so they can correct you before anything is written. Ask open questions that do not hint at an answer: "How would a regular customer describe what you do?" gets a real answer; "You help busy professionals save time, right?" puts your words in their mouth, and those words end up in their files.
@@ -171,7 +171,7 @@ Turn a pack on with:
 python3 scripts/kit.py pack on <name>
 ```
 
-Run it yourself. The command prints one line per skill it added. If a new skill does not show up in this session, it will in the next one. A pack can be turned off later with `pack off <name>`.
+Run it yourself. If `python3` is not found, try `python`, then `py`. If none works, tell the person the pack can be turned on once Python is installed (`docs/start-here/02-install.md`), note it in `knowledge/setup-summary.md`, and go on to Part 5. The command prints one line per skill it added. If a new skill does not show up in this session, it will in the next one. A pack can be turned off later with `pack off <name>`.
 
 ---
 

@@ -27,9 +27,9 @@ Every lane helper receives: the sweep brief (question, purpose, scope, recency w
 - **Prompt shape:** one prompt asking for recent X posts and accounts on the question, with dates, handles and the post text quoted; a second prompt asking where else (groups, forums, newsletters) those accounts point.
 - **Defects:** probabilistic, model-synthesized retrieval, so quotes are verified against the post before they carry a `[practitioner-verbatim]` tag; often thin as direct evidence; exact metrics need an API lane.
 
-## 4. reddit (optional, asked first): the community lane
+## 4. reddit (optional): the community lane
 
-- **Surface:** the setup file, section Lane surfaces. Costs credits (Paid calls).
+- **Surface:** the setup file, section Lane surfaces. Runs only when the person asks for it or says yes when offered; then it costs credits by the Paid calls rule.
 - **Good at:** the decisive practitioner voice when the venue is right; pain in the audience's own words.
 - **Prompt shape:** venue discovery first (which communities are practitioner-owned, not vendor rooms), then the anchored mine with the vocabulary the other three lanes surfaced.
 - **Defects:** comment attribution can misfire, so hand-verify any quoted comment against its source post; a tool failure can fail clean, so open the real output file before consuming it; no negative before the anchored mine.

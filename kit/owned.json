@@ -27,7 +27,7 @@
     },
     ".claude/hooks/precompact-capture.py": {
       "class": "kit",
-      "sha256": "23b5b119aa5f731a325753be2e18f251ac1e955c4c2ca4ccb2e3cf543390749d"
+      "sha256": "b2cb6e4e143e6cc3a5de6a954c06da8901eead467d2614d7c563135bc979a3ea"
     },
     ".claude/hooks/pretool-bash-guard.py": {
       "class": "kit",
@@ -127,7 +127,7 @@
     },
     ".claude/skills/goals/SKILL.md": {
       "class": "kit",
-      "sha256": "41dce81ec92155e0a6328e3bcc853e63c3f38d7104701a221deafde91e4b14a4"
+      "sha256": "dbe33646cdfb99fa82f8ecdd2ab317331281c67f96de1e84de1bf80ae2ec3806"
     },
     ".claude/skills/guide/SKILL.md": {
       "class": "kit",
@@ -211,7 +211,7 @@
     },
     ".claude/skills/session-intelligence/scripts/generate-summary.py": {
       "class": "kit",
-      "sha256": "d43ec567c1dce65212ded970723d08bc0b9733bad331d77ea402547f0cbbb7ca"
+      "sha256": "9fb7d73730a800cd5b711b88bb50478d478f85aade78ed5b911ae9cd6c7bc284"
     },
     ".claude/skills/session-intelligence/scripts/parse_journal.py": {
       "class": "kit",
@@ -223,7 +223,7 @@
     },
     ".claude/skills/setup/SKILL.md": {
       "class": "kit",
-      "sha256": "ce645c31927e5b17d75180e4076d6ef34d43c6064d909270f1756d98992120f5"
+      "sha256": "aa20d69bed0e2b7245b4e023f9300c18bac6f7791293f41610a8d9164e33b10d"
     },
     ".claude/skills/technical-research/SKILL.md": {
       "class": "kit",
@@ -650,7 +650,7 @@
     },
     "packs/research/research-sweep/SKILL.md": {
       "class": "kit",
-      "sha256": "b3d732d77fe5daf8d876e45e7e7b37e77e897864ed8bd0bb5278de83ef28fd4d",
+      "sha256": "fed738886bd4a39ec12753ff3c23b1a817ec3eb4c33eff8826029fc9ace9abe9",
       "pack": "research"
     },
     "packs/research/research-sweep/assets/sweep-brief-template.md": {
@@ -665,12 +665,12 @@
     },
     "packs/research/research-sweep/references/alignment.md": {
       "class": "kit",
-      "sha256": "b0fcd1b0ae18ae771f9f43d9a7dd7e21765f86e8bd1d4c75b16c572e77f4c6af",
+      "sha256": "4b23a53e85b340f26b1e7417d8f04a90f654dd82f68d7c1eb4902e979a56a9ff",
       "pack": "research"
     },
     "packs/research/research-sweep/references/lanes.md": {
       "class": "kit",
-      "sha256": "fc5043ccf5deac7b7c22b58965096090ecd1b6fa47816bd120ee954325a37626",
+      "sha256": "0d603a78578584927caa9266b5929beda956464c32c702a7e012db807def1183",
       "pack": "research"
     },
     "packs/research/research-sweep/references/prompt-patterns.md": {
@@ -680,7 +680,7 @@
     },
     "packs/research/research-sweep/references/research-setup.md": {
       "class": "seed",
-      "sha256": "7f654cffe9ad94e4c49ceaba34468b1004600150e479ac775d554e0a85d2a215",
+      "sha256": "21b8fa7a1922cf90bcfde66a3e334113d7a5893417378bbad547b8ec0f233eea",
       "pack": "research"
     },
     "packs/revenue/call-feedback/SKILL.md": {
@@ -1053,7 +1053,7 @@
     },
     "tests/hooks/test_hooks.py": {
       "class": "kit",
-      "sha256": "93c6d4830cd0d0fe5c5aecfbed100b05a081413f95a7eae0f57ab96aba093ad5"
+      "sha256": "fdd9243b809cf19f7424f8a965bd2bcde84be67eba9290eda40d1930d1de355b"
     },
     "tests/install/README.md": {
       "class": "kit",

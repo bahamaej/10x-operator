@@ -44,4 +44,4 @@ For "am I on track", read the goals, the numbers table and the recent work (clie
 
 ## Changing goals
 
-Mark a finished goal `[x]`. A dropped goal is deleted with one dated line in `knowledge/MEMORY.md` saying why. A new quarter gets a new heading ("## Q2 2027 Goals") above the old one.
+Mark a finished goal `[x]`. A dropped goal moves under a `## Dropped` heading at the bottom of the file as a plain bullet (no checkbox), with the date and the reason. A new quarter gets a new heading ("## Q2 2027 Goals") above the old one; the weekly summary reads only the newest quarter.

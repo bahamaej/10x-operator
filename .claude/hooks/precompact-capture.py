@@ -69,8 +69,33 @@ NOTICES = (
 )
 
 
+# Secrets pasted into chat must not be copied into knowledge/handoffs/.
+SECRET_PATTERNS = (
+    # Known key shapes: OpenAI/Anthropic/Stripe, GitHub, Slack, AWS, Google.
+    re.compile(r"\b(?:sk|pk|rk)[-_][A-Za-z0-9_\-]{12,}"),
+    re.compile(r"\bgh[pousr]_[A-Za-z0-9]{20,}"),
+    re.compile(r"\bxox[abposr]-[A-Za-z0-9\-]{10,}"),
+    re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
+    re.compile(r"\bAIza[0-9A-Za-z_\-]{30,}"),
+    re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._\-]{16,}"),
+    # "password: x", "api key is x", "token = x"
+    re.compile(r"(?i)\b(pass(?:word|code)?|pwd|api[ _-]?key|secret|token)(\s*(?:is|:|=)\s*)\S+"),
+    # Any long unbroken run of letters and digits mixed (40+ chars).
+    re.compile(r"\b(?=[A-Za-z0-9_\-]*\d)(?=[A-Za-z0-9_\-]*[A-Za-z])[A-Za-z0-9_\-]{40,}\b"),
+)
+
+
+def scrub(text: str) -> str:
+    for pat in SECRET_PATTERNS:
+        if pat.groups >= 2:
+            text = pat.sub(lambda m: m.group(1) + m.group(2) + "[removed]", text)
+        else:
+            text = pat.sub("[removed]", text)
+    return text
+
+
 def one_line(text: str, limit: int = 300) -> str:
-    s = " ".join(str(text).split())
+    s = scrub(" ".join(str(text).split()))
     return s if len(s) <= limit else s[: limit - 3] + "..."
 
 
