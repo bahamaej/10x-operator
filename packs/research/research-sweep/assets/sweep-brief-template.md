@@ -1,6 +1,6 @@
 # Sweep brief: {slug}
 
-**Date:** {YYYY-MM-DD} · **Kind:** {field | voice | capability | timeline | news | fit} · **Scope:** {a scope named in the setup file} · **Destination:** {dest} · **Lanes:** {exa, last30, grok[, reddit][, deep]}
+**Date:** {YYYY-MM-DD} · **Kind:** {field | voice | capability | timeline | news | fit} · **Scope:** {a scope named in the setup file} · **Destination:** {dest} · **Lanes:** {exa, last30, grok\[, reddit\]\[, deep\]}
 
 ## The question
 
