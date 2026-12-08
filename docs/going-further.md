@@ -23,7 +23,7 @@ At any point, ask "what's next?" or run the `checkup` skill. It reads your folde
 
 ## Two things to start early: research and your email
 
-**Your first research.** Before you reply to a lead or write a proposal, ask the assistant to look the business up: "look up <the business> in <their town> before I reply". It reads public web pages only, gives a source for each finding, says when it cannot tell whether a page is about the right business, and saves what it found in that contact's file under `business/crm/contacts/`. For a topic rather than a business ("what do owners like my customers complain about most?"), it saves the answer with its sources in `knowledge/research/`. It never contacts anyone or signs in anywhere to look.
+**Your first research.** Before you reply to a lead or write a proposal, ask the assistant to look the business up: "look up <the business> in <their town> before I reply". It reads public web pages only, gives a source for each finding, says when it cannot tell whether a page is about the right business, and saves what it found in that contact's file under `business/crm/contacts/`. For a topic rather than a business ("what do owners like my customers complain about most?"), it saves the answer with its sources in `knowledge/research/`. It never contacts anyone or signs in anywhere to look. When a question needs many sources weighed against each other, the `research` pack runs a full sweep (below).
 
 **Your email.** Until you connect your email, the assistant drafts every message and you send it yourself. When you are ready for it to read your inbox and help you sort it, say "help me connect my email, and research the connector first". [`integrations/first-integration.md`](integrations/first-integration.md) walks through it with Gmail in about 20 minutes: the connector is checked before anything is installed, and you approve the sign-in on the email provider's own page. Start with reading only. Connect one tool, use it for a while, then add the next.
 
@@ -69,6 +69,7 @@ A pack is a group of skills that stays off until you turn it on. Take your cue f
 - A lead came in, a proposal is due or an invoice needs to go out: turn on `revenue`.
 - You keep circling a decision or a problem that keeps coming back: turn on `thinking`.
 - A build has several parts and will run over several sessions: turn on `planning`.
+- A question about your market, a competitor or a way of working needs more than one look-up, and a decision rests on the answer: turn on `research`.
 
 ```
 python3 scripts/kit.py pack list

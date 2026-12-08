@@ -33,7 +33,7 @@ These are always available. A skill is a folder with a `SKILL.md` that holds the
 | `setup` | The first run on a fresh copy, about fifteen minutes. |
 | `technical-research` | Researches and evaluates a GitHub repository, library, API, tool server, plugin or technical approach before it is adopted, covering security, license, maintenance health, fit with your setup and... |
 
-## Packs (4)
+## Packs (5)
 
 A pack is a group of skills that stays off until you turn it on.
 
@@ -57,6 +57,17 @@ Agents this pack brings:
 | Agent | What it does and when |
 |---|---|
 | `packet-builder` | Builds one step of a plan from a written packet that has everything decided. |
+
+### research (1 skills)
+
+Answer a bigger question with sources you can check: several search lanes, a word-for-word extraction of what each source says, a fresh write-up of what they agree and disagree on, and a cold read of that write-up.
+
+- Needs: nothing beyond the kit.
+- Turn it on: `python3 scripts/kit.py pack on research`
+
+| Skill | What it does and when |
+|---|---|
+| `research-sweep` | Runs a multi-lane research sweep on one question: web retrieval, a thirty-day conversation scan and an X-native read in parallel (a lane whose tool is not installed is skipped), optional community... |
 
 ### revenue (13 skills)
 

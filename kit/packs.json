@@ -16,6 +16,15 @@
       "needs": []
     },
     {
+      "name": "research",
+      "description": "Answer a bigger question with sources you can check: several search lanes, a word-for-word extraction of what each source says, a fresh write-up of what they agree and disagree on, and a cold read of that write-up.",
+      "skills": [
+        "research-sweep"
+      ],
+      "agents": [],
+      "needs": []
+    },
+    {
       "name": "revenue",
       "description": "Find, qualify and win customers, then deliver and bill: offers, lead scoring, proposals, follow-ups, meetings, status reports, invoices.",
       "skills": [
