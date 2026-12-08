@@ -70,7 +70,7 @@ The kit tool and the hooks need Python 3.9 or later. Setup takes about fifteen m
 
 Any tool that reads `AGENTS.md` gets the operating guidance, your profile, the memory, every skill (read as a plain page of steps) and the kit tool. Claude Code adds slash names, hooks that run the start and end of a session on their own, agents, the plain output style and the short checks. In another tool you do the start and end checklists by hand; they are in `AGENTS.md`.
 
-So far the kit tool's tests and the hook tests have passed as unit tests on macOS and Windows, outside a live session. Not yet run: a full first hour in a live Claude Code session, hooks firing in a live session, the core driven end to end in Codex, and other tools such as Cursor or Gemini CLI, which are expected to work at the `AGENTS.md` level. [`docs/compatibility.md`](docs/compatibility.md) has the full list of what works where and what has been tested.
+Simulated owners have run setup and the guide's modules 0 to 4 and 7 in live Claude Code sessions on macOS, and the start-of-session hook fired there. The kit tool's tests and the hook tests pass on macOS and Windows. Not yet run: a live session on Windows, the core driven end to end in Codex, and other tools such as Cursor or Gemini CLI, which are expected to work at the `AGENTS.md` level. [`docs/compatibility.md`](docs/compatibility.md) has the full list of what works where and what has been tested.
 
 ## Updates never write your files
 

@@ -30,6 +30,8 @@ jobs:
         run: python scripts/ci/frontmatter_check.py
       - name: Stale-reference check
         run: python scripts/ci/reference_check.py
+      - name: Pointer check
+        run: python scripts/ci/pointer_check.py
       - name: Dash check
         run: python scripts/ci/dash_check.py
       - name: Image check

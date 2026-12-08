@@ -38,12 +38,14 @@ This kit is plain files. Any AI tool that reads a file called `AGENTS.md` can us
 ## What has been observed
 
 - Codex CLI 0.174.0 does not follow `@` import lines in `AGENTS.md`. It does follow a plain "read this file" line. That is why `AGENTS.md` uses a plain line.
+- Live Claude Code sessions on macOS, with a simulated owner: setup, then the guide's modules 0 to 4 and 7. The start-of-session hook loaded the memory index in those sessions.
 - The kit tool's tests and the hook tests pass on three setups: macOS with Python 3.12, macOS with Python 3.9.6, and Windows with Python 3.12. These were run as unit tests, outside a live session.
 
 ## What has not been tested yet
 
-- A full first hour in a live Claude Code session, on macOS and on Windows.
-- Hooks firing inside a live session.
+- A live Claude Code session on Windows.
+- A real person's first hour, timed. The simulated owners are not people.
+- Every hook firing in a live session. The start-of-session hook has been seen to fire; the others have passed only as unit tests.
 - The neutral core driven end to end in Codex.
 - The Claude desktop app's Code tab. It runs Claude Code on the folder and reads its skills and settings; whether every hook fires there has not been checked.
 - Any other tool, such as Cursor or Gemini CLI. They are expected to work at the `AGENTS.md` level. Nobody has run them.

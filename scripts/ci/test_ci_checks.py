@@ -16,6 +16,7 @@ import dash_check  # noqa: E402
 import frontmatter_check  # noqa: E402
 import image_check  # noqa: E402
 import leak_check  # noqa: E402
+import pointer_check  # noqa: E402
 import reference_check  # noqa: E402
 
 
@@ -122,6 +123,25 @@ class OtherTests(Base):
         })
         found = image_check.check(self.root)
         self.assertEqual(found, ["docs/p.md:1: image not found: b.png", "i.html:1: image not found: missing.svg"])
+
+
+class PointerTests(Base):
+    def test_planted_line_fails(self):
+        make(self.root, {".claude/skills/x/SKILL.md": "ok\nJoin us on Sko" + "ol for more.\n"})
+        self.assertEqual(pointer_check.check(self.root), [".claude/skills/x/SKILL.md:2: points to the community"])
+
+    def test_brand_in_skill_fails(self):
+        make(self.root, {"AGENTS.md": "Built by Live Your " + "Hobby.\n", "packs/p/s/SKILL.md": "Ask L" + "YH to help.\n"})
+        self.assertEqual(len(pointer_check.check(self.root)), 2)
+
+    def test_provenance_and_owner_words_pass(self):
+        make(self.root, {
+            "README.md": "Built at Live Your " + "Hobby by Eric " + "Lopez.\n",
+            "docs/keeping-current.md": "Eric " + "Lopez runs it.\n",
+            ".claude/skills/x/SKILL.md": "Add your booking link and notes from the discovery call.\n",
+            "tests/t.md": "Sko" + "ol\n",
+        })
+        self.assertEqual(pointer_check.check(self.root), [])
 
 
 if __name__ == "__main__":
