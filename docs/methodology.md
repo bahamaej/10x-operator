@@ -57,7 +57,7 @@ Extensions sit on top of any level. They are most useful at level 4, where there
 - **Packs** are groups of skills that are off until you turn one on. `python3 scripts/kit.py pack list` shows them and `python3 scripts/kit.py pack on <name>` turns one on. On Windows, type `python` or `py` in place of `python3`. The packs are `writing` (anything another person reads), `revenue` (finding, winning and billing customers), `thinking` (decisions, problems, negotiation), `planning` (bigger builds and an outside read on a decision) and `research` (a question that needs many sources weighed against each other).
 - **Connections** link the system to the tools your business already uses, such as your calendar, email or files online. `docs/integrations/` covers adding one safely.
 
-Add an extension when you have a use for it, not before.
+Add an extension when the work calls for it.
 
 ---
 
