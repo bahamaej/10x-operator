@@ -303,7 +303,7 @@
     },
     "README.md": {
       "class": "kit",
-      "sha256": "e503f3754cf9b4eca33bcfbaf2d5b4e3f41885da4275d9551975e09dbd88b3c2"
+      "sha256": "22f8f646bb1983ac2290907ad9c000c598239d403fefa91a1571aff9f186dfd4"
     },
     "SECURITY.md": {
       "class": "kit",
@@ -311,7 +311,7 @@
     },
     "SUPPORT.md": {
       "class": "kit",
-      "sha256": "c2005b75cf2e6e5eed8e134439c73a675b7834186511fcb90b42c032fa95138a"
+      "sha256": "2cca2a3e6413b85638a594f6d30c331797643affb92fdea79b2ea3e05644dd95"
     },
     "TRADEMARK.md": {
       "class": "kit",
@@ -383,11 +383,11 @@
     },
     "docs/compatibility.md": {
       "class": "kit",
-      "sha256": "b6fcb941df5c7e50f53fc2261c8da539c247576187f58ad3fc8cd5b8f14fba25"
+      "sha256": "1f1a770491de7ad343c3d0bb3a45309c9de47c47f70c30a3efa610652e0c2737"
     },
     "docs/going-further.md": {
       "class": "kit",
-      "sha256": "92e34786c1541f11a0b5a82de024b651a6a6031fa6049e47fc4e9e91c411e303"
+      "sha256": "84402c8e5bfd6a38f3e787ea1c4576c0ceb31c00e6f98442dfcb1ced09e762cb"
     },
     "docs/integrations/.gitkeep": {
       "class": "kit",
@@ -395,7 +395,7 @@
     },
     "docs/integrations/README.md": {
       "class": "kit",
-      "sha256": "a77e6f2b9c2f4b63603bcaf65e47a36c2f5baf390129ef484da16cabd380ee44"
+      "sha256": "38cc25fc6fd261988a6495d34b361ea80fc69000c93f681466863cc7195285b0"
     },
     "docs/integrations/first-integration.md": {
       "class": "kit",
@@ -407,7 +407,7 @@
     },
     "docs/methodology.md": {
       "class": "kit",
-      "sha256": "562470bc1c1daff1ac9fefaf1dcddb831669e20d65f807b81eda2418de06ab5d"
+      "sha256": "52f0aac658ac2f714c2e8cbe1d76c38eca3c99b5e8d64d86783abc93c78845ff"
     },
     "docs/principles/growing-your-system.md": {
       "class": "kit",
@@ -439,11 +439,11 @@
     },
     "docs/start-here/00-the-system-youre-building.md": {
       "class": "kit",
-      "sha256": "cdd039c57736569036b868304d0cd7d7db2e08b7c29424b1758292a9f251a820"
+      "sha256": "f5f001e91ca99da6363444ac8159f1156347582fab24aee28b799823cc53b66a"
     },
     "docs/start-here/01-what-is-claude-code.md": {
       "class": "kit",
-      "sha256": "0b22829d82398a030d2a82d52f5304037e04c587720d124dbd459ff0e3a10d2d"
+      "sha256": "2acf0652a589ee48d4891d98e3596f807c51fa8f78540f5257255f78b963af8c"
     },
     "docs/start-here/02-install.md": {
       "class": "kit",
@@ -459,7 +459,7 @@
     },
     "docs/start-here/05-first-session.md": {
       "class": "kit",
-      "sha256": "58744b44eab470b13f65937af22370474e6523f98be275ad2862828ead0828a6"
+      "sha256": "ced04f74d709b97094584a24726b478d5914454d2b704181da8de221d488ef64"
     },
     "docs/start-here/README.md": {
       "class": "kit",
@@ -483,7 +483,7 @@
     },
     "docs/start-here/things-you-will-meet.md": {
       "class": "kit",
-      "sha256": "74cbe8f2a506483f5bb2f0250259d1ec2288d3b2f811965e046a80d117b24189"
+      "sha256": "79c5ebeecd699f9fd46c27b316e13aaeb15b1976a50650460296d67bd6dfb177"
     },
     "docs/upgrading-from-june.md": {
       "class": "kit",

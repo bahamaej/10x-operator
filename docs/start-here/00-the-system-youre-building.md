@@ -2,7 +2,7 @@
 
 Read this first. It takes a few minutes and gives you the picture for everything after it.
 
-You are not installing an app with buttons and menus. You are setting up a folder of plain files that an AI tool works inside. The files hold your business: who you are, what you sell, who you serve, how you sound, your work, and what was decided along the way. The AI reads them before it works and saves what it makes back into them.
+You are setting up a folder of plain files that an AI tool works inside. The files hold your business: who you are, what you sell, who you serve, how you sound, your work, and what was decided along the way. The AI reads them before it works and saves what it makes back into them.
 
 ## The four levels
 
@@ -24,7 +24,7 @@ You do not need to remember these now. Read them once so the names are familiar 
 - **Your business profile** (`business/profile.md`). One short page the system reads at the start of every session.
 - **Skills.** A skill is a saved set of steps for one kind of work, such as setting up, writing a brief or capturing a lesson. You run one by asking for it in plain words ("run the setup skill"), or in Claude Code by typing its name after a slash (`/setup`).
 - **Agents.** Helpers that do one focused job in their own space, such as `web-researcher`, which reads the public web and summarizes what it finds.
-- **Packs.** Groups of skills that stay off until you turn one on: `writing`, `revenue`, `thinking` and `planning`. Setup offers the ones that fit what you do.
+- **Packs.** Groups of skills that stay off until you turn one on: `writing`, `revenue`, `thinking`, `planning` and `research`. Setup offers the ones that fit what you do.
 - **Checks.** Standing rules the system follows: it asks before anything leaves your folder or costs money, it checks facts before they reach a client, and it keeps each client's work apart.
 - **Memory.** A short index (`knowledge/MEMORY.md`) and folders for decisions, lessons and handoffs. All of it stays in your folder, in files you can open and edit.
 
@@ -34,7 +34,7 @@ The guided path gets Claude Code running in the project folder. Then you say "ru
 
 - asks a few questions to see which level you are on today,
 - interviews you about your business and writes your answers into your profile, voice and contact files,
-- offers the packs that fit what you said,
+- turns on the packs that fit what you said and tells you which (any pack can be turned off again),
 - and finishes one real piece of work you need this week, such as an email, a proposal outline or a post, saved in your folder.
 
 From then on, a new session starts already knowing your business.

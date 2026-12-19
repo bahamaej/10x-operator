@@ -21,9 +21,8 @@ Do not report security problems in public issues. Follow the private process in 
 - The repo as shipped: the agents, skills, packs, rules, hooks and templates in this repository.
 - The documentation in `docs/`.
 
-## What is not supported
+## What issues cover
 
-- Custom builds and heavily modified forks. Once you change the shipped setup, you own the result. We are happy to talk through ideas in an issue, but we cannot debug a custom configuration for you.
-- One-on-one help setting up your copy. This is an open-source project, not a service.
+The kit as shipped and its docs. Once you reshape your copy, it is yours; bring ideas to an issue.
 
 Keep questions in the open where others can find the answers later. That is what keeps the project useful for everyone.

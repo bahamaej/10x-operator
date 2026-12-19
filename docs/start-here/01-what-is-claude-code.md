@@ -25,7 +25,7 @@ Three things, and this guide walks you through getting each one:
 
 ## What it costs
 
-Claude Code is **not free.** Using it costs money, the same way running any professional tool costs money. There are two common ways people pay:
+Claude Code comes with a paid Claude plan, or you pay for what you use. There are two common ways people pay:
 
 - A **subscription** to a Claude plan, billed monthly, that includes Claude Code usage.
 - **Usage-based billing**, where you pay for what you use through an API account, billed after the fact.

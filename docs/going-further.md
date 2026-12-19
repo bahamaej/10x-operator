@@ -1,6 +1,6 @@
 # After setup: build out your system
 
-Setup takes about fifteen minutes. It leaves you with a profile, a first pass at your voice, your contact details and one real piece of your own work, saved in your folder. That is the seed. The system is meant to grow as you use it: each module below adds a part of your business to the folder, and every draft after it starts from more of what is true about you.
+Setup takes about fifteen minutes. It leaves you with a profile, a first pass at your voice, your contact details and one real piece of your own work, saved in your folder. That is the seed. The system grows as you use it: each module below adds a part of your business to the folder, and every draft after it starts from more of what is true about you.
 
 You do not have to do them all this week, and you can stop any module partway and pick it up later. Work through them in order the first time; after that, come back to whichever one the work in front of you needs.
 
@@ -48,9 +48,9 @@ What you can do with it: every draft starts from your canvas, customer, position
 
 [`examples/`](../examples/) shows part of a copy in daily use, for a made-up design studio.
 
-## What the kit does not cover yet
+## Build what your business needs next
 
-The kit runs the business around your service: knowing it, selling it, delivering it, billing it and learning from it. It does not do the service itself, and it has no skill for these: building or editing a website, scheduling and posting to social media, sending email or booking meetings from a calendar, bookkeeping and taxes for your own business, or hiring. For any of these, connect a tool you already use ([`integrations/`](integrations/README.md)) or make a skill of your own (module 7).
+The kit runs the business around your service. Build the service itself in with module 7: say "turn how I deliver my service into skills". For your website, social posts, calendar, books or hiring, connect a tool you already use ([`integrations/`](integrations/README.md)) or build a skill of your own.
 
 ## Habits that keep it growing
 
@@ -79,8 +79,6 @@ python3 scripts/kit.py pack off revenue
 
 On Windows, type `python` or `py` in place of `python3`. Turning a pack off removes its skills, except any file in them you changed: that one stays, and it is yours from then on. [`capabilities.md`](capabilities.md) lists every skill in every pack with what it does.
 
-A pack you never use is just more to read, so turn one on when you have a use for it.
-
 ## Make a skill of your own
 
 When the same kind of job keeps coming up, say "build me a skill that..." or type `/build-skill` in Claude Code. The `build-skill` skill interviews you about the job and the times you would use it, then creates a folder under `.claude/skills/` with a `SKILL.md`: the steps, in plain words, that the assistant follows each time. It uses the open skill format, so the same folder works in any tool that reads skills.
@@ -107,7 +105,7 @@ This backs up every file it will touch, then makes the changes. If anything look
 
 ## What comes later
 
-Later releases are planned to add more packs, each one taken from the working system after it has held up in real use. Some of them will fill the gaps listed above.
+Later releases add more packs, each taken from the working system after it has held up in real use.
 
 ## Ask or report
 

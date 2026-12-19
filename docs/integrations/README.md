@@ -1,12 +1,12 @@
 # Integrations
 
-Integrations are optional add-ons. The file-based system works fully without any of them. An integration mirrors your local files to an outside tool; your files stay the source of truth, so an integration is an upgrade, never a prerequisite. Skip all of them and nothing breaks.
+Connections take the system into the tools your business runs on: email, calendar, CRM, chat. Your files stay the source of truth, so you add one when the work calls for it.
 
 ## The two-gate flow
 
 You connect a tool through two gates: first you research it, then you approve the connection on purpose. `first-integration.md` is the worked example, start to finish, using Gmail.
 
-## Candidates (examples and roadmap, not all built)
+## Connections you can build
 
 | Tool | What it lets you do |
 |---|---|
@@ -16,4 +16,4 @@ You connect a tool through two gates: first you research it, then you approve th
 | Slack | Get notifications when a deal changes stage. |
 | A Markdown note app | A second way to browse `knowledge/`. It reads the same plain files, so nothing has to move. |
 
-Connecting a tool may require its own account, API key, or subscription, so it is not part of the zero-setup core.
+Each tool brings its own account or key.

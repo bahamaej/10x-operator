@@ -66,7 +66,7 @@ Setup is a conversation. It:
 2. Offers to read your website or a document about your business, so you confirm what it found instead of typing it all.
 3. Interviews you about your business: who you are, what you sell, who you serve, how you like to work, and anything that is always or never true. Then a few questions on how you sound.
 4. Asks what you need to get done this week.
-5. Offers the packs of skills that fit what you said, and turns on none unless you say yes.
+5. Turns on the packs that fit what you said and tells you which. Any pack can be turned off again.
 6. Does one piece of that work with you, such as an email, a proposal outline, a post or a note to a client, and saves it in your folder.
 
 Answer in your own words. Nothing is locked in: every file it writes is yours to change later, by hand or by asking.

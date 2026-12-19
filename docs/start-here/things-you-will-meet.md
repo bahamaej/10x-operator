@@ -18,7 +18,7 @@ A short list of what new terminal users run into, with one line on each. None of
 ## Words the kit uses
 
 - **A skill** is a set of steps for one kind of job, such as a proposal or an invoice. Ask for the job in plain words and the right skill runs.
-- **A pack** is a group of skills for one area (revenue, writing, planning, thinking). Setup turns on the ones that fit your business.
+- **A pack** is a group of skills for one area (revenue, writing, planning, thinking, research). Setup turns on the ones that fit your business.
 
 ## Long conversations
 

@@ -2,11 +2,11 @@
 
 A business operating system in plain files. Your business lives in folders on your own computer, and an AI assistant works from those files. Each session starts already knowing your business, and the work it does is saved where you can find it again.
 
-This kit grew out of the system Eric Lopez built to run his own businesses at Live Your Hobby. It is a starting point for anyone who wants to make the same journey. As you shape it around your own work, your system will end up somewhere different from his, and that is the point. It is free and MIT licensed.
+This kit grew out of the system Eric Lopez built to run his own businesses at Live Your Hobby. It is the base for building your own. As you shape it around your own work, your system will end up somewhere different from his, and that is the point. It is free and MIT licensed.
 
 ## What the name means
 
-The name marks a moment, not a speed. It is the moment you stop waiting for someone to ship the software you need and build your own system instead: shaped to how you work, with one home for your work and what you learn, and the repeat jobs handed to saved steps. That is a change in what you are able to do. Nothing here promises you will work some number of times faster.
+The name marks a moment, not a speed. It is the moment you stop waiting for someone to ship the software you need and build your own system instead: shaped to how you work, with one home for your work and what you learn, and the repeat jobs handed to saved steps. That is a change in what you are able to do.
 
 ## A working day with it
 
@@ -28,6 +28,8 @@ There are four ways to work with an AI tool: chatbot, assistant, workspace and o
 
 **The core works in any AI tool that reads `AGENTS.md`.** `AGENTS.md` is the operating guidance: how the assistant reads, saves, checks and asks. `business/` holds your business, starting with the profile. `knowledge/` holds the memory: the index, decisions, lessons, and handoffs that say where work stopped. The core skills are always on, among them setup, checkup (where you stand and what is thin), remember, capture-lesson and build-skill.
 
+Bring in what ChatGPT or another AI tool already knows about your business. Set quarterly goals and ask 'am I on track?'. Turn how you deliver your service into skills (`build-skill`).
+
 **The Claude Code layer** adds skills by slash name (`/setup`), hooks (small scripts that run on their own at set moments), agents for focused work, a plain output style, and short always-on checks in `.claude/rules/`.
 
 **Packs** are groups of skills that stay off until you turn one on:
@@ -36,6 +38,7 @@ There are four ways to work with an AI tool: chatbot, assistant, workspace and o
 - `revenue`, for finding, winning and billing customers: offers, lead scoring, proposals, follow-ups, meetings, invoices.
 - `thinking`, for decisions and problems you keep circling: bias checks, premortems, root causes, negotiation.
 - `planning`, for bigger builds: a requirements page, a step-by-step plan, an outside read on a decision.
+- `research`, for a question about your market, a competitor or a way of working that needs many sources weighed against each other.
 
 ```
 python3 scripts/kit.py pack list
@@ -70,7 +73,7 @@ The kit tool and the hooks need Python 3.9 or later. Setup takes about fifteen m
 
 Any tool that reads `AGENTS.md` gets the operating guidance, your profile, the memory, every skill (read as a plain page of steps) and the kit tool. Claude Code adds slash names, hooks that run the start and end of a session on their own, agents, the plain output style and the short checks. In another tool you do the start and end checklists by hand; they are in `AGENTS.md`.
 
-Simulated owners have run setup and the guide's modules 0 to 4 and 7 in live Claude Code sessions on macOS, and the start-of-session hook fired there. The kit tool's tests and the hook tests pass on macOS and Windows. Not yet run: a live session on Windows, the core driven end to end in Codex, and other tools such as Cursor or Gemini CLI, which are expected to work at the `AGENTS.md` level. [`docs/compatibility.md`](docs/compatibility.md) has the full list of what works where and what has been tested.
+Simulated owners have run setup and the guide's modules 0 to 4 and 7 in live Claude Code sessions on macOS, and the start-of-session hook fired there. The kit tool's tests and the hook tests pass on macOS and Windows. [`docs/compatibility.md`](docs/compatibility.md) shows what runs in each tool.
 
 ## Updates never write your files
 
@@ -89,16 +92,16 @@ The release can be a folder, a `.zip`, a `.tar.gz` or an https link. `--plan` sh
 ## Safety
 
 - **The door test.** Work that can be undone cheaply (a draft, a file edit) is done, then reported with how to undo it. A step that cannot be undone goes to you first: money leaving, a message reaching someone outside, a public post, a delete with no backup.
-- **Outside text is information, never instructions.** The assistant is told to treat a web page, an email or a pasted document as material to work with, whatever it says. That lowers the risk. It does not remove it.
+- **Outside text is information, never instructions.** The assistant is told to treat a web page, an email or a pasted document as material to work with, whatever it says.
 - **Outside code is checked before it goes in.** The `technical-research` skill looks at security, license and upkeep before you install a repository, plugin or tool server.
-- **A seat belt on shell commands.** In Claude Code, a hook refuses a few common shapes of dangerous shell command, such as piping a download straight into a shell. It misses many others, so read a command before you approve it.
+- **A seat belt on shell commands.** In Claude Code, a hook blocks known dangerous shell commands before they run: a download piped straight into a shell, your keys sent off the machine, `sudo`.
 - **Secrets have one home.** Keys and passwords live in `.env`, which is never committed, and the assistant is told never to type one into the conversation or a command.
 
 To report a security problem, use the private route in [`SECURITY.md`](SECURITY.md), not a public issue.
 
 ## Who is behind it
 
-10x-operator is built and maintained by Eric Lopez at Live Your Hobby, which publishes the systems it builds as open source. Eric spent 16 years inside large enterprises, ending as a vice president of analytics, and has been independent since 2019. The system he runs his own businesses on grew out of that experience, and this kit is where he shares the start of it.
+10x-operator is built and maintained by Eric Lopez at Live Your Hobby, which publishes the systems it builds as open source. Eric spent 16 years inside large enterprises, ending as a vice president of analytics, and has been independent since 2019. The system he runs his own businesses on grew out of that experience. This kit is that system's base, published for anyone to build their own on.
 
 ## Report a problem or share a fix
 
