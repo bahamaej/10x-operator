@@ -1,6 +1,6 @@
 # Connect your browser
 
-Your AI tool can read the open web on its own. It cannot read pages you have to sign in to, such as your LinkedIn profile, your booking system or your email, because it is not signed in as you. Connecting your own browser fixes that: the tool opens tabs in your browser, where you are already signed in, and reads or works on those pages there.
+Your AI tool can read the open web on its own. Connect your own browser and it reaches the pages you sign in to as well, such as your LinkedIn profile, your booking system or your email: the tool opens tabs in your browser, where you are already signed in, and reads or works on those pages there.
 
 This is optional. Without it, copy the text from a page and paste it into the conversation.
 

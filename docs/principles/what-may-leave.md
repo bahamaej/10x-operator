@@ -32,4 +32,4 @@ Claims about the person's own experience (bios, applications, profiles) come fro
 
 Marketing and positioning copy states plainly what the business builds. A solution customers need that the business can scope and deliver is stated as something it builds, without dates, without an "already built" test and without a caveat on each line. Past work and case studies are supporting proof, not the limit of what is offered.
 
-State the commitment once, plainly, where it belongs: you scope first, then deliver what you agree, within your guarantee and terms. Do not hedge, add disclaimers, or audit every line. Negotiating against yourself in your own copy is a failure too.
+State the commitment once, plainly, where it belongs: you scope first, then deliver what you agree, within your guarantee and terms. Every other line sells at full strength: a hedge, a disclaimer or a caveat on each line is the business negotiating against itself in its own copy.

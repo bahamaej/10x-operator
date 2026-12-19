@@ -30,7 +30,7 @@ These parts of the June copy were removed. Each row says what does the job now.
 | The content-writer agent | The writing pack: `writing-memo` hands each piece to a fresh writer |
 | The brief-generation and content-drafting skills | `writing-memo` and `writing-standards` in the writing pack |
 | The old scoring in content-authenticity, and the separate authenticity checklist | The new `content-authenticity` in the writing pack, with its scanners |
-| The request-from-backend skill | Nothing. The kit runs no data backend. Principle 8 in `AGENTS.md`, "Never invent", covers the part that mattered: say what the system cannot produce instead of making up a result |
+| The request-from-backend skill | Principle 8 in `AGENTS.md`, "No invented facts", carries what it was for: a figure the system does not have is asked for, not made up. Your data lives in your files, so there is no backend to call |
 | The HTML operator guide | `docs/start-here/`, `docs/capabilities.md`, `docs/compatibility.md` and the guide skill |
 | The June rule files (planning lifecycle, quality gates, research first, batch operations, post-compact) | The pages in `docs/principles/` and the short checks in `.claude/rules/`. The after-compaction recap became a hook that saves a handoff before the conversation is compacted |
 | The PRD template in the templates folder | `packs/planning/new-prd/assets/prd-template.md`, in the planning pack |
@@ -93,7 +93,7 @@ If you keep keys in a `.env` file in the old top folder, copy it into the new to
 
 ### 4. Move your business details into `business/profile.md`
 
-This is the careful part. Your June `CLAUDE.md` holds your business details among the kit's own text. Only your details move. The kit's text stays behind, because the new `AGENTS.md` carries the current version of it.
+Your June `CLAUDE.md` holds your business details among the kit's own text. Only your details move. The kit's text stays behind, because the new `AGENTS.md` carries the current version of it.
 
 You have two ways to do it.
 

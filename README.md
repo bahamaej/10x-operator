@@ -77,7 +77,7 @@ Simulated owners have run setup and the guide's modules 0 to 4 and 7 in live Cla
 
 ## Updates never write your files
 
-Everything in `business/` and `knowledge/` is yours from the first minute, and so is anything else the kit did not ship. An update never changes or removes a file of yours. When a skill needs details about your business, it keeps them in one setup file in its `references/` folder (such as `.claude/skills/capture-lesson/references/lesson-setup.md`), and that file is yours too.
+Everything in `business/` and `knowledge/` is yours from the first minute, and so is anything else the kit did not ship. Every update leaves your files exactly as they are and changes only the kit's own. When a skill needs details about your business, it keeps them in one setup file in its `references/` folder (such as `.claude/skills/capture-lesson/references/lesson-setup.md`), and that file is yours too.
 
 When a new release comes out, download it and point the kit tool at it:
 
@@ -87,7 +87,7 @@ python3 scripts/kit.py update --apply --from <the new release>
 python3 scripts/kit.py update --undo
 ```
 
-The release can be a folder, a `.zip`, a `.tar.gz` or an https link. `--plan` shows what would change and writes nothing. `--apply` backs up every file it will touch, then makes the changes. `--undo` puts the last update back. A release that names a path outside your copy or a file of yours is refused whole, with nothing changed, and the plan lists first any file that runs on its own (settings, hooks, agents, scripts). Take releases only from the kit's GitHub releases page; if a release lists a SHA-256 checksum, add `--sha256 <the checksum>` and the tool refuses an archive or link that does not match. If you edited a kit file, the update leaves your version alone and tells you where that change belongs. `python3 scripts/kit.py verify` checks your copy against the kit's file list, and `kit/VERSION` holds the version you have.
+The release can be a folder, a `.zip`, a `.tar.gz` or an https link. `--plan` shows what would change and writes nothing. `--apply` backs up every file it will touch, then makes the changes. `--undo` puts the last update back. Every path in a release is checked before anything is written: the release applies only when all of them stay inside your copy and clear of your files, and the plan lists first any file that runs on its own (settings, hooks, agents, scripts). Take releases only from the kit's GitHub releases page; if a release lists a SHA-256 checksum, add `--sha256 <the checksum>` and the tool refuses an archive or link that does not match. If you edited a kit file, the update leaves your version alone and tells you where that change belongs. `python3 scripts/kit.py verify` checks your copy against the kit's file list, and `kit/VERSION` holds the version you have.
 
 ## Safety
 
@@ -105,7 +105,7 @@ To report a security problem, use the private route in [`SECURITY.md`](SECURITY.
 
 ## Report a problem or share a fix
 
-Open an issue at [github.com/bahamaej/10x-operator/issues](https://github.com/bahamaej/10x-operator/issues). Say what you ran, what you expected and what happened. If you have a fix, describe it in the issue; [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how changes get into the kit.
+Open an issue at [github.com/bahamaej/10x-operator/issues](https://github.com/bahamaej/10x-operator/issues). Say what you ran, what you expected and what happened. Put a fix in the issue and it is applied at the source and credited in the changelog; [`CONTRIBUTING.md`](CONTRIBUTING.md) explains how.
 
 ## License and credits
 

@@ -1,6 +1,6 @@
 # Planning
 
-Planning exists to stop costly mistakes, not to make paperwork. Match it to the size of the work. Requirements come before design, design comes before building, and each stage is checked before the next starts.
+Planning exists to stop costly mistakes, so match it to the size of the work. Requirements come before design, design comes before building, and each stage is checked before the next starts.
 
 ## How big is the work?
 

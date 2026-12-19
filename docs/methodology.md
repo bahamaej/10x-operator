@@ -63,6 +63,6 @@ Add an extension when you have a use for it, not before.
 
 ## Moving between levels
 
-You do not have to work at one level all the time. A quick question can still go to a chatbot. The levels describe how much of your business the system holds and how much of the repeat work it carries.
+A quick question can still go to a chatbot. The levels describe how much of your business the system holds and how much of the repeat work it carries.
 
-The setup skill places you in a few questions, fills in your profile, offers the packs that fit what you said, and ends with one real piece of your own work saved in your folder. The checkup skill tells you later where you stand and what is still thin.
+The setup skill places you in a few questions, fills in your profile, turns on the packs that fit what you said and tells you which, and ends with one real piece of your own work saved in your folder. The checkup skill tells you later where you stand and what is still thin.

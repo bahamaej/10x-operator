@@ -1,6 +1,6 @@
 ---
 name: customer-profile
-description: "Interviews you and writes a light, usable profile of who your business serves to business/customer-profile.md. Use when you want to get clear on your best-fit customer: who they are, their main problem and the job they are trying to get done, where their attention is, what makes them start looking, and what success looks like to them. Triggers: \"customer profile\", \"who is my ideal customer\", \"best-fit customer\". Re-runnable; feeds offer-builder and lead-scoring (revenue pack)."
+description: "Interviews you and writes a profile of who your business serves to business/customer-profile.md. Use when you want to get clear on your best-fit customer: who they are, their main problem and the job they are trying to get done, where their attention is, what makes them start looking, and what success looks like to them. Triggers: \"customer profile\", \"who is my ideal customer\", \"best-fit customer\". Re-runnable; feeds offer-builder and lead-scoring (revenue pack)."
 license: MIT
 argument-hint: "[skip-to: who|problem|attention|triggers|success]"
 ---

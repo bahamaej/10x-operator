@@ -1,6 +1,6 @@
 ---
 name: contract-drafter
-description: "Turns agreed terms into a draft engagement letter or simple statement of work, drafts a one-sided access-release or handover-terms document, and flags what is missing. Use for a draft contract, an engagement letter, a statement of work, a client agreement, or handover terms."
+description: "Turns agreed terms into a draft engagement letter or simple statement of work, drafts the terms for handing a client access, licenses or files, and flags what is missing. Use for a draft contract, an engagement letter, a statement of work, a client agreement, or handover terms."
 argument-hint: "[client name or a short description of the engagement]"
 license: MIT
 metadata:

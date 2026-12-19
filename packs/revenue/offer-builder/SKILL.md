@@ -1,6 +1,6 @@
 ---
 name: offer-builder
-description: "Turns what you do into an offer people actually want to buy: sharpens who an offer is for, uncovers the real job a customer is hiring you for, translates features into benefits, pressure-tests the value and packaging of an offer, or packages one offer as a three-tier Good / Better / Best ladder. Five operations (define-customer, find-the-job, shape-offer, package-and-position, package-tiers). Focuses on value over features. Use for \"shape my offer\", \"who is this for\", \"package this service\", or \"set up tiers\"."
+description: "Turns what you do into an offer people actually want to buy: sharpens who an offer is for, uncovers the real job a customer is hiring you for, translates features into benefits, pressure-tests the value and packaging of an offer, or packages one offer as a three-tier Good / Better / Best ladder. Five operations (define-customer, find-the-job, shape-offer, package-and-position, package-tiers). Use for \"shape my offer\", \"who is this for\", \"package this service\", or \"set up tiers\"."
 argument-hint: "[define-customer|find-the-job|shape-offer|package-and-position|package-tiers] [topic]"
 license: MIT
 metadata:

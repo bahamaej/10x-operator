@@ -1,6 +1,6 @@
 # 3. Terminal basics
 
-You opened a terminal in step 2. This step explains what it is, what a folder path is, and the few commands you need. You are not learning to code. You are learning to find your way around.
+You opened a terminal in step 2. This step explains what it is, what a folder path is, and the few commands you need. Finding your way around is the whole skill.
 
 ## What a terminal is
 

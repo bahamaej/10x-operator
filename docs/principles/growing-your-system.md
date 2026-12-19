@@ -33,7 +33,7 @@ A model reads any number in its instructions as a goal to hit. A word count beco
 
 ## A new capability starts as a skill
 
-A skill is a folder of steps the assistant follows when the work calls for it (the build-skill skill makes one). An agent is a helper with its own context and tools (the new-agent skill makes one). Start a new capability as a skill. Make it an agent only when it needs its own context, its own tools or its own model, and when it has actually run often enough to earn one. An agent role that has never run is dead weight.
+A skill is a folder of steps the assistant follows when the work calls for it (the build-skill skill makes one). An agent is a helper with its own context and tools (the new-agent skill makes one). Start a new capability as a skill, and promote it to an agent once it has run often enough to earn one and needs its own context, its own tools or its own model. An agent role that has never run is dead weight.
 
 ## Check that a setting actually does something
 

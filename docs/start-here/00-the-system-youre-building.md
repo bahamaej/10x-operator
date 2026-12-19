@@ -24,7 +24,7 @@ You do not need to remember these now. Read them once so the names are familiar 
 - **Your business profile** (`business/profile.md`). One short page the system reads at the start of every session.
 - **Skills.** A skill is a saved set of steps for one kind of work, such as setting up, writing a brief or capturing a lesson. You run one by asking for it in plain words ("run the setup skill"), or in Claude Code by typing its name after a slash (`/setup`).
 - **Agents.** Helpers that do one focused job in their own space, such as `web-researcher`, which reads the public web and summarizes what it finds.
-- **Packs.** Groups of skills that stay off until you turn one on: `writing`, `revenue`, `thinking`, `planning` and `research`. Setup offers the ones that fit what you do.
+- **Packs.** Groups of skills that stay off until you turn one on: `writing`, `revenue`, `thinking`, `planning` and `research`. Setup turns on the ones that fit what you do and tells you which.
 - **Checks.** Standing rules the system follows: it asks before anything leaves your folder or costs money, it checks facts before they reach a client, and it keeps each client's work apart.
 - **Memory.** A short index (`knowledge/MEMORY.md`) and folders for decisions, lessons and handoffs. All of it stays in your folder, in files you can open and edit.
 

@@ -35,7 +35,7 @@ Install steps change as new versions ship, so this guide does not copy them. Use
 2. Find the install command for your computer (Mac, Windows or Linux). On Windows, pick the one marked for PowerShell if you opened PowerShell.
 3. Copy it, paste it into your terminal, and press `Return` (Mac) or `Enter` (Windows).
 4. Wait. It can take a minute or two. When it is done, you get a fresh line to type on.
-5. The page also lists anything else your computer needs, such as Git for Windows, which it recommends on Windows. It is recommended, not required. The kit's background steps (hooks) on Windows need Git for Windows or PowerShell 7 to run. Follow what the page says there.
+5. The page also lists anything else your computer needs, such as Git for Windows, which it recommends on Windows. The kit's background steps (hooks) on Windows need Git for Windows or PowerShell 7 to run. Follow what the page says there.
 
 ## Check that it worked
 

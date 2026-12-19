@@ -1,6 +1,6 @@
 ---
 name: first-three-wins
-description: "Turns what the system knows about the person's business into three concrete, do-it-today actions, each done with a skill or agent that ships here and each ending in a saved file. Use when the person asks 'what should I actually do', wants quick wins, or has finished setup and wants momentum."
+description: "Turns what the system knows about the person's business into three concrete, do-it-today actions, each done with one of the kit's own skills or agents and each ending in a saved file. Use when the person asks 'what should I actually do', wants quick wins, or has finished setup and wants momentum."
 license: MIT
 ---
 

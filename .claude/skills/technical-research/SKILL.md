@@ -1,6 +1,6 @@
 ---
 name: technical-research
-description: Researches and evaluates a GitHub repository, library, API, tool server, plugin or technical approach before it is adopted, covering security, license, maintenance health, fit with your setup and alternatives, and returns a short verdict. Use before installing or integrating any outside code, when comparing technical options, or when asked "is this safe to use", "evaluate this repo", "compare these libraries" or "should we adopt this". Runs in its own context.
+description: Researches and evaluates a GitHub repository, library, API, tool server, plugin or technical approach before it is adopted, covering security, license, maintenance health, fit with your setup and alternatives, and returns one verdict with the reasons and risks that decided it. Use before installing or integrating any outside code, when comparing technical options, or when asked "is this safe to use", "evaluate this repo", "compare these libraries" or "should we adopt this". Runs in its own context.
 license: MIT
 argument-hint: "<repo URL, library or technology> <the problem it would solve and what it would integrate with>"
 context: fork

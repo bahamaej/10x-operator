@@ -22,7 +22,7 @@ That is the whole vocabulary. You do not need more.
 
 ## What you will connect
 
-We will use **Gmail** as the worked example, so by the end Claude Code can read and help you sort your email. Any other outside tool follows the same pattern, and there is a short note at the end for it. Connect one tool, all the way through, then stop and use it for a while. Do not connect two at once.
+We will use **Gmail** as the worked example, so by the end Claude Code can read and help you sort your email. Any other outside tool follows the same pattern, and there is a short note at the end for it. Connect one tool, all the way through, then stop and use it for a while.
 
 ## Before you start
 
@@ -108,7 +108,7 @@ This will begin connecting your Google account.
 
 **Read it before you answer.** The thing to check is simple: does the action on screen match what you just asked for? You asked to connect Gmail; the prompt says it is about to connect Gmail. That matches, so approving is the right call. If a prompt ever describes something you did not ask for, that mismatch is exactly what this pause exists to catch. Say no, and ask Claude what is going on.
 
-A note on the middle option, "don't ask again." It is convenient, and for a connection you make once that is usually fine. But the prompt is doing useful work each time it appears. Early on, while you are still getting a feel for this, prefer reading and approving each one. You can always loosen up later.
+A note on the middle option, "don't ask again." It is convenient, and for a connection you make once that is usually fine. But the prompt is doing useful work each time it appears. For your first connections, read and approve each one: that is how you learn what a normal request looks like, and the shortcut is there once you do.
 
 ### 2b. The sign-in and access screen
 

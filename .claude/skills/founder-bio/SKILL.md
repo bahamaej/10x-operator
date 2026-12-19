@@ -1,6 +1,6 @@
 ---
 name: founder-bio
-description: "Interviews you briefly and writes a real bio of you, the person behind the business, in your own voice at three lengths (a one-liner, a short bio of about 50 words and a longer one of about 150) to business/founder-bio.md. Use when you need your founder, about, speaker or author bio, a byline, or a personal profile intro for a website, social profile, proposal or directory. Re-runnable."
+description: "Interviews you and writes a real bio of you, the person behind the business, in your own voice at three lengths (a one-liner, a short bio of about 50 words and a longer one of about 150) to business/founder-bio.md. Use when you need your founder, about, speaker or author bio, a byline, or a personal profile intro for a website, social profile, proposal or directory. Re-runnable."
 license: MIT
 argument-hint: "[skip-to: basics|what|credibility|human]"
 ---

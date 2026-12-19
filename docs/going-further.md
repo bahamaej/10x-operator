@@ -1,8 +1,8 @@
 # After setup: build out your system
 
-Setup takes about fifteen minutes. It leaves you with a profile, a first pass at your voice, your contact details and one real piece of your own work, saved in your folder. That is the seed. The system grows as you use it: each module below adds a part of your business to the folder, and every draft after it starts from more of what is true about you.
+Setup takes about fifteen minutes. It leaves you with a profile, a first pass at your voice, your contact details and one real piece of your own work, saved in your folder. From that base, the system grows as you use it: each module below adds a part of your business to the folder, and every draft after it starts from more of what is true about you.
 
-You do not have to do them all this week, and you can stop any module partway and pick it up later. Work through them in order the first time; after that, come back to whichever one the work in front of you needs.
+You can stop any module partway and pick it up later. Work through them in order the first time; after that, come back to whichever one the work in front of you needs.
 
 ## The modules
 
@@ -16,8 +16,6 @@ You do not have to do them all this week, and you can stop any module partway an
 | 5. Write for your market | Briefs, drafts and a check of each draft before it goes out (`business/content/`) | "write a brief for a post about..." (turn on `writing` first) | 20 to 40 minutes a piece |
 | 6. Keep what you learn | Decisions with their reasons, lessons from solved problems, handoffs between sessions, standing preferences (`knowledge/`) | "remember that...", "write this decision down", "capture this as a lesson", "write a handoff" | a minute at a time, every session |
 | 7. Make it yours | Skills of your own for repeat work and for each step of your service, your goals and monthly numbers (`business/goals.md`), bigger builds planned and tracked (`business/projects/`) | "build me a skill that...", "turn how I deliver my service into skills", "set my goals", "write a plan for..." (turn on `planning` for bigger builds) | when the same job comes up a third time |
-
-Modules 3 and 4 are about real leads and real clients, so they fill in as the work arrives, not in one sitting. Module 6 is a habit, not a task.
 
 At any point, ask "what's next?" or run the `checkup` skill. It reads your folder, says which modules are done and which are thin, and names the one to do next. [`methodology.md`](methodology.md) explains the four levels the modules move you through: modules 0 and 1 make the folder a real workspace (level 3); modules 2 to 7 are the operating system (level 4), where saved skills run the repeat work the same way each time.
 

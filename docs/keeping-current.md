@@ -96,7 +96,7 @@ Two words used below. *Guidance* is any text the assistant reads as instructions
 
 **What we changed.** A new setting, hook or rule is now checked in a fresh session to confirm that it took effect. We removed the dead block, and the review job now checks the model it names against our own list.
 
-**In your copy.** After you add a setting, a hook or a restriction, start a fresh session and watch for the behavior, or for the line it should log. "No error" is not proof. `docs/principles/growing-your-system.md` has more on this. Note that `python3 scripts/kit.py verify` checks that the kit's own files are present and as shipped. It does not tell you whether a setting of yours works.
+**In your copy.** After you add a setting, a hook or a restriction, start a fresh session and watch for the behavior, or for the line it should log. "No error" is not proof. `docs/principles/growing-your-system.md` has more on this. `python3 scripts/kit.py verify` covers the other half: it checks that the kit's own files are present and as shipped.
 
 ### A scheduled job that exits cleanly has told you nothing
 
@@ -134,7 +134,7 @@ A release goes out when something worth having has changed:
 - **A change in an open standard the kit follows**, such as the `AGENTS.md` file or the folder format for skills.
 - **A report from someone using the kit.**
 
-There is no fixed release rhythm. A release goes out when an improvement has held up in our own use, not on a calendar. The version your copy is on is in `kit/VERSION`. To see it, along with the packs you have turned on, run `python3 scripts/kit.py version`.
+A release goes out whenever an improvement has held up in our own use. The version your copy is on is in `kit/VERSION`. To see it, along with the packs you have turned on, run `python3 scripts/kit.py version`.
 
 ### How to take a release
 
@@ -172,11 +172,11 @@ First get the new release onto your computer as a folder, a `.zip` file or a `.t
 
    It puts back the last update, using the backup the update recorded in `kit/state.json`; a backup folder the update did not record is never used. If you edited a file after the update, undo leaves that file alone and tells you so. If an update stops partway, for example because a file appeared where it was about to add one, it puts back what it had already done before it ends.
 
-### What an update will not do
+### What you can count on
 
-- **Touch what is yours.** Anything the kit did not ship is yours, and the updater refuses to write it. `business/` and `knowledge/` are yours from the first minute, and an update never changes or removes a file of yours there. The only things it does in those two folders are put back a starter file that has gone missing, and keep current the short guidance files the kit ships for your client and project folders. The setup file a skill keeps for your business details is yours too, and so are your `.env` and your local Claude Code settings.
-- **Overwrite a kit file you edited.** If you changed a kit file, the update leaves your version in place and says so in the plan, with a pointer to where that kind of change belongs: your profile, the skill's setup file, or a skill of your own with a new name. A kit file that a new release drops is removed only if you never changed it. If a file of yours already sits where a new kit file would go, yours stays.
-- **Ask you to join or pay to take one.** Nothing in this repo requires joining or paying for anything. It is MIT licensed.
+- **Your files stay yours.** Anything the kit did not ship is yours, and the updater refuses to write it. `business/` and `knowledge/` are yours from the first minute, and an update never changes or removes a file of yours there. The only things it does in those two folders are put back a starter file that has gone missing, and keep current the short guidance files the kit ships for your client and project folders. The setup file a skill keeps for your business details is yours too, and so are your `.env` and your local Claude Code settings.
+- **Your edits to kit files stay in place.** If you changed a kit file, the update leaves your version in place and says so in the plan, with a pointer to where that kind of change belongs: your profile, the skill's setup file, or a skill of your own with a new name. A kit file that a new release drops is removed only if you never changed it. If a file of yours already sits where a new kit file would go, yours stays.
+- **Every release is free to take.** Nothing in this repo requires joining or paying for anything. It is MIT licensed.
 
 ### When something is wrong
 

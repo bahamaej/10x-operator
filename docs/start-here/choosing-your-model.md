@@ -33,8 +33,8 @@ A big job has different kinds of work inside it, and they do not all need the sa
 - **Gathering and reading** (finding files, collecting facts, summarizing what a document says) goes to a cheaper model. It needs care, not deep judgment.
 - **Judging and deciding** (choosing between options, writing the final version, deciding whether something is good enough) goes to the strongest model you have.
 - **Name the model when you start a helper.** The assistant can start a helper, a second assistant that does one part of the job in its own space and reports back. When the quality of that part matters, say which model the helper should use.
-- **Redo a weak result once, a step up.** If a result from a cheaper model falls short, run that part again on a stronger model. Do it once. If the stronger model also falls short, the problem is usually the instructions or the inputs, not the model, so fix those instead of climbing further.
-- **A second opinion from a different family.** When you have access to a model from another company, it makes a good second reviewer on important work, because it tends to miss different things. This is optional. Everything else on this page works with one subscription.
+- **Redo a weak result once, a step up.** If a result from a cheaper model falls short, run that part again on a stronger model. One step up is enough: if the stronger model also falls short, the fix is usually in the instructions or the inputs, so sharpen those.
+- **A second opinion from a different family.** When you have access to a model from another company, it makes a good second reviewer on important work, because it tends to miss different things. Everything else on this page runs on one subscription.
 
 ## How usage and cost work
 

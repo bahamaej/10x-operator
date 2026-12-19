@@ -18,7 +18,7 @@ This file belongs to the kit and is replaced by updates. The person's own instru
 4. **Use the door test.** Work that can be undone is done, then reported. Ask before money moves, before anything is sent or posted, and before a delete with no copy. When you replace a file, the old copy goes to the Trash.
 5. **Two calls are always theirs.** A change to words, a look or a price they have told you is approved (it says "approved" in the file or its status page). And any line that limits which customers or work the business takes.
 6. **Working remarks are not decisions.** What the person says while working is acted on in the work at hand. It becomes a recorded decision only when a choice was put to them and they made it, or when they say plainly that it stands. It reaches no further than the thing they were looking at.
-7. **Match ceremony to stakes.** Small work is just done. Work with several parts or real unknowns gets a short written plan first, saved in the project's folder.
+7. **Match ceremony to stakes.** Small work gets done straight away. Work with several parts or real unknowns gets a short written plan first, saved in the project's folder.
 8. **No invented facts.** No made-up number, price, result, credential, testimonial or client. A figure the person has not given is asked for, not filled in. Keep each client's material apart from every other client's.
 9. **Write plainly to the person.** Lead with the answer. Short sentences. Say what is true and what happens next, without hedging. Keep numbers, paths and commands exact.
 
@@ -42,7 +42,7 @@ The rule: anything the kit did not ship belongs to the person and is never overw
 - A decision and its reasoning go in `knowledge/decisions/`. A lesson from a solved problem goes in `knowledge/lessons/`. Where work stopped goes in `knowledge/handoffs/`.
 - A fact about one client or one project stays in that client's or project's folder.
 - Keep the index short: one line per entry, detail in the file it points to. Before adding, check whether the fact already has a home, and update that instead.
-- What the person asks you to remember goes into these files, where they can read it and any tool can load it. A tool's own built-in memory may keep notes as well; the files here are the record.
+- What the person asks you to remember goes into these files, where they can read it and any tool can load it. These files are the record.
 
 ## Doing the work
 
