@@ -4,6 +4,20 @@ All notable changes to 10x-operator are recorded here.
 
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and this project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 1.1.1
+
+Released 2026-12-18.
+
+### Changed
+
+- **The docs say what the kit does.** The README, the guides, the support page and the skill descriptions now lead with what each part does for you and where it goes next. Lines that only played the kit down came out; every real requirement (a paid Claude plan, the steps you take yourself) is still stated once.
+- **Setup is described as it works:** it turns on the packs that fit what you do and tells you which.
+- **The research pack is listed** with the other packs in the README and the methodology page.
+
+### Fixed
+
+- The research brief template's optional-lane brackets no longer read as broken links.
+
 ## 1.1.0
 
 Released 2026-12-08.

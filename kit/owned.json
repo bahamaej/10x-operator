@@ -1,5 +1,5 @@
 {
-  "version": "1.1.0",
+  "version": "1.1.1",
   "files": {
     ".claude/agents/web-researcher.md": {
       "class": "kit",
@@ -279,7 +279,7 @@
     },
     "CHANGELOG.md": {
       "class": "kit",
-      "sha256": "52f0c482305b0db309d7297e4b948f8c508cda673acea0eab9c106a7c87a739a"
+      "sha256": "ff15bb7151d5a01a267d60c6c1f7d67fef2815dac55e4b4a60860a4731c17586"
     },
     "CLAUDE.md": {
       "class": "kit",
@@ -531,7 +531,7 @@
     },
     "kit/VERSION": {
       "class": "kit",
-      "sha256": "1575e1af4a95f12f70b4ee6a6adce8160953d93ea17dc2611b90883ccc3ad3b8"
+      "sha256": "cc52f678848b814373757b460383bf61960e4943c203735adde0a350b3e50989"
     },
     "kit/packs.json": {
       "class": "kit",
